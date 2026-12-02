@@ -16,19 +16,19 @@ end $$;
 set local role authenticated;
 select set_config('request.jwt.claim.sub', '00000000-0000-0000-0000-00000000000b', true);
 do $$ declare r jsonb; begin
-  r := public.le_save_progress('{"learnerId":"b","xp":7}'::jsonb, 0);
+  r := public.le_save_progress('{"version":1,"learnerId":"b","xp":7}'::jsonb, 0);
   assert (r->>'ok')::boolean and (r->>'version')::int = 1, 'B first save';
 end $$;
 
 -- Learner A.
 select set_config('request.jwt.claim.sub', '00000000-0000-0000-0000-00000000000a', true);
 do $$ declare r jsonb; begin
-  r := public.le_save_progress('{"learnerId":"a","xp":1}'::jsonb, 0);
+  r := public.le_save_progress('{"version":1,"learnerId":"a","xp":1}'::jsonb, 0);
   assert (r->>'ok')::boolean, 'A first save';
-  r := public.le_save_progress('{"learnerId":"a","xp":2}'::jsonb, 0);
+  r := public.le_save_progress('{"version":1,"learnerId":"a","xp":2}'::jsonb, 0);
   assert not (r->>'ok')::boolean and (r->>'version')::int = 1, 'stale version is rejected with the current copy';
   assert (r->'doc'->>'learnerId') = 'a', 'conflict returns only my own doc';
-  r := public.le_save_progress('{"learnerId":"a","xp":2}'::jsonb, 1);
+  r := public.le_save_progress('{"version":1,"learnerId":"a","xp":2}'::jsonb, 1);
   assert (r->>'ok')::boolean and (r->>'version')::int = 2, 'A second save';
 
   assert (select count(*) from public.le_progress) = 1, 'A sees only own progress row';
@@ -62,9 +62,33 @@ do $$ begin
     raise exception 'FAIL: A inserted a profile for B';
   exception when insufficient_privilege or unique_violation then null; end;
   begin
-    perform public.le_save_progress(jsonb_build_object('blob', repeat(md5(random()::text), 40000)), 2);
+    perform public.le_save_progress(jsonb_build_object('version', 1, 'learnerId', 'a', 'blob', repeat(md5(random()::text), 40000)), 2);
     raise exception 'FAIL: oversized doc accepted';
   exception when program_limit_exceeded then null; end;
+  begin
+    perform public.le_save_progress('{"learnerId":"a","xp":3}'::jsonb, 2);
+    raise exception 'FAIL: doc without schema version accepted';
+  exception when invalid_parameter_value then null; end;
+  begin
+    perform public.le_save_progress('{"version":0,"learnerId":"a"}'::jsonb, 2);
+    raise exception 'FAIL: schema version 0 accepted';
+  exception when invalid_parameter_value then null; end;
+  begin
+    perform public.le_save_progress('{"version":"1","learnerId":"a"}'::jsonb, 2);
+    raise exception 'FAIL: string schema version accepted';
+  exception when invalid_parameter_value then null; end;
+  begin
+    perform public.le_save_progress('{"version":1.5,"learnerId":"a"}'::jsonb, 2);
+    raise exception 'FAIL: fractional schema version accepted';
+  exception when invalid_parameter_value then null; end;
+  begin
+    perform public.le_save_progress('{"version":1}'::jsonb, 2);
+    raise exception 'FAIL: doc without learnerId accepted';
+  exception when invalid_parameter_value then null; end;
+  begin
+    perform public.le_save_progress('{"version":1,"learnerId":""}'::jsonb, 2);
+    raise exception 'FAIL: empty learnerId accepted';
+  exception when invalid_parameter_value then null; end;
   begin
     perform public.le_save_progress('[1,2]'::jsonb, 2);
     raise exception 'FAIL: non-object doc accepted';
