@@ -15,6 +15,8 @@ export interface PlacementQuestion {
   cefr: CefrLevel;
   /** Uzbek instruction shown above the question (always present on stages A and B). */
   instructionUz?: string;
+  /** Optional English text played as audio; the question text is shown only when sound is unavailable. */
+  audioText?: string;
   /** Optional short reading passage or spoken transcript shown above the question. */
   passage?: string;
   question: string;
@@ -27,9 +29,9 @@ export const PLACEMENT_VERSION = 2;
 
 export const STAGE_A: readonly PlacementQuestion[] = [
   {id: 'pa-hello', stage: 'A', skill: 'vocab', cefr: 'A1', instructionUz: "Inglizcha so'zning ma'nosini tanlang.", question: 'Hello', options: ['Salom', 'Xayr', 'Rahmat', 'Ha'], correctIndex: 0, explanationUz: "'Hello' — salomlashish so'zi: 'Salom'."},
-  {id: 'pa-yes', stage: 'A', skill: 'vocab', cefr: 'A1', instructionUz: "Inglizcha so'zning ma'nosini tanlang.", question: 'Yes', options: ["Yo'q", 'Ha', 'Balki', 'Iltimos'], correctIndex: 1, explanationUz: "'Yes' — 'Ha', 'No' esa — 'Yo'q'."},
   {id: 'pa-you', stage: 'A', skill: 'vocab', cefr: 'A1', instructionUz: "Inglizcha so'zning ma'nosini tanlang.", question: 'you', options: ['men', 'u', 'sen / siz', 'biz'], correctIndex: 2, explanationUz: "'you' — 'sen' yoki 'siz'. 'I' — 'men', 'we' — 'biz'."},
   {id: 'pa-name', stage: 'A', skill: 'grammar', cefr: 'A1', instructionUz: "'Mening ismim Aziz.' gapining inglizchasini tanlang.", question: 'Mening ismim Aziz.', options: ['I name Aziz.', 'My name is Aziz.', 'My name Aziz.', 'Me name is Aziz.'], correctIndex: 1, explanationUz: "Inglizchada 'is' (bo'lmoq) tushib qolmaydi: 'My name is Aziz.'"},
+  {id: 'pa-listen-morning', stage: 'A', skill: 'listening', cefr: 'A1', instructionUz: "Tinglang va ma'nosini tanlang. Ovoz bo'lmasa, yozuvni o'qing.", audioText: 'Good morning', question: 'Good morning', options: ['Xayrli tong', 'Xayrli tun', 'Rahmat', 'Kechirasiz'], correctIndex: 0, explanationUz: "'Good morning' — ertalabki salom: 'Xayrli tong'."},
   {id: 'pa-iam', stage: 'A', skill: 'grammar', cefr: 'A1', instructionUz: "'Men talabaman.' gapining to'g'ri inglizchasini tanlang.", question: 'Men talabaman.', options: ['I is a student.', 'I are a student.', 'I am a student.', 'I student.'], correctIndex: 2, explanationUz: "'I' bilan doim 'am' ishlatiladi: 'I am a student.'"},
 ];
 

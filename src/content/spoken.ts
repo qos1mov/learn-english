@@ -9,6 +9,7 @@ import {tracks} from './tracks';
 import {TENSES} from './tenses';
 import {labChunks} from './labData';
 import {normalize} from '../lib/clipKey';
+import {STAGE_A, STAGE_B} from './placementTest';
 
 export function spokenTexts(): string[] {
   const out: string[] = [];
@@ -30,6 +31,7 @@ export function spokenTexts(): string[] {
   }
   for (const tense of TENSES) for (const f of Object.values(tense.forms)) out.push(...f.examples);
   out.push(...labChunks());
+  for (const q of [...STAGE_A, ...STAGE_B]) if (q.audioText) out.push(q.audioText);
   // One clip per distinct normalised text.
   const seen = new Map<string, string>();
   for (const t of out) {

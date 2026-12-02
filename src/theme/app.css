@@ -2729,4 +2729,9 @@
     margin: 0;
     font-size: 0.875rem;
   }
+  .placement-audio {
+    display: flex;
+    justify-content: center;
+    padding-block: var(--space-2);
+  }
 }

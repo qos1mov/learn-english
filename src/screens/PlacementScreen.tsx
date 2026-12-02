@@ -1,6 +1,8 @@
 import {useState} from 'react';
 import {Button} from '@curialy/ui/Button';
 import {ProgressBar} from '@curialy/ui/ProgressBar';
+import {PlayButton} from '../components/PlayButton';
+import {isAudioAvailable} from '../lib/speech';
 import {PLACEMENT_QUESTIONS, type PlacementQuestion} from '../content/placementTest';
 import {
   maxRemaining,
@@ -120,9 +122,18 @@ export function PlacementScreen({onComplete}: PlacementScreenProps = {}) {
               {current.passage}
             </blockquote>
           ) : null}
-          <h2 className="section-title placement-question" lang={current.stage === 'C' || !current.instructionUz?.includes('inglizchasini') ? 'en' : 'uz'}>
-            {current.question}
-          </h2>
+          {current.audioText ? (
+            <div className="placement-audio">
+              <PlayButton key={current.id} text={current.audioText} rate={0.9} label="Eshitish" slow />
+            </div>
+          ) : null}
+          {current.audioText && isAudioAvailable(undefined, current.audioText) ? (
+            <h2 className="section-title placement-question">Nimani eshitdingiz?</h2>
+          ) : (
+            <h2 className="section-title placement-question" lang={current.stage === 'C' || current.audioText || !current.instructionUz?.includes('inglizchasini') ? 'en' : 'uz'}>
+              {current.question}
+            </h2>
+          )}
           <div className="choice-grid" role="radiogroup" aria-label="Javob variantlari">
             {current.options.map((opt, idx) => (
               <button

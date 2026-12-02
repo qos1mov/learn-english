@@ -60,7 +60,7 @@ export function BuildSentence({exercise, track, seed, locked, onPending}: Exerci
       </div>
       {locked && exercise.audio !== false ? (
         <div className="build-listen">
-          <PlayButton text={sentence} rate={track.speechRate} label="Play the sentence" size="sm" autoPlay />
+          <PlayButton text={sentence} rate={track.speechRate} label="Gapni eshitish" size="sm" autoPlay />
           <span className="build-listen-text">{sentence}</span>
         </div>
       ) : null}
@@ -106,7 +106,7 @@ export function ListenSentence({exercise, track, seed, locked, autoPlay, onPendi
     <div className="task-body">
       <div className="prompt-box">
         {isAudioAvailable(undefined, exercise.sentence) ? (
-          <PlayButton text={exercise.sentence} rate={track.speechRate} label="Play the sentence" slow autoPlay={autoPlay} />
+          <PlayButton text={exercise.sentence} rate={track.speechRate} label="Gapni eshitish" slow autoPlay={autoPlay} />
         ) : (
           <SoundFallback text={exercise.sentence} revealed={revealed} onReveal={() => setRevealed(true)} />
         )}

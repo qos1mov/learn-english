@@ -6,7 +6,7 @@ interface Props {
   text: string;
   audio?: string;
   rate: number;
-  /** "Play the word" / "Play the sentence". */
+  /** Accessible name, e.g. "So‘zni eshitish" / "Gapni eshitish". */
   label?: string;
   size?: 'sm' | 'lg';
   slow?: boolean;
@@ -15,7 +15,7 @@ interface Props {
 }
 
 /** Big round play button, with an optional slow button. Bars move only while sound plays. */
-export function PlayButton({text, audio, rate, label = 'Play the word', size = 'lg', slow = false, autoPlay = false}: Props) {
+export function PlayButton({text, audio, rate, label = 'So‘zni eshitish', size = 'lg', slow = false, autoPlay = false}: Props) {
   const [playing, setPlaying] = useState<'normal' | 'slow' | null>(null);
   const alive = useRef(true);
   const available = isAudioAvailable(audio, text);
@@ -55,14 +55,14 @@ export function PlayButton({text, audio, rate, label = 'Play the word', size = '
         </span>
       </button>
       {slow ? (
-        <button type="button" className={`play-btn play-slow${playing === 'slow' ? ' is-playing' : ''}`} aria-label="Play slowly" onClick={() => play('slow')}>
+        <button type="button" className={`play-btn play-slow${playing === 'slow' ? ' is-playing' : ''}`} aria-label="Sekin eshitish" onClick={() => play('slow')}>
           <span className="play-slow-text" aria-hidden="true">
-            Slow
+            Sekin
           </span>
         </button>
       ) : null}
       <span className="visually-hidden" role="status">
-        {playing ? 'Playing…' : ''}
+        {playing ? 'Eshittirilmoqda…' : ''}
       </span>
     </span>
   );
@@ -72,12 +72,12 @@ export function PlayButton({text, audio, rate, label = 'Play the word', size = '
 export function SoundFallback({text, onReveal, revealed}: {text: string; onReveal: () => void; revealed: boolean}) {
   return (
     <div className="sound-fallback">
-      <p>Sound isn't working on this device.</p>
+      <p>Bu qurilmada ovoz ishlamayapti.</p>
       {revealed ? (
         <p className="sound-fallback-word">{text}</p>
       ) : (
         <button type="button" className="tile-btn" onClick={onReveal}>
-          Show the word
+          So‘zni ko‘rsatish
         </button>
       )}
     </div>
