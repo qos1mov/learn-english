@@ -1,14 +1,29 @@
 {
   "level": "A2",
   "syllabus": {
-    "grammar": [],
-    "vocabularyTopics": [],
+    "grammar": [
+      "Present Simple (routines, do/does, frequency adverbs)",
+      "Past Simple: regular (-ed) and irregular verbs",
+      "Past time expressions (yesterday, last week, ago)",
+      "Modal verb can / can't for ability and permission",
+      "There is / There are",
+      "Comparatives (-er / more ... than)",
+      "Countable & uncountable nouns (how much / how many)"
+    ],
+    "vocabularyTopics": [
+      "Daily routine & frequency",
+      "Family & food",
+      "Travel & transport",
+      "Weather & seasons",
+      "Shopping, clothes & prices"
+    ],
     "skills": [
       "reading",
       "listening",
       "speaking",
       "writing"
-    ]
+    ],
+    "summaryUz": "A2 darajasida kundalik ishlar, o'tgan zamon hikoyalari (to'g'ri va noto'g'ri fe'llar), sayohat, ob-havo, do'konda xarid qilish, narxlarni solishtirish va qobiliyatni (can/can't) ifodalash o'rgatiladi."
   },
   "words": [
     [
@@ -255,6 +270,146 @@
       "📷",
       "object",
       "We took a photo together."
+    ],
+    [
+      "train",
+      "poyezd",
+      "🚆",
+      "object",
+      "We took a fast train to Samarkand."
+    ],
+    [
+      "bus",
+      "avtobus",
+      "🚌",
+      "object",
+      "The bus is cheaper than the train."
+    ],
+    [
+      "station",
+      "bekat / vokzal",
+      "🚉",
+      "object",
+      "Meet me at the train station."
+    ],
+    [
+      "suitcase",
+      "chamadon",
+      "🧳",
+      "object",
+      "Pack your clothes in a suitcase."
+    ],
+    [
+      "map",
+      "xarita",
+      "🗺️",
+      "object",
+      "There is a map on the wall."
+    ],
+    [
+      "hotel",
+      "mehmonxona",
+      "🏨",
+      "object",
+      "Our hotel is near the park."
+    ],
+    [
+      "sunny",
+      "quyoshli",
+      "☀️",
+      "adjective",
+      "Today is sunny and warm."
+    ],
+    [
+      "rainy",
+      "yomg'irli",
+      "🌧️",
+      "adjective",
+      "It was rainy yesterday."
+    ],
+    [
+      "cold",
+      "sovuq",
+      "❄️",
+      "adjective",
+      "Winter is colder than autumn."
+    ],
+    [
+      "warm",
+      "iliq",
+      "🌤️",
+      "adjective",
+      "Spring is warm in Tashkent."
+    ],
+    [
+      "windy",
+      "shamolli",
+      "💨",
+      "adjective",
+      "It is very windy outside."
+    ],
+    [
+      "coat",
+      "palto",
+      "🧥",
+      "object",
+      "Wear a warm coat today."
+    ],
+    [
+      "price",
+      "narx",
+      "🏷️",
+      "object",
+      "What is the price of this coat?"
+    ],
+    [
+      "money",
+      "pul",
+      "💵",
+      "object",
+      "How much money do you have?"
+    ],
+    [
+      "cheap",
+      "arzon",
+      "🪙",
+      "adjective",
+      "This bag is cheap."
+    ],
+    [
+      "expensive",
+      "qimmat",
+      "💎",
+      "adjective",
+      "That hotel is very expensive."
+    ],
+    [
+      "shirt",
+      "ko'ylak",
+      "👕",
+      "object",
+      "I bought a white shirt."
+    ],
+    [
+      "shoes",
+      "oyoq kiyim",
+      "👟",
+      "object",
+      "These shoes are comfortable."
+    ],
+    [
+      "shower",
+      "dush",
+      "🚿",
+      "object",
+      "I take a shower in the morning."
+    ],
+    [
+      "early",
+      "erta",
+      "⏰",
+      "time",
+      "She wakes up early every day."
     ]
   ],
   "verbs": [
@@ -531,6 +686,66 @@
       "got up",
       "got up",
       "⏰"
+    ],
+    [
+      "arrive",
+      "yetib kelmoq",
+      "r",
+      null,
+      "🚉"
+    ],
+    [
+      "pack",
+      "narsalarni joylamoq",
+      "r",
+      null,
+      "🎒"
+    ],
+    [
+      "plan",
+      "rejalashtirmoq",
+      "r",
+      "planned",
+      "🗓️"
+    ],
+    [
+      "pay",
+      "to'lamoq",
+      "i",
+      "paid",
+      "paid",
+      "💳"
+    ],
+    [
+      "wear",
+      "kiymoq",
+      "i",
+      "wore",
+      "worn",
+      "🧥"
+    ],
+    [
+      "bring",
+      "olib kelmoq",
+      "i",
+      "brought",
+      "brought",
+      "📦"
+    ],
+    [
+      "try",
+      "sinab ko'rmoq / kiyib ko'rmoq",
+      "r",
+      null,
+      "🛍️"
+    ],
+    [
+      "spend",
+      "sarflamoq / o'tkazmoq",
+      "i",
+      "spent",
+      "spent",
+      "⏳"
     ]
   ],
   "units": [
@@ -1332,14 +1547,820 @@
           ]
         }
       ]
+    },
+    {
+      "id": "g1-a2-u4",
+      "title": "Travel, weather & can / can't",
+      "role": "verb",
+      "level": "A2 · IELTS 4.5",
+      "description": "Talk about trips, weather, and what you can or can't do.",
+      "explanationUz": "Sayohat, ob-havo va qobiliyatni (can / can't) ifodalash: 'can' dan keyin fe'l qo'shimchasiz (V1) keladi. Joylashuvni aytishda 'There is' (birlik) va 'There are' (ko'plik) ishlatiladi.",
+      "lessons": [
+        {
+          "id": "g1-a2-u4-l1",
+          "title": "Trips & can / can't",
+          "minutes": 7,
+          "newItems": [
+            "w-early",
+            "w-shower",
+            "w-train",
+            "w-bus",
+            "w-station",
+            "v-arrive",
+            "v-plan"
+          ],
+          "formula": {
+            "title": "Can / can't + V1",
+            "parts": "Subject:s can_/_can't:v V1:v object:o",
+            "examples": [
+              "We can take the morning train.",
+              "I can't wake up early on Sunday.",
+              "Can you buy a bus ticket?"
+            ],
+            "note": "After can and can't, always use V1 without -s or -ed."
+          },
+          "exercises": [
+            [
+              "pick",
+              "w-train"
+            ],
+            [
+              "listen",
+              "w-station"
+            ],
+            [
+              "type",
+              "w-early"
+            ],
+            [
+              "card",
+              "w-bus"
+            ],
+            [
+              "verb",
+              "v-plan",
+              "v2"
+            ],
+            [
+              "verb",
+              "v-arrive",
+              "v2"
+            ],
+            [
+              "gap",
+              "We ___ take the early train tomorrow.",
+              "can",
+              [
+                "can",
+                "cans",
+                "canned"
+              ]
+            ],
+            [
+              "gap",
+              "He ___ swim, so he stays near the pool.",
+              "can't",
+              [
+                "can't",
+                "doesn't can",
+                "not can"
+              ]
+            ],
+            [
+              "build",
+              "We:s can:v travel:v by_train:t",
+              {
+                "extra": "travels:v"
+              }
+            ],
+            [
+              "hear",
+              "I take a shower early in the morning and walk to the station.",
+              "Where does the speaker walk?",
+              "to the station",
+              [
+                "to the station",
+                "to the market",
+                "to the museum"
+              ]
+            ]
+          ]
+        },
+        {
+          "id": "g1-a2-u4-l2",
+          "title": "Weather & there is / are",
+          "minutes": 7,
+          "newItems": [
+            "w-sunny",
+            "w-rainy",
+            "w-cold",
+            "w-warm",
+            "w-windy",
+            "w-suitcase",
+            "w-map",
+            "w-hotel",
+            "v-pack",
+            "v-bring"
+          ],
+          "formula": {
+            "title": "There is / There are",
+            "parts": "There_is:v a_map:o",
+            "rows": [
+              "There_are:v two_hotels:o"
+            ],
+            "examples": [
+              "There is a map in my bag.",
+              "There are two hotels near the station.",
+              "It is sunny and warm today."
+            ],
+            "note": "Use there is for singular nouns and there are for plural nouns."
+          },
+          "exercises": [
+            [
+              "pick",
+              "w-sunny"
+            ],
+            [
+              "listen",
+              "w-suitcase"
+            ],
+            [
+              "type",
+              "w-hotel"
+            ],
+            [
+              "card",
+              "w-map"
+            ],
+            [
+              "verb",
+              "v-pack",
+              "v2"
+            ],
+            [
+              "verb",
+              "v-bring",
+              "v2"
+            ],
+            [
+              "gap",
+              "___ a small hotel near the bus station.",
+              "There is",
+              [
+                "There is",
+                "There are",
+                "They are"
+              ]
+            ],
+            [
+              "gap",
+              "___ three warm coats in the suitcase.",
+              "There are",
+              [
+                "There is",
+                "There are",
+                "It is"
+              ]
+            ],
+            [
+              "build",
+              "It:s is:v sunny_and_warm:o today:t"
+            ],
+            [
+              "hear",
+              "Yesterday was rainy and windy, so I packed my umbrella.",
+              "What was the weather like yesterday?",
+              "rainy and windy",
+              [
+                "rainy and windy",
+                "sunny and warm",
+                "cold and snowy"
+              ]
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "g1-a2-u5",
+      "title": "Shopping & comparatives",
+      "role": "object",
+      "level": "A2 · IELTS 4.8",
+      "description": "Compare prices, talk about clothes, and ask how much / how many.",
+      "explanationUz": "Do'konda xarid qilish, narxlarni solishtirish (-er / more ... than) va sanaladigan/sanalmaydigan otlar (how much / how many) bilan savol tuzish.",
+      "lessons": [
+        {
+          "id": "g1-a2-u5-l1",
+          "title": "Clothes & how much / many",
+          "minutes": 7,
+          "newItems": [
+            "w-coat",
+            "w-shirt",
+            "w-shoes",
+            "w-price",
+            "w-money",
+            "v-pay",
+            "v-wear",
+            "v-try"
+          ],
+          "formula": {
+            "title": "How much / How many",
+            "parts": "How_much:o money:o do:v you:s need:v",
+            "rows": [
+              "How_many:o shirts:o did:v you:s buy:v"
+            ],
+            "examples": [
+              "How much money do you need?",
+              "How many shirts did you buy?",
+              "She paid for the coat."
+            ],
+            "note": "Use how much with uncountable nouns (money, water) and how many with plural countable nouns (shirts, tickets)."
+          },
+          "exercises": [
+            [
+              "pick",
+              "w-coat"
+            ],
+            [
+              "listen",
+              "w-shoes"
+            ],
+            [
+              "type",
+              "w-price"
+            ],
+            [
+              "card",
+              "w-shirt"
+            ],
+            [
+              "verb",
+              "v-pay",
+              "v2"
+            ],
+            [
+              "verb",
+              "v-wear",
+              "v2"
+            ],
+            [
+              "gap",
+              "How ___ money do you have in your bag?",
+              "much",
+              [
+                "much",
+                "many",
+                "any"
+              ]
+            ],
+            [
+              "gap",
+              "How ___ shirts are in your suitcase?",
+              "many",
+              [
+                "much",
+                "many",
+                "a"
+              ]
+            ],
+            [
+              "build",
+              "She:s wore:v a_warm_coat:o yesterday:t",
+              {
+                "extra": "wear:v"
+              }
+            ],
+            [
+              "hear",
+              "The price of the white shirt was very good, so I paid for it.",
+              "What did the speaker buy?",
+              "a white shirt",
+              [
+                "a white shirt",
+                "new shoes",
+                "a warm coat"
+              ]
+            ]
+          ]
+        },
+        {
+          "id": "g1-a2-u5-l2",
+          "title": "Comparing prices & places",
+          "minutes": 7,
+          "newItems": [
+            "w-cheap",
+            "w-expensive",
+            "v-spend"
+          ],
+          "formula": {
+            "title": "Comparatives: -er / more ... than",
+            "parts": "Subject:s is:v cheaper_/_more_expensive:o than_B:t",
+            "examples": [
+              "The bus is cheaper than the train.",
+              "This hotel is more expensive than that one.",
+              "Winter is colder than spring."
+            ],
+            "note": "Short adjectives add -er (cheaper, colder). Long adjectives use more + adjective (more expensive)."
+          },
+          "exercises": [
+            [
+              "pick",
+              "w-cheap"
+            ],
+            [
+              "listen",
+              "w-expensive"
+            ],
+            [
+              "type",
+              "w-money"
+            ],
+            [
+              "card",
+              "w-cheap"
+            ],
+            [
+              "verb",
+              "v-spend",
+              "v2"
+            ],
+            [
+              "gap",
+              "A bus ticket is ___ than a train ticket.",
+              "cheaper",
+              [
+                "cheap",
+                "cheaper",
+                "more cheap"
+              ]
+            ],
+            [
+              "gap",
+              "This hotel is ___ than the small guesthouse.",
+              "more expensive",
+              [
+                "expensiver",
+                "more expensive",
+                "expensive"
+              ]
+            ],
+            [
+              "build",
+              "Winter:s is:v colder:o than_autumn:t"
+            ],
+            [
+              "build",
+              "We:s spent:v two_days:o at_the_hotel:t",
+              {
+                "extra": "spend:v"
+              }
+            ],
+            [
+              "hear",
+              "The blue shoes are cheaper than the black shoes.",
+              "Which shoes are cheaper?",
+              "the blue shoes",
+              [
+                "the blue shoes",
+                "the black shoes",
+                "the white shoes"
+              ]
+            ]
+          ]
+        }
+      ]
     }
   ],
-  "reading": [],
-  "listening": [],
-  "speaking": [],
-  "writing": [],
+  "reading": [
+    {
+      "id": "a2-r1",
+      "title": "A Weekend Trip to Samarkand",
+      "paragraphs": [
+        {
+          "id": "p1",
+          "text": "Last Saturday, Aziz and his sister Madina took the morning train from Tashkent to Samarkand. They arrived at the station at nine o'clock. The weather was sunny and warm, so they walked from the station to their hotel."
+        },
+        {
+          "id": "p2",
+          "text": "There was a small café next to the hotel. After lunch, they visited the history museum and took many photos. Aziz bought a map at the museum shop because they wanted to find Registan Square easily."
+        },
+        {
+          "id": "p3",
+          "text": "On Sunday afternoon, they went to Siab market. Madina bought a warm scarf for her mother, and Aziz bought some sweet fruit. They spent two wonderful days in Samarkand and returned home by bus because the bus ticket was cheaper than the train."
+        }
+      ],
+      "questions": [
+        {
+          "id": "a2-r1-q1",
+          "type": "tfng",
+          "prompt": "Aziz and Madina travelled to Samarkand by bus on Saturday morning.",
+          "options": [
+            "True",
+            "False",
+            "Not Given"
+          ],
+          "answer": "False",
+          "evidenceParagraphId": "p1",
+          "evidenceQuote": "Aziz and his sister Madina took the morning train from Tashkent to Samarkand.",
+          "explanationUz": "Matnning 1-xatboshisida ular shanba kuni ertalab avtobusda emas, balki poyezdda (took the morning train) ketgani aytilgan."
+        },
+        {
+          "id": "a2-r1-q2",
+          "type": "mcq",
+          "prompt": "Why did Aziz buy a map at the museum shop?",
+          "options": [
+            "To find the train station",
+            "To find Registan Square easily",
+            "To give it to his mother"
+          ],
+          "answer": "To find Registan Square easily",
+          "evidenceParagraphId": "p2",
+          "evidenceQuote": "Aziz bought a map at the museum shop because they wanted to find Registan Square easily.",
+          "explanationUz": "2-xatboshida Aziz Registon maydonini oson topish uchun xarita sotib olgani yozilgan."
+        },
+        {
+          "id": "a2-r1-q3",
+          "type": "gap",
+          "prompt": "They came back home by bus because the bus ticket was ___ than the train.",
+          "options": [
+            "cheaper",
+            "faster",
+            "warmer"
+          ],
+          "answer": "cheaper",
+          "evidenceParagraphId": "p3",
+          "evidenceQuote": "returned home by bus because the bus ticket was cheaper than the train.",
+          "explanationUz": "3-xatboshiga ko'ra, avtobus chiptasi poyezdnikidan arzonroq (cheaper) bo'lgani uchun ular avtobusda qaytishgan."
+        }
+      ]
+    },
+    {
+      "id": "a2-r2",
+      "title": "Shopping for a Winter Coat",
+      "paragraphs": [
+        {
+          "id": "p1",
+          "text": "Winter is colder than autumn, so yesterday Nodira went to the shopping centre with her friend. She needed a warm coat and new shoes because her old coat was too thin for windy days."
+        },
+        {
+          "id": "p2",
+          "text": "In the first shop, there were many colourful coats. Nodira liked a blue coat, but the price was very high. It was more expensive than she planned to spend."
+        },
+        {
+          "id": "p3",
+          "text": "Then they visited a smaller shop near the park. There was a warm green coat at a good price. Nodira tried it on, paid with her card, and wore it on the walk home."
+        }
+      ],
+      "questions": [
+        {
+          "id": "a2-r2-q1",
+          "type": "tfng",
+          "prompt": "Nodira went shopping alone yesterday.",
+          "options": [
+            "True",
+            "False",
+            "Not Given"
+          ],
+          "answer": "False",
+          "evidenceParagraphId": "p1",
+          "evidenceQuote": "yesterday Nodira went to the shopping centre with her friend.",
+          "explanationUz": "1-xatboshida Nodira do'konlar markaziga yolg'iz emas, dugonasi bilan (with her friend) borgani ko'rsatilgan."
+        },
+        {
+          "id": "a2-r2-q2",
+          "type": "mcq",
+          "prompt": "Why didn't Nodira buy the blue coat in the first shop?",
+          "options": [
+            "It was too small",
+            "It was more expensive than she planned",
+            "She didn't like the colour"
+          ],
+          "answer": "It was more expensive than she planned",
+          "evidenceParagraphId": "p2",
+          "evidenceQuote": "It was more expensive than she planned to spend.",
+          "explanationUz": "2-xatboshida ko'k paltoning narxi u rejalashtirganidan qimmatroq (more expensive) bo'lgani aytilgan."
+        },
+        {
+          "id": "a2-r2-q3",
+          "type": "gap",
+          "prompt": "Nodira bought a warm ___ coat in the smaller shop.",
+          "options": [
+            "green",
+            "blue",
+            "black"
+          ],
+          "answer": "green",
+          "evidenceParagraphId": "p3",
+          "evidenceQuote": "There was a warm green coat at a good price.",
+          "explanationUz": "3-xatboshida u kichikroq do'kondan qulay narxda yashil (green) palto sotib olgani yozilgan."
+        }
+      ]
+    }
+  ],
+  "listening": [
+    {
+      "id": "a2-l1",
+      "title": "At the Train Station",
+      "transcript": [
+        {
+          "speaker": "Traveler",
+          "text": "Good morning! Can I buy two tickets to Bukhara for tomorrow?"
+        },
+        {
+          "speaker": "Clerk",
+          "text": "Good morning. Yes, there is a fast train at seven thirty in the morning."
+        },
+        {
+          "speaker": "Traveler",
+          "text": "How much is one ticket?"
+        },
+        {
+          "speaker": "Clerk",
+          "text": "It is eighty thousand sums. The afternoon bus is cheaper, but the train is much faster."
+        },
+        {
+          "speaker": "Traveler",
+          "text": "Okay, I will take two train tickets, please. Can I pay by card?"
+        },
+        {
+          "speaker": "Clerk",
+          "text": "Yes, of course. Here are your tickets. Have a nice trip!"
+        }
+      ],
+      "questions": [
+        {
+          "id": "a2-l1-q1",
+          "type": "mcq",
+          "prompt": "What time does the fast train leave?",
+          "options": [
+            "At 7:30 a.m.",
+            "At 9:00 a.m.",
+            "In the afternoon"
+          ],
+          "answer": "At 7:30 a.m.",
+          "transcriptLineIndex": 1,
+          "explanationUz": "Xodim ertalab soat 7:30 da (at seven thirty in the morning) tezyurar poyezd borligini aytdi."
+        },
+        {
+          "id": "a2-l1-q2",
+          "type": "gap",
+          "prompt": "The afternoon bus is ___, but the train is faster.",
+          "options": [
+            "cheaper",
+            "warmer",
+            "longer"
+          ],
+          "answer": "cheaper",
+          "transcriptLineIndex": 3,
+          "explanationUz": "4-qatorda tushdan keyingi avtobus arzonroq (cheaper), lekin poyezd tezroq ekani aytilgan."
+        },
+        {
+          "id": "a2-l1-q3",
+          "type": "mcq",
+          "prompt": "How does the traveler pay for the tickets?",
+          "options": [
+            "By card",
+            "With cash",
+            "Online later"
+          ],
+          "answer": "By card",
+          "transcriptLineIndex": 4,
+          "explanationUz": "Sayohatchi karta orqali to'lash mumkinligini so'raydi (Can I pay by card?) va xodim rozi bo'ladi."
+        }
+      ]
+    },
+    {
+      "id": "a2-l2",
+      "title": "Weekend Weather Plan",
+      "transcript": [
+        {
+          "speaker": "Dilshod",
+          "text": "Hi Malika! Are you ready for our picnic in the park tomorrow?"
+        },
+        {
+          "speaker": "Malika",
+          "text": "Wait, did you check the weather? Yesterday it was sunny, but tomorrow will be rainy and windy."
+        },
+        {
+          "speaker": "Dilshod",
+          "text": "Oh no! Then we can't sit in the park."
+        },
+        {
+          "speaker": "Malika",
+          "text": "True. We can visit the new history museum instead. There is a nice café inside too."
+        },
+        {
+          "speaker": "Dilshod",
+          "text": "Great idea! I will bring my umbrella and wear a warm coat."
+        }
+      ],
+      "questions": [
+        {
+          "id": "a2-l2-q1",
+          "type": "mcq",
+          "prompt": "What will the weather be like tomorrow?",
+          "options": [
+            "Sunny and warm",
+            "Rainy and windy",
+            "Cold and snowy"
+          ],
+          "answer": "Rainy and windy",
+          "transcriptLineIndex": 1,
+          "explanationUz": "Malika ertaga ob-havo yomg'irli va shamolli (rainy and windy) bo'lishini aytdi."
+        },
+        {
+          "id": "a2-l2-q2",
+          "type": "gap",
+          "prompt": "Instead of the park, they can visit the new ___.",
+          "options": [
+            "history museum",
+            "train station",
+            "shopping market"
+          ],
+          "answer": "history museum",
+          "transcriptLineIndex": 3,
+          "explanationUz": "4-qatorda Malika park o'rniga yangi tarix muzeyiga (history museum) borishni taklif qiladi."
+        },
+        {
+          "id": "a2-l2-q3",
+          "type": "mcq",
+          "prompt": "What will Dilshod bring tomorrow?",
+          "options": [
+            "A camera",
+            "An umbrella",
+            "A suitcase"
+          ],
+          "answer": "An umbrella",
+          "transcriptLineIndex": 4,
+          "explanationUz": "Oxirgi qatorda Dilshod soyabon (umbrella) olib kelishini aytadi."
+        }
+      ]
+    }
+  ],
+  "speaking": [
+    {
+      "id": "a2-s1",
+      "part": 1,
+      "prompt": "Tell me about your daily routine. What time do you usually get up, and what do you do in the morning?",
+      "tipUz": "Present Simple zamonidan va 'always', 'usually', 'sometimes' kabi so'zlardan foydalaning. 3–4 ta qisqa va aniq gap tuzing.",
+      "sampleAnswer": "I usually get up at seven o'clock in the morning. First, I take a shower and brush my teeth. Then I eat breakfast with my family and walk to school at eight."
+    },
+    {
+      "id": "a2-s2",
+      "part": 1,
+      "prompt": "What is the weather like in your city today? What clothes do you like to wear in cold weather?",
+      "tipUz": "'It is sunny/cold/windy' iboralarini ishlating va sevimli kiyimlaringizni (coat, shirt, shoes) aytib o'ting.",
+      "sampleAnswer": "Today it is a little cold and windy in my city. In cold weather, I always wear a warm coat and comfortable shoes. I also take an umbrella when it is rainy."
+    },
+    {
+      "id": "a2-s3",
+      "part": 2,
+      "prompt": "Describe a short trip you took last year.",
+      "bullets": [
+        "Where you went and how you travelled",
+        "Who you went with",
+        "What you saw and bought there",
+        "Why you liked the trip"
+      ],
+      "tipUz": "O'tgan zamon fe'llaridan (went, took, visited, bought, saw) foydalaning. Har bir nuqta bo'yicha kamida 1–2 ta gap ayting.",
+      "sampleAnswer": "Last summer, I went to Samarkand with my family. We took the morning train because it was fast and comfortable. We visited Registan Square and the history museum, and I bought a nice present for my friend at the market. I really liked the trip because the weather was sunny and we took many great photos."
+    }
+  ],
+  "writing": [
+    {
+      "id": "a2-w1",
+      "title": "An Email About Your Weekend",
+      "prompt": "Write a short email to your friend about what you did last weekend. Say where you went, what the weather was like, and what you bought or ate.",
+      "minWords": 50,
+      "tipUz": "Salomlashish (Hi ...,) bilan boshlang, o'tgan zamon fe'llarini (went, visited, bought, watched) to'g'ri ishlating va xayrlashish (Best wishes,) bilan tugating.",
+      "sampleOutlineUz": [
+        "Salomlashish va hol-ahvol so'rash (Hi Ali, How are you?)",
+        "Dam olish kuni qayerga borganingiz va ob-havo qanday bo'lgani",
+        "Nima qilganingiz, nima sotib olganingiz yoki yeganingiz",
+        "Xayrlashish va javob kutish (Write back soon!)"
+      ]
+    },
+    {
+      "id": "a2-w2",
+      "title": "My Favourite Season and Shopping",
+      "prompt": "Write a short paragraph about your favourite season. Compare it with another season and say what clothes you usually buy and wear.",
+      "minWords": 60,
+      "tipUz": "Solishtirma darajadan ('warmer than', 'colder than', 'cheaper than') va Present Simple zamonidan foydalaning.",
+      "sampleOutlineUz": [
+        "Sevimli faslingizni ayting (My favourite season is spring.)",
+        "Uni boshqa fasl bilan solishtiring (Spring is warmer than winter.)",
+        "Bu faslda qanday kiyimlar kiyishingiz va sotib olishingizni yozing",
+        "Nima uchun bu fasl sizga yoqishini qisqa xulosa qiling"
+      ]
+    }
+  ],
   "exam": {
     "passMark": 80,
-    "questions": []
+    "questions": [
+      {
+        "id": "a2-ex1",
+        "skill": "grammar",
+        "prompt": "My sister ___ to school by bus every morning.",
+        "options": [
+          "go",
+          "goes",
+          "went",
+          "going"
+        ],
+        "correctIndex": 1,
+        "explanationUz": "'Every morning' doimiy harakatni (Present Simple) bildiradi. 'My sister' (she) bilan fe'lga -es qo'shiladi: goes."
+      },
+      {
+        "id": "a2-ex2",
+        "skill": "grammar",
+        "prompt": "Yesterday we ___ a train ticket and went to the museum.",
+        "options": [
+          "buy",
+          "buys",
+          "bought",
+          "buyed"
+        ],
+        "correctIndex": 2,
+        "explanationUz": "'Yesterday' o'tgan zamonni bildiradi. 'Buy' noto'g'ri fe'l bo'lib, V2 shakli 'bought' hisoblanadi."
+      },
+      {
+        "id": "a2-ex3",
+        "skill": "grammar",
+        "prompt": "___ you speak English? — Yes, I can.",
+        "options": [
+          "Do",
+          "Can",
+          "Are",
+          "Did"
+        ],
+        "correctIndex": 1,
+        "explanationUz": "Javobda 'Yes, I can' berilgani uchun savol ham 'Can' bilan boshlanishi kerak."
+      },
+      {
+        "id": "a2-ex4",
+        "skill": "grammar",
+        "prompt": "The bus ticket is ___ than the train ticket.",
+        "options": [
+          "cheap",
+          "cheaper",
+          "more cheap",
+          "cheapest"
+        ],
+        "correctIndex": 1,
+        "explanationUz": "'Than' so'zi solishtirma darajani bildiradi. Qisqa sifat 'cheap' ga -er qo'shiladi: cheaper."
+      },
+      {
+        "id": "a2-ex5",
+        "skill": "vocab",
+        "prompt": "Take an ___ today because the weather is rainy.",
+        "options": [
+          "umbrella",
+          "station",
+          "homework",
+          "breakfast"
+        ],
+        "correctIndex": 0,
+        "explanationUz": "Yomg'irli ob-havoda (rainy) soyabon (umbrella) olib yurish kerak."
+      },
+      {
+        "id": "a2-ex6",
+        "skill": "vocab",
+        "prompt": "How ___ money do you need for the hotel?",
+        "options": [
+          "many",
+          "much",
+          "any",
+          "few"
+        ],
+        "correctIndex": 1,
+        "explanationUz": "'Money' sanalmaydigan ot bo'lgani uchun 'How much' ishlatiladi."
+      },
+      {
+        "id": "a2-ex7",
+        "skill": "reading",
+        "prompt": "In 'A Weekend Trip to Samarkand', why did Aziz buy a map?",
+        "options": [
+          "To find the bus station",
+          "To find Registan Square easily",
+          "To give it as a present",
+          "To check the weather"
+        ],
+        "correctIndex": 1,
+        "explanationUz": "Matnda Aziz Registon maydonini oson topish uchun xarita sotib olgani yozilgan."
+      },
+      {
+        "id": "a2-ex8",
+        "skill": "listening",
+        "prompt": "In 'At the Train Station', how does the traveler pay for the tickets?",
+        "options": [
+          "With cash",
+          "By card",
+          "By phone",
+          "At the hotel"
+        ],
+        "correctIndex": 1,
+        "explanationUz": "Dialogda sayohatchi chiptalar uchun karta orqali (by card) to'lashini aytadi."
+      }
+    ]
   }
 }

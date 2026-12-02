@@ -1,14 +1,28 @@
 {
   "level": "B2",
   "syllabus": {
-    "grammar": [],
-    "vocabularyTopics": [],
+    "grammar": [
+      "First & Second Conditionals",
+      "Third Conditional",
+      "Passive Voice",
+      "Reported Speech",
+      "Modals of Deduction (must / might / can't have)",
+      "Linking & Contrast (although, however, despite)"
+    ],
+    "vocabularyTopics": [
+      "environment",
+      "technology",
+      "media",
+      "society",
+      "global issues"
+    ],
     "skills": [
       "reading",
       "listening",
       "speaking",
       "writing"
-    ]
+    ],
+    "summaryUz": "B2 darajada siz shart ergash gaplar (1, 2, 3-turi), majhul nisbat (Passive Voice), o'zlashtirma gap (Reported Speech), taxmin modallari va bog'lovchi so'zlarni o'rganasiz. Shuningdek, atrof-muhit, texnologiya, OAV, jamiyat va global muammolar mavzularida o'qish, tinglash, gapirish va IELTS Task 2 insho yozish ko'nikmalarini rivojlantirasiz."
   },
   "words": [
     [
@@ -80,6 +94,146 @@
       "🤝",
       "object",
       "He is a very reliable colleague."
+    ],
+    [
+      "media",
+      "ommaviy axborot vositalari (OAV)",
+      "📰",
+      "subject",
+      "Social media shapes public opinion."
+    ],
+    [
+      "society",
+      "jamiyat",
+      "🏙️",
+      "subject",
+      "Modern society depends on digital tools."
+    ],
+    [
+      "community",
+      "jamoa / mahalla",
+      "🏘️",
+      "subject",
+      "Local community projects help young people."
+    ],
+    [
+      "influence",
+      "ta'sir",
+      "🌊",
+      "object",
+      "Online news has a strong influence on voters."
+    ],
+    [
+      "opinion",
+      "fikr",
+      "💬",
+      "object",
+      "Everyone has the right to share an opinion."
+    ],
+    [
+      "audience",
+      "auditoriya / tomoshabinlar",
+      "🎭",
+      "object",
+      "The programme reached a global audience."
+    ],
+    [
+      "privacy",
+      "maxfiylik / shaxsiy daxlsizlik",
+      "🔒",
+      "object",
+      "Users worry about their online privacy."
+    ],
+    [
+      "headline",
+      "sarlavha",
+      "🗞️",
+      "object",
+      "The front-page headline caught my attention."
+    ],
+    [
+      "climate",
+      "iqlim",
+      "🌍",
+      "subject",
+      "Climate change affects farming worldwide."
+    ],
+    [
+      "poverty",
+      "qashshoqlik",
+      "🏚️",
+      "object",
+      "Education helps reduce poverty."
+    ],
+    [
+      "inequality",
+      "tengsizlik",
+      "⚖️",
+      "object",
+      "Economic inequality remains a major challenge."
+    ],
+    [
+      "healthcare",
+      "sog'liqni saqlash",
+      "🏥",
+      "object",
+      "Every citizen needs affordable healthcare."
+    ],
+    [
+      "renewable",
+      "qayta tiklanadigan",
+      "🔋",
+      "object",
+      "Wind and solar are renewable energy sources."
+    ],
+    [
+      "innovation",
+      "innovatsiya / yangilik",
+      "💡",
+      "object",
+      "Innovation drives economic growth."
+    ],
+    [
+      "proof",
+      "dalil / isbot",
+      "🔍",
+      "object",
+      "Scientists found clear proof of warming."
+    ],
+    [
+      "consequence",
+      "oqibat",
+      "📌",
+      "object",
+      "Rising sea levels are a serious consequence."
+    ],
+    [
+      "however",
+      "biroq / ammo",
+      "🔀",
+      "time",
+      "The plan is costly; however, it works well."
+    ],
+    [
+      "although",
+      "garchi / ...ga qaramay",
+      "🔗",
+      "time",
+      "Although it rained, the event continued."
+    ],
+    [
+      "despite",
+      "...ga qaramasdan",
+      "🧱",
+      "time",
+      "Despite the delay, they finished on time."
+    ],
+    [
+      "therefore",
+      "shuning uchun",
+      "➡️",
+      "time",
+      "Traffic increased; therefore, new lanes were built."
     ]
   ],
   "verbs": [
@@ -110,6 +264,93 @@
       "r",
       null,
       "🌱"
+    ],
+    [
+      "reduce",
+      "kamaytirmoq",
+      "r",
+      null,
+      "📉"
+    ],
+    [
+      "increase",
+      "oshirmoq",
+      "r",
+      null,
+      "📊"
+    ],
+    [
+      "report",
+      "xabar bermoq",
+      "r",
+      null,
+      "🎤"
+    ],
+    [
+      "announce",
+      "e'lon qilmoq",
+      "r",
+      null,
+      "📢"
+    ],
+    [
+      "compare",
+      "solishtirmoq",
+      "r",
+      null,
+      "⚖️"
+    ],
+    [
+      "suggest",
+      "taklif qilmoq",
+      "r",
+      null,
+      "💭"
+    ],
+    [
+      "prevent",
+      "oldini olmoq",
+      "r",
+      null,
+      "🚧"
+    ],
+    [
+      "support",
+      "qo'llab-quvvatlamoq",
+      "r",
+      null,
+      "🤲"
+    ],
+    [
+      "affect",
+      "ta'sir qilmoq",
+      "r",
+      null,
+      "🌀"
+    ],
+    [
+      "show",
+      "ko'rsatmoq",
+      "i",
+      "showed",
+      "shown",
+      "📺"
+    ],
+    [
+      "rise",
+      "ko'tarilmoq",
+      "i",
+      "rose",
+      "risen",
+      "🌅"
+    ],
+    [
+      "lead",
+      "olib bormoq / yetaklamoq",
+      "i",
+      "led",
+      "led",
+      "🧭"
     ]
   ],
   "units": [
@@ -119,6 +360,7 @@
       "role": "object",
       "level": "B2 · IELTS 6.0",
       "description": "Discuss environment, technology, and cause-and-effect with conditionals.",
+      "explanationUz": "1-shart gap (If + Present, will + V1) real kelajakdagi natijani bildiradi. 2-shart gap (If + Past, would + V1) hozirgi yoki kelajakdagi xayoliy vaziyatni bildiradi.",
       "lessons": [
         {
           "id": "g1-u8-l1",
@@ -216,14 +458,869 @@
           ]
         }
       ]
+    },
+    {
+      "id": "g1-b2-u2",
+      "title": "Passive voice, media & society",
+      "role": "verb",
+      "level": "B2 · IELTS 6.0–6.5",
+      "description": "Report news, discuss social issues, and use passive voice and reported speech.",
+      "explanationUz": "Majhul nisbatda (Passive Voice) harakatni kim bajarganidan ko'ra harakatning o'zi muhimroq: be + V3 (masalan, is reported, was announced). O'zlashtirma gapda (Reported Speech) esa birovning gapini o'tgan zamonda yetkazamiz.",
+      "lessons": [
+        {
+          "id": "g1-b2-u2-l1",
+          "title": "Media & passive voice",
+          "minutes": 9,
+          "newItems": [
+            "w-media",
+            "w-society",
+            "w-community",
+            "w-influence",
+            "w-opinion",
+            "w-audience",
+            "w-privacy",
+            "w-headline",
+            "v-report",
+            "v-announce",
+            "v-show"
+          ],
+          "formula": {
+            "title": "Passive Voice (be + V3)",
+            "parts": "The_news:s is_reported:v to_the_audience:o every_day:t",
+            "examples": [
+              "Millions of headlines are shared on social media.",
+              "A new privacy law was announced yesterday."
+            ],
+            "note": "Hozirgi zamonda am/is/are + V3, o'tgan zamonda was/were + V3 ishlatiladi."
+          },
+          "exercises": [
+            [
+              "pick",
+              "w-media"
+            ],
+            [
+              "listen",
+              "w-society"
+            ],
+            [
+              "type",
+              "w-privacy"
+            ],
+            [
+              "card",
+              "w-headline"
+            ],
+            [
+              "verb",
+              "v-show",
+              "v3"
+            ],
+            [
+              "build",
+              "The_new_law:s was_announced:v to_society:o yesterday:t",
+              {
+                "extra": "announced:v"
+              }
+            ],
+            [
+              "gap",
+              "Important news ___ by local journalists every morning.",
+              "is reported",
+              [
+                "is reported",
+                "reports",
+                "reporting"
+              ],
+              "v-report"
+            ],
+            [
+              "gap",
+              "Online platforms have a huge ___ on young people's opinions.",
+              "influence",
+              [
+                "influence",
+                "headline",
+                "privacy"
+              ],
+              "w-influence"
+            ],
+            [
+              "gap",
+              "Only reliable facts were ___ in the final documentary.",
+              "shown",
+              [
+                "shown",
+                "show",
+                "showed"
+              ],
+              "v-show"
+            ],
+            [
+              "hear",
+              "The community website was updated to protect user privacy.",
+              "Why was the community website updated?",
+              "to protect user privacy",
+              [
+                "to protect user privacy",
+                "to sell headlines",
+                "to reduce the audience"
+              ]
+            ]
+          ]
+        },
+        {
+          "id": "g1-b2-u2-l2",
+          "title": "Reported speech & global issues",
+          "minutes": 9,
+          "newItems": [
+            "w-climate",
+            "w-poverty",
+            "w-inequality",
+            "w-healthcare",
+            "w-renewable",
+            "w-innovation",
+            "v-reduce",
+            "v-increase",
+            "v-suggest",
+            "v-support",
+            "v-affect"
+          ],
+          "formula": {
+            "title": "Reported Speech",
+            "parts": "Experts:s said_that:v climate_change:o affected_society:t",
+            "examples": [
+              "She said that renewable energy reduced pollution.",
+              "The minister announced that healthcare funding would increase."
+            ],
+            "note": "Said/told/suggested dan keyin fe'l bir pog'ona o'tgan zamonga siljiydi (will -> would, present -> past)."
+          },
+          "exercises": [
+            [
+              "pick",
+              "w-climate"
+            ],
+            [
+              "listen",
+              "w-poverty"
+            ],
+            [
+              "type",
+              "w-healthcare"
+            ],
+            [
+              "card",
+              "w-renewable"
+            ],
+            [
+              "pick",
+              "w-inequality"
+            ],
+            [
+              "build",
+              "Experts:s suggested_that:v cities:o reduce_emissions:t",
+              {
+                "extra": "suggesting:v"
+              }
+            ],
+            [
+              "gap",
+              "The report said that air pollution ___ public health.",
+              "affected",
+              [
+                "affected",
+                "affecting",
+                "affects to"
+              ],
+              "v-affect"
+            ],
+            [
+              "gap",
+              "Leaders promised to ___ local innovation in clean energy.",
+              "support",
+              [
+                "support",
+                "poverty",
+                "inequality"
+              ],
+              "v-support"
+            ],
+            [
+              "gap",
+              "Switching to ___ power helps lower carbon emissions.",
+              "renewable",
+              [
+                "renewable",
+                "unreliable",
+                "polluted"
+              ],
+              "w-renewable"
+            ],
+            [
+              "hear",
+              "The mayor said that free healthcare would reduce inequality in the city.",
+              "What did the mayor say free healthcare would reduce?",
+              "inequality",
+              [
+                "inequality",
+                "innovation",
+                "renewable energy"
+              ]
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "g1-b2-u3",
+      "title": "3rd conditional, deduction & contrast",
+      "role": "time",
+      "level": "B2 · IELTS 6.5",
+      "description": "Express past regrets, logical deductions, and balanced contrast in essays.",
+      "explanationUz": "3-shart gap (If + had + V3, would have + V3) o'tmishda bo'lib o'tgan va o'zgartirib bo'lmaydigan holatlarni tasvirlaydi. O'tmishdagi taxmin uchun must/might/can't + have + V3, g'oyalarni qarama-qarshi qo'yish uchun esa although, however, despite ishlatiladi.",
+      "lessons": [
+        {
+          "id": "g1-b2-u3-l1",
+          "title": "3rd conditional & deduction",
+          "minutes": 10,
+          "newItems": [
+            "w-proof",
+            "w-consequence",
+            "v-prevent",
+            "v-compare",
+            "v-rise",
+            "v-lead"
+          ],
+          "formula": {
+            "title": "3rd Conditional & Past Deduction",
+            "parts": "If_they:s had_acted:v earlier:t consequences_would_have_dropped:o",
+            "examples": [
+              "If we had acted earlier, we would have prevented the crisis.",
+              "Sea levels must have risen because of warmer oceans."
+            ],
+            "rows": [
+              "If + had + V3:s +:v would have + V3:o",
+              "must / might / can't:s +:v have + V3:o"
+            ]
+          },
+          "exercises": [
+            [
+              "pick",
+              "w-proof"
+            ],
+            [
+              "listen",
+              "w-consequence"
+            ],
+            [
+              "verb",
+              "v-rise",
+              "v3"
+            ],
+            [
+              "verb",
+              "v-lead",
+              "v3"
+            ],
+            [
+              "card",
+              "v-prevent"
+            ],
+            [
+              "build",
+              "Early_action:s would_have_prevented:v serious_consequences:o then:t",
+              {
+                "extra": "prevent:v"
+              }
+            ],
+            [
+              "gap",
+              "If the city had invested in buses, traffic would not have ___ so fast.",
+              "risen",
+              [
+                "risen",
+                "rose",
+                "rise"
+              ],
+              "v-rise"
+            ],
+            [
+              "gap",
+              "The streets are flooded; it ___ heavily during the night.",
+              "must have rained",
+              [
+                "must have rained",
+                "can't rain",
+                "must raining"
+              ]
+            ],
+            [
+              "gap",
+              "Careless waste disposal ___ to severe water pollution.",
+              "led",
+              [
+                "led",
+                "lead",
+                "risen"
+              ],
+              "v-lead"
+            ],
+            [
+              "hear",
+              "Scientists compared the old records and found clear proof of rising temperatures.",
+              "What did scientists find after comparing the records?",
+              "clear proof",
+              [
+                "clear proof",
+                "a traffic jam",
+                "an old bus"
+              ]
+            ]
+          ]
+        },
+        {
+          "id": "g1-b2-u3-l2",
+          "title": "Linking & contrast in arguments",
+          "minutes": 9,
+          "newItems": [
+            "w-however",
+            "w-although",
+            "w-despite",
+            "w-therefore"
+          ],
+          "formula": {
+            "title": "Contrast & Result Linkers",
+            "parts": "Although:t technology_helps:s privacy_risks:o remain:v",
+            "examples": [
+              "Although solar power is clean, battery storage is expensive.",
+              "Despite the high cost, the city built a metro line."
+            ],
+            "note": "Although + ega + fe'l; Despite + ot (noun) yoki -ing shakl."
+          },
+          "exercises": [
+            [
+              "pick",
+              "w-however"
+            ],
+            [
+              "listen",
+              "w-although"
+            ],
+            [
+              "type",
+              "w-despite"
+            ],
+            [
+              "card",
+              "w-therefore"
+            ],
+            [
+              "pick",
+              "w-therefore"
+            ],
+            [
+              "build",
+              "Although:t technology_grows:s challenges:o still_remain:v",
+              {
+                "extra": "despite:t"
+              }
+            ],
+            [
+              "gap",
+              "___ the heavy traffic, the electric bus arrived on time.",
+              "Despite",
+              [
+                "Despite",
+                "Although",
+                "However"
+              ],
+              "w-despite"
+            ],
+            [
+              "gap",
+              "___ online courses are flexible, some students miss classroom contact.",
+              "Although",
+              [
+                "Although",
+                "Despite",
+                "Therefore"
+              ],
+              "w-although"
+            ],
+            [
+              "gap",
+              "Air quality worsened; ___, the council banned old diesel trucks.",
+              "therefore",
+              [
+                "therefore",
+                "although",
+                "despite"
+              ],
+              "w-therefore"
+            ],
+            [
+              "hear",
+              "Remote work saves commuting time; however, it can reduce team communication.",
+              "What is one drawback of remote work mentioned?",
+              "it can reduce team communication",
+              [
+                "it can reduce team communication",
+                "it increases commuting time",
+                "it bans old trucks"
+              ]
+            ]
+          ]
+        }
+      ]
     }
   ],
-  "reading": [],
-  "listening": [],
-  "speaking": [],
-  "writing": [],
+  "reading": [
+    {
+      "id": "b2-read-1",
+      "title": "Remote Work and Changing Cities",
+      "paragraphs": [
+        {
+          "id": "p1",
+          "text": "Over the past decade, digital technology has transformed how millions of office workers do their jobs. Video calls and cloud platforms allow employees to collaborate from home, reducing daily commuting time and lowering transport emissions in crowded capitals."
+        },
+        {
+          "id": "p2",
+          "text": "However, this shift has also created unexpected challenges for urban economies. Small cafés and shops near business districts have seen fewer lunchtime customers, while some workers report feeling isolated without regular face-to-face contact with colleagues."
+        },
+        {
+          "id": "p3",
+          "text": "Many city planners now suggest a hybrid model as a practical solution. If employees work in the office three days a week and from home for two, companies can maintain team spirit while still giving staff greater flexibility."
+        }
+      ],
+      "questions": [
+        {
+          "id": "b2-r1-q1",
+          "type": "tfng",
+          "prompt": "Working from home can help reduce transport emissions in busy cities.",
+          "options": [
+            "True",
+            "False",
+            "Not Given"
+          ],
+          "answer": "True",
+          "evidenceParagraphId": "p1",
+          "evidenceQuote": "reducing daily commuting time and lowering transport emissions in crowded capitals",
+          "explanationUz": "1-abzasda uydan ishlash kundalik qatnov vaqtini qisqartirib, gavjum poytaxtlarda transport chiqindilarini kamaytirishi aniq yozilgan (True)."
+        },
+        {
+          "id": "b2-r1-q2",
+          "type": "tfng",
+          "prompt": "All small businesses in city centres have increased their profits because of remote work.",
+          "options": [
+            "True",
+            "False",
+            "Not Given"
+          ],
+          "answer": "False",
+          "evidenceParagraphId": "p2",
+          "evidenceQuote": "Small cafés and shops near business districts have seen fewer lunchtime customers",
+          "explanationUz": "2-abzasda biznes hududlari yaqinidagi kichik kafe va do'konlarda tushlik paytidagi mijozlar kamaygani aytilgan, shuning uchun 'foyda oshdi' degan gap noto'g'ri (False)."
+        },
+        {
+          "id": "b2-r1-q3",
+          "type": "mcq",
+          "prompt": "What problem do some remote workers experience according to paragraph 2?",
+          "options": [
+            "Feeling isolated from colleagues",
+            "Higher commuting expenses",
+            "Lack of internet access"
+          ],
+          "answer": "Feeling isolated from colleagues",
+          "evidenceParagraphId": "p2",
+          "evidenceQuote": "some workers report feeling isolated without regular face-to-face contact with colleagues",
+          "explanationUz": "2-abzasda ayrim xodimlar hamkasblari bilan muntazam yuzma-yuz muloqot bo'lmagani uchun o'zlarini yolg'iz (isolated) his qilishlari qayd etilgan."
+        },
+        {
+          "id": "b2-r1-q4",
+          "type": "gap",
+          "prompt": "City planners recommend a ___ model combining office and home days.",
+          "options": [
+            "hybrid",
+            "crowded",
+            "isolated"
+          ],
+          "answer": "hybrid",
+          "evidenceParagraphId": "p3",
+          "evidenceQuote": "Many city planners now suggest a hybrid model as a practical solution.",
+          "explanationUz": "3-abzasda shahar rejalashtiruvchilari amaliy yechim sifatida gibrid (hybrid) modelni taklif qilayotgani yozilgan."
+        }
+      ]
+    },
+    {
+      "id": "b2-read-2",
+      "title": "Renewable Energy in Growing Towns",
+      "paragraphs": [
+        {
+          "id": "p1",
+          "text": "As global energy demand rises, many medium-sized towns are investing in solar panels and wind turbines. Although the initial installation costs are high, renewable systems produce clean electricity for decades with minimal maintenance."
+        },
+        {
+          "id": "p2",
+          "text": "One major obstacle has been storing power for cloudy or calm days. Fortunately, recent innovation in battery technology has made energy storage far more reliable and affordable for local communities."
+        },
+        {
+          "id": "p3",
+          "text": "In addition to cutting air pollution, green energy projects create skilled jobs for young engineers and technicians. Therefore, environmental protection and economic growth can support each other."
+        }
+      ],
+      "questions": [
+        {
+          "id": "b2-r2-q1",
+          "type": "mcq",
+          "prompt": "Why are renewable systems attractive despite high starting costs?",
+          "options": [
+            "They produce clean electricity for decades with little maintenance",
+            "They require no land or equipment",
+            "They completely replace all engineers"
+          ],
+          "answer": "They produce clean electricity for decades with little maintenance",
+          "evidenceParagraphId": "p1",
+          "evidenceQuote": "renewable systems produce clean electricity for decades with minimal maintenance",
+          "explanationUz": "1-abzasga ko'ra, boshlang'ich xarajat yuqori bo'lsa-da, qayta tiklanuvchi tizimlar o'nlab yillar davomida kam texnik xizmat bilan toza elektr ishlab chiqaradi."
+        },
+        {
+          "id": "b2-r2-q2",
+          "type": "tfng",
+          "prompt": "New battery technology has improved the reliability of storing renewable energy.",
+          "options": [
+            "True",
+            "False",
+            "Not Given"
+          ],
+          "answer": "True",
+          "evidenceParagraphId": "p2",
+          "evidenceQuote": "recent innovation in battery technology has made energy storage far more reliable and affordable",
+          "explanationUz": "2-abzasda batareya texnologiyasidagi yangiliklar energiyani saqlashni ancha ishonchli va hamyonbop qilgani tasdiqlangan (True)."
+        },
+        {
+          "id": "b2-r2-q3",
+          "type": "gap",
+          "prompt": "Green energy projects create skilled jobs for young ___ and technicians.",
+          "options": [
+            "engineers",
+            "customers",
+            "tourists"
+          ],
+          "answer": "engineers",
+          "evidenceParagraphId": "p3",
+          "evidenceQuote": "green energy projects create skilled jobs for young engineers and technicians",
+          "explanationUz": "3-abzasda yashil energiya loyihalari yosh muhandislar (engineers) va texniklar uchun malakali ish o'rinlari yaratishi ko'rsatilgan."
+        }
+      ]
+    }
+  ],
+  "listening": [
+    {
+      "id": "b2-list-1",
+      "title": "Podcast: Media Literacy for Teenagers",
+      "transcript": [
+        {
+          "speaker": "Host",
+          "text": "Welcome back to Tech & Society. Today we are joined by Dr. Karimova to discuss how teenagers read news on social media."
+        },
+        {
+          "speaker": "Dr. Karimova",
+          "text": "Thank you. Our latest survey shows that over seventy percent of teenagers get their daily news from short video feeds rather than newspapers."
+        },
+        {
+          "speaker": "Host",
+          "text": "Is that a problem if the headlines are accurate?"
+        },
+        {
+          "speaker": "Dr. Karimova",
+          "text": "The main risk is that emotional headlines spread much faster than verified facts, so young readers often share stories without checking the original source."
+        },
+        {
+          "speaker": "Host",
+          "text": "What practical step would you recommend to schools?"
+        },
+        {
+          "speaker": "Dr. Karimova",
+          "text": "Schools should teach students to compare at least two independent sources before accepting a claim as proof."
+        }
+      ],
+      "questions": [
+        {
+          "id": "b2-l1-q1",
+          "type": "mcq",
+          "prompt": "Where do most teenagers in the survey get their daily news?",
+          "options": [
+            "Short video feeds",
+            "Printed newspapers",
+            "Radio broadcasts"
+          ],
+          "answer": "Short video feeds",
+          "transcriptLineIndex": 1,
+          "explanationUz": "2-qatorda Dr. Karimova o'smirlarning 70 foizdan ortig'i kunlik yangiliklarni qisqa video lentalaridan (short video feeds) olishini aytadi."
+        },
+        {
+          "id": "b2-l1-q2",
+          "type": "mcq",
+          "prompt": "Why is sharing news on social media risky according to Dr. Karimova?",
+          "options": [
+            "Emotional headlines spread faster than verified facts",
+            "Newspapers are too expensive for teenagers",
+            "Videos are always longer than articles"
+          ],
+          "answer": "Emotional headlines spread faster than verified facts",
+          "transcriptLineIndex": 3,
+          "explanationUz": "4-qatorda hissiyotli sarlavhalar tekshirilgan faktlardan tezroq tarqalishi asosiy xavf sifatida aytilgan."
+        },
+        {
+          "id": "b2-l1-q3",
+          "type": "gap",
+          "prompt": "Schools should teach students to compare two ___ sources before believing a claim.",
+          "options": [
+            "independent",
+            "emotional",
+            "private"
+          ],
+          "answer": "independent",
+          "transcriptLineIndex": 5,
+          "explanationUz": "6-qatorda talabalarga kamida ikkita mustaqil (independent) manbani solishtirishni o'rgatish tavsiya etiladi."
+        }
+      ]
+    },
+    {
+      "id": "b2-list-2",
+      "title": "Interview: Clean Public Transport",
+      "transcript": [
+        {
+          "speaker": "Reporter",
+          "text": "Mr. Alimov, the city announced a new electric bus network this morning. Why was this project chosen?"
+        },
+        {
+          "speaker": "Mr. Alimov",
+          "text": "Traffic congestion and air pollution have risen sharply over the past five years, so we needed an efficient alternative to private cars."
+        },
+        {
+          "speaker": "Reporter",
+          "text": "How will passengers benefit immediately?"
+        },
+        {
+          "speaker": "Mr. Alimov",
+          "text": "Dedicated bus lanes will cut average travel time by twenty minutes, and ticket prices will stay affordable for students."
+        },
+        {
+          "speaker": "Reporter",
+          "text": "And when will the first route open?"
+        },
+        {
+          "speaker": "Mr. Alimov",
+          "text": "Despite minor construction delays, the central route will open next month."
+        }
+      ],
+      "questions": [
+        {
+          "id": "b2-l2-q1",
+          "type": "mcq",
+          "prompt": "Why did the city choose the electric bus project?",
+          "options": [
+            "Traffic congestion and air pollution had risen sharply",
+            "Private cars were banned completely",
+            "Train stations were closed for repairs"
+          ],
+          "answer": "Traffic congestion and air pollution had risen sharply",
+          "transcriptLineIndex": 1,
+          "explanationUz": "2-qatorda tirbandlik va havo ifloslanishi keskin oshgani sababli shaxsiy avtomobillarga samarali muqobil kerak bo'lgani aytilgan."
+        },
+        {
+          "id": "b2-l2-q2",
+          "type": "gap",
+          "prompt": "Dedicated bus lanes will cut average travel time by ___ minutes.",
+          "options": [
+            "twenty",
+            "five",
+            "sixty"
+          ],
+          "answer": "twenty",
+          "transcriptLineIndex": 3,
+          "explanationUz": "4-qatorda maxsus avtobus yo'laklari o'rtacha qatnov vaqtini yigirma (twenty) daqiqaga qisqartirishi ta'kidlangan."
+        },
+        {
+          "id": "b2-l2-q3",
+          "type": "mcq",
+          "prompt": "When will the central route open?",
+          "options": [
+            "Next month",
+            "In five years",
+            "Yesterday"
+          ],
+          "answer": "Next month",
+          "transcriptLineIndex": 5,
+          "explanationUz": "6-qatorda kichik qurilish kechikishlariga qaramay, markaziy yo'nalish kelasi oy (next month) ochilishi aytilgan."
+        }
+      ]
+    }
+  ],
+  "speaking": [
+    {
+      "id": "b2-spk-1",
+      "part": 2,
+      "prompt": "Describe an environmental problem in your city or country and a practical solution for it.",
+      "bullets": [
+        "What the problem is and where it happens",
+        "What causes it",
+        "How it affects local people",
+        "What solution you would suggest"
+      ],
+      "tipUz": "Part 2 da 1–2 daqiqa uzluksiz gapiring. Sabab-oqibatni ko'rsatish uchun 1- va 2-shart gaplardan (If we..., it would...) hamda 'although / however' kabi bog'lovchilardan foydalaning.",
+      "sampleAnswer": "One serious environmental challenge in my city is air pollution, especially during winter. It is mainly caused by heavy traffic and older heating systems. This issue affects residents' health and reduces visibility on busy roads. Although planting more trees helps, I believe the most efficient solution is improving public transport. If the city introduced more electric buses, fewer people would drive private cars every day."
+    },
+    {
+      "id": "b2-spk-2",
+      "part": 3,
+      "prompt": "How has social media changed the way people form opinions about global issues?",
+      "tipUz": "Part 3 da fikringizni umumiy jamiyat misolida asoslang. Ijobiy va salbiy tomonlarini solishtiring ('On the one hand..., however...').",
+      "sampleAnswer": "On the one hand, social media gives people instant access to news from around the world, which raises awareness about climate change and inequality. However, short posts often simplify complex problems. As a result, audiences may form strong opinions without checking reliable proof. Therefore, media literacy is becoming an essential skill in modern society."
+    },
+    {
+      "id": "b2-spk-3",
+      "part": 3,
+      "prompt": "Should governments spend more money on technology or on healthcare and education?",
+      "tipUz": "Ikkala sohaning bog'liqligini ko'rsating. Majhul nisbat (Passive Voice) yoki shart gap ishlatish B2/IELTS 6.5 ballingizni oshiradi.",
+      "sampleAnswer": "I think both areas are closely connected, so neither should be ignored. Healthcare and education are fundamental responsibilities of any government because they reduce poverty and inequality. At the same time, if smart technology is invested in hospitals and schools, services become much more efficient and accessible to rural communities."
+    }
+  ],
+  "writing": [
+    {
+      "id": "b2-wrt-1",
+      "title": "IELTS Task 2: Technology and Communication",
+      "prompt": "Some people think that modern technology makes people less sociable, while others believe it brings communities closer together. Discuss both views and give your own opinion.",
+      "minWords": 250,
+      "tipUz": "IELTS Task 2 da kamida 250 so'z yozing: Kirish (paraphrase + shaxsiy fikr), 1-asosiy qism (1-qarash), 2-asosiy qism (2-qarash + misol) va Xulosa. 'Although', 'However', 'Therefore' kabi bog'lovchilardan o'rinli foydalaning.",
+      "sampleOutlineUz": [
+        "Kirish: Savolni o'z so'zingiz bilan qayta yozing va muvozanatli fikringizni bildiring (texnologiya muloqotni o'zgartirdi, lekin uning ta'siri qanday ishlatilishiga bog'liq).",
+        "1-asosiy qism (Salbiy qarash): Ekran qarshisida ko'p vaqt o'tkazish yuzma-yuz muloqotni kamaytiradi va odamlarni yolg'izlantirishi mumkin.",
+        "2-asosiy qism (Ijobiy qarash): Videoqo'ng'iroqlar va onlayn guruhlar uzoqdagi oila a'zolari va umumiy qiziqishga ega jamoalarni bog'laydi.",
+        "Xulosa: Ikkala tomonni jamlab, muvozanatli foydalanish eng yaxshi yechim ekanini ta'kidlang."
+      ]
+    },
+    {
+      "id": "b2-wrt-2",
+      "title": "IELTS Task 2: Protecting the Environment",
+      "prompt": "Environmental problems are too big for individuals to solve; only governments and large companies can make a real difference. To what extent do you agree or disagree?",
+      "minWords": 250,
+      "tipUz": "Fikringizni aniq belgilang (qisman yoki to'liq qo'shilasizmi). Shart gaplar (2nd conditional) va majhul nisbat (is regulated, must be reduced) jumlalaridan foydalaning.",
+      "sampleOutlineUz": [
+        "Kirish: Muammoni tanishtiring va qisman qo'shilishingizni ayting (hukumat va kompaniyalar katta kuchga ega, ammo fuqarolar ham mas'uliyatli).",
+        "1-asosiy qism (Hukumat va kompaniyalar roli): Qonunlar qabul qilish, qayta tiklanadigan energiyani moliyalashtirish va zavod chiqindilarini cheklash faqat ularning qo'lida.",
+        "2-asosiy qism (Shaxslar roli): Iste'molchilar ekologik mahsulotlarni tanlasa va jamoat transportidan foydalansa, kompaniyalar ham o'zgarishga majbur bo'ladi.",
+        "Xulosa: Barqaror yechim uchun davlat siyosati va shaxsiy mas'uliyat birgalikda ishlashi kerak."
+      ]
+    }
+  ],
   "exam": {
     "passMark": 80,
-    "questions": []
+    "questions": [
+      {
+        "id": "b2-ex-1",
+        "skill": "grammar",
+        "prompt": "If governments ___ more in solar energy, air pollution would drop significantly.",
+        "options": [
+          "invested",
+          "invest",
+          "will invest",
+          "investing"
+        ],
+        "correctIndex": 0,
+        "explanationUz": "2-shart gapda (Second Conditional) 'would + V1' qismi bo'lganda, 'if' qismida o'tgan zamon (invested) ishlatiladi."
+      },
+      {
+        "id": "b2-ex-2",
+        "skill": "grammar",
+        "prompt": "The new privacy policy ___ by the company director yesterday.",
+        "options": [
+          "was announced",
+          "announced",
+          "is announcing",
+          "has announce"
+        ],
+        "correctIndex": 0,
+        "explanationUz": "O'tgan zamondagi majhul nisbat (Past Simple Passive) uchun 'was/were + V3' (was announced) qo'llanadi."
+      },
+      {
+        "id": "b2-ex-3",
+        "skill": "grammar",
+        "prompt": "___ the high cost, the town decided to build a new recycling centre.",
+        "options": [
+          "Despite",
+          "Although",
+          "However",
+          "Therefore"
+        ],
+        "correctIndex": 0,
+        "explanationUz": "'the high cost' otli birikma bo'lgani uchun '...ga qaramasdan' ma'nosida 'Despite' ishlatiladi ('Although' dan keyin ega + fe'l keladi)."
+      },
+      {
+        "id": "b2-ex-4",
+        "skill": "grammar",
+        "prompt": "If they had checked the data earlier, they ___ the mistake.",
+        "options": [
+          "would have prevented",
+          "will prevent",
+          "prevented",
+          "would prevent"
+        ],
+        "correctIndex": 0,
+        "explanationUz": "3-shart gapda (Third Conditional) 'If + had + V3' dan keyin 'would have + V3' (would have prevented) keladi."
+      },
+      {
+        "id": "b2-ex-5",
+        "skill": "vocab",
+        "prompt": "Wind and solar power are examples of ___ energy.",
+        "options": [
+          "renewable",
+          "polluted",
+          "isolated",
+          "crowded"
+        ],
+        "correctIndex": 0,
+        "explanationUz": "Shamol va quyosh energiyasi 'renewable' (qayta tiklanadigan) energiya turlariga kiradi."
+      },
+      {
+        "id": "b2-ex-6",
+        "skill": "vocab",
+        "prompt": "Before believing a dramatic headline, you should look for reliable ___.",
+        "options": [
+          "proof",
+          "poverty",
+          "pollution",
+          "congestion"
+        ],
+        "correctIndex": 0,
+        "explanationUz": "Shov-shuvli sarlavhaga ishonishdan oldin ishonchli dalil ('proof') izlash kerak."
+      },
+      {
+        "id": "b2-ex-7",
+        "skill": "reading",
+        "prompt": "In a balanced IELTS essay, why do city planners often recommend a hybrid work model?",
+        "options": [
+          "It keeps team spirit while offering flexibility",
+          "It eliminates the need for internet access",
+          "It forces all cafés to close",
+          "It increases daily commuting time"
+        ],
+        "correctIndex": 0,
+        "explanationUz": "Gibrid model jamoaviy ruhni saqlagan holda xodimlarga moslashuvchanlik (flexibility) beradi."
+      },
+      {
+        "id": "b2-ex-8",
+        "skill": "listening",
+        "prompt": "When experts say 'compare two independent sources', what are they advising?",
+        "options": [
+          "Verify news using more than one separate outlet",
+          "Read only emotional headlines on social media",
+          "Avoid all online news platforms completely",
+          "Share stories immediately without checking"
+        ],
+        "correctIndex": 0,
+        "explanationUz": "Ikki mustaqil manbani solishtirish — yangilikni bir nechta alohida manbalar orqali tekshirishni anglatadi."
+      }
+    ]
   }
 }

@@ -1,14 +1,26 @@
 {
   "level": "C2",
   "syllabus": {
-    "grammar": [],
-    "vocabularyTopics": [],
+    "grammar": [
+      "Inverted conditionals (Had governments acted..., Were this policy to be adopted...)",
+      "Mixed conditionals for complex cause-and-effect across time",
+      "It-cleft and wh-cleft sentences for rhetorical emphasis",
+      "Nuanced academic register, hedging, and epistemic modality",
+      "Rhetorical cohesion, ellipsis, and substitution (do so, such, neither)"
+    ],
+    "vocabularyTopics": [
+      "Lexical nuance and precision collocations",
+      "Public policy, governance, and philosophy",
+      "Scientific synthesis and empirical evaluation",
+      "Rhetorical discourse and counter-argumentation"
+    ],
     "skills": [
       "reading",
       "listening",
       "speaking",
       "writing"
-    ]
+    ],
+    "summaryUz": "C2 (IELTS 9.0) darajasida siz murakkab ilmiy va falsafiy matnlarni nozik ma'no farqlari bilan tushunasiz, inversiya va cleft gaplardan foydalanib aniq, ta'sirchan va akademik uslubda fikr bildirasiz."
   },
   "words": [
     [
@@ -66,6 +78,90 @@
       "🔥",
       "object",
       "Education is a catalyst for progress."
+    ],
+    [
+      "nuance",
+      "nozik farq / nyuans",
+      "🎭",
+      "object",
+      "A Band 9 essay captures subtle nuance."
+    ],
+    [
+      "rhetoric",
+      "ritorika / nutq san'ati",
+      "🎙️",
+      "object",
+      "Evidence matters more than empty rhetoric."
+    ],
+    [
+      "juxtaposition",
+      "yonma-yon qo'yib solishtirish",
+      "⚖️",
+      "object",
+      "The juxtaposition of data reveals a hidden trend."
+    ],
+    [
+      "ephemeral",
+      "o'tkinchi / qisqa muddatli",
+      "⏳",
+      "object",
+      "Digital trends are often ephemeral."
+    ],
+    [
+      "pragmatic",
+      "amaliy / pragmatik",
+      "🧭",
+      "object",
+      "We need a pragmatic policy response."
+    ],
+    [
+      "cogent",
+      "ishonarli / mantiqiy",
+      "💡",
+      "object",
+      "She presented a cogent argument."
+    ],
+    [
+      "dichotomy",
+      "ikkiga bo'linish / qarama-qarshilik",
+      "🌓",
+      "object",
+      "This creates a false dichotomy."
+    ],
+    [
+      "consensus",
+      "umumiy kelishuv / konsensus",
+      "🤝",
+      "object",
+      "Scientific consensus supports the model."
+    ],
+    [
+      "trajectory",
+      "yo'nalish / trayektoriya",
+      "📈",
+      "object",
+      "Education alters a person's trajectory."
+    ],
+    [
+      "scrutiny",
+      "sinchiklab tekshirish",
+      "🔍",
+      "object",
+      "The proposal faced intense scrutiny."
+    ],
+    [
+      "panacea",
+      "barcha dardga davo",
+      "💊",
+      "object",
+      "Technology is no panacea for inequality."
+    ],
+    [
+      "intrinsic",
+      "ichki / ajralmas",
+      "🧬",
+      "object",
+      "Curiosity has intrinsic value."
     ]
   ],
   "verbs": [
@@ -103,6 +199,48 @@
       "r",
       null,
       "🤝"
+    ],
+    [
+      "obfuscate",
+      "chalg'itmoq / mavhumlashtirmoq",
+      "r",
+      null,
+      "🌫️"
+    ],
+    [
+      "vindicate",
+      "oqlamoq / to'g'riligini isbotlamoq",
+      "r",
+      null,
+      "🏅"
+    ],
+    [
+      "reconcile",
+      "murosaga keltirmoq / uyg'unlashtirmoq",
+      "r",
+      null,
+      "🔗"
+    ],
+    [
+      "extrapolate",
+      "xulosa chiqarmoq / kengaytirmoq",
+      "r",
+      null,
+      "🔭"
+    ],
+    [
+      "circumvent",
+      "aylanib o'tmoq / chetlab o'tmoq",
+      "r",
+      null,
+      "↪️"
+    ],
+    [
+      "elucidate",
+      "oydinlashtirmoq / tushuntirmoq",
+      "r",
+      null,
+      "🔦"
     ]
   ],
   "units": [
@@ -112,6 +250,7 @@
       "role": "verb",
       "level": "C2 · IELTS 9.0",
       "description": "Band 9 lexical resource, hedging, inversion, and academic precision.",
+      "explanationUz": "Bu bo'limda C2 darajasidagi aniq ilmiy so'zlar va fe'llarni (mitigate, corroborate, exacerbate) noaniqliksiz qo'llashni o'rganasiz.",
       "lessons": [
         {
           "id": "g1-u10-l1",
@@ -209,14 +348,612 @@
           ]
         }
       ]
+    },
+    {
+      "id": "g1-c2-u2",
+      "title": "Inversion, Conditionals & Hedging",
+      "role": "verb",
+      "level": "C2 · IELTS 9.0",
+      "description": "Master inverted conditionals, mixed time frames, and nuanced register for Band 9 argumentation.",
+      "explanationUz": "Inversiya (Had..., Were..., Should...) 'if' so'zini tushirib qoldirib, gapga rasmiy va akademik tus beradi. Hedging esa fikrni keskin emas, dalilga asoslangan holda yumshoqroq yetkazadi.",
+      "lessons": [
+        {
+          "id": "g1-c2-u2-l1",
+          "title": "Inverted Conditionals & Nuance",
+          "minutes": 12,
+          "newItems": [
+            "w-nuance",
+            "w-rhetoric",
+            "w-juxtaposition",
+            "w-ephemeral",
+            "w-pragmatic",
+            "w-cogent",
+            "v-obfuscate",
+            "v-vindicate",
+            "v-reconcile"
+          ],
+          "formula": {
+            "title": "Inverted Conditional (Formal C2)",
+            "parts": "Had_policymakers_acted:s earlier:t ,:s this_juxtaposition_would_be_clear:v",
+            "examples": [
+              "Had policymakers acted earlier, public trust would not have eroded.",
+              "Were governments to adopt a pragmatic approach, empirical evidence would vindicate the reform."
+            ],
+            "note": "Inversion ('Had X done...', 'Were X to do...') replaces 'if' for Band 9 grammatical range and register."
+          },
+          "exercises": [
+            [
+              "pick",
+              "w-nuance"
+            ],
+            [
+              "listen",
+              "w-juxtaposition"
+            ],
+            [
+              "card",
+              "w-ephemeral"
+            ],
+            [
+              "type",
+              "w-pragmatic"
+            ],
+            [
+              "pick",
+              "w-cogent"
+            ],
+            [
+              "listen",
+              "w-rhetoric"
+            ],
+            [
+              "build",
+              "A_cogent_argument:s must_vindicate:v subtle_nuance:o convincingly:t",
+              {
+                "extra": "obfuscate:v"
+              }
+            ],
+            [
+              "gap",
+              "___ leaders reconciled their differences earlier, the treaty would still hold today.",
+              "Had",
+              [
+                "Had",
+                "If",
+                "Were"
+              ],
+              "v-reconcile"
+            ],
+            [
+              "gap",
+              "Empty rhetoric without empirical proof tends to ___ institutional accountability.",
+              "obfuscate",
+              [
+                "obfuscate",
+                "vindicate",
+                "reconcile"
+              ],
+              "v-obfuscate"
+            ],
+            [
+              "hear",
+              "Were the committee to vindicate its claims, the pragmatic reform could proceed without delay.",
+              "What must the committee do for the reform to proceed?",
+              "vindicate its claims",
+              [
+                "vindicate its claims",
+                "rely on rhetoric",
+                "obfuscate the juxtaposition"
+              ]
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "g1-c2-u3",
+      "title": "Cleft Sentences, Ellipsis & Synthesis",
+      "role": "verb",
+      "level": "C2 · IELTS 9.0",
+      "description": "Use cleft structures, substitution, and analytical verbs to synthesize complex ideas.",
+      "explanationUz": "Cleft gaplar ('It is precisely... that...', 'What matters is...') asosiy fikrni ajratib ko'rsatadi. Ellipsis va substitution ('do so', 'such') esa takrorlanishning oldini olib, matnni ravon qiladi.",
+      "lessons": [
+        {
+          "id": "g1-c2-u3-l1",
+          "title": "Cleft Emphasis & Academic Synthesis",
+          "minutes": 12,
+          "newItems": [
+            "w-dichotomy",
+            "w-consensus",
+            "w-trajectory",
+            "w-scrutiny",
+            "w-panacea",
+            "w-intrinsic",
+            "v-extrapolate",
+            "v-circumvent",
+            "v-elucidate"
+          ],
+          "formula": {
+            "title": "It-Cleft & Wh-Cleft Emphasis",
+            "parts": "It_is_precisely:s rigorous_scrutiny:o that_elucidates:v the_consensus:o",
+            "examples": [
+              "It is precisely rigorous scrutiny that elucidates the flaw in that dichotomy.",
+              "What alters a nation's trajectory is sustained investment, not a short-term panacea."
+            ],
+            "note": "Use cleft sentences for focus and 'do so' / 'such' for concise academic cohesion."
+          },
+          "exercises": [
+            [
+              "pick",
+              "w-dichotomy"
+            ],
+            [
+              "listen",
+              "w-consensus"
+            ],
+            [
+              "card",
+              "w-trajectory"
+            ],
+            [
+              "type",
+              "w-scrutiny"
+            ],
+            [
+              "pick",
+              "w-panacea"
+            ],
+            [
+              "listen",
+              "w-intrinsic"
+            ],
+            [
+              "build",
+              "Rigorous_scrutiny:s can_elucidate:v the_intrinsic_trajectory:o clearly:t",
+              {
+                "extra": "circumvent:v"
+              }
+            ],
+            [
+              "gap",
+              "Critics warn that deregulation is no ___ for systemic market failures.",
+              "panacea",
+              [
+                "panacea",
+                "consensus",
+                "scrutiny"
+              ],
+              "w-panacea"
+            ],
+            [
+              "gap",
+              "Researchers should not ___ broad conclusions from an unrepresentative sample; to do so risks distorting policy.",
+              "extrapolate",
+              [
+                "extrapolate",
+                "circumvent",
+                "elucidate"
+              ],
+              "v-extrapolate"
+            ],
+            [
+              "hear",
+              "It is precisely this false dichotomy between growth and sustainability that modern economists seek to circumvent.",
+              "What do modern economists want to avoid?",
+              "a false dichotomy",
+              [
+                "a false dichotomy",
+                "rigorous scrutiny",
+                "scientific consensus"
+              ]
+            ]
+          ]
+        }
+      ]
     }
   ],
-  "reading": [],
-  "listening": [],
-  "speaking": [],
-  "writing": [],
+  "reading": [
+    {
+      "id": "c2-r1",
+      "title": "The Epistemology of Algorithmic Governance",
+      "paragraphs": [
+        {
+          "id": "p1",
+          "text": "As predictive algorithms have become ubiquitous across judicial, financial, and healthcare institutions, a quiet paradigm shift has occurred in how public decisions are justified. Proponents advocate automated scoring as a pragmatic means to mitigate human bias, arguing that statistical models evaluate cases with greater consistency than fatigued officials."
+        },
+        {
+          "id": "p2",
+          "text": "Yet empirical audits increasingly complicate this optimistic rhetoric. When historical datasets reflect entrenched social disparities, machine-learning systems do not erase prejudice; rather, they codify and exacerbate it under an illusion of mathematical neutrality. Had regulators demanded transparent validation before deployment, many opaque scoring tools would never have been adopted."
+        },
+        {
+          "id": "p3",
+          "text": "What distinguishes genuine accountability from procedural theatre is the right to contestable reasoning. A model that cannot elucidate why a loan or parole request was denied undermines the intrinsic principle of due process, reducing citizens to passive objects of statistical inference rather than moral agents."
+        }
+      ],
+      "questions": [
+        {
+          "id": "c2-r1-q1",
+          "type": "tfng",
+          "prompt": "Supporters of algorithmic scoring claim it can reduce inconsistencies caused by human tiredness.",
+          "options": [
+            "True",
+            "False",
+            "Not Given"
+          ],
+          "answer": "True",
+          "evidenceParagraphId": "p1",
+          "evidenceQuote": "statistical models evaluate cases with greater consistency than fatigued officials.",
+          "explanationUz": "1-abzatsda tarafdorlar statistik modellar charchagan amaldorlarga qaraganda izchilroq baholashini aytishi ko'rsatilgan — demak True."
+        },
+        {
+          "id": "c2-r1-q2",
+          "type": "mcq",
+          "prompt": "According to paragraph 2, why do machine-learning systems fail to eliminate prejudice?",
+          "options": [
+            "They lack sufficient computing power to process judicial data.",
+            "They inherit and amplify biases already present in historical datasets.",
+            "Officials deliberately manipulate the mathematical formulas."
+          ],
+          "answer": "They inherit and amplify biases already present in historical datasets.",
+          "evidenceParagraphId": "p2",
+          "evidenceQuote": "When historical datasets reflect entrenched social disparities, machine-learning systems do not erase prejudice; rather, they codify and exacerbate it",
+          "explanationUz": "2-abzatsda tarixiy ma'lumotlar ijtimoiy tengsizlikni aks ettirgani uchun tizimlar tarafkashlikni yo'qotmay, aksincha kuchaytirishi (exacerbate) aytilgan."
+        },
+        {
+          "id": "c2-r1-q3",
+          "type": "gap",
+          "prompt": "Paragraph 3 argues that opaque models weaken the ___ principle of due process.",
+          "answer": "intrinsic",
+          "evidenceParagraphId": "p3",
+          "evidenceQuote": "undermines the intrinsic principle of due process",
+          "explanationUz": "3-abzatsda tushuntirib bera olmaydigan model 'intrinsic principle of due process' (huquqiy tartibning ajralmas tamoyili)ga putur yetkazishi yozilgan."
+        }
+      ]
+    },
+    {
+      "id": "c2-r2",
+      "title": "Beyond the Growth Dichotomy: Synthesis in Climate Policy",
+      "paragraphs": [
+        {
+          "id": "p1",
+          "text": "Contemporary climate discourse is frequently trapped in a rigid dichotomy between limitless economic expansion and abrupt industrial contraction. Neither extreme, however, withstands rigorous empirical scrutiny. Unchecked resource extraction accelerates ecological collapse, whereas indiscriminate austerity risks eroding public consensus for long-term decarbonisation."
+        },
+        {
+          "id": "p2",
+          "text": "A more cogent trajectory emerges when policymakers reconcile targeted innovation with structural restraint. Clean-energy subsidies can act as a catalyst for industrial transformation, yet technology alone is no panacea; without binding efficiency standards, rebound effects often circumvent projected emissions savings."
+        },
+        {
+          "id": "p3",
+          "text": "It is precisely this synthesis of technological pragmatism and institutional discipline that recent synthesis reports corroborate. Rather than treating prosperity as an ephemeral metric of quarterly output, durable policy measures well-being by the resilience of both ecosystems and communities."
+        }
+      ],
+      "questions": [
+        {
+          "id": "c2-r2-q1",
+          "type": "tfng",
+          "prompt": "The author believes that sudden, broad austerity measures strengthen public support for decarbonisation.",
+          "options": [
+            "True",
+            "False",
+            "Not Given"
+          ],
+          "answer": "False",
+          "evidenceParagraphId": "p1",
+          "evidenceQuote": "whereas indiscriminate austerity risks eroding public consensus for long-term decarbonisation.",
+          "explanationUz": "1-abzatsda keskin tejamkorlik (indiscriminate austerity) jamoatchilik konsensusini yemirishi (eroding) xavfi borligi aytilgan, ya'ni kuchaytirmaydi — False."
+        },
+        {
+          "id": "c2-r2-q2",
+          "type": "mcq",
+          "prompt": "Why does the author state that technology alone is not a complete solution?",
+          "options": [
+            "Clean-energy subsidies are too expensive for most governments.",
+            "Rebound effects can bypass expected emission reductions without strict standards.",
+            "Scientific consensus rejects clean-energy innovation."
+          ],
+          "answer": "Rebound effects can bypass expected emission reductions without strict standards.",
+          "evidenceParagraphId": "p2",
+          "evidenceQuote": "without binding efficiency standards, rebound effects often circumvent projected emissions savings.",
+          "explanationUz": "2-abzatsda majburiy samaradorlik standartlarisiz rebound effektlar kutilgan tejashni chetlab o'tishi (circumvent) ta'kidlangan."
+        },
+        {
+          "id": "c2-r2-q3",
+          "type": "gap",
+          "prompt": "Durable policy treats prosperity not as an ___ quarterly metric, but as long-term resilience.",
+          "answer": "ephemeral",
+          "evidenceParagraphId": "p3",
+          "evidenceQuote": "treating prosperity as an ephemeral metric of quarterly output",
+          "explanationUz": "3-abzatsda farovonlikni choraklik natijaning 'ephemeral' (o'tkinchi) ko'rsatkichi sifatida ko'rmaslik kerakligi yozilgan."
+        }
+      ]
+    }
+  ],
+  "listening": [
+    {
+      "id": "c2-l1",
+      "title": "Seminar: Reconciling Innovation with Democratic Scrutiny",
+      "transcript": [
+        {
+          "speaker": "Professor",
+          "text": "Let's examine why rapid biotech adoption often triggers public scepticism, even when laboratory trials corroborate safety."
+        },
+        {
+          "speaker": "Researcher",
+          "text": "In my view, it's rarely ignorance of science. Rather, citizens react to the perceived disparity between private profit and public risk."
+        },
+        {
+          "speaker": "Professor",
+          "text": "Precisely. Had regulators facilitated open citizen assemblies earlier, much of that distrust might have been mitigated."
+        },
+        {
+          "speaker": "Researcher",
+          "text": "True, though consultation can become ephemeral rhetoric if communities have no power to alter a project's trajectory."
+        },
+        {
+          "speaker": "Professor",
+          "text": "So what you're advocating is binding oversight—not to halt research, but to substantiate legitimacy?"
+        },
+        {
+          "speaker": "Researcher",
+          "text": "Exactly. Rigorous scrutiny is not an obstacle to innovation; it is the very mechanism that reconciles progress with accountability."
+        }
+      ],
+      "questions": [
+        {
+          "id": "c2-l1-q1",
+          "type": "mcq",
+          "prompt": "According to the researcher, what primarily drives public scepticism toward rapid biotech adoption?",
+          "options": [
+            "A lack of basic scientific literacy among voters",
+            "An imbalance between private gain and shared public risk",
+            "Contradictory results from laboratory safety trials"
+          ],
+          "answer": "An imbalance between private gain and shared public risk",
+          "transcriptLineIndex": 1,
+          "explanationUz": "2-qatorda (index 1) tadqiqotchi muammo ilmsizlikda emas, balki xususiy foyda va jamoatchilik xavfi o'rtasidagi tafovutda (disparity) ekanini aytadi."
+        },
+        {
+          "id": "c2-l1-q2",
+          "type": "gap",
+          "prompt": "The professor suggests distrust could have been ___ through earlier citizen assemblies.",
+          "answer": "mitigated",
+          "transcriptLineIndex": 2,
+          "explanationUz": "3-qatorda (index 2) professor 'much of that distrust might have been mitigated' (ishonchsizlik yumshatilgan bo'lardi) deydi."
+        },
+        {
+          "id": "c2-l1-q3",
+          "type": "mcq",
+          "prompt": "Why does the researcher warn against non-binding consultation?",
+          "options": [
+            "It slows down laboratory trials unnecessarily.",
+            "It turns into empty rhetoric if citizens cannot influence outcomes.",
+            "It prevents regulators from publishing empirical data."
+          ],
+          "answer": "It turns into empty rhetoric if citizens cannot influence outcomes.",
+          "transcriptLineIndex": 3,
+          "explanationUz": "4-qatorda (index 3) jamoatchilik loyiha yo'nalishini (trajectory) o'zgartira olmasa, maslahatlashuv shunchaki o'tkinchi ritorikaga aylanishi aytilgan."
+        }
+      ]
+    },
+    {
+      "id": "c2-l2",
+      "title": "Policy Debate: Universal Basic Services vs. Cash Transfers",
+      "transcript": [
+        {
+          "speaker": "Moderator",
+          "text": "Today we ask whether universal basic services—free transit, healthcare, and broadband—outperform direct cash transfers."
+        },
+        {
+          "speaker": "Economist",
+          "text": "Cash transfers offer unmatched flexibility; individuals know their own priorities far better than central planners do."
+        },
+        {
+          "speaker": "Sociologist",
+          "text": "That's a cogent point, yet it overlooks market failure. In rural areas, extra cash cannot buy a bus route that doesn't exist."
+        },
+        {
+          "speaker": "Economist",
+          "text": "Fair enough, though poorly funded public services risk becoming a bureaucratic bottleneck rather than a pragmatic solution."
+        },
+        {
+          "speaker": "Sociologist",
+          "text": "Which is why treating them as a strict dichotomy is unhelpful. Combining targeted cash floors with core infrastructure avoids both pitfalls."
+        }
+      ],
+      "questions": [
+        {
+          "id": "c2-l2-q1",
+          "type": "mcq",
+          "prompt": "What limitation of cash transfers does the sociologist highlight?",
+          "options": [
+            "They always cause severe inflation in urban centres.",
+            "They cannot supply essential services where markets fail to provide them.",
+            "Recipients usually spend them on short-term luxuries."
+          ],
+          "answer": "They cannot supply essential services where markets fail to provide them.",
+          "transcriptLineIndex": 2,
+          "explanationUz": "3-qatorda (index 2) sotsiolog qishloq joylarda naqd pul mavjud bo'lmagan avtobus yo'nalishini sotib ololmasligini (market failure) ta'kidlaydi."
+        },
+        {
+          "id": "c2-l2-q2",
+          "type": "gap",
+          "prompt": "The sociologist argues that viewing services and cash as a strict ___ is unhelpful.",
+          "answer": "dichotomy",
+          "transcriptLineIndex": 4,
+          "explanationUz": "5-qatorda (index 4) sotsiolog ularni qat'iy qarama-qarshilik (dichotomy) sifatida ko'rish foydasiz ekanini aytadi."
+        }
+      ]
+    }
+  ],
+  "speaking": [
+    {
+      "id": "c2-s1",
+      "part": 3,
+      "prompt": "To what extent should scientific progress be constrained by ethical consensus, even if doing so slows technological innovation?",
+      "bullets": [
+        "Balance between empirical speed and long-term societal ramifications",
+        "Role of democratic scrutiny vs. expert autonomy",
+        "Historical or contemporary examples where oversight prevented harm"
+      ],
+      "tipUz": "IELTS Part 3 Band 9 uchun qat'iy 'ha/yo'q' o'rniga nyuansli pozitsiya oling: inversiya ('Were innovation to proceed unchecked...') va cleft gap ('What is at stake is...') ishlating.",
+      "sampleAnswer": "While unbridled innovation can act as a powerful catalyst for economic growth, treating speed as an intrinsic good is short-sighted. Were research—particularly in fields like gene editing or autonomous AI—to proceed without ethical scrutiny, the societal ramifications could easily exacerbate existing disparities. What is required is not a rigid moratorium, but a pragmatic framework that reconciles scientific inquiry with transparent accountability."
+    },
+    {
+      "id": "c2-s2",
+      "part": 3,
+      "prompt": "Why do societies often mistake short-term economic metrics for genuine human progress?",
+      "bullets": [
+        "Visibility of quarterly growth vs. intangible social capital",
+        "Media rhetoric and political cycles",
+        "Alternative indicators of long-term well-being"
+      ],
+      "tipUz": "Javobda mavhum tushunchalarni aniq kontrastlar bilan bog'lang ('ephemeral metrics' vs 'durable resilience') va 'such', 'do so' kabi bog'lovchilardan foydalaning.",
+      "sampleAnswer": "It is precisely the ease of measuring quarterly output that makes GDP a quintessential political shortcut. Political cycles reward ephemeral gains, whereas investments in education or preventative healthcare take decades to alter a nation's trajectory. Had policymakers placed equal weight on ecological resilience and civic trust, many contemporary crises would not have been so severely exacerbated."
+    },
+    {
+      "id": "c2-s3",
+      "part": 3,
+      "prompt": "Can digital connectivity genuinely democratise knowledge, or does it merely create new forms of epistemic inequality?",
+      "bullets": [
+        "Ubiquitous access vs. information overload and algorithmic bias",
+        "Critical literacy as a prerequisite for meaningful access",
+        "Policy measures that mitigate digital divides"
+      ],
+      "tipUz": "Ikkala tomonni ham bir jumlada muvozanatlang ('false dichotomy', 'no panacea') va Band 9 akademik fe'llarni tabiiy qo'llang.",
+      "sampleAnswer": "Framing connectivity as either pure liberation or pure manipulation sets up a false dichotomy. While the internet has made scholarly resources ubiquitous, access alone is no panacea; without critical media literacy, algorithmic curation can undermine public consensus and amplify empty rhetoric. Ultimately, digital tools facilitate empowerment only when paired with equitable education."
+    }
+  ],
+  "writing": [
+    {
+      "id": "c2-w1",
+      "title": "Task 2: Algorithmic Decision-Making & Accountability",
+      "prompt": "Automated systems are increasingly used to determine eligibility for loans, healthcare, and legal parole. Some argue this eliminates human prejudice, while others contend it obscures accountability. Discuss both views and give your own reasoned synthesis.",
+      "minWords": 250,
+      "tipUz": "Band 9 insho uchun ikki qarama-qarshi fikrni shunchaki sanamang, balki ularni sintez qiling: inversiya ('Had models been audited...'), cleft gap va aniq fe'llar (mitigate, exacerbate, corroborate) ishlating.",
+      "sampleOutlineUz": [
+        "Kirish: Algoritmik boshqaruvning kengayishi va neytrallik haqidagi bahs; muvozanatli tezis (texnologiya inson xatosini kamaytirishi mumkin, lekin shaffof nazoratsiz tengsizlikni kuchaytiradi).",
+        "1-tana (Tarafdorlar): Statistik izchillik, charchoq va subyektiv tarafkashlikni yumshatish (mitigate).",
+        "2-tana (Tanqidchilar): Tarixiy ma'lumotlardagi tengsizlikni mustahkamlash (exacerbate) va javobgarlikning yo'qolishi.",
+        "Xulosa / Sintez: Soxta dixotomiyadan qochish; pragmatik yechim sifatida majburiy audit va tushuntiriladigan qarorlar."
+      ]
+    },
+    {
+      "id": "c2-w2",
+      "title": "Task 2: Economic Growth vs. Ecological Limits",
+      "prompt": "Some economists maintain that technological innovation will resolve environmental crises without requiring limits on consumption. Others argue that structural restraint is unavoidable. To what extent do you agree or disagree?",
+      "minWords": 250,
+      "tipUz": "Pozitsiyangizda nyuans ko'rsating: texnologiya muhim katalizator, ammo 'panacea' emas. 'Do so', 'such' kabi ellipsis/substitution vositalari bilan matnni ixcham va ravon qiling.",
+      "sampleOutlineUz": [
+        "Kirish: Iqlim siyosatidagi o'sish va cheklov dixotomiyasi; muallif pozitsiyasi (innovatsiya zarur, biroq tarkibiy cheklovlarsiz yetarli emas).",
+        "1-tana: Toza texnologiyalarning katalizator roli va empirik yutuqlar.",
+        "2-tana: Rebound effektlar va nega texnologiya yolg'iz o'zi 'panacea' emasligi.",
+        "Xulosa: Texnologik pragmatizm va institutsional intizomni uyg'unlashtirish (reconcile)."
+      ]
+    }
+  ],
   "exam": {
     "passMark": 80,
-    "questions": []
+    "questions": [
+      {
+        "id": "c2-e1",
+        "skill": "grammar",
+        "prompt": "___ governments intervened earlier, the structural disparity would not have become so entrenched today.",
+        "options": [
+          "Had",
+          "Were",
+          "Should",
+          "If only"
+        ],
+        "correctIndex": 0,
+        "explanationUz": "O'tmishdagi amalga oshmagan shart va uning bugungi natijasini (mixed conditional) inversiya bilan ifodalash uchun 'Had + subject + V3' ishlatiladi."
+      },
+      {
+        "id": "c2-e2",
+        "skill": "grammar",
+        "prompt": "It is precisely the absence of independent scrutiny ___ undermines public confidence in automated verdicts.",
+        "options": [
+          "what",
+          "that",
+          "whom",
+          "where"
+        ],
+        "correctIndex": 1,
+        "explanationUz": "'It is [focused noun phrase] that...' — bu it-cleft konstruksiyasi bo'lib, urg'u berilgan qismni 'that' bilan bog'laydi."
+      },
+      {
+        "id": "c2-e3",
+        "skill": "vocab",
+        "prompt": "Choose the verb that best completes the sentence: 'Independent longitudinal studies ___ the initial hypothesis, providing strong empirical confirmation.'",
+        "options": [
+          "circumvent",
+          "corroborate",
+          "exacerbate",
+          "undermine"
+        ],
+        "correctIndex": 1,
+        "explanationUz": "'Corroborate' — mavjud gipoteza yoki da'voni yangi dalillar bilan tasdiqlamoq ma'nosini beradi."
+      },
+      {
+        "id": "c2-e4",
+        "skill": "vocab",
+        "prompt": "Which word refers to a cure-all solution that is often unrealistically expected to solve every complex problem?",
+        "options": [
+          "dichotomy",
+          "panacea",
+          "trajectory",
+          "ambiguity"
+        ],
+        "correctIndex": 1,
+        "explanationUz": "'Panacea' — barcha muammolarga universal davo sifatida ko'riladigan yechim (ko'pincha 'no panacea' shaklida inkor ma'noda ishlatiladi)."
+      },
+      {
+        "id": "c2-e5",
+        "skill": "reading",
+        "prompt": "In academic synthesis, why might technological innovation alone fail to reduce total emissions?",
+        "options": [
+          "Empirical audits prohibit the use of clean-energy subsidies.",
+          "Rebound effects can offset expected savings if binding standards are absent.",
+          "Public consensus always opposes efficiency improvements."
+        ],
+        "correctIndex": 1,
+        "explanationUz": "Majburiy samaradorlik standartlari bo'lmasa, iste'molning oshishi (rebound effects) kutilgan tejashni yo'qqa chiqarishi mumkin."
+      },
+      {
+        "id": "c2-e6",
+        "skill": "reading",
+        "prompt": "What does 'epistemic accountability' in algorithmic governance primarily require?",
+        "options": [
+          "Replacing all human officials with statistical models",
+          "Ensuring decisions are transparent and contestable with clear reasoning",
+          "Restricting datasets to quarterly economic metrics"
+        ],
+        "correctIndex": 1,
+        "explanationUz": "Algoritmik qarorlar adolatli bo'lishi uchun ularning sababi tushunarli va e'tiroz bildirish mumkin (contestable) bo'lishi shart."
+      },
+      {
+        "id": "c2-e7",
+        "skill": "listening",
+        "prompt": "In the biotech seminar, why can public consultation become 'ephemeral rhetoric'?",
+        "options": [
+          "When citizens lack real authority to influence a project's trajectory",
+          "When laboratory trials fail to corroborate safety",
+          "When researchers refuse to publish empirical findings"
+        ],
+        "correctIndex": 0,
+        "explanationUz": "Agar jamoatchilik loyiha yo'nalishiga ta'sir o'tkaza olmasa, maslahatlashuv shunchaki quruq va o'tkinchi ritorikaga aylanib qoladi."
+      },
+      {
+        "id": "c2-e8",
+        "skill": "listening",
+        "prompt": "How does the sociologist propose resolving the debate between universal services and cash transfers?",
+        "options": [
+          "Eliminating all cash transfers in favour of rural bus routes",
+          "Combining targeted cash floors with core public infrastructure",
+          "Leaving all infrastructure decisions to private market forces"
+        ],
+        "correctIndex": 1,
+        "explanationUz": "Sotsiolog ikkala yondashuvni qarama-qarshi qo'ymasdan, naqd pul kafolati va asosiy infratuzilmani birlashtirishni taklif qiladi."
+      }
+    ]
   }
 }

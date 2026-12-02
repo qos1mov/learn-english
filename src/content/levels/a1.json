@@ -1,14 +1,31 @@
 {
   "level": "A1",
   "syllabus": {
-    "grammar": [],
-    "vocabularyTopics": [],
+    "grammar": [
+      "Subject pronouns: I, you, he, she, it, we, they",
+      "Verb 'to be' in present simple: am, is, are",
+      "Indefinite articles: a and an",
+      "Singular and plural nouns: -s and -es",
+      "Possessive adjectives: my and your",
+      "Demonstratives: this and that",
+      "Basic sentence order: Subject + Verb + Object (S + V + O)"
+    ],
+    "vocabularyTopics": [
+      "Family and friends",
+      "Numbers 1 to 10",
+      "Colors",
+      "School and everyday objects",
+      "Food and drinks",
+      "Basic adjectives and feelings",
+      "Daily actions and time expressions"
+    ],
     "skills": [
       "reading",
       "listening",
       "speaking",
       "writing"
-    ]
+    ],
+    "summaryUz": "A1 bosqichida siz ingliz tilining eng asosiy poydevorini o'rganasiz: kishilik olmoshlari, am/is/are fe'llari, a/an artikllari, ko'plik shakllari, my/your va this/that so'zlari hamda S + V + O tartibida sodda gaplar tuzish."
   },
   "words": [
     [
@@ -474,7 +491,7 @@
     ],
     [
       "park",
-      "park, bog",
+      "park, bog'",
       "🏞️",
       "object",
       "We walked to the park."
@@ -541,6 +558,146 @@
       "🕑",
       "time",
       "I called my uncle two hours ago."
+    ],
+    [
+      "a",
+      "bir (undosh tovush oldidan)",
+      null,
+      "object",
+      "I have a book."
+    ],
+    [
+      "an",
+      "bir (unli tovush oldidan)",
+      null,
+      "object",
+      "She eats an apple."
+    ],
+    [
+      "your",
+      "sening / sizning",
+      null,
+      "subject",
+      "Your bag is blue."
+    ],
+    [
+      "this",
+      "bu (yaqindagi)",
+      "👇",
+      "subject",
+      "This is my pen."
+    ],
+    [
+      "that",
+      "u / ana u (uzoqdagi)",
+      "👉",
+      "subject",
+      "That is a big tree."
+    ],
+    [
+      "girl",
+      "qiz bola",
+      "👧",
+      "object",
+      "She is a girl."
+    ],
+    [
+      "baby",
+      "chaqaloq",
+      "👶",
+      "object",
+      "The baby is happy."
+    ],
+    [
+      "parents",
+      "ota-ona",
+      "👨‍👩‍👧",
+      "subject",
+      "My parents are at home."
+    ],
+    [
+      "big",
+      "katta",
+      "🐘",
+      "object",
+      "This is a big ball."
+    ],
+    [
+      "small",
+      "kichik",
+      "🐭",
+      "object",
+      "That is a small cat."
+    ],
+    [
+      "new",
+      "yangi",
+      "✨",
+      "object",
+      "I have a new bag."
+    ],
+    [
+      "old",
+      "eski / qari",
+      "🕰️",
+      "object",
+      "That is an old book."
+    ],
+    [
+      "good",
+      "yaxshi",
+      "👍",
+      "object",
+      "This is a good book."
+    ],
+    [
+      "orange",
+      "to'q sariq / apelsin",
+      "🟧",
+      "object",
+      "My pen is orange."
+    ],
+    [
+      "pink",
+      "pushti",
+      "swatch:#F472B6",
+      "object",
+      "This bag is pink."
+    ],
+    [
+      "brown",
+      "jigarrang",
+      "swatch:#8B5A2B",
+      "object",
+      "The dog is brown."
+    ],
+    [
+      "desk",
+      "parta / stol",
+      "🪑",
+      "object",
+      "My book is on the desk."
+    ],
+    [
+      "cup",
+      "piyola / finjon",
+      "☕",
+      "object",
+      "This is a cup of tea."
+    ],
+    [
+      "hat",
+      "shlyapa / bosh kiyim",
+      "👒",
+      "object",
+      "My hat is red."
+    ],
+    [
+      "box",
+      "quti",
+      "📦",
+      "object",
+      "That is a small box."
     ]
   ],
   "verbs": [
@@ -587,6 +744,48 @@
       "ate",
       "eaten",
       "🍽️"
+    ],
+    [
+      "love",
+      "sevmoq / yaxshi ko'rmoq",
+      "r",
+      "loved",
+      "❤️"
+    ],
+    [
+      "open",
+      "ochmoq",
+      "r",
+      null,
+      "📖"
+    ],
+    [
+      "close",
+      "yopmoq",
+      "r",
+      "closed",
+      "🚪"
+    ],
+    [
+      "look",
+      "qaramoq",
+      "r",
+      null,
+      "👀"
+    ],
+    [
+      "smile",
+      "tabassum qilmoq",
+      "r",
+      "smiled",
+      "😊"
+    ],
+    [
+      "count",
+      "sanamoq",
+      "r",
+      null,
+      "🔢"
     ]
   ],
   "units": [
@@ -595,6 +794,7 @@
       "title": "Quick check",
       "role": "subject",
       "description": "What do you remember? This shows your teacher where the gaps are.",
+      "explanationUz": "Bu bo'limda asosiy olmoshlar (I, he, she), sodda fe'llar va vaqt so'zlarini tekshiramiz.",
       "lessons": [
         {
           "id": "g1-qc-1",
@@ -697,6 +897,7 @@
       "title": "Foundations",
       "role": "subject",
       "description": "Pronouns, am / is / are, and the sentence pattern S + V + O.",
+      "explanationUz": "Ingliz tilida gap odatda Ega + Fe'l + To'ldiruvchi (S + V + O) tartibida bo'ladi. 'I am', 'he/she/it is', 'you/we/they are' shakllarini eslab qoling.",
       "lessons": [
         {
           "id": "g1-f-1",
@@ -976,14 +1177,844 @@
         }
       ],
       "level": "A1 · IELTS 4.0"
+    },
+    {
+      "id": "g1-a1-u3",
+      "title": "Articles, Plurals & This / That",
+      "role": "object",
+      "level": "A1 · IELTS 4.0",
+      "description": "Use a / an, my / your, this / that, and plural nouns (-s / -es).",
+      "explanationUz": "Birlikdagi otlar oldidan 'a' (undosh tovush bilan) yoki 'an' (unli tovush bilan: a, e, i, o, u) ishlatiladi. Yaqindagi narsa uchun 'this', uzoqdagisi uchun 'that' deymiz. Ko'plikda ko'p so'zlarga '-s', '-ch/-sh/-x/-s' bilan tugasa '-es' qo'shiladi.",
+      "status": "ready",
+      "lessons": [
+        {
+          "id": "g1-a1-3-1",
+          "title": "a and an",
+          "minutes": 7,
+          "newItems": [
+            "w-a",
+            "w-an",
+            "w-apple",
+            "w-orange",
+            "w-book",
+            "w-bag",
+            "w-pen",
+            "w-box"
+          ],
+          "formula": {
+            "title": "a + consonant · an + vowel",
+            "parts": "a:s book:o",
+            "examples": [
+              "a book, a pen, a bag",
+              "an apple, an orange",
+              "I have a pen and an apple."
+            ],
+            "rows": [
+              "an:s apple:o"
+            ],
+            "note": "Unli tovush (a, e, i, o, u) bilan boshlansa 'an', undosh tovush bilan boshlansa 'a' qo'yiladi."
+          },
+          "exercises": [
+            [
+              "card",
+              "w-a"
+            ],
+            [
+              "card",
+              "w-an"
+            ],
+            [
+              "pick",
+              "w-orange"
+            ],
+            [
+              "listen",
+              "w-box"
+            ],
+            [
+              "gap",
+              "I have ___ book.",
+              "a",
+              [
+                "a",
+                "an",
+                "are"
+              ]
+            ],
+            [
+              "gap",
+              "She eats ___ apple every day.",
+              "an",
+              [
+                "a",
+                "an",
+                "is"
+              ]
+            ],
+            [
+              "gap",
+              "He wants ___ orange.",
+              "an",
+              [
+                "a",
+                "an",
+                "am"
+              ]
+            ],
+            [
+              "build",
+              "I:s have:v a_pen:o"
+            ],
+            [
+              "hear",
+              "She has an apple and a bag.",
+              "What fruit?",
+              "an apple",
+              [
+                "a book",
+                "an apple",
+                "a box"
+              ]
+            ],
+            [
+              "type",
+              "w-orange"
+            ]
+          ]
+        },
+        {
+          "id": "g1-a1-3-2",
+          "title": "This, that, my, your",
+          "minutes": 7,
+          "newItems": [
+            "w-this",
+            "w-that",
+            "w-my",
+            "w-your",
+            "w-desk",
+            "w-cup",
+            "w-hat",
+            "v-open",
+            "v-close"
+          ],
+          "formula": {
+            "title": "This / That + is + my / your + noun",
+            "parts": "This:s is:v my_desk:o",
+            "examples": [
+              "This is my pen.",
+              "That is your hat.",
+              "Open your book."
+            ],
+            "rows": [
+              "That:s is:v your_hat:o"
+            ],
+            "note": "'This' — yaqindagi narsa, 'That' — uzoqdagi narsa. 'My' — mening, 'Your' — sening/sizning."
+          },
+          "exercises": [
+            [
+              "card",
+              "w-this"
+            ],
+            [
+              "card",
+              "w-that"
+            ],
+            [
+              "pick",
+              "w-desk"
+            ],
+            [
+              "pick",
+              "w-hat"
+            ],
+            [
+              "listen",
+              "v-open"
+            ],
+            [
+              "gap",
+              "___ is my cup of tea.",
+              "This",
+              [
+                "This",
+                "They",
+                "Am"
+              ]
+            ],
+            [
+              "gap",
+              "Is that ___ bag?",
+              "your",
+              [
+                "you",
+                "your",
+                "I"
+              ]
+            ],
+            [
+              "build",
+              "That:s is:v your_desk:o",
+              {
+                "extra": "are:v"
+              }
+            ],
+            [
+              "hear",
+              "Please open your book now.",
+              "What action?",
+              "open",
+              [
+                "open",
+                "close",
+                "eat"
+              ]
+            ],
+            [
+              "type",
+              "v-close"
+            ]
+          ]
+        },
+        {
+          "id": "g1-a1-3-3",
+          "title": "Plurals: -s and -es",
+          "minutes": 7,
+          "newItems": [
+            "w-one",
+            "w-two",
+            "w-three",
+            "w-four",
+            "w-five",
+            "v-count",
+            "w-cat",
+            "w-dog"
+          ],
+          "formula": {
+            "title": "Singular → Plural (-s / -es)",
+            "parts": "one_book:s →_two_books:o",
+            "examples": [
+              "one book → two books",
+              "one cat → three cats",
+              "one box → four boxes"
+            ],
+            "rows": [
+              "one_box:s →_two_boxes:o"
+            ],
+            "note": "Ko'plik uchun odatda '-s' qo'shiladi. '-x, -s, -sh, -ch' bilan tugagan so'zlarga '-es' qo'shiladi."
+          },
+          "exercises": [
+            [
+              "card",
+              "v-count"
+            ],
+            [
+              "pick",
+              "w-three"
+            ],
+            [
+              "pick",
+              "w-cat"
+            ],
+            [
+              "listen",
+              "w-five"
+            ],
+            [
+              "gap",
+              "I have two ___.",
+              "books",
+              [
+                "book",
+                "books",
+                "a book"
+              ]
+            ],
+            [
+              "gap",
+              "There are four ___ on the desk.",
+              "boxes",
+              [
+                "box",
+                "boxs",
+                "boxes"
+              ]
+            ],
+            [
+              "gap",
+              "We have three ___.",
+              "pens",
+              [
+                "pen",
+                "pens",
+                "a pen"
+              ]
+            ],
+            [
+              "build",
+              "I:s count:v five_cats:o"
+            ],
+            [
+              "hear",
+              "She has two dogs and one cat.",
+              "How many dogs?",
+              "two",
+              [
+                "one",
+                "two",
+                "three"
+              ]
+            ],
+            [
+              "type",
+              "v-count"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "g1-a1-u4",
+      "title": "Colors, Family & Describing Things",
+      "role": "object",
+      "level": "A1 · IELTS 4.0",
+      "description": "Describe things with colors and adjectives, and talk about your family.",
+      "explanationUz": "Sifatlar (big, small, new, old) va ranglar (red, blue, green) otdan oldin keladi (a big bag) yoki 'am/is/are' dan keyin keladi (My bag is red).",
+      "status": "ready",
+      "lessons": [
+        {
+          "id": "g1-a1-4-1",
+          "title": "Colors and adjectives",
+          "minutes": 7,
+          "newItems": [
+            "w-red",
+            "w-blue",
+            "w-green",
+            "w-yellow",
+            "w-brown",
+            "w-pink",
+            "w-big",
+            "w-small",
+            "w-new",
+            "w-old"
+          ],
+          "formula": {
+            "title": "Describing things",
+            "parts": "My_bag:s is:v red:o",
+            "examples": [
+              "My bag is red.",
+              "It is a big dog.",
+              "This is a new book."
+            ],
+            "rows": [
+              "It:s is:v a_big_dog:o"
+            ],
+            "note": "Sifat otdan oldin keladi: 'a small cat', 'an old desk'."
+          },
+          "exercises": [
+            [
+              "card",
+              "w-big"
+            ],
+            [
+              "card",
+              "w-small"
+            ],
+            [
+              "pick",
+              "w-red"
+            ],
+            [
+              "pick",
+              "w-green"
+            ],
+            [
+              "listen",
+              "w-brown"
+            ],
+            [
+              "gap",
+              "My bag is ___.",
+              "blue",
+              [
+                "blue",
+                "desk",
+                "open"
+              ]
+            ],
+            [
+              "gap",
+              "That is a ___ cat.",
+              "small",
+              [
+                "small",
+                "count",
+                "am"
+              ]
+            ],
+            [
+              "build",
+              "This:s is:v a_new_pen:o",
+              {
+                "extra": "are:v"
+              }
+            ],
+            [
+              "hear",
+              "My hat is yellow and pink.",
+              "What colors?",
+              "yellow and pink",
+              [
+                "red and blue",
+                "yellow and pink",
+                "green and brown"
+              ]
+            ],
+            [
+              "type",
+              "w-new"
+            ]
+          ]
+        },
+        {
+          "id": "g1-a1-4-2",
+          "title": "Family and daily verbs",
+          "minutes": 7,
+          "newItems": [
+            "w-girl",
+            "w-baby",
+            "w-parents",
+            "w-family",
+            "w-good",
+            "v-love",
+            "v-look",
+            "v-smile"
+          ],
+          "formula": {
+            "title": "Family + S + V + O",
+            "parts": "I:s love:v my_family:o",
+            "examples": [
+              "I love my family.",
+              "My parents are good.",
+              "We smile every day."
+            ],
+            "note": "Oddiy hozirgi zamonda 'I/you/we/they' bilan fe'l o'zgarmaydi: 'I love', 'They smile'."
+          },
+          "exercises": [
+            [
+              "card",
+              "w-parents"
+            ],
+            [
+              "card",
+              "v-love"
+            ],
+            [
+              "pick",
+              "w-baby"
+            ],
+            [
+              "pick",
+              "w-girl"
+            ],
+            [
+              "listen",
+              "v-smile"
+            ],
+            [
+              "gap",
+              "I ___ my parents.",
+              "love",
+              [
+                "love",
+                "am",
+                "small"
+              ]
+            ],
+            [
+              "gap",
+              "My ___ are at home now.",
+              "parents",
+              [
+                "parents",
+                "a",
+                "good"
+              ]
+            ],
+            [
+              "build",
+              "We:s love:v a_good_book:o"
+            ],
+            [
+              "hear",
+              "The baby is happy and my parents are happy.",
+              "Who is happy?",
+              "the baby and parents",
+              [
+                "the teacher",
+                "the baby and parents",
+                "the dog"
+              ]
+            ],
+            [
+              "type",
+              "v-love"
+            ]
+          ]
+        }
+      ]
     }
   ],
-  "reading": [],
-  "listening": [],
-  "speaking": [],
-  "writing": [],
+  "reading": [
+    {
+      "id": "a1-r1",
+      "title": "My Family and My Home",
+      "paragraphs": [
+        {
+          "id": "p1",
+          "text": "Hello! My name is Jasur. I am ten years old. I live at home with my parents and my little sister. My sister is six years old."
+        },
+        {
+          "id": "p2",
+          "text": "My father is a teacher. He goes to school every day. My mother is at home with the baby. We have a small brown dog."
+        },
+        {
+          "id": "p3",
+          "text": "In the evening, we eat bread and drink tea together. I love my family very much."
+        }
+      ],
+      "questions": [
+        {
+          "id": "a1-r1-q1",
+          "type": "tfng",
+          "prompt": "Jasur is ten years old.",
+          "options": ["True", "False", "Not Given"],
+          "answer": "True",
+          "evidenceParagraphId": "p1",
+          "evidenceQuote": "I am ten years old.",
+          "explanationUz": "Matnda 'I am ten years old' deyilgan, shuning uchun javob True (To'g'ri)."
+        },
+        {
+          "id": "a1-r1-q2",
+          "type": "mcq",
+          "prompt": "What color is their dog?",
+          "options": ["black", "brown", "white"],
+          "answer": "brown",
+          "evidenceParagraphId": "p2",
+          "evidenceQuote": "We have a small brown dog.",
+          "explanationUz": "Ikkinchi xatboshida 'We have a small brown dog' (Bizda kichik jigarrang it bor) deb yozilgan."
+        },
+        {
+          "id": "a1-r1-q3",
+          "type": "gap",
+          "prompt": "In the evening, they eat bread and drink ___.",
+          "options": ["tea", "juice", "milk"],
+          "answer": "tea",
+          "evidenceParagraphId": "p3",
+          "evidenceQuote": "we eat bread and drink tea together.",
+          "explanationUz": "Uchinchi xatboshida ular non yeb, choy ichishlari ('drink tea') aytilgan."
+        }
+      ]
+    },
+    {
+      "id": "a1-r2",
+      "title": "My School Bag",
+      "paragraphs": [
+        {
+          "id": "p1",
+          "text": "This is my school bag. It is big and blue. My friend Ali has a red bag."
+        },
+        {
+          "id": "p2",
+          "text": "I have three books, two pens, and one small box in my bag. I also have an apple for lunch."
+        },
+        {
+          "id": "p3",
+          "text": "My desk at school is old, but it is good. I open my book and start my lesson."
+        }
+      ],
+      "questions": [
+        {
+          "id": "a1-r2-q1",
+          "type": "mcq",
+          "prompt": "What color is Ali's bag?",
+          "options": ["blue", "red", "green"],
+          "answer": "red",
+          "evidenceParagraphId": "p1",
+          "evidenceQuote": "My friend Ali has a red bag.",
+          "explanationUz": "Birinchi xatboshida Alining sumkasi qizil ('a red bag') ekanligi yozilgan."
+        },
+        {
+          "id": "a1-r2-q2",
+          "type": "tfng",
+          "prompt": "There are five books in the bag.",
+          "options": ["True", "False", "Not Given"],
+          "answer": "False",
+          "evidenceParagraphId": "p2",
+          "evidenceQuote": "I have three books, two pens, and one small box in my bag.",
+          "explanationUz": "Matnda sumkada beshta emas, uchta kitob ('three books') borligi aytilgan, shuning uchun False."
+        },
+        {
+          "id": "a1-r2-q3",
+          "type": "gap",
+          "prompt": "He has ___ apple for lunch.",
+          "options": ["a", "an", "two"],
+          "answer": "an",
+          "evidenceParagraphId": "p2",
+          "evidenceQuote": "I also have an apple for lunch.",
+          "explanationUz": "'apple' so'zi unli tovush bilan boshlangani uchun 'an apple' ishlatiladi."
+        }
+      ]
+    }
+  ],
+  "listening": [
+    {
+      "id": "a1-l1",
+      "title": "In the Classroom",
+      "transcript": [
+        {
+          "speaker": "Teacher",
+          "text": "Good morning! Please open your books."
+        },
+        {
+          "speaker": "Madina",
+          "text": "Excuse me, is this your pen?"
+        },
+        {
+          "speaker": "Aziz",
+          "text": "No, my pen is blue. That is a black pen."
+        },
+        {
+          "speaker": "Teacher",
+          "text": "Aziz, please count the books on the desk."
+        },
+        {
+          "speaker": "Aziz",
+          "text": "One, two, three, four. There are four books."
+        },
+        {
+          "speaker": "Teacher",
+          "text": "Very good! Thank you."
+        }
+      ],
+      "questions": [
+        {
+          "id": "a1-l1-q1",
+          "type": "mcq",
+          "prompt": "What does the teacher ask the students to open?",
+          "options": ["their bags", "their books", "the boxes"],
+          "answer": "their books",
+          "transcriptLineIndex": 0,
+          "explanationUz": "O'qituvchi birinchi gapda 'Please open your books' (Kitoblaringizni oching) deydi."
+        },
+        {
+          "id": "a1-l1-q2",
+          "type": "mcq",
+          "prompt": "What color is Aziz's pen?",
+          "options": ["black", "red", "blue"],
+          "answer": "blue",
+          "transcriptLineIndex": 2,
+          "explanationUz": "Aziz 'my pen is blue' (mening ruchkam ko'k) deb javob beradi."
+        },
+        {
+          "id": "a1-l1-q3",
+          "type": "gap",
+          "prompt": "There are ___ books on the desk.",
+          "options": ["three", "four", "five"],
+          "answer": "four",
+          "transcriptLineIndex": 4,
+          "explanationUz": "Aziz kitoblarni sanab 'There are four books' (To'rtta kitob bor) deydi."
+        }
+      ]
+    },
+    {
+      "id": "a1-l2",
+      "title": "At the Park",
+      "transcript": [
+        {
+          "speaker": "Laylo",
+          "text": "Look! That is a big dog."
+        },
+        {
+          "speaker": "Sardor",
+          "text": "Yes, and this is my small cat."
+        },
+        {
+          "speaker": "Laylo",
+          "text": "Are you hungry now?"
+        },
+        {
+          "speaker": "Sardor",
+          "text": "Yes, I am hungry. I want an apple and some juice."
+        },
+        {
+          "speaker": "Laylo",
+          "text": "I have two apples in my bag. Here you are!"
+        }
+      ],
+      "questions": [
+        {
+          "id": "a1-l2-q1",
+          "type": "mcq",
+          "prompt": "What animal does Sardor have?",
+          "options": ["a big dog", "a small cat", "a horse"],
+          "answer": "a small cat",
+          "transcriptLineIndex": 1,
+          "explanationUz": "Sardor 'this is my small cat' (bu mening kichkina mushugim) deydi."
+        },
+        {
+          "id": "a1-l2-q2",
+          "type": "gap",
+          "prompt": "Sardor wants an apple and some ___.",
+          "options": ["tea", "juice", "bread"],
+          "answer": "juice",
+          "transcriptLineIndex": 3,
+          "explanationUz": "Sardor 'I want an apple and some juice' (Men olma va sharbat xohlayman) deydi."
+        },
+        {
+          "id": "a1-l2-q3",
+          "type": "mcq",
+          "prompt": "How many apples does Laylo have in her bag?",
+          "options": ["one", "two", "three"],
+          "answer": "two",
+          "transcriptLineIndex": 4,
+          "explanationUz": "Laylo sumkasida ikkita olma ('two apples') borligini aytadi."
+        }
+      ]
+    }
+  ],
+  "speaking": [
+    {
+      "id": "a1-s1",
+      "part": 1,
+      "prompt": "Tell me about yourself and your family.",
+      "bullets": [
+        "What is your name?",
+        "How old are you?",
+        "Who is in your family?"
+      ],
+      "tipUz": "Qisqa va aniq gaplar tuzing: 'I am...', 'My father is...', 'I have...' iboralaridan foydalaning.",
+      "sampleAnswer": "My name is Dilnoza. I am ten years old. I have a mother, a father, and one brother. I love my family."
+    },
+    {
+      "id": "a1-s2",
+      "part": 1,
+      "prompt": "Describe your school bag and things on your desk.",
+      "bullets": [
+        "What color is your bag?",
+        "What is in your bag?",
+        "Is your desk big or small?"
+      ],
+      "tipUz": "Ranglar va sonlarni qo'shib ayting: 'My bag is...', 'I have two books and a pen.'",
+      "sampleAnswer": "My bag is blue and new. I have three books, two pens, and an apple in my bag. My desk is small."
+    },
+    {
+      "id": "a1-s3",
+      "part": 1,
+      "prompt": "What do you like to eat and do every day?",
+      "bullets": [
+        "What food or fruit do you like?",
+        "What do you drink?",
+        "What do you do after school?"
+      ],
+      "tipUz": "'I like...', 'I eat...', 'I play...' kabi S + V + O shaklidagi gaplardan foydalaning.",
+      "sampleAnswer": "I like apples and bananas. I drink tea every day. After school, I play football with my friends."
+    }
+  ],
+  "writing": [
+    {
+      "id": "a1-w1",
+      "title": "About Me and My Family",
+      "prompt": "Write 4–5 short sentences about yourself and your family. Use am / is / are and my / your.",
+      "minWords": 25,
+      "tipUz": "Har bir gapni bosh harf bilan boshlang va oxiriga nuqta qo'ying. 'I am...', 'My mother is...', 'We are...' kabi sodda qoliplardan foydalaning.",
+      "sampleOutlineUz": [
+        "1-gap: Ismingiz va yoshingizni yozing (My name is... / I am...).",
+        "2-gap: Ota-onangiz yoki aka-ukangiz haqida yozing (My father is... / My sister is...).",
+        "3-gap: Uyingiz yoki hayvoningiz haqida yozing (We have a...).",
+        "4-gap: Oilangizni yaxshi ko'rishingizni yozing (I love my family.)."
+      ]
+    },
+    {
+      "id": "a1-w2",
+      "title": "My Favorite Things",
+      "prompt": "Write 4–5 short sentences about your bag, book, or favorite color and food.",
+      "minWords": 25,
+      "tipUz": "Artikllar (a / an) va ranglarni to'g'ri ishlating: 'This is a red bag', 'I eat an apple'.",
+      "sampleOutlineUz": [
+        "1-gap: Sumkangiz rangini yozing (This is my bag. It is...).",
+        "2-gap: Sumkangiz ichidagi narsalarni sanang (I have two books and a pen.).",
+        "3-gap: Yoqtirgan mevangiz yoki ichimligingizni yozing (I like... / I eat an...).",
+        "4-gap: Bo'sh vaqtingizda nima qilishingizni yozing (I play...)."
+      ]
+    }
+  ],
   "exam": {
     "passMark": 80,
-    "questions": []
+    "questions": [
+      {
+        "id": "a1-e1",
+        "skill": "grammar",
+        "prompt": "My parents ___ at home now.",
+        "options": ["am", "is", "are"],
+        "correctIndex": 2,
+        "explanationUz": "'My parents' ko'plikda (they) bo'lgani uchun 'are' ishlatiladi."
+      },
+      {
+        "id": "a1-e2",
+        "skill": "grammar",
+        "prompt": "She eats ___ orange every morning.",
+        "options": ["a", "an", "two"],
+        "correctIndex": 1,
+        "explanationUz": "'orange' so'zi unli tovush bilan boshlanadi, shuning uchun birlikda 'an orange' bo'ladi."
+      },
+      {
+        "id": "a1-e3",
+        "skill": "grammar",
+        "prompt": "There are three ___ on the desk.",
+        "options": ["box", "boxs", "boxes"],
+        "correctIndex": 2,
+        "explanationUz": "'-x' harfi bilan tugagan otlarga ko'plikda '-es' qo'shiladi: boxes."
+      },
+      {
+        "id": "a1-e4",
+        "skill": "vocab",
+        "prompt": "Which word is a color?",
+        "options": ["desk", "brown", "bread"],
+        "correctIndex": 1,
+        "explanationUz": "'brown' — jigarrang degani (rang). 'desk' — parta, 'bread' — non."
+      },
+      {
+        "id": "a1-e5",
+        "skill": "vocab",
+        "prompt": "What is the opposite of 'big'?",
+        "options": ["small", "happy", "new"],
+        "correctIndex": 0,
+        "explanationUz": "'big' (katta) so'zining ziddi 'small' (kichik)."
+      },
+      {
+        "id": "a1-e6",
+        "skill": "reading",
+        "prompt": "Read: 'This is my desk. I have two blue pens and one red book.' How many pens are there?",
+        "options": ["one", "two", "three"],
+        "correctIndex": 1,
+        "explanationUz": "Matnda 'two blue pens' (ikkita ko'k ruchka) deyilgan."
+      },
+      {
+        "id": "a1-e7",
+        "skill": "reading",
+        "prompt": "Read: 'Ali is my friend. He is tired now, so he goes to bed.' How does Ali feel?",
+        "options": ["hungry", "tired", "happy"],
+        "correctIndex": 1,
+        "explanationUz": "Matnda 'He is tired now' (U hozir charchagan) deb yozilgan."
+      },
+      {
+        "id": "a1-e8",
+        "skill": "listening",
+        "prompt": "Listen: 'Is that your hat?' — 'No, my hat is white. That hat is black.' What color is the speaker's hat?",
+        "options": ["black", "white", "blue"],
+        "correctIndex": 1,
+        "explanationUz": "So'zlovchi 'my hat is white' (mening shlyapam oq) deb javob beradi."
+      }
+    ]
   }
 }
