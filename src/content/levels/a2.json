@@ -1,0 +1,1345 @@
+{
+  "level": "A2",
+  "syllabus": {
+    "grammar": [],
+    "vocabularyTopics": [],
+    "skills": [
+      "reading",
+      "listening",
+      "speaking",
+      "writing"
+    ]
+  },
+  "words": [
+    [
+      "uncle",
+      "amaki / tog'a",
+      null,
+      "object",
+      "I called my uncle."
+    ],
+    [
+      "cousin",
+      "amakivachcha / xolavachcha",
+      null,
+      "object",
+      "We visited our cousins."
+    ],
+    [
+      "do",
+      "so'roq: …mi? (I, you, we, they)",
+      null,
+      "verb",
+      "Do you like rice?"
+    ],
+    [
+      "does",
+      "so'roq: …mi? (he, she, it)",
+      null,
+      "verb",
+      "Does he play football?"
+    ],
+    [
+      "don't",
+      "emas (I, you, we, they)",
+      null,
+      "verb",
+      "I don't watch TV at night."
+    ],
+    [
+      "doesn't",
+      "emas (he, she, it)",
+      null,
+      "verb",
+      "He doesn't drink milk."
+    ],
+    [
+      "breakfast",
+      "nonushta",
+      "🍳",
+      "object",
+      "I eat breakfast every day."
+    ],
+    [
+      "dinner",
+      "kechki ovqat",
+      "🍲",
+      "object",
+      "My mother cooks dinner."
+    ],
+    [
+      "egg",
+      "tuxum",
+      "🥚",
+      "object",
+      "He eats an egg."
+    ],
+    [
+      "milk",
+      "sut",
+      "🥛",
+      "object",
+      "I drink milk."
+    ],
+    [
+      "water",
+      "suv",
+      "💧",
+      "object",
+      "She drinks water."
+    ],
+    [
+      "rice",
+      "guruch / palov",
+      "🍚",
+      "object",
+      "Do you like rice?"
+    ],
+    [
+      "homework",
+      "uy vazifasi",
+      "📝",
+      "object",
+      "I do my homework."
+    ],
+    [
+      "car",
+      "mashina",
+      "🚗",
+      "object",
+      "We washed the car."
+    ],
+    [
+      "house",
+      "uy (bino)",
+      "🏠",
+      "object",
+      "We live in a big house."
+    ],
+    [
+      "room",
+      "xona",
+      "🛋️",
+      "object",
+      "I cleaned my room."
+    ],
+    [
+      "today",
+      "bugun",
+      "📅",
+      "time",
+      "Today I play football."
+    ],
+    [
+      "in the morning",
+      "ertalab",
+      "🌅",
+      "time",
+      "I get up in the morning."
+    ],
+    [
+      "at night",
+      "kechasi",
+      "🌙",
+      "time",
+      "I sleep at night."
+    ],
+    [
+      "after school",
+      "maktabdan keyin",
+      "🎒",
+      "time",
+      "We play football after school."
+    ],
+    [
+      "usually",
+      "odatda",
+      null,
+      "time",
+      "I usually drink tea."
+    ],
+    [
+      "always",
+      "doim",
+      null,
+      "time",
+      "I always eat breakfast."
+    ],
+    [
+      "sometimes",
+      "ba'zan",
+      null,
+      "time",
+      "We sometimes play football."
+    ],
+    [
+      "often",
+      "tez-tez",
+      null,
+      "time",
+      "He often reads books."
+    ],
+    [
+      "never",
+      "hech qachon",
+      null,
+      "time",
+      "He never watches TV at night."
+    ],
+    [
+      "last night",
+      "kecha kechqurun",
+      "🌃",
+      "time",
+      "She watched TV last night."
+    ],
+    [
+      "last week",
+      "o'tgan hafta",
+      "🗓️",
+      "time",
+      "We visited our cousins last week."
+    ],
+    [
+      "ago",
+      "oldin",
+      null,
+      "time",
+      "two hours ago"
+    ],
+    [
+      "ticket",
+      "chipta",
+      "🎫",
+      "object",
+      "I bought a train ticket."
+    ],
+    [
+      "museum",
+      "muzey",
+      "🏛️",
+      "object",
+      "We visited the history museum."
+    ],
+    [
+      "umbrella",
+      "soyabon",
+      "☂️",
+      "object",
+      "Take an umbrella today."
+    ],
+    [
+      "weather",
+      "ob-havo",
+      "🌤️",
+      "object",
+      "The weather was sunny yesterday."
+    ],
+    [
+      "market",
+      "bozor",
+      "🛒",
+      "object",
+      "She went to the market."
+    ],
+    [
+      "present",
+      "sovg'a",
+      "🎁",
+      "object",
+      "He gave me a nice present."
+    ],
+    [
+      "photo",
+      "surat",
+      "📷",
+      "object",
+      "We took a photo together."
+    ]
+  ],
+  "verbs": [
+    [
+      "walk",
+      "piyoda yurmoq",
+      "r",
+      null,
+      "🚶"
+    ],
+    [
+      "clean",
+      "tozalamoq",
+      "r",
+      null,
+      "🧹"
+    ],
+    [
+      "cook",
+      "ovqat pishirmoq",
+      "r",
+      null,
+      "🥘"
+    ],
+    [
+      "help",
+      "yordam bermoq",
+      "r",
+      null,
+      "🫶"
+    ],
+    [
+      "live",
+      "yashamoq",
+      "r",
+      "lived",
+      "🏘️"
+    ],
+    [
+      "study",
+      "o'qimoq, o'rganmoq",
+      "r",
+      "studied",
+      "📚"
+    ],
+    [
+      "stop",
+      "to'xtamoq",
+      "r",
+      "stopped",
+      "🛑"
+    ],
+    [
+      "wash",
+      "yuvmoq",
+      "r",
+      null,
+      "🧼"
+    ],
+    [
+      "brush",
+      "tish yuvmoq (cho‘tkalamoq)",
+      "r",
+      null,
+      "🪥"
+    ],
+    [
+      "start",
+      "boshlamoq",
+      "r",
+      null,
+      "🏁"
+    ],
+    [
+      "finish",
+      "tugatmoq",
+      "r",
+      null,
+      "✅"
+    ],
+    [
+      "visit",
+      "mehmonga bormoq",
+      "r",
+      null,
+      "🚪"
+    ],
+    [
+      "call",
+      "qo'ng'iroq qilmoq",
+      "r",
+      null,
+      "📞"
+    ],
+    [
+      "listen",
+      "tinglamoq",
+      "r",
+      null,
+      "👂"
+    ],
+    [
+      "drink",
+      "ichmoq",
+      "i",
+      "drank",
+      "drunk",
+      "🥤"
+    ],
+    [
+      "see",
+      "ko'rmoq",
+      "i",
+      "saw",
+      "seen",
+      "👁️"
+    ],
+    [
+      "come",
+      "kelmoq",
+      "i",
+      "came",
+      "come",
+      "🏃‍♂️"
+    ],
+    [
+      "have",
+      "ega bo'lmoq, bor",
+      "i",
+      "had",
+      "had",
+      "🤲"
+    ],
+    [
+      "get",
+      "olmoq",
+      "i",
+      "got",
+      "got",
+      "📥"
+    ],
+    [
+      "make",
+      "yasamoq",
+      "i",
+      "made",
+      "made",
+      "🧱"
+    ],
+    [
+      "take",
+      "olmoq (olib ketmoq)",
+      "i",
+      "took",
+      "taken",
+      "🫴"
+    ],
+    [
+      "give",
+      "bermoq",
+      "i",
+      "gave",
+      "given",
+      "🎁"
+    ],
+    [
+      "write",
+      "yozmoq",
+      "i",
+      "wrote",
+      "written",
+      "✍️"
+    ],
+    [
+      "read",
+      "o'qimoq (kitob)",
+      "i",
+      "read",
+      "read",
+      "📕"
+    ],
+    [
+      "say",
+      "aytmoq",
+      "i",
+      "said",
+      "said",
+      "💬"
+    ],
+    [
+      "buy",
+      "sotib olmoq",
+      "i",
+      "bought",
+      "bought",
+      "🛒"
+    ],
+    [
+      "sleep",
+      "uxlamoq",
+      "i",
+      "slept",
+      "slept",
+      "😴"
+    ],
+    [
+      "run",
+      "yugurmoq",
+      "i",
+      "ran",
+      "run",
+      "🏃"
+    ],
+    [
+      "swim",
+      "suzmoq",
+      "i",
+      "swam",
+      "swum",
+      "🏊"
+    ],
+    [
+      "sit",
+      "o'tirmoq",
+      "i",
+      "sat",
+      "sat",
+      "🪑"
+    ],
+    [
+      "speak",
+      "gapirmoq",
+      "i",
+      "spoke",
+      "spoken",
+      "🗣️"
+    ],
+    [
+      "know",
+      "bilmoq",
+      "i",
+      "knew",
+      "known",
+      "💡"
+    ],
+    [
+      "think",
+      "o'ylamoq",
+      "i",
+      "thought",
+      "thought",
+      "🤔"
+    ],
+    [
+      "find",
+      "topmoq",
+      "i",
+      "found",
+      "found",
+      "🔍"
+    ],
+    [
+      "ride",
+      "minmoq (velosiped)",
+      "i",
+      "rode",
+      "ridden",
+      "🚴"
+    ],
+    [
+      "get up",
+      "o'rnidan turmoq",
+      "i",
+      "got up",
+      "got up",
+      "⏰"
+    ]
+  ],
+  "units": [
+    {
+      "id": "g1-u3",
+      "title": "Present simple",
+      "role": "verb",
+      "description": "Things you do every day: I play, he plays, do you…?",
+      "lessons": [
+        {
+          "id": "g1-ps-1",
+          "title": "I, you, we, they + V1",
+          "minutes": 7,
+          "newItems": [
+            "v-drink",
+            "v-walk",
+            "w-breakfast",
+            "w-milk",
+            "w-egg",
+            "w-in-the-morning",
+            "w-usually"
+          ],
+          "formula": {
+            "title": "Present simple",
+            "parts": "I_/_you_/_we_/_they:s V1:v object:o every_day:t",
+            "examples": [
+              "I eat breakfast every day.",
+              "We walk to school.",
+              "They drink milk in the morning."
+            ]
+          },
+          "exercises": [
+            [
+              "build",
+              "I:s eat:v breakfast:o every_day:t"
+            ],
+            [
+              "pick",
+              "w-breakfast"
+            ],
+            [
+              "listen",
+              "w-milk"
+            ],
+            [
+              "pick",
+              "v-drink"
+            ],
+            [
+              "gap",
+              "We ___ to school every day.",
+              "walk",
+              [
+                "walk",
+                "walks",
+                "walked"
+              ]
+            ],
+            [
+              "hear",
+              "They drink milk in the morning.",
+              "When?",
+              "in the morning",
+              [
+                "in the morning",
+                "at night",
+                "yesterday"
+              ]
+            ],
+            [
+              "build",
+              "You:s usually:t drink:v tea:o"
+            ],
+            [
+              "listen",
+              "w-usually"
+            ],
+            [
+              "type",
+              "w-egg"
+            ],
+            [
+              "listen",
+              "v-walk"
+            ]
+          ]
+        },
+        {
+          "id": "g1-ps-2",
+          "title": "He, she, it + s",
+          "minutes": 7,
+          "newItems": [
+            "v-help",
+            "v-cook",
+            "v-clean",
+            "v-live",
+            "w-room",
+            "w-dinner",
+            "w-house"
+          ],
+          "formula": {
+            "title": "He / she / it + V1 + s",
+            "parts": "I_/_you_/_we_/_they:s play:v",
+            "examples": [
+              "He plays football.",
+              "She cooks dinner.",
+              "My father cleans the car."
+            ],
+            "rows": [
+              "he_/_she_/_it:s plays:v"
+            ],
+            "note": "Only he, she and it add -s."
+          },
+          "exercises": [
+            [
+              "gap",
+              "He ___ football every day.",
+              "plays",
+              [
+                "play",
+                "plays",
+                "played"
+              ]
+            ],
+            [
+              "gap",
+              "My mother ___ dinner.",
+              "cooks",
+              [
+                "cook",
+                "cooks",
+                "cooked"
+              ]
+            ],
+            [
+              "build",
+              "She:s cleans:v her_room:o",
+              {
+                "extra": "clean:v"
+              }
+            ],
+            [
+              "build",
+              "My_father:s helps:v me:o"
+            ],
+            [
+              "listen",
+              "v-cook"
+            ],
+            [
+              "listen",
+              "w-room"
+            ],
+            [
+              "pick",
+              "v-clean"
+            ],
+            [
+              "hear",
+              "She helps her mother every day.",
+              "Who helps?",
+              "she",
+              [
+                "he",
+                "she",
+                "they"
+              ]
+            ],
+            [
+              "type",
+              "w-house"
+            ],
+            [
+              "gap",
+              "They ___ in Cairo.",
+              "live",
+              [
+                "live",
+                "lives",
+                "lived"
+              ]
+            ]
+          ]
+        },
+        {
+          "id": "g1-ps-3",
+          "title": "do / does: questions and \"not\"",
+          "minutes": 7,
+          "newItems": [
+            "w-do",
+            "w-does",
+            "w-dont",
+            "w-doesnt",
+            "w-rice",
+            "w-water"
+          ],
+          "formula": {
+            "title": "Questions and \"not\"",
+            "parts": "Do:v I_/_you_/_we_/_they:s V1:v",
+            "examples": [
+              "Do you like rice?",
+              "Does he play football?",
+              "She doesn't drink tea."
+            ],
+            "rows": [
+              "Does:v he_/_she_/_it:s V1:v",
+              "he_/_she_/_it:s doesn't_+_V1:v"
+            ],
+            "note": "After does and doesn’t the verb has no -s."
+          },
+          "exercises": [
+            [
+              "gap",
+              "___ you like rice?",
+              "Do",
+              [
+                "Do",
+                "Does",
+                "Is"
+              ]
+            ],
+            [
+              "gap",
+              "___ she play football?",
+              "Does",
+              [
+                "Do",
+                "Does",
+                "Are"
+              ]
+            ],
+            [
+              "gap",
+              "He ___ drink milk.",
+              "doesn't",
+              [
+                "don't",
+                "doesn't",
+                "isn't"
+              ]
+            ],
+            [
+              "gap",
+              "I ___ watch TV at night.",
+              "don't",
+              [
+                "don't",
+                "doesn't",
+                "am not"
+              ]
+            ],
+            [
+              "build",
+              "Do:v you:s drink:v water:o",
+              {
+                "prompt": "Make the question"
+              }
+            ],
+            [
+              "listen",
+              "w-water"
+            ],
+            [
+              "listen",
+              "w-rice"
+            ],
+            [
+              "hear",
+              "Does he play football? Yes, he does.",
+              "What is the answer?",
+              "Yes, he does.",
+              [
+                "Yes, he does.",
+                "No, he doesn't.",
+                "Yes, I do."
+              ]
+            ],
+            [
+              "build",
+              "She:s doesn't_like:v tea:o"
+            ],
+            [
+              "pick",
+              "w-water"
+            ]
+          ]
+        },
+        {
+          "id": "g1-ps-4",
+          "title": "always, usually, never",
+          "minutes": 7,
+          "newItems": [
+            "w-always",
+            "w-sometimes",
+            "w-often",
+            "w-never",
+            "w-at-night",
+            "w-after-school",
+            "v-read",
+            "v-sleep"
+          ],
+          "formula": {
+            "title": "How often?",
+            "parts": "Subject:s always_/_usually_/_never:t V1:v object:o",
+            "examples": [
+              "I always eat breakfast.",
+              "He never watches TV at night.",
+              "We sometimes play football after school."
+            ],
+            "note": "The how-often word goes before the verb."
+          },
+          "exercises": [
+            [
+              "build",
+              "I:s always:t eat:v breakfast:o"
+            ],
+            [
+              "build",
+              "He:s never:t watches:v TV:o at_night:t"
+            ],
+            [
+              "listen",
+              "w-always"
+            ],
+            [
+              "listen",
+              "w-never"
+            ],
+            [
+              "pick",
+              "w-sometimes"
+            ],
+            [
+              "hear",
+              "We sometimes play football after school.",
+              "How often?",
+              "sometimes",
+              [
+                "always",
+                "sometimes",
+                "never"
+              ]
+            ],
+            [
+              "gap",
+              "She ___ reads a book at night.",
+              "usually",
+              [
+                "usually",
+                "yesterday",
+                "now"
+              ]
+            ],
+            [
+              "type",
+              "w-often"
+            ],
+            [
+              "listen",
+              "v-sleep"
+            ],
+            [
+              "gap",
+              "Abdulloh ___ to school every day.",
+              "goes",
+              [
+                "go",
+                "goes",
+                "went"
+              ]
+            ]
+          ]
+        }
+      ],
+      "level": "A2 · IELTS 4.2"
+    },
+    {
+      "id": "g1-u4",
+      "title": "Past simple: -ed",
+      "role": "time",
+      "description": "Yesterday, last week, two hours ago: played, watched, studied.",
+      "lessons": [
+        {
+          "id": "g1-pr-1",
+          "title": "played, watched, cleaned",
+          "minutes": 7,
+          "newItems": [
+            "v-play",
+            "v-watch",
+            "v-walk",
+            "v-clean",
+            "v-help",
+            "w-yesterday",
+            "w-last-night"
+          ],
+          "formula": {
+            "title": "Past simple",
+            "parts": "Subject:s V2_(V1_+_ed):v object:o yesterday:t",
+            "examples": [
+              "I played football yesterday.",
+              "She watched TV last night.",
+              "We cleaned our room."
+            ]
+          },
+          "exercises": [
+            [
+              "verb",
+              "v-play",
+              "v2"
+            ],
+            [
+              "verb",
+              "v-watch",
+              "v2"
+            ],
+            [
+              "gap",
+              "Yesterday I ___ football.",
+              "played",
+              [
+                "play",
+                "plays",
+                "played"
+              ]
+            ],
+            [
+              "build",
+              "She:s watched:v TV:o last_night:t"
+            ],
+            [
+              "listen",
+              "w-yesterday"
+            ],
+            [
+              "listen",
+              "w-last-night"
+            ],
+            [
+              "hear",
+              "We cleaned our room yesterday.",
+              "When?",
+              "yesterday",
+              [
+                "every day",
+                "now",
+                "yesterday"
+              ]
+            ],
+            [
+              "type",
+              "v-help"
+            ],
+            [
+              "build",
+              "My_brother:s helped:v me:o yesterday:t",
+              {
+                "extra": "helps:v"
+              }
+            ],
+            [
+              "pick",
+              "w-last-night"
+            ]
+          ]
+        },
+        {
+          "id": "g1-pr-2",
+          "title": "lived, studied, stopped",
+          "minutes": 7,
+          "newItems": [
+            "v-live",
+            "v-study",
+            "v-stop",
+            "v-like",
+            "v-cook",
+            "v-wash",
+            "v-start",
+            "v-finish",
+            "w-homework",
+            "w-car"
+          ],
+          "formula": {
+            "title": "Spelling the -ed",
+            "parts": "play:v played:v",
+            "examples": [
+              "like → liked",
+              "study → studied",
+              "stop → stopped"
+            ],
+            "rows": [
+              "like:v liked:v",
+              "study:v studied:v",
+              "stop:v stopped:v"
+            ],
+            "joiner": "→",
+            "note": "e → +d · consonant + y → ied · short word → double the last letter."
+          },
+          "exercises": [
+            [
+              "verb",
+              "v-live",
+              "v2"
+            ],
+            [
+              "verb",
+              "v-study",
+              "v2"
+            ],
+            [
+              "verb",
+              "v-stop",
+              "v2"
+            ],
+            [
+              "verb",
+              "v-like",
+              "v2"
+            ],
+            [
+              "verb",
+              "v-cook",
+              "v3"
+            ],
+            [
+              "gap",
+              "He ___ his homework at five o’clock.",
+              "finished",
+              [
+                "finish",
+                "finished",
+                "finishes"
+              ]
+            ],
+            [
+              "listen",
+              "v-wash"
+            ],
+            [
+              "listen",
+              "v-start"
+            ],
+            [
+              "hear",
+              "I studied English yesterday.",
+              "Which verb did you hear?",
+              "studied",
+              [
+                "study",
+                "studies",
+                "studied"
+              ]
+            ],
+            [
+              "build",
+              "We:s washed:v the_car:o last_week:t"
+            ]
+          ]
+        },
+        {
+          "id": "g1-pr-3",
+          "title": "ago, last week, yesterday",
+          "minutes": 7,
+          "newItems": [
+            "w-ago",
+            "w-two-hours-ago",
+            "w-last-week",
+            "w-today",
+            "v-visit",
+            "v-call",
+            "w-uncle",
+            "w-cousin"
+          ],
+          "formula": {
+            "title": "Past time words",
+            "parts": "Subject:s V2:v object:o two_hours_ago_/_last_week:t",
+            "examples": [
+              "I called my uncle two hours ago.",
+              "We visited our cousins last week.",
+              "Yesterday she helped her mother."
+            ]
+          },
+          "exercises": [
+            [
+              "build",
+              "I:s called:v my_uncle:o two_hours_ago:t"
+            ],
+            [
+              "build",
+              "We:s visited:v our_cousins:o last_week:t",
+              {
+                "extra": "visit:v"
+              }
+            ],
+            [
+              "hear",
+              "She called her mother two hours ago.",
+              "When?",
+              "two hours ago",
+              [
+                "two hours ago",
+                "last week",
+                "every day"
+              ]
+            ],
+            [
+              "hear",
+              "We play football every day.",
+              "Present or past?",
+              "present",
+              [
+                "present",
+                "past"
+              ]
+            ],
+            [
+              "listen",
+              "w-ago"
+            ],
+            [
+              "listen",
+              "w-last-week"
+            ],
+            [
+              "pick",
+              "w-uncle"
+            ],
+            [
+              "gap",
+              "Today I play football. Yesterday I ___ football too.",
+              "played",
+              [
+                "play",
+                "played",
+                "plays"
+              ]
+            ],
+            [
+              "type",
+              "w-today"
+            ],
+            [
+              "verb",
+              "v-visit",
+              "v2"
+            ]
+          ]
+        }
+      ],
+      "level": "A2 · IELTS 4.5"
+    },
+    {
+      "id": "g1-u5",
+      "title": "Past simple: irregular verbs",
+      "role": "verb",
+      "level": "A2 · IELTS 4.5",
+      "description": "Use went, saw, took, bought, and gave naturally in past stories.",
+      "lessons": [
+        {
+          "id": "g1-u5-l1",
+          "title": "Out and about yesterday",
+          "minutes": 6,
+          "newItems": [
+            "w-ticket",
+            "w-museum",
+            "w-photo",
+            "w-market"
+          ],
+          "formula": {
+            "title": "Past simple with irregular V2",
+            "parts": "We:s bought:v a_ticket:o yesterday:t",
+            "examples": [
+              "We bought a ticket yesterday.",
+              "She went to the market."
+            ]
+          },
+          "exercises": [
+            [
+              "pick",
+              "w-ticket"
+            ],
+            [
+              "listen",
+              "w-museum"
+            ],
+            [
+              "type",
+              "w-photo"
+            ],
+            [
+              "card",
+              "w-market"
+            ],
+            [
+              "verb",
+              "v-go",
+              "v2"
+            ],
+            [
+              "verb",
+              "v-see",
+              "v2"
+            ],
+            [
+              "build",
+              "We:s went:v to_the_museum:o yesterday:t",
+              {
+                "extra": "go:v"
+              }
+            ],
+            [
+              "gap",
+              "Yesterday she ___ a train ticket.",
+              "bought",
+              [
+                "buy",
+                "bought",
+                "buys"
+              ],
+              "v-buy"
+            ],
+            [
+              "hear",
+              "We visited the museum yesterday and took a photo.",
+              "When did they visit?",
+              "yesterday",
+              [
+                "yesterday",
+                "tomorrow",
+                "every day"
+              ]
+            ]
+          ]
+        },
+        {
+          "id": "g1-u5-l2",
+          "title": "Gifts and weather",
+          "minutes": 6,
+          "newItems": [
+            "w-umbrella",
+            "w-weather",
+            "w-present"
+          ],
+          "exercises": [
+            [
+              "pick",
+              "w-umbrella"
+            ],
+            [
+              "listen",
+              "w-weather"
+            ],
+            [
+              "type",
+              "w-present"
+            ],
+            [
+              "card",
+              "w-umbrella"
+            ],
+            [
+              "verb",
+              "v-give",
+              "v2"
+            ],
+            [
+              "verb",
+              "v-take",
+              "v2"
+            ],
+            [
+              "build",
+              "He:s gave:v a_present:o yesterday:t",
+              {
+                "extra": "give:v"
+              }
+            ],
+            [
+              "gap",
+              "I ___ an umbrella because the weather was rainy.",
+              "took",
+              [
+                "take",
+                "took",
+                "taken"
+              ],
+              "v-take"
+            ],
+            [
+              "hear",
+              "My friend gave me a nice present last week.",
+              "What did the friend give?",
+              "a present",
+              [
+                "a present",
+                "a ticket",
+                "an umbrella"
+              ]
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "reading": [],
+  "listening": [],
+  "speaking": [],
+  "writing": [],
+  "exam": {
+    "passMark": 80,
+    "questions": []
+  }
+}

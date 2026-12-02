@@ -1,0 +1,989 @@
+{
+  "level": "A1",
+  "syllabus": {
+    "grammar": [],
+    "vocabularyTopics": [],
+    "skills": [
+      "reading",
+      "listening",
+      "speaking",
+      "writing"
+    ]
+  },
+  "words": [
+    [
+      "basketball",
+      "basketbol",
+      "🏀",
+      "object",
+      "I play basketball after school."
+    ],
+    [
+      "cartoons",
+      "multfilmlar",
+      "📺",
+      "object",
+      "We watch cartoons on Friday."
+    ],
+    [
+      "story",
+      "hikoya",
+      "📚",
+      "object",
+      "My grandma reads a story."
+    ],
+    [
+      "letter",
+      "xat",
+      "✉️",
+      "object",
+      "I read a letter from my uncle."
+    ],
+    [
+      "dishes",
+      "idish-tovoq",
+      "🍽️",
+      "object",
+      "I do the dishes after dinner."
+    ],
+    [
+      "exercises",
+      "mashqlar",
+      "🏋️",
+      "object",
+      "I do my exercises in the morning."
+    ],
+    [
+      "hair",
+      "soch",
+      "💇",
+      "object",
+      "I brush my hair."
+    ],
+    [
+      "horse",
+      "ot",
+      "🐎",
+      "object",
+      "My cousin rides a horse."
+    ],
+    [
+      "I",
+      "men",
+      "🙋",
+      "subject",
+      "I am ten years old."
+    ],
+    [
+      "you",
+      "sen / siz",
+      "👉",
+      "subject",
+      "You are my friend."
+    ],
+    [
+      "he",
+      "u (o'g'il bola, erkak)",
+      "👦",
+      "subject",
+      "He plays football."
+    ],
+    [
+      "she",
+      "u (qiz bola, ayol)",
+      "👧",
+      "subject",
+      "She likes cats."
+    ],
+    [
+      "it",
+      "u (narsa yoki hayvon)",
+      "📦",
+      "subject",
+      "It is a big ball."
+    ],
+    [
+      "we",
+      "biz",
+      "👫",
+      "subject",
+      "We go to school."
+    ],
+    [
+      "they",
+      "ular",
+      "👥",
+      "subject",
+      "They watch TV."
+    ],
+    [
+      "my",
+      "mening",
+      null,
+      "subject",
+      "This is my mum."
+    ],
+    [
+      "boy",
+      "o'g'il bola",
+      "🧒",
+      "object",
+      "I am a boy."
+    ],
+    [
+      "mother",
+      "ona",
+      "👩",
+      "subject",
+      "My mother cooks dinner."
+    ],
+    [
+      "father",
+      "ota",
+      "👨",
+      "subject",
+      "My father works every day."
+    ],
+    [
+      "mum",
+      "oyi, ona",
+      "👩",
+      "object",
+      "This is my mum."
+    ],
+    [
+      "dad",
+      "dadam, ota",
+      "👨",
+      "object",
+      "This is my dad."
+    ],
+    [
+      "brother",
+      "aka / uka",
+      "🧑",
+      "subject",
+      "My brother goes to school."
+    ],
+    [
+      "sister",
+      "opa / singil",
+      "👱‍♀️",
+      "subject",
+      "My sister reads books."
+    ],
+    [
+      "grandma",
+      "buvi",
+      "👵",
+      "object",
+      "I love my grandma."
+    ],
+    [
+      "grandpa",
+      "bobo",
+      "👴",
+      "object",
+      "My grandpa has a garden."
+    ],
+    [
+      "family",
+      "oila",
+      "👪",
+      "object",
+      "I love my family."
+    ],
+    [
+      "teacher",
+      "o'qituvchi",
+      null,
+      "subject",
+      "My teacher is kind."
+    ],
+    [
+      "friend",
+      "do'st",
+      "🤝",
+      "object",
+      "Umar is my friend."
+    ],
+    [
+      "am",
+      "(men) …man",
+      null,
+      "verb",
+      "I am happy."
+    ],
+    [
+      "is",
+      "(u) …dir",
+      null,
+      "verb",
+      "She is my sister."
+    ],
+    [
+      "are",
+      "(biz, siz, ular) …miz / …siz / …lar",
+      null,
+      "verb",
+      "We are friends."
+    ],
+    [
+      "happy",
+      "xursand",
+      "😀",
+      "object",
+      "I am happy."
+    ],
+    [
+      "tired",
+      "charchagan",
+      "🥱",
+      "object",
+      "He is tired now."
+    ],
+    [
+      "hungry",
+      "och (qorni och)",
+      "😋",
+      "object",
+      "We are hungry."
+    ],
+    [
+      "red",
+      "qizil",
+      "swatch:#D93A2B",
+      "object",
+      "My bag is red."
+    ],
+    [
+      "blue",
+      "ko'k",
+      "swatch:#1A73C9",
+      "object",
+      "The sky is blue."
+    ],
+    [
+      "green",
+      "yashil",
+      "swatch:#1E8C4E",
+      "object",
+      "The tree is green."
+    ],
+    [
+      "yellow",
+      "sariq",
+      "swatch:#FFC83D",
+      "object",
+      "The sun is yellow."
+    ],
+    [
+      "black",
+      "qora",
+      "swatch:#172033",
+      "object",
+      "My cat is black."
+    ],
+    [
+      "white",
+      "oq",
+      "swatch:#FFFFFF",
+      "object",
+      "Milk is white."
+    ],
+    [
+      "one",
+      "bir",
+      "1️⃣",
+      "object"
+    ],
+    [
+      "two",
+      "ikki",
+      "2️⃣",
+      "object"
+    ],
+    [
+      "three",
+      "uch",
+      "3️⃣",
+      "object"
+    ],
+    [
+      "four",
+      "to'rt",
+      "4️⃣",
+      "object"
+    ],
+    [
+      "five",
+      "besh",
+      "5️⃣",
+      "object"
+    ],
+    [
+      "six",
+      "olti",
+      "6️⃣",
+      "object"
+    ],
+    [
+      "seven",
+      "yetti",
+      "7️⃣",
+      "object"
+    ],
+    [
+      "eight",
+      "sakkiz",
+      "8️⃣",
+      "object",
+      "I am eight."
+    ],
+    [
+      "nine",
+      "to'qqiz",
+      "9️⃣",
+      "object"
+    ],
+    [
+      "ten",
+      "o'n",
+      "🔟",
+      "object",
+      "I am ten."
+    ],
+    [
+      "lunch",
+      "tushlik",
+      "🥪",
+      "object",
+      "We eat lunch at school."
+    ],
+    [
+      "bread",
+      "non",
+      "🍞",
+      "object",
+      "I eat bread for breakfast."
+    ],
+    [
+      "tea",
+      "choy",
+      "🍵",
+      "object",
+      "My dad drinks tea."
+    ],
+    [
+      "juice",
+      "sharbat",
+      "🧃",
+      "object",
+      "I drink juice every day."
+    ],
+    [
+      "apple",
+      "olma",
+      "🍎",
+      "object",
+      "She eats an apple."
+    ],
+    [
+      "banana",
+      "banan",
+      "🍌",
+      "object",
+      "He likes bananas."
+    ],
+    [
+      "school",
+      "maktab",
+      "🏫",
+      "object",
+      "I go to school."
+    ],
+    [
+      "book",
+      "kitob",
+      "📖",
+      "object",
+      "I read a book."
+    ],
+    [
+      "bag",
+      "sumka",
+      "🎒",
+      "object",
+      "My bag is red."
+    ],
+    [
+      "pen",
+      "ruchka",
+      "🖊️",
+      "object",
+      "I have a pen."
+    ],
+    [
+      "football",
+      "futbol",
+      "⚽",
+      "object",
+      "We play football."
+    ],
+    [
+      "ball",
+      "to'p",
+      "🏐",
+      "object",
+      "They want a new ball."
+    ],
+    [
+      "TV",
+      "televizor",
+      "📺",
+      "object",
+      "We watch TV."
+    ],
+    [
+      "phone",
+      "telefon",
+      "📱",
+      "object",
+      "My dad has a phone."
+    ],
+    [
+      "bike",
+      "velosiped",
+      "🚲",
+      "object",
+      "He rides his bike."
+    ],
+    [
+      "home",
+      "uy (oila joyi)",
+      "🏡",
+      "object",
+      "I am at home."
+    ],
+    [
+      "bed",
+      "karavot",
+      "🛏️",
+      "object",
+      "I go to bed at night."
+    ],
+    [
+      "park",
+      "park, bog",
+      "🏞️",
+      "object",
+      "We walked to the park."
+    ],
+    [
+      "shop",
+      "do'kon",
+      "🏪",
+      "object",
+      "My father went to the shop."
+    ],
+    [
+      "teeth",
+      "tishlar",
+      "🦷",
+      "object",
+      "I brush my teeth."
+    ],
+    [
+      "face",
+      "yuz",
+      "😊",
+      "object",
+      "I wash my face."
+    ],
+    [
+      "cat",
+      "mushuk",
+      "🐱",
+      "object",
+      "She likes cats."
+    ],
+    [
+      "dog",
+      "it",
+      "🐶",
+      "object",
+      "He plays with the dog."
+    ],
+    [
+      "yesterday",
+      "kecha",
+      "⏪",
+      "time",
+      "Yesterday I played football."
+    ],
+    [
+      "now",
+      "hozir",
+      "⏱️",
+      "time",
+      "I am tired now."
+    ],
+    [
+      "every day",
+      "har kuni",
+      "🔁",
+      "time",
+      "I eat breakfast every day."
+    ],
+    [
+      "two hours ago",
+      "ikki soat oldin",
+      "🕑",
+      "time",
+      "I called my uncle two hours ago."
+    ]
+  ],
+  "verbs": [
+    [
+      "play",
+      "o'ynamoq",
+      "r",
+      null,
+      "🤾"
+    ],
+    [
+      "watch",
+      "tomosha qilmoq",
+      "r",
+      null,
+      "👀"
+    ],
+    [
+      "like",
+      "yoqtirmoq",
+      "r",
+      "liked",
+      "👍"
+    ],
+    [
+      "want",
+      "xohlamoq",
+      "r",
+      null,
+      "🙏"
+    ],
+    [
+      "go",
+      "bormoq",
+      "i",
+      "went",
+      "gone",
+      "🚌"
+    ],
+    [
+      "eat",
+      "yemoq",
+      "i",
+      "ate",
+      "eaten",
+      "🍽️"
+    ]
+  ],
+  "units": [
+    {
+      "id": "g1-u1",
+      "title": "Quick check",
+      "role": "subject",
+      "description": "What do you remember? This shows your teacher where the gaps are.",
+      "lessons": [
+        {
+          "id": "g1-qc-1",
+          "title": "What do you remember?",
+          "minutes": 7,
+          "newItems": [
+            "w-i",
+            "w-he",
+            "w-she",
+            "v-play",
+            "v-go",
+            "v-eat",
+            "w-football",
+            "w-school",
+            "w-yesterday",
+            "w-every-day",
+            "w-two-hours-ago"
+          ],
+          "formula": {
+            "title": "Subject + verb + object",
+            "parts": "I:s play:v football:o every_day:t",
+            "examples": [
+              "I play football every day.",
+              "She goes to school.",
+              "Yesterday I played football."
+            ]
+          },
+          "exercises": [
+            [
+              "build",
+              "I:s play:v football:o"
+            ],
+            [
+              "pick",
+              "w-football"
+            ],
+            [
+              "listen",
+              "v-play"
+            ],
+            [
+              "verb",
+              "v-go",
+              "v2"
+            ],
+            [
+              "verb",
+              "v-eat",
+              "v3"
+            ],
+            [
+              "gap",
+              "Yesterday I ___ football.",
+              "played",
+              [
+                "play",
+                "played",
+                "plays"
+              ]
+            ],
+            [
+              "gap",
+              "He ___ to school every day.",
+              "goes",
+              [
+                "go",
+                "goes",
+                "went"
+              ]
+            ],
+            [
+              "hear",
+              "I went to school two hours ago.",
+              "When?",
+              "two hours ago",
+              [
+                "every day",
+                "now",
+                "two hours ago"
+              ]
+            ],
+            [
+              "build",
+              "She:s goes:v to_school:o every_day:t",
+              {
+                "extra": "go:v"
+              }
+            ],
+            [
+              "listen",
+              "w-yesterday"
+            ]
+          ]
+        }
+      ],
+      "level": "A1 · IELTS 3.5"
+    },
+    {
+      "id": "g1-u2",
+      "title": "Foundations",
+      "role": "subject",
+      "description": "Pronouns, am / is / are, and the sentence pattern S + V + O.",
+      "lessons": [
+        {
+          "id": "g1-f-1",
+          "title": "I, you, he, she, it, we, they",
+          "minutes": 7,
+          "newItems": [
+            "w-i",
+            "w-you",
+            "w-he",
+            "w-she",
+            "w-it",
+            "w-we",
+            "w-they",
+            "w-mother",
+            "w-father",
+            "w-brother",
+            "w-sister"
+          ],
+          "formula": {
+            "title": "The subject: who does it",
+            "parts": "I:s you:s he:s she:s it:s we:s they:s",
+            "examples": [
+              "My father works. → He works.",
+              "My sister reads. → She reads.",
+              "Ali and I play. → We play."
+            ],
+            "joiner": "·",
+            "note": "The subject comes first in an English sentence."
+          },
+          "exercises": [
+            [
+              "pick",
+              "w-he"
+            ],
+            [
+              "pick",
+              "w-she"
+            ],
+            [
+              "listen",
+              "w-they"
+            ],
+            [
+              "listen",
+              "w-we"
+            ],
+            [
+              "gap",
+              "My father is a teacher. ___ works at a school.",
+              "He",
+              [
+                "He",
+                "She",
+                "They"
+              ]
+            ],
+            [
+              "gap",
+              "Ali and I are friends. ___ play football.",
+              "We",
+              [
+                "We",
+                "They",
+                "He"
+              ]
+            ],
+            [
+              "build",
+              "My_sister:s helps:v my_mother:o"
+            ],
+            [
+              "hear",
+              "They play football after school.",
+              "Who plays?",
+              "they",
+              [
+                "he",
+                "they",
+                "she"
+              ]
+            ],
+            [
+              "pick",
+              "w-mother"
+            ],
+            [
+              "listen",
+              "w-brother"
+            ]
+          ]
+        },
+        {
+          "id": "g1-f-2",
+          "title": "am, is, are",
+          "minutes": 7,
+          "newItems": [
+            "w-am",
+            "w-is",
+            "w-are",
+            "w-happy",
+            "w-tired",
+            "w-hungry",
+            "w-teacher",
+            "w-friend",
+            "w-now"
+          ],
+          "formula": {
+            "title": "am · is · are",
+            "parts": "I:s am:v",
+            "examples": [
+              "I am ten years old.",
+              "She is my sister.",
+              "We are friends."
+            ],
+            "rows": [
+              "he_/_she_/_it:s is:v",
+              "you_/_we_/_they:s are:v"
+            ]
+          },
+          "exercises": [
+            [
+              "gap",
+              "I ___ ten years old.",
+              "am",
+              [
+                "am",
+                "is",
+                "are"
+              ]
+            ],
+            [
+              "gap",
+              "She ___ my sister.",
+              "is",
+              [
+                "am",
+                "is",
+                "are"
+              ]
+            ],
+            [
+              "gap",
+              "They ___ hungry.",
+              "are",
+              [
+                "am",
+                "is",
+                "are"
+              ]
+            ],
+            [
+              "listen",
+              "w-tired"
+            ],
+            [
+              "pick",
+              "w-happy"
+            ],
+            [
+              "build",
+              "We:s are:v friends:o"
+            ],
+            [
+              "gap",
+              "Abdulloh ___ at school today.",
+              "is",
+              [
+                "am",
+                "is",
+                "are"
+              ]
+            ],
+            [
+              "hear",
+              "I am tired now.",
+              "When?",
+              "now",
+              [
+                "every day",
+                "now",
+                "yesterday"
+              ]
+            ],
+            [
+              "listen",
+              "w-teacher"
+            ],
+            [
+              "pick",
+              "w-friend"
+            ]
+          ]
+        },
+        {
+          "id": "g1-f-3",
+          "title": "Subject + verb + object",
+          "minutes": 7,
+          "newItems": [
+            "v-like",
+            "v-want",
+            "v-watch",
+            "w-tv",
+            "w-ball",
+            "w-book",
+            "w-bread",
+            "w-tea",
+            "w-apple"
+          ],
+          "formula": {
+            "title": "S + V + O",
+            "parts": "I:s like:v apples:o",
+            "examples": [
+              "I like apples.",
+              "We watch TV.",
+              "They want a new ball."
+            ],
+            "note": "Who? + does what? + what?"
+          },
+          "exercises": [
+            [
+              "build",
+              "I:s like:v apples:o"
+            ],
+            [
+              "build",
+              "We:s watch:v TV:o"
+            ],
+            [
+              "build",
+              "They:s want:v a_new_ball:o",
+              {
+                "extra": "watches:v"
+              }
+            ],
+            [
+              "pick",
+              "w-apple"
+            ],
+            [
+              "listen",
+              "w-book"
+            ],
+            [
+              "listen",
+              "v-watch"
+            ],
+            [
+              "pick",
+              "v-want"
+            ],
+            [
+              "hear",
+              "We watch TV every day.",
+              "When?",
+              "every day",
+              [
+                "every day",
+                "now",
+                "yesterday"
+              ]
+            ],
+            [
+              "gap",
+              "I ___ tea.",
+              "like",
+              [
+                "like",
+                "apple",
+                "happy"
+              ]
+            ],
+            [
+              "listen",
+              "w-bread"
+            ]
+          ]
+        }
+      ],
+      "level": "A1 · IELTS 4.0"
+    }
+  ],
+  "reading": [],
+  "listening": [],
+  "speaking": [],
+  "writing": [],
+  "exam": {
+    "passMark": 80,
+    "questions": []
+  }
+}

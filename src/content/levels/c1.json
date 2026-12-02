@@ -1,0 +1,221 @@
+{
+  "level": "C1",
+  "syllabus": {
+    "grammar": [],
+    "vocabularyTopics": [],
+    "skills": [
+      "reading",
+      "listening",
+      "speaking",
+      "writing"
+    ]
+  },
+  "words": [
+    [
+      "significant",
+      "sezilarli / muhim",
+      "📊",
+      "object",
+      "There was a significant increase."
+    ],
+    [
+      "evidence",
+      "dalil",
+      "🔍",
+      "object",
+      "The study provides strong evidence."
+    ],
+    [
+      "consequently",
+      "natijada",
+      "➡️",
+      "time",
+      "Prices rose; consequently, demand fell."
+    ],
+    [
+      "nevertheless",
+      "shunga qaramay",
+      "🔀",
+      "time",
+      "It was hard; nevertheless, we succeeded."
+    ],
+    [
+      "albeit",
+      "garchi ... bo'lsa-da",
+      "⚖️",
+      "time",
+      "He agreed, albeit reluctantly."
+    ],
+    [
+      "infrastructure",
+      "infratuzilma",
+      "🌉",
+      "object",
+      "Modern cities need good infrastructure."
+    ],
+    [
+      "phenomenon",
+      "hodisa",
+      "🌌",
+      "object",
+      "Climate change is a complex phenomenon."
+    ],
+    [
+      "perspective",
+      "nuqtai nazar",
+      "🔭",
+      "object",
+      "Look at the issue from a new perspective."
+    ],
+    [
+      "sustainable",
+      "barqaror",
+      "♻️",
+      "object",
+      "We need sustainable economic growth."
+    ],
+    [
+      "comprehensive",
+      "keng qamrovli",
+      "📘",
+      "object",
+      "She wrote a comprehensive report."
+    ]
+  ],
+  "verbs": [
+    [
+      "analyze",
+      "tahlil qilmoq",
+      "r",
+      null,
+      "🔬"
+    ],
+    [
+      "demonstrate",
+      "ko'rsatib bermoq",
+      "r",
+      null,
+      "📊"
+    ],
+    [
+      "implement",
+      "joriy qilmoq",
+      "r",
+      null,
+      "⚙️"
+    ]
+  ],
+  "units": [
+    {
+      "id": "g1-u9",
+      "title": "Academic English & evidence",
+      "role": "subject",
+      "level": "C1 · IELTS 7.5",
+      "description": "Master C1 academic connectors, evidence, and structured arguments.",
+      "lessons": [
+        {
+          "id": "g1-u9-l1",
+          "title": "Evidence, contrast & impact",
+          "minutes": 9,
+          "newItems": [
+            "w-significant",
+            "w-evidence",
+            "w-consequently",
+            "w-nevertheless",
+            "w-albeit",
+            "w-infrastructure",
+            "w-phenomenon",
+            "w-perspective",
+            "w-sustainable",
+            "w-comprehensive",
+            "v-analyze",
+            "v-demonstrate",
+            "v-implement"
+          ],
+          "formula": {
+            "title": "Academic concession & result",
+            "parts": "The_data:s demonstrates:v a_significant_shift:o nevertheless:t",
+            "examples": [
+              "The study provides strong evidence; nevertheless, further research is needed.",
+              "Prices rose; consequently, demand fell."
+            ]
+          },
+          "exercises": [
+            [
+              "pick",
+              "w-significant"
+            ],
+            [
+              "listen",
+              "w-evidence"
+            ],
+            [
+              "type",
+              "w-infrastructure"
+            ],
+            [
+              "card",
+              "w-sustainable"
+            ],
+            [
+              "pick",
+              "w-perspective"
+            ],
+            [
+              "listen",
+              "w-comprehensive"
+            ],
+            [
+              "build",
+              "The_report:s demonstrates:v clear_evidence:o today:t",
+              {
+                "extra": "demonstrate:v"
+              }
+            ],
+            [
+              "gap",
+              "Costs were high; ___, the city built sustainable infrastructure.",
+              "nevertheless",
+              [
+                "nevertheless",
+                "consequently",
+                "yesterday"
+              ],
+              "w-nevertheless"
+            ],
+            [
+              "gap",
+              "Researchers must ___ the data before implementing new policies.",
+              "analyze",
+              [
+                "analyze",
+                "analyzes",
+                "analyzed"
+              ],
+              "v-analyze"
+            ],
+            [
+              "hear",
+              "Although the plan was expensive, it delivered a significant and sustainable benefit.",
+              "What kind of benefit did it deliver?",
+              "significant and sustainable",
+              [
+                "significant and sustainable",
+                "temporary",
+                "unclear"
+              ]
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "reading": [],
+  "listening": [],
+  "speaking": [],
+  "writing": [],
+  "exam": {
+    "passMark": 80,
+    "questions": []
+  }
+}

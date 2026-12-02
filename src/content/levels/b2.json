@@ -1,0 +1,229 @@
+{
+  "level": "B2",
+  "syllabus": {
+    "grammar": [],
+    "vocabularyTopics": [],
+    "skills": [
+      "reading",
+      "listening",
+      "speaking",
+      "writing"
+    ]
+  },
+  "words": [
+    [
+      "environment",
+      "atrof-muhit",
+      "🌿",
+      "object",
+      "We must protect the environment."
+    ],
+    [
+      "pollution",
+      "ifloslanish",
+      "🏭",
+      "object",
+      "Air pollution is a global issue."
+    ],
+    [
+      "technology",
+      "texnologiya",
+      "💻",
+      "object",
+      "Technology changes how we learn."
+    ],
+    [
+      "opportunity",
+      "imkoniyat",
+      "🚪",
+      "object",
+      "This job is a great opportunity."
+    ],
+    [
+      "challenge",
+      "qiyinchilik / sinov",
+      "⛰️",
+      "object",
+      "Every challenge teaches us something."
+    ],
+    [
+      "solution",
+      "yechim",
+      "🧩",
+      "object",
+      "We found a practical solution."
+    ],
+    [
+      "benefit",
+      "foyda",
+      "📈",
+      "object",
+      "Exercise brings many health benefits."
+    ],
+    [
+      "responsibility",
+      "mas'uliyat",
+      "🛡️",
+      "object",
+      "Education is a shared responsibility."
+    ],
+    [
+      "efficient",
+      "samarali",
+      "⚡",
+      "object",
+      "Solar power is an efficient source."
+    ],
+    [
+      "reliable",
+      "ishonchli",
+      "🤝",
+      "object",
+      "He is a very reliable colleague."
+    ]
+  ],
+  "verbs": [
+    [
+      "achieve",
+      "erishmoq",
+      "r",
+      null,
+      "🎯"
+    ],
+    [
+      "improve",
+      "yaxshilamoq",
+      "r",
+      null,
+      "📈"
+    ],
+    [
+      "protect",
+      "himoya qilmoq",
+      "r",
+      null,
+      "🛡️"
+    ],
+    [
+      "develop",
+      "rivojlantirmoq",
+      "r",
+      null,
+      "🌱"
+    ]
+  ],
+  "units": [
+    {
+      "id": "g1-u8",
+      "title": "Conditionals & global topics",
+      "role": "object",
+      "level": "B2 · IELTS 6.0",
+      "description": "Discuss environment, technology, and cause-and-effect with conditionals.",
+      "lessons": [
+        {
+          "id": "g1-u8-l1",
+          "title": "Environment & technology",
+          "minutes": 8,
+          "newItems": [
+            "w-environment",
+            "w-pollution",
+            "w-technology",
+            "w-opportunity",
+            "w-challenge",
+            "w-solution",
+            "w-benefit",
+            "w-responsibility",
+            "w-efficient",
+            "w-reliable",
+            "v-protect",
+            "v-develop",
+            "v-improve",
+            "v-achieve"
+          ],
+          "formula": {
+            "title": "First & Second Conditional",
+            "parts": "If_we:s protect:v the_environment:o we_will_benefit:t",
+            "examples": [
+              "If we use clean technology, pollution will drop.",
+              "If governments invested more, cities would be cleaner."
+            ]
+          },
+          "exercises": [
+            [
+              "pick",
+              "w-environment"
+            ],
+            [
+              "listen",
+              "w-pollution"
+            ],
+            [
+              "type",
+              "w-technology"
+            ],
+            [
+              "card",
+              "w-solution"
+            ],
+            [
+              "pick",
+              "w-opportunity"
+            ],
+            [
+              "listen",
+              "w-efficient"
+            ],
+            [
+              "build",
+              "We:s must_protect:v the_environment:o today:t",
+              {
+                "extra": "protects:v"
+              }
+            ],
+            [
+              "gap",
+              "Solar energy is an ___ and reliable solution to pollution.",
+              "efficient",
+              [
+                "efficient",
+                "polluted",
+                "impossible"
+              ],
+              "w-efficient"
+            ],
+            [
+              "gap",
+              "If we ___ clean technology, we will reduce air pollution.",
+              "develop",
+              [
+                "develop",
+                "developed",
+                "developing"
+              ],
+              "v-develop"
+            ],
+            [
+              "hear",
+              "Every challenge creates an opportunity to find a better solution.",
+              "What does a challenge create?",
+              "an opportunity",
+              [
+                "an opportunity",
+                "pollution",
+                "a delay"
+              ]
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "reading": [],
+  "listening": [],
+  "speaking": [],
+  "writing": [],
+  "exam": {
+    "passMark": 80,
+    "questions": []
+  }
+}

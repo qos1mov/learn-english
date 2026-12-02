@@ -1,42 +1,24 @@
-import rawCurriculum from './curriculum.json';
+import rawTrack from './levels/track.json';
+import a1 from './levels/a1.json';
+import a2 from './levels/a2.json';
+import b1 from './levels/b1.json';
+import b2 from './levels/b2.json';
+import c1 from './levels/c1.json';
+import c2 from './levels/c2.json';
 import {build, card, form, formula, gap, hear, listen, pick, typeIt} from './helpers';
-import type {Exercise, GrammarRole, Track, Unit, Verb, Word} from './types';
+import type {LevelContent, RawCurriculum, RawEx, RawWord, RawVerb} from './levelSchema';
+import type {Exercise, Track, Unit, Verb, Word} from './types';
 
-type RawWord = [en: string, uz: string, picture?: string | null, role?: GrammarRole | null, example?: string | null, audio?: string | null];
-type RawVerb =
-  | [v1: string, uz: string, kind: 'r', v2?: string | null, picture?: string | null]
-  | [v1: string, uz: string, kind: 'i', v2: string, v3: string, picture?: string | null];
-type RawEx =
-  | ['pick' | 'listen' | 'type' | 'card', string]
-  | ['verb', string, 'v2' | 'v3']
-  | ['build', string, {extra?: string; prompt?: string; audio?: boolean}?]
-  | ['gap', string, string, string[], string?]
-  | ['hear', string, string, string, string[]];
+export type {RawCurriculum};
 
-interface RawLesson {
-  id: string;
-  title: string;
-  minutes: number;
-  newItems: string[];
-  sentenceGoal?: 'present' | 'past';
-  formula?: {title: string; parts: string; examples: string[]; rows?: string[]; joiner?: string; note?: string};
-  exercises: RawEx[];
-}
-interface RawUnit {
-  id: string;
-  title: string;
-  role: GrammarRole;
-  level?: string;
-  description?: string;
-  status?: 'ready' | 'coming-soon';
-  lessons: RawLesson[];
-}
-export interface RawCurriculum {
-  track: Omit<Track, 'units'>;
-  words: RawWord[];
-  verbs: RawVerb[];
-  units: RawUnit[];
-}
+const LEVEL_FILES = [a1, a2, b1, b2, c1, c2] as unknown as LevelContent[];
+
+const rawCurriculum: RawCurriculum = {
+  track: rawTrack as RawCurriculum['track'],
+  words: LEVEL_FILES.flatMap(l => l.words) as RawWord[],
+  verbs: LEVEL_FILES.flatMap(l => l.verbs) as RawVerb[],
+  units: LEVEL_FILES.flatMap(l => l.units),
+};
 
 function compileExercise(e: RawEx): Exercise {
   switch (e[0]) {

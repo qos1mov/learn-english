@@ -1,0 +1,276 @@
+{
+  "level": "B1",
+  "syllabus": {
+    "grammar": [],
+    "vocabularyTopics": [],
+    "skills": [
+      "reading",
+      "listening",
+      "speaking",
+      "writing"
+    ]
+  },
+  "words": [
+    [
+      "tomorrow",
+      "ertaga",
+      "⏩",
+      "time"
+    ],
+    [
+      "future",
+      "kelajak",
+      "🚀",
+      "object",
+      "She is planning her future."
+    ],
+    [
+      "advice",
+      "maslahat",
+      "💡",
+      "object",
+      "Thank you for your good advice."
+    ],
+    [
+      "habit",
+      "odat",
+      "🔄",
+      "object",
+      "Reading daily is a healthy habit."
+    ],
+    [
+      "decision",
+      "qaror",
+      "⚖️",
+      "object",
+      "We made an important decision."
+    ],
+    [
+      "experience",
+      "tajriba",
+      "🌍",
+      "object",
+      "She has great work experience."
+    ],
+    [
+      "journey",
+      "sayohat",
+      "🧭",
+      "object",
+      "Our journey took three hours."
+    ],
+    [
+      "healthy",
+      "sog'lom",
+      "🥗",
+      "object",
+      "A healthy diet gives energy."
+    ],
+    [
+      "important",
+      "muhim",
+      "⭐",
+      "object",
+      "Time management is important."
+    ],
+    [
+      "already",
+      "allaqachon",
+      "⏱️",
+      "time",
+      "They have already arrived."
+    ]
+  ],
+  "verbs": [
+    [
+      "do",
+      "qilmoq",
+      "i",
+      "did",
+      "done",
+      "🛠️"
+    ]
+  ],
+  "units": [
+    {
+      "id": "g1-u6",
+      "title": "Present perfect: have / has + V3",
+      "role": "verb",
+      "level": "B1 · IELTS 5.0",
+      "description": "Connect past actions to now with have/has + V3 and already.",
+      "lessons": [
+        {
+          "id": "g1-u6-l1",
+          "title": "Already done!",
+          "minutes": 7,
+          "newItems": [
+            "w-homework",
+            "w-already",
+            "w-experience"
+          ],
+          "formula": {
+            "title": "Present perfect",
+            "parts": "I:s have_done:v my_homework:o already:t",
+            "examples": [
+              "I have already done my homework.",
+              "She has seen that film."
+            ],
+            "note": "Use have with I/you/we/they and has with he/she/it, followed by V3."
+          },
+          "exercises": [
+            [
+              "pick",
+              "w-homework"
+            ],
+            [
+              "listen",
+              "w-already"
+            ],
+            [
+              "type",
+              "w-experience"
+            ],
+            [
+              "card",
+              "w-homework"
+            ],
+            [
+              "verb",
+              "v-do",
+              "v3"
+            ],
+            [
+              "verb",
+              "v-see",
+              "v3"
+            ],
+            [
+              "build",
+              "I:s have_done:v my_homework:o already:t",
+              {
+                "extra": "did:v"
+              }
+            ],
+            [
+              "gap",
+              "They have ___ arrived at the station.",
+              "already",
+              [
+                "already",
+                "yesterday",
+                "tomorrow"
+              ],
+              "w-already"
+            ],
+            [
+              "hear",
+              "She has visited London twice and has great experience.",
+              "How many times has she visited London?",
+              "twice",
+              [
+                "once",
+                "twice",
+                "never"
+              ]
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "g1-u7",
+      "title": "Future plans & advice",
+      "role": "time",
+      "level": "B1 · IELTS 5.5",
+      "description": "Talk about tomorrow, future goals, habits, and good advice.",
+      "lessons": [
+        {
+          "id": "g1-u7-l1",
+          "title": "Planning the future",
+          "minutes": 7,
+          "newItems": [
+            "w-tomorrow",
+            "w-future",
+            "w-advice",
+            "w-habit",
+            "w-decision",
+            "w-journey",
+            "w-healthy",
+            "w-important"
+          ],
+          "formula": {
+            "title": "Future with will & modals",
+            "parts": "We:s will_achieve:v our_goal:o tomorrow:t",
+            "examples": [
+              "I will study tomorrow.",
+              "You should build a healthy habit."
+            ]
+          },
+          "exercises": [
+            [
+              "pick",
+              "w-tomorrow"
+            ],
+            [
+              "listen",
+              "w-future"
+            ],
+            [
+              "type",
+              "w-advice"
+            ],
+            [
+              "card",
+              "w-decision"
+            ],
+            [
+              "pick",
+              "w-healthy"
+            ],
+            [
+              "listen",
+              "w-important"
+            ],
+            [
+              "build",
+              "We:s will_make:v a_decision:o tomorrow:t",
+              {
+                "extra": "made:v"
+              }
+            ],
+            [
+              "gap",
+              "Reading every day is an ___ habit for your future.",
+              "important",
+              [
+                "important",
+                "yesterday",
+                "already"
+              ],
+              "w-important"
+            ],
+            [
+              "hear",
+              "He gave me useful advice before my long journey.",
+              "When did he give advice?",
+              "before the journey",
+              [
+                "before the journey",
+                "after the journey",
+                "next year"
+              ]
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "reading": [],
+  "listening": [],
+  "speaking": [],
+  "writing": [],
+  "exam": {
+    "passMark": 80,
+    "questions": []
+  }
+}

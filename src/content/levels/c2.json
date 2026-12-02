@@ -1,0 +1,222 @@
+{
+  "level": "C2",
+  "syllabus": {
+    "grammar": [],
+    "vocabularyTopics": [],
+    "skills": [
+      "reading",
+      "listening",
+      "speaking",
+      "writing"
+    ]
+  },
+  "words": [
+    [
+      "ubiquitous",
+      "hamma joyda uchraydigan",
+      "🌐",
+      "object",
+      "Smartphones have become ubiquitous."
+    ],
+    [
+      "paradigm",
+      "paradigma / namuna",
+      "🧠",
+      "object",
+      "AI created a new paradigm in work."
+    ],
+    [
+      "ramification",
+      "oqibat / ta'sir",
+      "🌊",
+      "object",
+      "Consider every possible ramification."
+    ],
+    [
+      "unprecedented",
+      "misli ko'rilmagan",
+      "🏆",
+      "object",
+      "The city saw unprecedented growth."
+    ],
+    [
+      "quintessential",
+      "eng yorqin namuna",
+      "💎",
+      "object",
+      "Tea is the quintessential British drink."
+    ],
+    [
+      "ambiguity",
+      "noaniqlik",
+      "🌫️",
+      "object",
+      "Academic writing avoids ambiguity."
+    ],
+    [
+      "empirical",
+      "tajribaga asoslangan",
+      "🧪",
+      "object",
+      "The claim lacks empirical support."
+    ],
+    [
+      "catalyst",
+      "turtki / katalizator",
+      "🔥",
+      "object",
+      "Education is a catalyst for progress."
+    ]
+  ],
+  "verbs": [
+    [
+      "mitigate",
+      "yumshatmoq / kamaytirmoq",
+      "r",
+      null,
+      "🌿"
+    ],
+    [
+      "exacerbate",
+      "og'irlashtirmoq",
+      "r",
+      null,
+      "⚠️"
+    ],
+    [
+      "corroborate",
+      "tasdiqlamoq (dalil bilan)",
+      "r",
+      null,
+      "✅"
+    ],
+    [
+      "advocate",
+      "qo'llab-quvvatlamoq",
+      "r",
+      null,
+      "📣"
+    ],
+    [
+      "facilitate",
+      "osonlashtirmoq",
+      "r",
+      null,
+      "🤝"
+    ]
+  ],
+  "units": [
+    {
+      "id": "g1-u10",
+      "title": "C2 Precision & IELTS Band 9",
+      "role": "verb",
+      "level": "C2 · IELTS 9.0",
+      "description": "Band 9 lexical resource, hedging, inversion, and academic precision.",
+      "lessons": [
+        {
+          "id": "g1-u10-l1",
+          "title": "Band 9 lexical precision",
+          "minutes": 10,
+          "newItems": [
+            "w-ubiquitous",
+            "w-paradigm",
+            "w-ramification",
+            "w-unprecedented",
+            "w-quintessential",
+            "w-ambiguity",
+            "w-empirical",
+            "w-catalyst",
+            "v-mitigate",
+            "v-exacerbate",
+            "v-corroborate",
+            "v-advocate",
+            "v-facilitate"
+          ],
+          "formula": {
+            "title": "C2 Precision & Inversion",
+            "parts": "Empirical_evidence:s corroborates:v this_paradigm:o today:t",
+            "examples": [
+              "Smartphones have become ubiquitous, creating unprecedented ramifications.",
+              "Had governments mitigated emissions earlier, the crisis would not have been exacerbated."
+            ],
+            "note": "Band 9 writing pairs precise verbs (mitigate, corroborate, exacerbate) with inversion and zero ambiguity."
+          },
+          "exercises": [
+            [
+              "pick",
+              "w-ubiquitous"
+            ],
+            [
+              "listen",
+              "w-paradigm"
+            ],
+            [
+              "type",
+              "w-empirical"
+            ],
+            [
+              "card",
+              "w-unprecedented"
+            ],
+            [
+              "pick",
+              "w-catalyst"
+            ],
+            [
+              "listen",
+              "w-ambiguity"
+            ],
+            [
+              "build",
+              "Empirical_data:s corroborates:v the_paradigm:o clearly:t",
+              {
+                "extra": "corroborate:v"
+              }
+            ],
+            [
+              "gap",
+              "Targeted policies can ___ the economic ramifications of rapid automation.",
+              "mitigate",
+              [
+                "mitigate",
+                "exacerbate",
+                "ignore"
+              ],
+              "v-mitigate"
+            ],
+            [
+              "gap",
+              "Unclear regulations often ___ existing inequalities rather than solving them.",
+              "exacerbate",
+              [
+                "exacerbate",
+                "corroborate",
+                "facilitate"
+              ],
+              "v-exacerbate"
+            ],
+            [
+              "hear",
+              "Education acts as a quintessential catalyst for unprecedented social mobility.",
+              "What role does education play?",
+              "a catalyst",
+              [
+                "a catalyst",
+                "an ambiguity",
+                "a barrier"
+              ]
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "reading": [],
+  "listening": [],
+  "speaking": [],
+  "writing": [],
+  "exam": {
+    "passMark": 80,
+    "questions": []
+  }
+}

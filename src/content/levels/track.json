@@ -1,0 +1,21 @@
+{
+  "id": "g1",
+  "name": "Standard",
+  "shortName": "Standard",
+  "description": "Complete English path from A1 basics to C2 (IELTS 9.0): grammar, vocabulary, listening & sentence building.",
+  "mode": "standard",
+  "goal": {
+    "title": "Master English from A1 to C2 (IELTS 9.0)",
+    "description": "Build a rock-solid foundation in tenses, irregular verbs, academic vocabulary, complex structures, and Band 9 precision.",
+    "targets": {
+      "words": 250,
+      "sentences": 50
+    }
+  },
+  "dailyGoal": {
+    "lessons": 1
+  },
+  "sessionReviewCap": 6,
+  "reviewSessionCap": 10,
+  "speechRate": 0.9
+}
