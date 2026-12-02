@@ -127,12 +127,12 @@ Status per ROADMAP section 20: PASS (exit gate proven with evidence), PARTIAL (s
 | P1 AI endpoint auth/validation/rate limit | PASS | api/_lib/{tutorHandler,handler,speakingHandler,rateLimit}.ts | bearer auth, body/message bounds, per-user + global daily cap | api tests 54/54 (5b46d4e) |
 | P1 allowance refund semantics | PASS | rateLimit.ts, 20261204000000_ai_tickets.sql | ticket release with learner token, legacy service-role fallback; no charge on 401/400/413/503 unconfigured | allowance.test.ts: refund without service key, timeout 504 + refund, key never in body |
 | P1 .env.local untracked, scan clean | PASS | — | — | Secret scan table |
-| P2 "0 dan boshlayman" first-class | NOT STARTED | src/screens/PlacementScreen.tsx, Home | build Welcome + start-point screen | — |
-| P2 A1 anchors first | NOT STARTED | src/content/placementTest.ts, src/lib/placement.ts | staged adaptive test | — |
-| P2 "Bilmayman" and skip | NOT STARTED | placement screen | — | — |
-| P2 conservative placement, Uzbek explanation | NOT STARTED | src/lib/placement.ts | — | — |
-| P2 onboarding flow tests | NOT STARTED | — | component tests | — |
-| P2 skip leads to A1 first lesson | NOT STARTED | — | — | — |
+| P2 "0 dan boshlayman" first-class | PASS | src/screens/WelcomeChoice.tsx, src/lib/onboarding.ts | one-tap Noldan boshlayman, persisted choice | onboarding.test.tsx (add8624) |
+| P2 A1 anchors first | PASS | src/content/placementTest.ts, src/lib/placement.ts | stage A anchors, stage B basics, bands open in order | placement.test.ts "no C1/C2 before stage A" (ddca9c0) |
+| P2 "Bilmayman" and skip | PASS | src/screens/PlacementScreen.tsx | neutral buttons, counted as not correct | placement.test.ts skip/bilmayman/timeout cases |
+| P2 conservative placement, Uzbek explanation | PASS | src/lib/placement.ts, PlacementScreen.tsx | mixed evidence starts lower; Uzbek rationale per missed item | placement.test.ts mixed-evidence and boundary cases |
+| P2 onboarding flow tests | PARTIAL | src/screens/onboarding.test.tsx | component tests done; 4-viewport check pending | 4 onboarding tests incl. English-label regression (7c382ff) |
+| P2 skip leads to A1 first lesson | PASS | WelcomeChoice.tsx, placement.ts | Noldan and failed anchors both give A1 lesson 1 | onboarding.test.tsx, placement.test.ts |
 | P3 days 1–7 content, outcomes, 70–100 items, dialog/audio/reading/retrieval, checkpoint, QA | NOT STARTED | src/content/levels/a1.json | author in batches | — |
 | P4 days 8–14, 15–21, 22–30 | NOT STARTED | a1.json | — | — |
 | P4 45–60 lessons in 10–14 units | NOT STARTED | a1.json | measured 9 lessons, 4 units | validate:content |
@@ -189,18 +189,18 @@ Status per ROADMAP section 20: PASS (exit gate proven with evidence), PARTIAL (s
 
 | Section | Requirement | Status |
 |---|---|---|
-| 3.2 | zero learner reaches lesson in <= 2 taps after Welcome | NOT STARTED |
-| 3.2 | navigation without English | NOT STARTED |
-| 3.2 | skip placement, start A1 | NOT STARTED |
+| 3.2 | zero learner reaches lesson in <= 2 taps after Welcome | PASS (onboarding.test.tsx, 1 tap) |
+| 3.2 | navigation without English | PARTIAL (7c382ff Uzbek chrome + regression test; human Uzbek review pending) |
+| 3.2 | skip placement, start A1 | PASS (onboarding.test.tsx) |
 | 3.2 | reload/close keeps progress | PARTIAL (local-first sync exists) |
-| 3.2 | returning user sees Continue | NOT STARTED |
-| 3.2 | mobile and desktop flow tests | NOT STARTED |
-| 4.4 | anchors understood without English | NOT STARTED |
-| 4.4 | no C1/C2 before A1 stage | NOT STARTED (current test opens with an A2 item, ROADMAP 1.3) |
-| 4.4 | failing anchors gives A1 | NOT STARTED |
-| 4.4 | "Bilmayman" not shamed | NOT STARTED |
-| 4.4 | only A1 correct is not B2 | NOT STARTED |
-| 4.4 | skip, timeout, empty, boundaries tested | NOT STARTED |
+| 3.2 | returning user sees Continue | PASS (onboarding.test.tsx "Davom ettirish") |
+| 3.2 | mobile and desktop flow tests | PARTIAL (login screen audited at 1280/390; Welcome/placement/Home/lesson at 4 viewports pending) |
+| 4.4 | anchors understood without English | PASS (Uzbek instruction on every stage A/B item, placementTest.ts) |
+| 4.4 | no C1/C2 before A1 stage | PASS (placement.test.ts) |
+| 4.4 | failing anchors gives A1 | PASS (placement.test.ts) |
+| 4.4 | "Bilmayman" not shamed | PASS (neutral copy, no penalty; placement.test.ts) |
+| 4.4 | only A1 correct is not B2 | PASS (placement.test.ts) |
+| 4.4 | skip, timeout, empty, boundaries tested | PASS (placement.test.ts, 15 cases) |
 | 7.2 | three CTA states, exact resume, no double completion, route fallback, no generic path | PARTIAL |
 | 7.3 | versioned state, learner/day/plan, cloud merge, outbox, cross-tab tests | PARTIAL |
 | 7.4 | formative vs unit mastery, repeated retrieval, targeted review | PARTIAL |
@@ -217,60 +217,44 @@ Status per ROADMAP section 20: PASS (exit gate proven with evidence), PARTIAL (s
 
 - Levels, coach Phase 1 activity tracking, Writing Path merged into this branch before d5b5066.
 
-## Phase 2 - zero-level onboarding and A1-first placement: PARTIAL (2026-12-02)
+## Phase 2 - zero-level onboarding and A1-first placement: PARTIAL
 
-Commits: ddca9c0 (staged placement), add8624 (Uzbek first-run choice), 88ce589 (Uzbek login, html lang uz).
+Commits: ddca9c0 (staged placement), add8624 (Uzbek first-run choice), 88ce589 (Uzbek login, html lang uz), 7c382ff (Uzbek navigation and lesson chrome, English-label regression test, explicit B1 re-entry for "do").
 
 Done, with evidence:
 - Placement bank v2: stage A has 5 A1 anchors and stage B has 5 A1/A2 basics, all with Uzbek instructions. Stage C has bands A2-C2 (13 items, at least 2 per band). Bands open one at a time and the test stops at the first band that fails.
-- Scoring is a pure function (src/lib/placement.ts). Bilmayman, skip and timeout count as not correct, never as a penalty. Failed anchors give A1 from zero; only A1 correct never reaches B2; mixed evidence starts lower. 15 tests in src/lib/placement.test.ts replace the old tests, which asserted the A2 floor the roadmap removes.
-- Result screen: 'Tavsiya etilgan boshlang`ich daraja', stated as not an official CEFR/IELTS score. It keeps 'Noldan boshlayman' and grants no mastery. Local record: version, recommendation, time and answers only (src/lib/placementStore.ts).
-- First-run choice for new learners (src/screens/WelcomeChoice.tsx, src/lib/onboarding.ts): Noldan boshlayman opens lesson 1 in one tap. The choice persists, so a reload or a returning visit lands on Home with Continue. 3 tests in src/screens/onboarding.test.tsx.
-- Login/signup copy is in Uzbek; html lang is uz.
-
-Checks on 88ce589:
-- tsc exit 0
-- npm test 569/569 (41 files)
-- STRICT_CLIPS=1 npm test 569/569
-- validate:content 0 errors
-- build exit 0
-- supabase DB tests exit 0 (rls.sql, ai_tickets.sql)
+- Scoring is a pure function (src/lib/placement.ts). Bilmayman, skip and timeout count as not correct, never as a penalty. Failed anchors give A1 from zero; only A1 correct never reaches B2; mixed evidence starts lower. 15 tests in src/lib/placement.test.ts.
+- Result screen: 'Tavsiya etilgan boshlang`ich daraja', stated as not an official CEFR/IELTS score; keeps 'Noldan boshlayman'; grants no mastery. Local record: version, recommendation, time and answers only (src/lib/placementStore.ts).
+- First-run choice (src/screens/WelcomeChoice.tsx, src/lib/onboarding.ts): Noldan boshlayman opens lesson 1 in one tap; the choice persists, so a reload or returning visit lands on Home with 'Davom ettirish'.
+- Uzbek login/signup, tab bar, streak chip, Home, finish, lesson, review and session chrome; html lang uz. Regression test fails on English-only functional labels on the A1 Home and tab bar.
+- validate:content supports explicit re-entries; B1 "do" (main verb qilmoq) is declared as a re-entry of A2 "do" (question helper): 0 warnings.
+- Visual audit of the built login screen: 1280x800 and 390x844, 0 to fix, no sideways scroll, 0 controls under 44 px.
 
 Open in Phase 2:
-- Optional audio anchor item in stage A (needs a TTS clip).
-- Viewport check at 360/390/768/1280 not yet run on the new screens.
-- Lesson, Home path and tab labels are still partly English (Continue, My path).
-- New Uzbek and placement content is agent-written; human linguistic review is pending.
+- Optional audio anchor item in stage A.
+- Viewport check of Welcome, placement, result, Home and lesson at 360x800, 390x844, 768x1024, 1280x800.
+- Human Uzbek linguistic review of the new copy: pending (needs a human).
 
-## Not started in this session
-Phases 3-11 are NOT STARTED:
-- A1 content to the section 5 targets
-- guided day and one-CTA Home
-- audio audit
-- writing
-- tutor/coach fallback
-- A2-C2 batches
-- release hardening
-- FINAL_REPORT.md
+## Re-baseline (feat/complete @ 7c382ff, after VPS reconnect)
 
-## Phase 2 - zero-level onboarding and A1-first placement: PARTIAL (2026-12-02)
+| Gate | Exit | Result |
+|---|---|---|
+| npx tsc -b | 0 | no errors |
+| npm test | 0 | 41 files, 570/570 |
+| STRICT_CLIPS=1 npm test | 0 | 570/570, 0 missing clips |
+| npm run validate:content | 0 | 0 errors, 0 warnings |
+| npm run build | 0 | no chunk over 500 kB |
+| bash supabase/tests/run-local.sh | 0 | rls.sql and ai_tickets.sql pass |
 
-Commits: ddca9c0 (staged placement), add8624 (Uzbek first-run choice), 88ce589 (Uzbek login, html lang uz).
+main = d5b5066 (unchanged).
 
-Done, with evidence:
-- Placement bank v2: stage A 5 A1 anchors and stage B 5 A1/A2 basics, all with Uzbek instructions; stage C bands A2-C2 (at least 2 items per band, 13 items). Bands open one at a time and the test stops at the first band that fails.
-- Scoring is pure (`src/lib/placement.ts`): Bilmayman, skip and timeout count as not correct, never as a penalty; failed anchors give A1 from zero; only A1 correct never reaches B2; mixed evidence starts lower. 15 tests in `src/lib/placement.test.ts` (replaced the old tests that asserted the A2 floor the roadmap removes).
-- Result screen says 'Tavsiya etilgan boshlang`ich daraja', states it is not an official CEFR/IELTS score, keeps 'Noldan boshlayman', grants no mastery. Local record: version, recommendation, time, answers only (`src/lib/placementStore.ts`).
-- First-run choice for a new learner (`src/screens/WelcomeChoice.tsx`, `src/lib/onboarding.ts`): Noldan boshlayman opens lesson 1 in one tap after signup; the choice persists, so reload and returning visits land on Home with Continue. 3 tests in `src/screens/onboarding.test.tsx`.
-- Login/signup copy in Uzbek; `<html lang="uz">`.
+## Remaining
 
-Checks on 88ce589: tsc exit 0; npm test 569/569 (41 files); STRICT_CLIPS=1 npm test 569/569; validate:content 0 errors; build exit 0; supabase DB tests exit 0 (rls.sql, ai_tickets.sql).
-
-Open in Phase 2:
-- Optional audio anchor item in stage A (needs a TTS clip).
-- Viewport check at 360/390/768/1280 not yet run on the new screens.
-- Lesson, Home path and tab labels are still partly English (Continue, My path); Phase 5 replaces Home with the single Uzbek CTA.
-- New Uzbek and placement content is agent-written; human linguistic review pending.
-
-## Not started
-Phases 3-11 are NOT STARTED in this session (A1 content to section 5 targets, guided day and one-CTA Home, audio audit, writing, tutor/coach fallback, A2-C2 batches, release hardening, FINAL_REPORT.md).
+- Phase 2: audio anchor, 4-viewport check, human Uzbek review.
+- Phases 3-4: A1 course to the section 5.2 targets (measured 9 lessons, 109 headwords).
+- Phase 5: guided day, single Home button, mastery, SRS, missed day, daily report.
+- Phase 6: audio audit with ffprobe decode check.
+- Phase 7: writing.
+- Phase 8: tutor and coach reliability.
+- Phases 9-10: A2-C2 and IELTS batches.
+- Phase 11: release hardening and FINAL_REPORT.md.
