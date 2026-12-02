@@ -5,6 +5,7 @@ import b1 from './levels/b1.json';
 import b2 from './levels/b2.json';
 import c1 from './levels/c1.json';
 import c2 from './levels/c2.json';
+import {regularPast} from './inflect';
 import {build, card, form, formula, gap, hear, listen, pick, typeIt} from './helpers';
 import type {LevelContent, RawCurriculum, RawEx, RawWord, RawVerb} from './levelSchema';
 import type {Exercise, Track, Unit, Verb, Word} from './types';
@@ -33,13 +34,8 @@ function compileExercise(e: RawEx): Exercise {
   }
 }
 
-/** Inflects a regular English verb into its past / past-participle form. */
-export function regularPast(v1: string): string {
-  if (v1.endsWith('e')) return v1 + 'd';
-  if (/[^aeiou]y$/i.test(v1)) return v1.slice(0, -1) + 'ied';
-  if (v1.endsWith('c')) return v1 + 'ked';
-  return v1 + 'ed';
-}
+/** Inflects a regular English verb into its past / past-participle form (see ./inflect). */
+export {regularPast};
 
 export function compileCurriculum(raw: RawCurriculum): {words: Word[]; verbs: Verb[]; track: Track} {
   const words: Word[] = raw.words.map(([en, uz, picture, role, example, audio]) => ({

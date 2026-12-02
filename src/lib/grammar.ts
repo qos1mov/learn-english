@@ -5,6 +5,7 @@
  */
 import type {FormId, SlotId, TenseId} from '../content/tenses';
 import type {TimeOf} from '../content/lab';
+import {thirdPersonS} from '../content/inflect';
 
 export type Person = 'I' | 'third' | 'other';
 
@@ -26,11 +27,7 @@ export function thirdPerson(v1: string, override?: string): string {
   if (override) return override;
   const [head, ...rest] = v1.split(' ');
   const tail = rest.length ? ' ' + rest.join(' ') : '';
-  const special: Record<string, string> = {have: 'has', do: 'does', go: 'goes', be: 'is'};
-  if (special[head]) return special[head] + tail;
-  if (/(s|sh|ch|x|z|o)$/.test(head)) return head + 'es' + tail;
-  if (/[^aeiou]y$/.test(head)) return head.slice(0, -1) + 'ies' + tail;
-  return head + 's' + tail;
+  return thirdPersonS(head) + tail;
 }
 
 export interface VerbForms {
