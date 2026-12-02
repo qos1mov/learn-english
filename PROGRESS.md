@@ -5,7 +5,7 @@ Unified branch combining `feat/levels`, `feat/coach`, and `feat/writing`.
 ## Completed
 - [x] **Levels (`feat/levels`):** Split `curriculum.json` into `a1..c2.json`, cross-reviewed by 6 independent reviewers, 940 TTS audio clips generated.
 - [x] **Phase 1 (`feat/coach`):** Strict 90s active-time tracking, open time, times left, answers, accuracy, too-fast answers, Daily Report screen (`DailyReportScreen.tsx`).
-- [ ] **Writing Path (`feat/writing`):** Merging next.
+- [x] **Writing Path (`feat/writing`):** Merged cleanly (A1–C2 stages, offline checker, mistakes, version comparison).
 
 ## Remaining Phases
 - [ ] **Phase 2 — Guided day:** single "Start" button running due review → grammar → listening → reading → writing/speaking in order, resumable after reload.

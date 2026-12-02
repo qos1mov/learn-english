@@ -1,9 +1,11 @@
 /** Shared types for the server-side AI feedback API. Never imported by browser code. */
 
 export type WritingTask = 'task1' | 'task2';
+export type WritingStage = 'A1' | 'A2' | 'B1' | 'B2' | 'C1' | 'C2';
 
 export interface WritingInput {
   task: WritingTask;
+  stage?: WritingStage;
   prompt: string;
   essay: string;
 }
