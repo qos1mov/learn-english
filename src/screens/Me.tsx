@@ -7,6 +7,7 @@ import {formatDay, weekday} from '../lib/dates';
 import {useProgress} from '../state/ProgressContext';
 import {logout} from '../state/auth';
 import {useLearnerSession} from '../state/session';
+import {useNavLayout, setNavLayout, type NavLayout} from '../state/navLayout';
 import {SyncStatusLine} from '../components/SyncStatusLine';
 import {comfortableCount, lessonsDone, streakNow, weekCalendar} from '../state/selectors';
 import {useLearner} from './learnerContext';
@@ -18,6 +19,7 @@ export function Me() {
   const {learner, track, today} = useLearner();
   const {get, setHint, flush} = useProgress();
   const session = useLearnerSession();
+  const navLayout = useNavLayout();
   const navigate = useNavigate();
   const p = get(learner.id, track.id);
   const [leaving, setLeaving] = useState(false);
@@ -117,6 +119,17 @@ export function Me() {
         <SegmentedControl label="Show help words in" value={p.settings.hint} onChange={v => setHint(learner.id, v as HintLang)} layout="fill" size="lg">
           <SegmentedControlItem value="uz" label="Uzbek" />
           <SegmentedControlItem value="none" label="English only" />
+        </SegmentedControl>
+      </section>
+
+      <section className="me-section" aria-labelledby="nav-title">
+        <h2 className="section-title" id="nav-title">
+          Navigation bar
+        </h2>
+        <SegmentedControl label="Navigation bar position" value={navLayout} onChange={v => setNavLayout(v as NavLayout)} layout="fill" size="lg">
+          <SegmentedControlItem value="auto" label="Auto" />
+          <SegmentedControlItem value="left" label="Left (Vertical)" />
+          <SegmentedControlItem value="bottom" label="Bottom (Horizontal)" />
         </SegmentedControl>
       </section>
 

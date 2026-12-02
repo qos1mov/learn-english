@@ -6,6 +6,7 @@ import {currentDay} from '../lib/clock';
 import {learnTheme} from '../theme/themes';
 import {BottomTabs} from '../components/BottomTabs';
 import {useLearnerSession} from '../state/session';
+import {useNavLayout} from '../state/navLayout';
 import {useProgress} from '../state/ProgressContext';
 import type {LearnerCtx} from './learnerContext';
 
@@ -16,6 +17,7 @@ export function LearnerLayout() {
   const {learnerId} = useParams();
   const {pathname} = useLocation();
   const session = useLearnerSession();
+  const navLayout = useNavLayout();
   const {ensureLearner, pullFromServer} = useProgress();
   const allowed = Boolean(session && learnerId === session.userId);
 
@@ -36,7 +38,7 @@ export function LearnerLayout() {
   const inPlayer = /\/lesson\//.test(pathname);
   return (
     <Theme theme={learnTheme} mode="light">
-      <div className="app-frame" data-track={track.id}>
+      <div className="app-frame" data-track={track.id} data-nav={navLayout}>
         <Outlet context={ctx} />
         {inPlayer ? null : <BottomTabs learnerId={learner.id} track={track} today={today} />}
       </div>

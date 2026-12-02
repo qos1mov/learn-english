@@ -15,6 +15,8 @@ export const KEYS = {
   syncVersion: (id: string) => `le:v1:sync-version:${id}`,
   /** The logged-in learner on this phone (one at a time). */
   session: 'le:v1:session',
+  /** Preferred navigation bar placement ('auto' | 'left' | 'bottom'). */
+  navLayout: 'le:v1:nav-layout',
 } as const;
 
 function store(): Storage | null {
