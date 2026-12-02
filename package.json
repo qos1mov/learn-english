@@ -6,9 +6,11 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
+    "typecheck": "tsc -b",
     "preview": "vite preview --host",
     "test": "vitest run",
     "test:watch": "vitest",
+    "validate:content": "vite-node scripts/content-inventory.ts",
     "check:readme": "bash scripts/check-readme-example.sh",
     "audio": "npm --prefix tools/tts run make --",
     "audio:samples": "npm --prefix tools/tts run samples",

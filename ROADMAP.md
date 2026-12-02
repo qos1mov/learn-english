@@ -56,6 +56,7 @@ Tarixiy raqamlar faqat signal. Har bir muhim xulosani qayta o‘lcha.
 
 - Loyiha: `/home/muhamad/DEV/LearnEnglish`.
 - Branch: `feat/complete`.
+- *Qayta o‘lchandi (2026-12-02):* sessiya `main`da boshlangan, `main` va `feat/complete` ikkalasi `d5b5066`da, ishchi daraxt toza edi; quyidagi "uncommitted" qatori eskirgan. Joriy sonlar: PROGRESS.md.
 - Ishchi daraxtda oldindan ko‘p uncommitted o‘zgarishlar mavjud: TTS kliplar, speech/clipKey, guided day, mastery, coach, tutor va testlar. Ularning barchasi mavjud ish sifatida saqlanishi shart.
 - `session.md` loyiha ildizida va yaqin qidirilgan daraxtda topilmadi. Uning mazmunini taxmin qilma. Keyin topilsa, o‘qib, roadmap bilan solishtir.
 - CEFR kontent: `src/content/levels/a1.json` … `c2.json`.
@@ -812,16 +813,17 @@ Har doim eng oldingi tugallanmagan bosqichdan yur. Oldingi bosqichda critical se
 
 ## PHASE 0 — SAFE BASELINE & INVENTORY
 **Maqsad:** mavjud holatni hech narsani buzmasdan aniq bilish.
-- [ ] Branch/status/HEAD/remotes/uncommitted workni qayd et.
-- [ ] `main` tegilmaganini tekshir.
-- [ ] Joriy docs va tarixiy ziddiyatlarni reconcile qil.
-- [ ] CEFR content: unique IDs, words, lessons, skills, references inventari.
-- [ ] Spoken text, manifest, audio fayl inventari.
-- [ ] Typecheck, tests, strict clips, buildni qayta bajar.
-- [ ] Redacted secret scan tracked files/history.
-- [ ] Secret stage/tracked emasligini tekshir.
-- [ ] Zarur bo‘lsa execution log yarat, ortiqcha hujjat takrorlama.
+- [x] Branch/status/HEAD/remotes/uncommitted workni qayd et.
+- [x] `main` tegilmaganini tekshir.
+- [x] Joriy docs va tarixiy ziddiyatlarni reconcile qil.
+- [x] CEFR content: unique IDs, words, lessons, skills, references inventari.
+- [x] Spoken text, manifest, audio fayl inventari.
+- [x] Typecheck, tests, strict clips, buildni qayta bajar.
+- [x] Redacted secret scan tracked files/history.
+- [x] Secret stage/tracked emasligini tekshir.
+- [x] Zarur bo‘lsa execution log yarat, ortiqcha hujjat takrorlama.
 **Exit:** joriy aniq count va test/build baseline. Destructive cleanup yo‘q.
+**Status: PASS** (2026-12-02, `feat/complete`). Dalil: PROGRESS.md › Phase 0 — tsc 0, test 519/519, strict 519/519, build 0, RLS 0, `npm run validate:content` 0 xato.
 
 ## PHASE 1 — CORRECTNESS & SECURITY BLOCKERS
 **Maqsad:** katta kontent qo‘shishdan oldin noto‘g‘ri inglizcha va xavfsizlik risklarini tuzatish.
