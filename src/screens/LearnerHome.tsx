@@ -107,7 +107,7 @@ export function LearnerHome() {
             IELTS 9.0 Studio
           </h2>
           <Link className="ielts-hub-placement" to={`${base}/placement`} viewTransition>
-            Daraja testi (Placement) →
+            Darajamni aniqlash
           </Link>
         </div>
         <div className="ielts-hub-grid">
