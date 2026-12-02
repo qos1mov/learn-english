@@ -7,7 +7,7 @@
  * "Show the word" fallback.
  */
 import {notifyAudioEnd, notifyAudioReset, notifyAudioStart} from './audioActivity';
-import {normalize} from './clipKey';
+import {normalize, ttsText} from './clipKey';
 
 export interface VoiceLike {
   lang: string;
@@ -153,9 +153,10 @@ export function loadVoice(): Promise<SpeechSynthesisVoice | null> {
 async function deviceVoice(text: string, rate?: number): Promise<void> {
   const s = synth();
   if (!s || !isSpeechAvailable()) return;
+  const spoken = ttsText(text);
   const voice = await loadVoice();
   await new Promise<void>(resolve => {
-    const u = new SpeechSynthesisUtterance(text);
+    const u = new SpeechSynthesisUtterance(spoken);
     u.lang = voice?.lang ?? 'en-GB';
     if (voice) u.voice = voice;
     u.rate = rate ?? 0.9;
@@ -165,7 +166,7 @@ async function deviceVoice(text: string, rate?: number): Promise<void> {
     s.cancel();
     s.speak(u);
     // Safety net if the browser never fires end.
-    setTimeout(resolve, 2000 + text.length * 150);
+    setTimeout(resolve, 2000 + spoken.length * 150);
   });
 }
 

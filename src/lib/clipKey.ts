@@ -27,3 +27,25 @@ export function fnv1a32Hex(text: string): string {
 export function clipFile(text: string): string {
   return `${fnv1a32Hex(normalize(text))}.mp3`;
 }
+
+/**
+ * Converts UI/formatting symbols into natural spoken punctuation/pauses so
+ * neither Kokoro nor the device Web Speech voice reads symbols like "right arrow" aloud.
+ */
+export function ttsText(raw: string): string {
+  return raw
+    .replace(/\s*(?:→|->|↔|=>)\s*/g, ', ')
+    .replace(/\s*[·•|—–…]\s*/g, ', ')
+    .replace(/\s*_{2,}\s*/g, ', ')
+    .replace(/\s*\/\s*/g, ', ')
+    .replace(/[+=]/g, ' ')
+    .replace(/\s+/g, ' ')
+    .replace(/\s+([.,!?;:])/g, '$1')
+    .replace(/,(\s*,)+/g, ',')
+    .replace(/([.!?])\s*,+/g, '$1')
+    .replace(/,+\s*([.!?])/g, '$1')
+    .replace(/\.{2,}/g, '.')
+    .replace(/^[\s,]+/, '')
+    .replace(/[,\s]+$/, '')
+    .trim();
+}

@@ -1,5 +1,5 @@
 import {_setManifestForTests, clipUrl, isAudioAvailable, isSpeechAvailable, pickVoice, speak, speakSequence} from './speech';
-import {fnv1a32Hex, normalize} from './clipKey';
+import {fnv1a32Hex, normalize, ttsText} from './clipKey';
 
 const v = (lang: string, localService: boolean, name = lang) => ({lang, localService, name});
 
@@ -28,6 +28,42 @@ describe('clip keys', () => {
     expect(normalize('Does she drink milk?')).toBe('does she drink milk?');
     expect(normalize('don’t')).toBe("don't");
     expect(fnv1a32Hex('went')).toMatch(/^[0-9a-f]{8}$/);
+  });
+});
+
+describe('ttsText', () => {
+  it('converts arrows and pairs into natural pauses without reading symbols aloud', () => {
+    expect(ttsText('My father works. → He works.')).toBe('My father works. He works.');
+    expect(ttsText('one book → two books')).toBe('one book, two books');
+    expect(ttsText('like -> liked')).toBe('like, liked');
+    expect(ttsText('active ↔ passive')).toBe('active, passive');
+    expect(ttsText('work => works')).toBe('work, works');
+  });
+
+  it('replaces separators, blanks, slashes, and math symbols cleanly', () => {
+    expect(ttsText('I · you · we · they')).toBe('I, you, we, they');
+    expect(ttsText('read • write | speak — listen – learn…')).toBe('read, write, speak, listen, learn');
+    expect(ttsText('She ___ yesterday.')).toBe('She, yesterday.');
+    expect(ttsText('___ works.')).toBe('works.');
+    expect(ttsText('he/she / it')).toBe('he, she, it');
+    expect(ttsText('Subject + Verb = Sentence')).toBe('Subject Verb Sentence');
+  });
+
+  it('collapses repeated punctuation and whitespace and never leaks UI symbols', () => {
+    const samples = [
+      'My father works. → He works.',
+      'one book → two books',
+      'a · b • c | d — e – f…',
+      '___ + ___ = ___',
+      'go / went / gone',
+      'wait..   ok.,  yes! ,',
+    ];
+    for (const s of samples) {
+      const out = ttsText(s);
+      expect(out).not.toMatch(/[→·↔___/+=\u2014\u2013•…|]/);
+      expect(out).not.toMatch(/\s{2,}/);
+    }
+    expect(ttsText('wait..   ok.,  yes! ,')).toBe('wait. ok. yes!');
   });
 });
 
@@ -105,6 +141,11 @@ describe('speak: teacher recording, then Kokoro clip, then the device voice', ()
     await speak('banana');
     expect(FakeAudio.played).toEqual([]);
     expect(spoken).toEqual(['banana']);
+  });
+
+  it('sanitizes UI symbols when falling back to the device voice', async () => {
+    await speak('My father works. → He works.');
+    expect(spoken).toEqual(['My father works. He works.']);
   });
 
   it('falls through to the clip when the teacher file is missing, and to the voice when the clip fails', async () => {

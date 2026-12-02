@@ -18,7 +18,7 @@ import {fileURLToPath} from 'node:url';
 import ffmpegPath from 'ffmpeg-static';
 import {KokoroTTS} from 'kokoro-js';
 import {spokenTexts} from '../../src/content/spoken';
-import {fnv1a32Hex, normalize} from '../../src/lib/clipKey';
+import {fnv1a32Hex, normalize, ttsText} from '../../src/lib/clipKey';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const root = join(here, '..', '..');
@@ -48,11 +48,12 @@ const opt = (name: string) => {
 
 const config: Config = {voice: 'af_heart', speed: 1, dtype: 'q8', ...JSON.parse(readFileSync(join(here, 'config.json'), 'utf8'))};
 const voice = opt('voice') ?? config.voice;
-if (!ffmpegPath) throw new Error('ffmpeg-static has no binary for this computer.');
+const ffmpegBin = process.env.FFMPEG_BIN || (ffmpegPath as unknown as string);
+if (!ffmpegBin) throw new Error('ffmpeg-static has no binary for this computer.');
 
 /** wav → trimmed mono 24 kHz mp3 (silence cut from both ends). */
 function encode(wav: string, mp3: string) {
-  execFileSync(ffmpegPath as unknown as string, [
+  execFileSync(ffmpegBin, [
     '-y', '-loglevel', 'error', '-i', wav,
     '-af', 'silenceremove=start_periods=1:start_threshold=-50dB,areverse,silenceremove=start_periods=1:start_threshold=-50dB,areverse',
     '-ac', '1', '-ar', '24000', '-b:a', '48k', mp3,
@@ -104,7 +105,7 @@ async function main() {
     i++;
     const path = join(outDir, file);
     if (!force && manifest.clips[key] === file && existsSync(path)) continue;
-    const audio = await tts.generate(text, {voice: voice as never, speed: config.speed});
+    const audio = await tts.generate(ttsText(text), {voice: voice as never, speed: config.speed});
     await audio.save(tmp);
     encode(tmp, path);
     manifest.clips[key] = file;
