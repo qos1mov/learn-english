@@ -28,18 +28,6 @@ export async function signInWithEmail(email: string, password: string): Promise<
   return saveResultSession(r);
 }
 
-export async function switchTrack(trackId: TrackId): Promise<void> {
-  const s = getLearnerSession();
-  if (!s) return;
-  setLearnerSession({...s, trackId});
-  try {
-    const backend = await getBackend();
-    await backend.updateTrack(s.token, trackId);
-  } catch {
-    /* offline or best effort */
-  }
-}
-
 /** Ends the session on the server (best effort) and forgets it here. */
 export async function logout(): Promise<void> {
   const s = getLearnerSession();

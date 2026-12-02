@@ -1,5 +1,5 @@
 import type {TrackId} from '../content/types';
-import {InvalidSession, ServerError, type AuthResult, type Backend, type SaveResult} from './backend';
+import {InvalidSession, type AuthResult, type Backend, type SaveResult} from './backend';
 
 /**
  * A stand-in server that runs inside the browser, for `npm run dev` without a
@@ -136,13 +136,6 @@ export function createFakeBackend(opts: FakeOptions = {}): FakeBackend {
 
     logout: wrap((token: string) => {
       delete db.sessions[token];
-    }),
-
-    updateTrack: wrap((token: string, trackId: TrackId) => {
-      const s = session(token);
-      const u = db.usersById[s.userId];
-      if (!u) throw new ServerError('unknown_user');
-      u.trackId = trackId;
     }),
 
     getProgress: wrap((token: string) => {

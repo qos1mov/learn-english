@@ -96,18 +96,6 @@ export function createSupabaseBackend(url: string, key: string): Backend {
       }
     },
 
-    async updateTrack(_token, trackId) {
-      const s = await ensureAuth();
-      const {error} = await client
-        .from('le_profiles')
-        .update({track_id: trackId, updated_at: new Date().toISOString()})
-        .eq('id', s.user.id);
-      if (error) {
-        if (isNetworkMsg(error.message)) throw new NetworkError(error.message);
-        throw new ServerError(error.message);
-      }
-    },
-
     async getProgress() {
       const s = await ensureAuth();
       let res;

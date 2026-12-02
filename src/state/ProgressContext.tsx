@@ -26,7 +26,6 @@ export interface ProgressApi {
   completeSession: (learnerId: string, input: SessionInput, today: DayKey) => LearnerProgress;
   gradeFlashcard: (learnerId: string, itemId: string, correct: boolean, today: DayKey) => void;
   setHint: (learnerId: string, hint: HintLang) => void;
-  setTrack: (learnerId: string, trackId: TrackId) => void;
   /** A sentence made in the Tenses lab. */
   addSentence: (learnerId: string, sentence: LabSentence) => void;
   /** After login: fetch the server copy and merge it into this phone's. */
@@ -143,14 +142,6 @@ export function ProgressProvider({children, backend}: {children: ReactNode; back
     [commit],
   );
 
-  const setTrack = useCallback(
-    (learnerId: string, trackId: TrackId) => {
-      const base = latest.current[learnerId] ?? loadLearner(learnerId, trackId);
-      commit({...base, trackId, updatedAt: now()});
-    },
-    [commit],
-  );
-
   const addSentence = useCallback(
     (learnerId: string, sentence: LabSentence) => {
       const base = latest.current[learnerId] ?? loadLearner(learnerId, 'g1');
@@ -163,8 +154,8 @@ export function ProgressProvider({children, backend}: {children: ReactNode; back
   const flush = useCallback(() => engine.flush(), [engine]);
 
   const api = useMemo<ProgressApi>(
-    () => ({all, get, ensureLearner, completeSession, gradeFlashcard, setHint, setTrack, addSentence, pullFromServer, flush, sync: engine, canSave}),
-    [all, get, ensureLearner, completeSession, gradeFlashcard, setHint, setTrack, addSentence, pullFromServer, flush, engine, canSave],
+    () => ({all, get, ensureLearner, completeSession, gradeFlashcard, setHint, addSentence, pullFromServer, flush, sync: engine, canSave}),
+    [all, get, ensureLearner, completeSession, gradeFlashcard, setHint, addSentence, pullFromServer, flush, engine, canSave],
   );
   return <ProgressContext value={api}>{children}</ProgressContext>;
 }

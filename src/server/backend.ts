@@ -21,7 +21,6 @@ export interface Backend {
   signUp(email: string, password: string, displayName: string, trackId: TrackId): Promise<AuthResult>;
   signIn(email: string, password: string): Promise<AuthResult>;
   logout(token: string): Promise<void>;
-  updateTrack(token: string, trackId: TrackId): Promise<void>;
   /** null when this learner has never saved. */
   getProgress(token: string): Promise<VersionedDoc | null>;
   saveProgress(token: string, doc: unknown, expectedVersion: number): Promise<SaveResult>;

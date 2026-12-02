@@ -31,14 +31,6 @@ describe('fake backend follows the server rules', () => {
     expect(await b.getProgress(u.token)).toEqual({doc: {learnerId: u.userId, xp: 2}, version: 2});
   });
 
-  it('updates the user track on the server', async () => {
-    const b = createFakeBackend();
-    const u = await signUp(b, 'ali@example.com', 'secret12', 'Ali', 'g1');
-    await b.updateTrack(u.token, 'g2');
-    const login = await b.signIn('ali@example.com', 'secret12');
-    expect(login.ok && login.trackId).toBe('g2');
-  });
-
   it('an unknown or expired token is an InvalidSession', async () => {
     let t = 1_000_000;
     const b = createFakeBackend({now: () => t});

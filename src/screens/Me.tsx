@@ -2,11 +2,10 @@ import {useState} from 'react';
 import {useNavigate} from 'react-router';
 import {Button} from '@curialy/ui/Button';
 import {SegmentedControl, SegmentedControlItem} from '@curialy/ui/SegmentedControl';
-import type {HintLang, TrackId} from '../content/types';
-import {tracks} from '../content/index';
+import type {HintLang} from '../content/types';
 import {formatDay, weekday} from '../lib/dates';
 import {useProgress} from '../state/ProgressContext';
-import {logout, switchTrack} from '../state/auth';
+import {logout} from '../state/auth';
 import {useLearnerSession} from '../state/session';
 import {SyncStatusLine} from '../components/SyncStatusLine';
 import {comfortableCount, lessonsDone, streakNow, weekCalendar} from '../state/selectors';
@@ -17,7 +16,7 @@ const DAY_NAMES = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
 /** #/learn/:id/me — calendar, totals, hint language, sync status and Log out. */
 export function Me() {
   const {learner, track, today} = useLearner();
-  const {get, setHint, setTrack, flush} = useProgress();
+  const {get, setHint, flush} = useProgress();
   const session = useLearnerSession();
   const navigate = useNavigate();
   const p = get(learner.id, track.id);
@@ -34,17 +33,14 @@ export function Me() {
     navigate('/', {replace: true});
   };
 
-  const changeTrack = async (next: TrackId) => {
-    if (next === track.id) return;
-    setTrack(learner.id, next);
-    await switchTrack(next);
-  };
-
   return (
     <main className="screen tab-screen" id="main">
       <header className="screen-head">
         <h1 className="screen-title">{learner.nickname ?? learner.name}</h1>
-        <span className="muted">{session?.email || track.name}</span>
+        <span className="muted">
+          {track.name}
+          {session?.email ? ` · ${session.email}` : ''}
+        </span>
       </header>
 
       <section className="me-section" aria-labelledby="stats-title">
@@ -112,17 +108,6 @@ export function Me() {
             </div>
           ))}
         </div>
-      </section>
-
-      <section className="me-section" aria-labelledby="track-title">
-        <h2 className="section-title" id="track-title">
-          Course
-        </h2>
-        <SegmentedControl label="Learning course" value={track.id} onChange={v => void changeTrack(v as TrackId)} layout="fill" size="lg">
-          {tracks.map(t => (
-            <SegmentedControlItem key={t.id} value={t.id} label={t.shortName} />
-          ))}
-        </SegmentedControl>
       </section>
 
       <section className="me-section" aria-labelledby="hint-title">
