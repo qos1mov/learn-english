@@ -2638,4 +2638,95 @@
     background: var(--track-g1-tint);
     color: var(--track-g1);
   }
+
+  /* Placement (Phase 2): staged, A1-first test. Tokens only. */
+  .placement-card {
+    display: grid;
+    gap: var(--space-4);
+    padding: var(--space-5);
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-card);
+  }
+  .placement-head {
+    display: grid;
+    gap: var(--space-3);
+  }
+  .placement-lead {
+    margin: 0;
+    max-width: 65ch;
+    font-size: 1rem;
+    line-height: 1.6;
+    color: var(--ink);
+    text-wrap: pretty;
+  }
+  .placement-lead.muted {
+    color: var(--slate);
+  }
+  .placement-instruction {
+    margin: 0;
+    font-size: 1rem;
+    line-height: 1.5;
+    color: var(--slate);
+  }
+  .placement-question {
+    margin: 0;
+    line-height: 1.4;
+  }
+  .placement-question[lang='en'] {
+    font-weight: 700;
+  }
+  .placement-passage {
+    margin: 0;
+    padding: var(--space-3) var(--space-4);
+    background: var(--page);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-tile);
+    font-size: 1rem;
+    line-height: 1.6;
+    color: var(--ink);
+  }
+  .placement-neutral {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+  }
+  .placement-neutral > * {
+    flex: 1 1 10rem;
+  }
+  .placement-level {
+    margin: 0;
+    font-size: 1.75rem;
+    font-weight: 800;
+    line-height: 1.2;
+    color: var(--ink);
+  }
+  .placement-count {
+    margin: 0;
+    font-size: 0.875rem;
+    color: var(--slate);
+    font-variant-numeric: tabular-nums;
+  }
+  .placement-missed {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    gap: var(--space-3);
+  }
+  .placement-missed > li {
+    display: grid;
+    gap: var(--space-1);
+    padding: var(--space-3) var(--space-4);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-tile);
+    background: var(--page);
+    font-size: 0.875rem;
+    line-height: 1.5;
+    color: var(--ink);
+  }
+  .placement-foot {
+    margin: 0;
+    font-size: 0.875rem;
+  }
 }

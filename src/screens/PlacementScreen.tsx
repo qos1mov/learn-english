@@ -1,8 +1,19 @@
-import {useState, type CSSProperties} from 'react';
+import {useState} from 'react';
 import {Button} from '@curialy/ui/Button';
 import {ProgressBar} from '@curialy/ui/ProgressBar';
-import {PLACEMENT_QUESTIONS, type PlacementSkill} from '../content/placementTest';
-import {SKILL_LABELS, scorePlacement, type PlacementResult} from '../lib/placement';
+import {PLACEMENT_QUESTIONS, type PlacementQuestion} from '../content/placementTest';
+import {
+  maxRemaining,
+  nextQuestion,
+  scorePlacement,
+  toRecord,
+  type PlacementAnswer,
+  type PlacementResult,
+} from '../lib/placement';
+import {savePlacement} from '../lib/placementStore';
+import {useProgress} from '../state/ProgressContext';
+import {nextLesson} from '../state/selectors';
+import {useLearner} from './learnerContext';
 
 export interface PlacementScreenProps {
   onComplete?: (result: PlacementResult) => void;
@@ -10,177 +21,134 @@ export interface PlacementScreenProps {
 
 type Phase = 'intro' | 'quiz' | 'result';
 
-const cardStyle: CSSProperties = {
-  background: 'var(--paper, #ffffff)',
-  border: '1px solid var(--line, #c9d3e6)',
-  borderRadius: 'var(--radius-card, 24px)',
-  padding: 'var(--space-5, 24px)',
-  boxShadow: 'var(--ring)',
-  display: 'grid',
-  gap: 'var(--space-4, 16px)',
+const LEVEL_UZ: Record<PlacementResult['recommended'], string> = {
+  A1: "A1 — boshlang'ich",
+  A2: "A2 — elementar",
+  B1: "B1 — o'rta",
+  B2: "B2 — o'rtadan yuqori",
+  C1: 'C1 — ilg‘or',
+  C2: 'C2 — mukammal',
 };
 
-const pillStyle: CSSProperties = {
-  display: 'inline-flex',
-  alignItems: 'center',
-  gap: 6,
-  padding: '4px 12px',
-  borderRadius: 999,
-  fontSize: 13,
-  fontWeight: 600,
-  background: 'var(--track-g1-tint, #e3ecff)',
-  color: 'var(--track-g1, #1d5fd1)',
-  width: 'fit-content',
-};
-
-const passageStyle: CSSProperties = {
-  background: 'var(--page, #f3f7ff)',
-  borderLeft: '4px solid var(--track-g1, #1d5fd1)',
-  borderRadius: 12,
-  padding: '12px 16px',
-  fontSize: 15,
-  lineHeight: 1.55,
-  color: 'var(--ink, #172033)',
-  margin: 0,
-};
-
-const SKILL_ORDER: PlacementSkill[] = ['vocab', 'grammar', 'reading', 'listening'];
+function answerText(q: PlacementQuestion, a: PlacementAnswer): string {
+  if (a === 'dontKnow') return 'Bilmayman';
+  if (a === 'skip') return 'O‘tkazib yuborildi';
+  if (typeof a === 'number' && q.options[a] !== undefined) return q.options[a];
+  return 'Javob berilmadi';
+}
 
 /**
- * 5-minute adaptive IELTS diagnostic test (Vocabulary, Uzbek-trap Grammar,
- * Mini-Reading T/F/NG, and Listening Paraphrase) with Band 9.0 Uzbek+English roadmap.
+ * #/learn/:id/placement — staged, A1-first placement (ROADMAP section 4).
+ * One question per screen; 'Bilmayman' and skip are neutral; 'Noldan boshlayman' is always offered.
  */
 export function PlacementScreen({onComplete}: PlacementScreenProps = {}) {
+  const {learner, track} = useLearner();
+  const {get} = useProgress();
+  const base = `/learn/${learner.id}`;
+  const first = track.units.flatMap(u => u.lessons)[0];
+  const {lesson: next} = nextLesson(track, get(learner.id));
+  const firstHref = first ? `${base}/lesson/${first.id}` : base;
+
   const [phase, setPhase] = useState<Phase>('intro');
-  const [step, setStep] = useState(0);
-  const [answers, setAnswers] = useState<(number | null)[]>(() => PLACEMENT_QUESTIONS.map(() => null));
+  const [answers, setAnswers] = useState<Record<string, PlacementAnswer>>({});
+  const [selected, setSelected] = useState<number | null>(null);
   const [result, setResult] = useState<PlacementResult | null>(null);
 
-  const total = PLACEMENT_QUESTIONS.length;
-  const current = PLACEMENT_QUESTIONS[step];
-  const selected = answers[step];
+  const current = phase === 'quiz' ? nextQuestion(answers) : null;
+  const askedCount = Object.keys(answers).length;
+  const ceiling = askedCount + maxRemaining(answers);
 
-  function startQuiz() {
-    setAnswers(PLACEMENT_QUESTIONS.map(() => null));
-    setStep(0);
+  function start() {
+    setAnswers({});
+    setSelected(null);
     setResult(null);
     setPhase('quiz');
   }
 
-  function selectOption(optionIdx: number) {
-    setAnswers(prev => {
-      const next = [...prev];
-      next[step] = optionIdx;
-      return next;
-    });
-  }
-
-  function goNext() {
-    if (step < total - 1) {
-      setStep(s => s + 1);
-      return;
+  function record(q: PlacementQuestion, a: PlacementAnswer) {
+    const nextAnswers = {...answers, [q.id]: a};
+    setAnswers(nextAnswers);
+    setSelected(null);
+    if (!nextQuestion(nextAnswers)) {
+      const scored = scorePlacement(nextAnswers);
+      savePlacement(learner.id, toRecord(nextAnswers, scored, new Date()));
+      setResult(scored);
+      setPhase('result');
+      onComplete?.(scored);
     }
-    const scored = scorePlacement(answers);
-    setResult(scored);
-    setPhase('result');
-    onComplete?.(scored);
-  }
-
-  function goBack() {
-    if (step > 0) setStep(s => s - 1);
   }
 
   if (phase === 'intro') {
     return (
       <main className="screen tab-screen" id="main">
         <header className="screen-head">
-          <h1 className="screen-title">5 daqiqalik IELTS daraja aniqlash testi</h1>
+          <h1 className="screen-title">Qayerdan boshlaymiz?</h1>
         </header>
-
-        <section className="card" style={cardStyle} aria-label="Test haqida">
-          <span style={pillStyle}>A1 → C2 · Band 4.0–9.0</span>
-          <p style={{margin: 0, color: 'var(--slate, #475069)', lineHeight: 1.6}}>
-            12 ta qisqa savol orqali hozirgi IELTS darajangizni, eng zaif ko'nikmangizni va Band 9.0 ga chiqish uchun
-            kunlik shaxsiy rejangizni aniqlaymiz.
+        <section className="card placement-card" aria-label="Boshlash usuli">
+          <p className="placement-lead">
+            Ingliz tilini endi boshlayotgan bo‘lsangiz, test shart emas — birinchi darsdan boshlang.
           </p>
-          <ul style={{margin: 0, paddingLeft: 20, color: 'var(--ink, #172033)', display: 'grid', gap: 8, lineHeight: 1.5}}>
-            <li>
-              <strong>So'z boyligi:</strong> A1 dan C2 gacha aniq so'z tanlash
-            </li>
-            <li>
-              <strong>Grammatika:</strong> O'zbekcha tarjima tuzoqlaridan himoya
-            </li>
-            <li>
-              <strong>O'qish:</strong> True / False / Not Given matn tahlili
-            </li>
-            <li>
-              <strong>Tinglab tushunish:</strong> Ma'nodosh iboralar va chalg'ituvchi so'zlar
-            </li>
-          </ul>
-          <Button label="Testni boshlash" variant="primary" size="lg" width="100%" onClick={startQuiz} />
+          <Button label="Noldan boshlayman" variant="primary" size="lg" width="100%" href={firstHref} />
+          <p className="placement-lead muted">
+            Biroz bilsangiz, qisqa test darajangizni taxminan aniqlaydi. Avval eng oson savollar keladi; bilmagan savolga
+            «Bilmayman» deb javob bering — bu xato hisoblanmaydi.
+          </p>
+          <Button label="Testni boshlash" variant="secondary" size="lg" width="100%" onClick={start} />
         </section>
       </main>
     );
   }
 
   if (phase === 'quiz' && current) {
-    const skillInfo = SKILL_LABELS[current.skill];
-    const isLast = step === total - 1;
     return (
       <main className="screen tab-screen" id="main">
-        <header className="screen-head" style={{display: 'grid', gap: 10}}>
-          <div style={{display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 12}}>
-            <span style={pillStyle}>
-              {skillInfo.uz} · {current.cefr}
-            </span>
-            <span style={{fontSize: 14, fontWeight: 600, color: 'var(--slate, #475069)'}}>
-              {step + 1} / {total}
-            </span>
-          </div>
+        <header className="screen-head placement-head">
+          <h1 className="screen-title">Daraja testi</h1>
           <ProgressBar
-            label="Test jarayoni"
-            value={step + 1}
-            max={total}
+            label="Savollar"
+            value={askedCount + 1}
+            max={Math.max(ceiling, askedCount + 1)}
             variant="accent"
             hasValueLabel
-            formatValueLabel={(v: number, max: number) => `${v} / ${max}`}
+            formatValueLabel={(v: number) => `${v}-savol`}
           />
         </header>
-
-        <section className="card" style={cardStyle} aria-live="polite">
-          {current.passage ? <blockquote style={passageStyle}>{current.passage}</blockquote> : null}
-          <h2 className="section-title" style={{margin: 0, fontSize: 18, lineHeight: 1.45}}>
+        <section className="card placement-card" aria-live="polite">
+          {current.instructionUz ? <p className="placement-instruction">{current.instructionUz}</p> : null}
+          {current.passage ? (
+            <blockquote className="placement-passage" lang="en">
+              {current.passage}
+            </blockquote>
+          ) : null}
+          <h2 className="section-title placement-question" lang={current.stage === 'C' || !current.instructionUz?.includes('inglizchasini') ? 'en' : 'uz'}>
             {current.question}
           </h2>
-
-          <div className="choice-grid" role="radiogroup" aria-label={current.question}>
-            {current.options.map((opt, idx) => {
-              const isSelected = selected === idx;
-              return (
-                <button
-                  key={opt}
-                  type="button"
-                  role="radio"
-                  aria-checked={isSelected}
-                  aria-pressed={isSelected}
-                  className={`choice${isSelected ? ' is-selected' : ''}`}
-                  onClick={() => selectOption(idx)}
-                >
-                  <span className="choice-text">{opt}</span>
-                </button>
-              );
-            })}
+          <div className="choice-grid" role="radiogroup" aria-label="Javob variantlari">
+            {current.options.map((opt, idx) => (
+              <button
+                key={opt}
+                type="button"
+                role="radio"
+                aria-checked={selected === idx}
+                className={`choice${selected === idx ? ' is-selected' : ''}`}
+                onClick={() => setSelected(idx)}
+                lang={current.stage === 'A' && current.skill === 'vocab' ? 'uz' : 'en'}
+              >
+                <span className="choice-text">{opt}</span>
+              </button>
+            ))}
           </div>
-
-          <div style={{display: 'flex', gap: 12, justifyContent: 'space-between', flexWrap: 'wrap'}}>
-            <Button label="Orqaga" variant="secondary" size="lg" isDisabled={step === 0} onClick={goBack} />
-            <Button
-              label={isLast ? 'Natijani ko‘rish' : 'Keyingisi'}
-              variant="primary"
-              size="lg"
-              isDisabled={selected === null}
-              onClick={goNext}
-            />
+          <Button
+            label="Keyingisi"
+            variant="primary"
+            size="lg"
+            width="100%"
+            isDisabled={selected === null}
+            onClick={() => selected !== null && record(current, selected)}
+          />
+          <div className="placement-neutral">
+            <Button label="Bilmayman" variant="secondary" size="lg" onClick={() => record(current, 'dontKnow')} />
+            <Button label="O‘tkazib yuborish" variant="secondary" size="lg" onClick={() => record(current, 'skip')} />
           </div>
         </section>
       </main>
@@ -188,141 +156,51 @@ export function PlacementScreen({onComplete}: PlacementScreenProps = {}) {
   }
 
   if (!result) return null;
-  const weakest = SKILL_LABELS[result.weakestSkill];
+  const startHref = result.startFromZero ? firstHref : `${base}/lesson/${next.id}`;
 
   return (
     <main className="screen tab-screen" id="main">
       <header className="screen-head">
-        <h1 className="screen-title">Sizning IELTS natijangiz</h1>
+        <h1 className="screen-title">Tavsiya etilgan boshlang‘ich daraja</h1>
       </header>
-
-      {/* Summary Band + CEFR + Weakest Skill */}
-      <section className="card" style={cardStyle} aria-label="Umumiy natija">
-        <div style={{display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 16}}>
-          <div>
-            <div style={{fontSize: 13, fontWeight: 600, color: 'var(--slate, #475069)'}}>Taxminiy IELTS Band</div>
-            <div style={{fontSize: 44, fontWeight: 800, lineHeight: 1.1, color: 'var(--track-g1, #1d5fd1)'}}>
-              {result.overallBand.toFixed(1)}
-            </div>
-          </div>
-          <div style={{display: 'grid', gap: 6, textAlign: 'right'}}>
-            <span style={pillStyle}>CEFR: {result.cefr}</span>
-            <span style={{fontSize: 14, color: 'var(--slate, #475069)'}}>
-              To'g'ri javoblar: {result.correctCount} / {result.totalCount}
-            </span>
-          </div>
-        </div>
-
-        <div
-          style={{
-            background: 'var(--sun-tint, #fff4d1)',
-            border: '1px solid var(--g-time-border, #c98f00)',
-            borderRadius: 14,
-            padding: '12px 14px',
-            color: 'var(--g-time-text, #6b4a00)',
-            fontSize: 14,
-            lineHeight: 1.5,
-          }}
-        >
-          <strong>Asosiy e'tibor kerak bo'lgan yo'nalish:</strong> {weakest.uz} ({weakest.en}) —{' '}
-          <strong>{result.skillBands[result.weakestSkill].toFixed(1)}</strong>
-        </div>
-
-        <div
-          style={{
-            display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(150px, 1fr))',
-            gap: 10,
-          }}
-        >
-          {SKILL_ORDER.map(skill => (
-            <div
-              key={skill}
-              style={{
-                border: '1px solid var(--line, #c9d3e6)',
-                borderRadius: 12,
-                padding: '10px 12px',
-                background: skill === result.weakestSkill ? 'var(--coral-tint, #ffe2dc)' : 'var(--page, #f3f7ff)',
-              }}
-            >
-              <div style={{fontSize: 12, color: 'var(--slate, #475069)', fontWeight: 600}}>{SKILL_LABELS[skill].uz}</div>
-              <div style={{fontSize: 20, fontWeight: 700, color: 'var(--ink, #172033)'}}>
-                {result.skillBands[skill].toFixed(1)}
-              </div>
-            </div>
-          ))}
-        </div>
+      <section className="card placement-card" aria-label="Natija">
+        <p className="placement-level">{LEVEL_UZ[result.recommended]}</p>
+        <p className="placement-lead">
+          {result.startFromZero
+            ? 'Birinchi darsdan boshlash eng to‘g‘ri yo‘l. Har bir dars qisqa va o‘zbek tilida tushuntiriladi.'
+            : 'Bu taxminiy tavsiya, rasmiy CEFR yoki IELTS bahosi emas. Darslar davomida darajangiz aniqlashib boradi.'}
+        </p>
+        <p className="placement-count">
+          To‘g‘ri javoblar: {result.correctCount} / {result.askedCount}
+        </p>
+        <Button label="Darsni boshlash" variant="primary" size="lg" width="100%" href={startHref} />
+        {result.startFromZero ? null : (
+          <Button label="Noldan boshlayman" variant="secondary" size="lg" width="100%" href={firstHref} />
+        )}
       </section>
 
-      {/* Personalized Band 9.0 Roadmap */}
-      <section className="card" style={cardStyle} aria-label="Band 9.0 kunlik reja">
-        <h2 className="section-title" style={{margin: 0}}>
-          Band 9.0 ga chiqish uchun kunlik rejangiz
-        </h2>
-        <div style={{display: 'grid', gap: 12}}>
-          {result.roadmap.map((item, i) => (
-            <div
-              key={item.id}
-              style={{
-                border: '1px solid var(--line, #c9d3e6)',
-                borderRadius: 14,
-                padding: '12px 14px',
-                display: 'grid',
-                gap: 6,
-              }}
-            >
-              <div style={{display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8}}>
-                <strong style={{fontSize: 15, color: 'var(--ink, #172033)'}}>
-                  {i + 1}. {item.titleUz}
-                </strong>
-                <span style={{fontSize: 12, fontWeight: 700, color: 'var(--track-g1, #1d5fd1)', whiteSpace: 'nowrap'}}>
-                  {item.dailyMinutes} daqiqa/kun
-                </span>
-              </div>
-              <div style={{fontSize: 13, fontWeight: 600, color: 'var(--slate, #475069)'}}>{item.titleEn}</div>
-              <p style={{margin: 0, fontSize: 14, lineHeight: 1.5, color: 'var(--ink, #172033)'}}>{item.actionUz}</p>
-              <p style={{margin: 0, fontSize: 13, lineHeight: 1.45, color: 'var(--slate, #475069)'}}>{item.actionEn}</p>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* Simple Uzbek Explanations for Missed Questions */}
       {result.missed.length > 0 ? (
-        <section className="card" style={cardStyle} aria-label="Xato qilingan savollar tahlili">
-          <h2 className="section-title" style={{margin: 0}}>
-            Xato qilingan savollar tahlili ({result.missed.length})
+        <section className="card placement-card" aria-labelledby="placement-missed">
+          <h2 className="section-title" id="placement-missed">
+            Takrorlash uchun ({result.missed.length})
           </h2>
-          <div style={{display: 'grid', gap: 12}}>
-            {result.missed.map(({question, selectedIndex}) => (
-              <div
-                key={question.id}
-                style={{
-                  border: '1px solid var(--line, #c9d3e6)',
-                  borderRadius: 14,
-                  padding: '12px 14px',
-                  display: 'grid',
-                  gap: 6,
-                  background: 'var(--page, #f3f7ff)',
-                }}
-              >
-                <strong style={{fontSize: 14, color: 'var(--ink, #172033)'}}>{question.question}</strong>
-                <div style={{fontSize: 13, color: 'var(--g-verb-text, #b3261e)'}}>
-                  Sizning javobingiz: {selectedIndex !== null ? question.options[selectedIndex] : 'Tanlanmadi'}
-                </div>
-                <div style={{fontSize: 13, color: 'var(--g-subject-text, #1c6b3a)', fontWeight: 600}}>
-                  To'g'ri javob: {question.options[question.correctIndex]}
-                </div>
-                <p style={{margin: 0, fontSize: 14, lineHeight: 1.5, color: 'var(--ink, #172033)'}}>
-                  {question.explanationUz}
-                </p>
-              </div>
+          <ul className="placement-missed">
+            {result.missed.map(({question, answer}) => (
+              <li key={question.id}>
+                <strong lang="en">{question.question}</strong>
+                <span>Sizning javobingiz: {answerText(question, answer)}</span>
+                <span>
+                  To‘g‘ri javob: <span lang="en">{question.options[question.correctIndex]}</span>
+                </span>
+                <span>{question.explanationUz}</span>
+              </li>
             ))}
-          </div>
+          </ul>
         </section>
       ) : null}
 
-      <Button label="Testni qaytadan topshirish" variant="secondary" size="lg" width="100%" onClick={startQuiz} />
+      <Button label="Testni qaytadan topshirish" variant="secondary" size="lg" width="100%" onClick={start} />
+      <p className="muted placement-foot">Jami bankda {PLACEMENT_QUESTIONS.length} ta savol bor; sizga faqat kerakli qismi beriladi.</p>
     </main>
   );
 }
