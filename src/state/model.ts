@@ -4,13 +4,14 @@ import {emptyStreak, recordActivity, type StreakState} from '../lib/streak';
 import type {SessionSummary} from '../lib/session';
 import {xpFor} from '../lib/xp';
 import {isValidDayKey, type DayKey} from '../lib/dates';
+import {normalizeWriting, type WritingState} from '../lib/writing';
 
 /** Everything one learner's phone remembers. Stored under le:v1:learner:<id>. */
 export interface LearnerProgress {
   version: 1;
   learnerId: string;
   trackId: TrackId;
-  /** ISO time of the last change, so the teacher panel can pick the newest copy. */
+  /** ISO time of the last change, used for conflict resolution during sync. */
   updatedAt: string;
   xp: number;
   streak: StreakState;
@@ -20,6 +21,8 @@ export interface LearnerProgress {
   /** Sentences made in the Tenses lab, oldest first. */
   sentences: LabSentence[];
   settings: {hint: HintLang};
+  /** IELTS Writing drafts and the last submissions with their feedback (absent in older saves). */
+  writing?: WritingState;
 }
 
 /** One sentence a learner built and saved in the Tenses lab. */
@@ -113,6 +116,7 @@ export function isLearnerProgress(v: unknown): v is LearnerProgress {
     isObj(v.items) &&
     Array.isArray(v.history) &&
     (v.sentences === undefined || Array.isArray(v.sentences)) &&
+    (v.writing === undefined || isObj(v.writing)) &&
     isObj(v.settings)
   );
 }
@@ -125,6 +129,7 @@ export function normalizeProgress(p: LearnerProgress): LearnerProgress {
     updatedAt: typeof p.updatedAt === 'string' ? p.updatedAt : new Date(0).toISOString(),
     sentences: Array.isArray(p.sentences) ? p.sentences : [],
     settings: {...p.settings, hint: hint === 'uz' || hint === 'none' ? hint : 'uz'},
+    ...(p.writing !== undefined ? {writing: normalizeWriting(p.writing)} : {}),
   };
 }
 

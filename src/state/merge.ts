@@ -1,5 +1,6 @@
 import type {ItemState} from '../lib/srs';
 import {streakFromDays} from '../lib/streak';
+import {emptyWriting, mergeWriting} from '../lib/writing';
 import {HISTORY_LIMIT, SENTENCE_LIMIT, normalizeProgress, type CompletedLesson, type HistoryEntry, type LabSentence, type LearnerProgress} from './model';
 
 /**
@@ -30,6 +31,7 @@ export function mergeProgress(aIn: LearnerProgress, bIn: LearnerProgress): Learn
     history: mergeHistory(a.history, b.history),
     sentences: mergeSentences(a.sentences, b.sentences),
     settings: {...newer.settings},
+    ...(a.writing || b.writing ? {writing: mergeWriting(a.writing ?? emptyWriting(), b.writing ?? emptyWriting())} : {}),
   };
 }
 

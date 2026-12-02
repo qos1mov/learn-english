@@ -1,5 +1,5 @@
 import {NavLink, useLocation} from 'react-router';
-import {ArrowPathIcon, BookOpenIcon, ClockIcon, MapIcon, UserCircleIcon} from '@heroicons/react/24/outline';
+import {ArrowPathIcon, BookOpenIcon, ClockIcon, MapIcon, PencilSquareIcon, UserCircleIcon} from '@heroicons/react/24/outline';
 import type {Track} from '../content/types';
 import {useProgress} from '../state/ProgressContext';
 import {dueCount} from '../state/selectors';
@@ -9,6 +9,7 @@ const TABS = [
   {to: 'review', label: 'Review', Icon: ArrowPathIcon},
   {to: 'tenses', label: 'Tenses', Icon: ClockIcon},
   {to: 'words', label: 'Words', Icon: BookOpenIcon},
+  {to: 'writing', label: 'Writing', Icon: PencilSquareIcon},
   {to: 'me', label: 'Me', Icon: UserCircleIcon},
 ] as const;
 
@@ -18,7 +19,7 @@ function activeIndex(pathname: string, base: string): number {
   return i === -1 ? 0 : i;
 }
 
-/** Learn · Review · Tenses · Words · Me, with a highlight that slides to the open tab. */
+/** Learn · Review · Tenses · Words · Writing · Me, with a highlight that slides to the open tab. */
 export function BottomTabs({learnerId, today}: {learnerId: string; track: Track; today: string}) {
   const {get} = useProgress();
   const {pathname} = useLocation();

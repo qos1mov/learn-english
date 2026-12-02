@@ -51,6 +51,14 @@ function compileExercise(e: RawEx): Exercise {
   }
 }
 
+/** Inflects a regular English verb into its past / past-participle form. */
+export function regularPast(v1: string): string {
+  if (v1.endsWith('e')) return v1 + 'd';
+  if (/[^aeiou]y$/i.test(v1)) return v1.slice(0, -1) + 'ied';
+  if (v1.endsWith('c')) return v1 + 'ked';
+  return v1 + 'ed';
+}
+
 export function compileCurriculum(raw: RawCurriculum): {words: Word[]; verbs: Verb[]; track: Track} {
   const words: Word[] = raw.words.map(([en, uz, picture, role, example, audio]) => ({
     id: 'w-' + en.toLowerCase().replace(/['’]/g, '').replace(/\s+/g, '-'),
@@ -65,7 +73,7 @@ export function compileCurriculum(raw: RawCurriculum): {words: Word[]; verbs: Ve
   const verbs: Verb[] = raw.verbs.map(r => {
     const id = 'v-' + r[0].replace(/\s+/g, '-');
     if (r[2] === 'r') {
-      const v2 = r[3] ?? r[0] + 'ed';
+      const v2 = r[3] ?? regularPast(r[0]);
       return {id, v1: r[0], v2, v3: v2, kind: 'regular', hint: {uz: r[1]}, picture: r[4] ?? undefined};
     }
     return {id, v1: r[0], v2: r[3], v3: r[4], kind: 'irregular', hint: {uz: r[1]}, picture: r[5] ?? undefined};

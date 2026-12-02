@@ -12,16 +12,21 @@ import {_resetSessionsForTests, setLearnerSession} from '../state/session';
 import {_setBackendForTests} from '../server/index';
 import {createFakeBackend} from '../server/fakeBackend';
 
-function signIn(userId: string, trackId: 'g1', displayName = 'Ali') {
-  setLearnerSession({
-    token: 'test',
-    userId,
-    email: `${userId}@example.com`,
-    displayName,
-    trackId,
-    expiresAt: new Date(Date.now() + 86_400_000).toISOString(),
-  });
-}
+// Lazy route screens (src/routes.tsx) are loaded once before the tests, so the first
+// findBy/waitFor never races a cold module transform on a busy machine.
+beforeAll(async () => {
+  await Promise.all([
+    import('./Home'),
+    import('./LearnerLayout'),
+    import('./LearnerHome'),
+    import('./LessonPlayer'),
+    import('./Me'),
+    import('./ReviewSession'),
+    import('./Tenses'),
+    import('./Words'),
+    import('./WritingScreen'),
+  ]);
+}, 30_000);
 
 function show(path: string) {
   const router = createMemoryRouter(routes, {initialEntries: [path]});
@@ -64,7 +69,7 @@ beforeEach(() => {
 describe('screens', () => {
   it('home lets a new user create an account and enter lessons', async () => {
     const router = show('/');
-    expect(screen.getByRole('heading', {level: 1, name: 'Welcome back!'})).toBeInTheDocument();
+    expect(await screen.findByRole('heading', {level: 1, name: 'Welcome back!'}, {timeout: 5000})).toBeInTheDocument();
     await userEvent.click(screen.getByRole('radio', {name: 'Create account'}));
     expect(screen.getByRole('heading', {level: 1, name: 'Create your account'})).toBeInTheDocument();
 
@@ -77,24 +82,24 @@ describe('screens', () => {
     expect(await screen.findByRole('heading', {level: 1, name: /Alixon/})).toBeInTheDocument();
   });
 
-  it('a deep link without a session goes home', () => {
+  it('a deep link without a session goes home', async () => {
     const router = show('/learn/someone');
-    expect(router.state.location.pathname).toBe('/');
+    await waitFor(() => expect(router.state.location.pathname).toBe('/'), {timeout: 5000});
   });
 
-  it('home shows a streak counter', () => {
-    signIn('u-std', 'g1', 'Abdulloh');
-    show('/learn/u-std');
-    expect(screen.getByRole('heading', {level: 1, name: /Abdulloh/})).toBeInTheDocument();
+  it('home shows a streak counter', async () => {
+    const uid = await logIn('u-std@example.com', 'g1', 'Abdulloh');
+    show(`/learn/${uid}`);
+    expect(await screen.findByRole('heading', {level: 1, name: /Abdulloh/}, {timeout: 5000})).toBeInTheDocument();
     expect(screen.getAllByText(/day streak/).length).toBeGreaterThan(0);
     expect(screen.queryByText(/Tell about my day/)).toBeNull();
   });
 
   it('has a Tenses tab where the learner builds a sentence with live help', async () => {
-    signIn('u-std', 'g1', 'Abdulloh');
-    show('/learn/u-std/tenses');
-    expect(screen.getByRole('link', {name: /Tenses/})).toBeInTheDocument();
-    expect(screen.getByRole('heading', {level: 1, name: 'Make sentences'})).toBeInTheDocument();
+    const uid = await logIn('tenses@example.com', 'g1', 'Abdulloh');
+    show(`/learn/${uid}/tenses`);
+    expect(await screen.findByRole('link', {name: /Tenses/}, {timeout: 5000})).toBeInTheDocument();
+    expect(await screen.findByRole('heading', {level: 1, name: 'Make sentences'}, {timeout: 5000})).toBeInTheDocument();
     expect(screen.getByText(/finish ".*" first/i)).toBeInTheDocument();
   });
 
@@ -118,6 +123,7 @@ describe('screens', () => {
     );
     _resetStorageForTests();
     show(`/learn/${uid}/tenses`);
+    await screen.findByRole('heading', {level: 1, name: 'Make sentences'}, {timeout: 5000});
     const tile = (word: string) => {
       const found = screen.getAllByRole('button').filter(b => !b.className.includes('slot') && (b.textContent ?? '').replace(/^[^A-Za-z']+/, '').trim() === word);
       expect(found.length, `a "${word}" tile`).toBeGreaterThan(0);

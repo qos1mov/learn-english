@@ -1,26 +1,45 @@
+import {lazy, Suspense, type ReactNode} from 'react';
 import {createHashRouter, Navigate, type RouteObject} from 'react-router';
-import {Home} from './screens/Home';
-import {LearnerLayout} from './screens/LearnerLayout';
-import {LearnerHome} from './screens/LearnerHome';
-import {LessonPlayer} from './screens/LessonPlayer';
-import {ReviewSession} from './screens/ReviewSession';
-import {Words} from './screens/Words';
-import {Tenses} from './screens/Tenses';
-import {Me} from './screens/Me';
+
+/*
+ * Every route screen is code-split into its own chunk so the initial entry bundle stays small.
+ */
+const Home = lazy(() => import('./screens/Home').then(m => ({default: m.Home})));
+const LearnerLayout = lazy(() => import('./screens/LearnerLayout').then(m => ({default: m.LearnerLayout})));
+const LearnerHome = lazy(() => import('./screens/LearnerHome').then(m => ({default: m.LearnerHome})));
+const LessonPlayer = lazy(() => import('./screens/LessonPlayer').then(m => ({default: m.LessonPlayer})));
+const ReviewSession = lazy(() => import('./screens/ReviewSession').then(m => ({default: m.ReviewSession})));
+const Words = lazy(() => import('./screens/Words').then(m => ({default: m.Words})));
+const Tenses = lazy(() => import('./screens/Tenses').then(m => ({default: m.Tenses})));
+const Me = lazy(() => import('./screens/Me').then(m => ({default: m.Me})));
+const WritingScreen = lazy(() => import('./screens/WritingScreen').then(m => ({default: m.WritingScreen})));
+
+function ScreenLoading() {
+  return (
+    <main className="screen tab-screen" id="main" aria-busy="true">
+      <p className="muted" role="status">
+        Loading…
+      </p>
+    </main>
+  );
+}
+
+const load = (node: ReactNode) => <Suspense fallback={<ScreenLoading />}>{node}</Suspense>;
 
 /** The route table, exported so tests can mount it in a memory router. */
 export const routes: RouteObject[] = [
-  {path: '/', element: <Home />},
+  {path: '/', element: load(<Home />)},
   {
     path: '/learn/:learnerId',
-    element: <LearnerLayout />,
+    element: load(<LearnerLayout />),
     children: [
-      {index: true, element: <LearnerHome />},
-      {path: 'lesson/:lessonId', element: <LessonPlayer />},
-      {path: 'review', element: <ReviewSession />},
-      {path: 'tenses', element: <Tenses />},
-      {path: 'words', element: <Words />},
-      {path: 'me', element: <Me />},
+      {index: true, element: load(<LearnerHome />)},
+      {path: 'lesson/:lessonId', element: load(<LessonPlayer />)},
+      {path: 'review', element: load(<ReviewSession />)},
+      {path: 'tenses', element: load(<Tenses />)},
+      {path: 'words', element: load(<Words />)},
+      {path: 'writing', element: load(<WritingScreen />)},
+      {path: 'me', element: load(<Me />)},
     ],
   },
   {path: '*', element: <Navigate to="/" replace />},

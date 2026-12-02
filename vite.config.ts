@@ -26,6 +26,21 @@ function appIconAndManifest(): Plugin {
 export default defineConfig({
   base: './',
   plugins: [react(), appIconAndManifest()],
+  build: {
+    rollupOptions: {
+      output: {
+        // Libraries change less often than app code: separate chunks stay cached across releases
+        // and keep the entry chunk small. Curialy UI is left to Rollup: splitting it by hand made a circular chunk that crashed on load. Measured sizes are recorded in AUTONOMOUS_CHECKPOINT.md.
+        manualChunks(id) {
+          if (!id.includes('node_modules')) return undefined;
+          if (/node_modules\/(react|react-dom|scheduler)\//.test(id)) return 'vendor-react';
+          if (id.includes('node_modules/react-router')) return 'vendor-router';
+          if (id.includes('node_modules/lucide-react') || id.includes('node_modules/@heroicons/')) return 'vendor-icons';
+          return undefined;
+        },
+      },
+    },
+  },
   test: {
     environment: 'jsdom',
     globals: true,
