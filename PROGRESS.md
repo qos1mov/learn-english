@@ -140,7 +140,7 @@ Status per ROADMAP section 20: PASS (exit gate proven with evidence), PARTIAL (s
 | P2 A1 anchors first | PASS | src/content/placementTest.ts, src/lib/placement.ts | stage A anchors, stage B basics, bands open in order | placement.test.ts "no C1/C2 before stage A" (ddca9c0) |
 | P2 "Bilmayman" and skip | PASS | src/screens/PlacementScreen.tsx | neutral buttons, counted as not correct | placement.test.ts skip/bilmayman/timeout cases |
 | P2 conservative placement, Uzbek explanation | PASS | src/lib/placement.ts, PlacementScreen.tsx | mixed evidence starts lower; Uzbek rationale per missed item | placement.test.ts mixed-evidence and boundary cases |
-| P2 onboarding flow tests | PARTIAL | src/screens/onboarding.test.tsx | component tests done; 4-viewport check pending | 4 onboarding tests incl. English-label regression (7c382ff) |
+| P2 onboarding flow tests | PASS | src/screens/onboarding.test.tsx, /tmp/le-pw/check.mjs | component tests plus 4-viewport check | 6 onboarding tests; viewport 28 rows, overflow 0, under-44px 0 (341f8d9) |
 | P2 skip leads to A1 first lesson | PASS | WelcomeChoice.tsx, placement.ts | Noldan and failed anchors both give A1 lesson 1 | onboarding.test.tsx, placement.test.ts |
 | P3 days 1–7 content, outcomes, 70–100 items, dialog/audio/reading/retrieval, checkpoint, QA | NOT STARTED | src/content/levels/a1.json | author in batches | — |
 | P4 days 8–14, 15–21, 22–30 | NOT STARTED | a1.json | — | — |
@@ -203,7 +203,7 @@ Status per ROADMAP section 20: PASS (exit gate proven with evidence), PARTIAL (s
 | 3.2 | skip placement, start A1 | PASS (onboarding.test.tsx) |
 | 3.2 | reload/close keeps progress | PARTIAL (local-first sync exists) |
 | 3.2 | returning user sees Continue | PASS (onboarding.test.tsx "Davom ettirish") |
-| 3.2 | mobile and desktop flow tests | PARTIAL (login screen audited at 1280/390; Welcome/placement/Home/lesson at 4 viewports pending) |
+| 3.2 | mobile and desktop flow tests | PASS (Welcome, placement intro/question/result, Home, lesson at 360/390/768/1280: overflow 0, under-44px 0, focus visible; 341f8d9) |
 | 4.4 | anchors understood without English | PASS (Uzbek instruction on every stage A/B item, placementTest.ts) |
 | 4.4 | no C1/C2 before A1 stage | PASS (placement.test.ts) |
 | 4.4 | failing anchors gives A1 | PASS (placement.test.ts) |
