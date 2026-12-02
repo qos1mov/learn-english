@@ -12,6 +12,7 @@ export interface FeedbackIssue {
   quote: string;
   problem: string;
   fix: string;
+  band9Rewrite?: string;
 }
 
 export interface CriterionFeedback {
@@ -35,10 +36,39 @@ export interface WritingFeedback {
   estimate: true;
 }
 
+export type SpeakingPart = 'part1' | 'part2' | 'part3';
+
+export interface SpeakingInput {
+  part: SpeakingPart;
+  prompt: string;
+  transcript: string;
+  durationSec?: number;
+}
+
+export type SpeakingCriterionKey = 'fluency' | 'lexical' | 'grammar' | 'pronunciation';
+export const SPEAKING_CRITERIA: readonly SpeakingCriterionKey[] = ['fluency', 'lexical', 'grammar', 'pronunciation'];
+
+export interface SpeakingCriterionFeedback {
+  band: number;
+  summary: string;
+  summaryUz: string;
+  tip: string;
+}
+
+export interface SpeakingFeedback {
+  criteria: Record<SpeakingCriterionKey, SpeakingCriterionFeedback>;
+  overall: number;
+  band9SampleAnswer: string;
+  nextSteps: string[];
+  model: string;
+  estimate: true;
+}
+
 /** What a provider must do. Ollama Cloud is the first implementation; tests use a fake. */
 export interface AiProvider {
   readonly name: string;
   writingFeedback(input: WritingInput, signal?: AbortSignal): Promise<WritingFeedback>;
+  speakingFeedback?(input: SpeakingInput, signal?: AbortSignal): Promise<SpeakingFeedback>;
 }
 
 /** Provider failures, mapped to HTTP statuses by the route. Messages never contain upstream bodies or keys. */

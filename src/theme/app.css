@@ -2582,4 +2582,60 @@
       border-right: 0;
     }
   }
+
+  .ielts-hub {
+    display: grid;
+    gap: var(--space-3);
+  }
+  .ielts-hub-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--space-2);
+  }
+  .ielts-hub-placement {
+    font-weight: 700;
+    font-size: 0.92rem;
+    color: var(--track-g1);
+    text-decoration: none;
+  }
+  .ielts-hub-placement:hover {
+    text-decoration: underline;
+  }
+  .ielts-hub-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-3);
+  }
+  @media (min-width: 600px) {
+    .ielts-hub-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  .ielts-hub-card {
+    display: grid;
+    gap: 4px;
+    padding: var(--space-4);
+    border-radius: var(--radius-card, 20px);
+    background: var(--paper);
+    border: 1px solid var(--line);
+    text-decoration: none;
+    color: var(--ink);
+    transition: border-color var(--cx-duration-fast) var(--cx-ease), transform var(--cx-duration-fast) var(--cx-ease);
+  }
+  .ielts-hub-card:hover {
+    border-color: var(--track-g1);
+    transform: translateY(-1px);
+  }
+  .ielts-hub-tag {
+    display: inline-block;
+    width: fit-content;
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    background: var(--track-g1-tint);
+    color: var(--track-g1);
+  }
 }

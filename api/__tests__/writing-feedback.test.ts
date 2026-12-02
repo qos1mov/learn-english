@@ -190,4 +190,30 @@ describe('validators', () => {
     expect(parseWritingInput({...BODY, essay: Array.from({length: 1300}, () => 'w').join(' ')})).toEqual({ok: false, error: 'essay_too_long'});
     expect(parseWritingInput(BODY).ok).toBe(true);
   });
+
+  it('preserves optional band9Rewrite on issues and rejects non-string values', () => {
+    const withRewrite = {
+      ...VALID,
+      criteria: {
+        ...VALID.criteria,
+        lexical: {
+          band: 6,
+          summary: 'ok',
+          summaryUz: 'yaxshi',
+          issues: [{quote: 'big cities', problem: 'repetitive', fix: 'use metropolitan areas', band9Rewrite: 'Major metropolitan hubs offer superior healthcare.'}],
+        },
+      },
+    };
+    const parsed = parseModelFeedback(JSON.stringify(withRewrite), 'm');
+    expect(parsed?.criteria.lexical.issues[0].band9Rewrite).toBe('Major metropolitan hubs offer superior healthcare.');
+
+    const badRewrite = {
+      ...VALID,
+      criteria: {
+        ...VALID.criteria,
+        lexical: {band: 6, summary: 'ok', summaryUz: 'yaxshi', issues: [{quote: 'q', problem: 'p', fix: 'f', band9Rewrite: 123}]},
+      },
+    };
+    expect(parseModelFeedback(JSON.stringify(badRewrite), 'm')).toBeNull();
+  });
 });

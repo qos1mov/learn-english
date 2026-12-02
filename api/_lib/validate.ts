@@ -1,9 +1,23 @@
-import {CRITERIA, type CriterionFeedback, type FeedbackIssue, type WritingFeedback, type WritingInput} from './types';
+import {
+  CRITERIA,
+  SPEAKING_CRITERIA,
+  type CriterionFeedback,
+  type FeedbackIssue,
+  type SpeakingCriterionFeedback,
+  type SpeakingFeedback,
+  type SpeakingInput,
+  type WritingFeedback,
+  type WritingInput,
+} from './types';
 
 export const PROMPT_MAX_CHARS = 2000;
 export const ESSAY_MIN_WORDS = 50;
 export const ESSAY_MAX_WORDS = 1200;
 export const ESSAY_MAX_CHARS = 12000;
+
+export const SPEAKING_MIN_WORDS = 15;
+export const SPEAKING_MAX_WORDS = 800;
+export const SPEAKING_MAX_CHARS = 8000;
 
 /** Same rule as the client (src/lib/writing.ts): runs of letters/digits, with inner apostrophes and hyphens. */
 export function countWords(text: string): number {
@@ -37,7 +51,13 @@ function isBand(v: unknown): v is number {
 function parseIssue(v: unknown): FeedbackIssue | null {
   if (!isObj(v)) return null;
   if (!str(v.quote, 400) || !str(v.problem, 600) || !str(v.fix, 600)) return null;
-  return {quote: v.quote.trim(), problem: v.problem.trim(), fix: v.fix.trim()};
+  let band9Rewrite: string | undefined;
+  if (v.band9Rewrite !== undefined && v.band9Rewrite !== null) {
+    if (typeof v.band9Rewrite !== 'string' || v.band9Rewrite.length > 800) return null;
+    const trimmed = v.band9Rewrite.trim();
+    if (trimmed.length > 0) band9Rewrite = trimmed;
+  }
+  return band9Rewrite ? {quote: v.quote.trim(), problem: v.problem.trim(), fix: v.fix.trim(), band9Rewrite} : {quote: v.quote.trim(), problem: v.problem.trim(), fix: v.fix.trim()};
 }
 
 function parseCriterion(v: unknown): CriterionFeedback | null {
@@ -75,6 +95,52 @@ export function parseModelFeedback(content: unknown, model: string): WritingFeed
   return {
     criteria,
     overall: Math.round(mean * 2) / 2,
+    nextSteps: (json.nextSteps as string[]).map(s => s.trim()),
+    model,
+    estimate: true,
+  };
+}
+
+export type SpeakingInputCheck = {ok: true; value: SpeakingInput} | {ok: false; error: string};
+
+export function parseSpeakingInput(body: unknown): SpeakingInputCheck {
+  if (!isObj(body)) return {ok: false, error: 'body_not_object'};
+  const {part, prompt, transcript, durationSec} = body;
+  if (part !== 'part1' && part !== 'part2' && part !== 'part3') return {ok: false, error: 'invalid_part'};
+  if (typeof prompt !== 'string' || !prompt.trim() || prompt.length > PROMPT_MAX_CHARS) return {ok: false, error: 'invalid_prompt'};
+  if (typeof transcript !== 'string' || transcript.length > SPEAKING_MAX_CHARS) return {ok: false, error: 'invalid_transcript'};
+  const words = countWords(transcript);
+  if (words < SPEAKING_MIN_WORDS) return {ok: false, error: 'transcript_too_short'};
+  if (words > SPEAKING_MAX_WORDS) return {ok: false, error: 'transcript_too_long'};
+  const dur = typeof durationSec === 'number' && Number.isFinite(durationSec) && durationSec >= 0 ? Math.min(600, Math.round(durationSec)) : undefined;
+  return {ok: true, value: {part, prompt: prompt.trim(), transcript: transcript.trim(), ...(dur !== undefined ? {durationSec: dur} : {})}};
+}
+
+function parseSpeakingCriterion(v: unknown): SpeakingCriterionFeedback | null {
+  if (!isObj(v)) return null;
+  if (!isBand(v.band) || !str(v.summary, 1200) || !str(v.summaryUz, 1200) || !str(v.tip, 800)) return null;
+  return {band: v.band, summary: v.summary.trim(), summaryUz: v.summaryUz.trim(), tip: v.tip.trim()};
+}
+
+export function parseSpeakingModelFeedback(content: unknown, model: string): SpeakingFeedback | null {
+  if (typeof content !== 'string') return null;
+  const json = extractJson(content);
+  if (json === undefined) return null;
+  if (!isObj(json) || !isObj(json.criteria)) return null;
+  const criteria = {} as SpeakingFeedback['criteria'];
+  for (const k of SPEAKING_CRITERIA) {
+    const c = parseSpeakingCriterion(json.criteria[k]);
+    if (!c) return null;
+    criteria[k] = c;
+  }
+  if (!str(json.band9SampleAnswer, 2500)) return null;
+  if (!Array.isArray(json.nextSteps) || json.nextSteps.length < 1 || json.nextSteps.length > 6) return null;
+  if (!json.nextSteps.every(s => str(s, 400))) return null;
+  const mean = SPEAKING_CRITERIA.reduce((s, k) => s + criteria[k].band, 0) / SPEAKING_CRITERIA.length;
+  return {
+    criteria,
+    overall: Math.round(mean * 2) / 2,
+    band9SampleAnswer: json.band9SampleAnswer.trim(),
     nextSteps: (json.nextSteps as string[]).map(s => s.trim()),
     model,
     estimate: true,

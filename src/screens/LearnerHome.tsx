@@ -85,6 +85,39 @@ export function LearnerHome() {
         {due > 0 ? <Button label={`Review · ${due} due`} variant="secondary" size="lg" width="100%" href={`${base}/review`} /> : null}
       </div>
 
+      <section className="ielts-hub" aria-labelledby="ielts-hub-title">
+        <div className="ielts-hub-head">
+          <h2 className="section-title" id="ielts-hub-title">
+            IELTS 9.0 Studio
+          </h2>
+          <Link className="ielts-hub-placement" to={`${base}/placement`} viewTransition>
+            Daraja testi (Placement) →
+          </Link>
+        </div>
+        <div className="ielts-hub-grid">
+          <Link className="ielts-hub-card" to={`${base}/reading`} viewTransition>
+            <span className="ielts-hub-tag">Reading Lab</span>
+            <strong>Matn va tuzoq tahlili</strong>
+            <span className="muted">TFNG, Matching, Evidence Locator</span>
+          </Link>
+          <Link className="ielts-hub-card" to={`${base}/listening`} viewTransition>
+            <span className="ielts-hub-tag">Listening Studio</span>
+            <strong>Part 1–4 Audio &amp; Transcript</strong>
+            <span className="muted">Tezlik nazorati va Trap Radar</span>
+          </Link>
+          <Link className="ielts-hub-card" to={`${base}/speaking`} viewTransition>
+            <span className="ielts-hub-tag">Speaking Simulator</span>
+            <strong>Part 1–3 &amp; Band 9 namuna</strong>
+            <span className="muted">1 daqiqa tayyorgarlik, jonli tahlil</span>
+          </Link>
+          <Link className="ielts-hub-card" to={`${base}/writing`} viewTransition>
+            <span className="ielts-hub-tag">Writing Coach</span>
+            <strong>Task 1 &amp; Task 2 · Band 9</strong>
+            <span className="muted">4 mezon va Band 9 qayta yozish</span>
+          </Link>
+        </div>
+      </section>
+
       <section className="path" aria-labelledby="path-title">
         <h2 className="section-title" id="path-title">
           My path

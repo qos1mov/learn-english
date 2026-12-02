@@ -48,6 +48,16 @@ describe('aiClient', () => {
     expect(await requestWritingFeedback(req, {...base, fetchImpl: res(200, {feedback: {overall: 9}})})).toEqual({ok: false, error: 'invalid_response'});
     const ok = await requestWritingFeedback(req, {...base, fetchImpl: res(200, {feedback})});
     expect(ok.ok).toBe(true);
+    const withRewrite: WritingFeedback = {
+      ...feedback,
+      criteria: {
+        ...feedback.criteria,
+        lexical: {band: 6, summary: 'ok', issues: [{quote: 'good', problem: 'basic', fix: 'use precise word', band9Rewrite: 'exemplary'}]},
+      },
+    };
+    const okRewrite = await requestWritingFeedback(req, {...base, fetchImpl: res(200, {feedback: withRewrite})});
+    expect(okRewrite.ok).toBe(true);
+    if (okRewrite.ok) expect(okRewrite.feedback.criteria.lexical.issues[0].band9Rewrite).toBe('exemplary');
   });
   it('asks to sign in without a token', async () => {
     expect(await requestWritingFeedback(req, {mode: 'supabase', token: () => null})).toEqual({ok: false, error: 'unauthorized'});

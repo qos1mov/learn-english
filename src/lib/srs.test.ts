@@ -1,5 +1,5 @@
 import {describe, expect, it} from 'vitest';
-import {COMFORTABLE_BOX, INTERVALS, type ItemState, boxLabel, dueItems, grade, isComfortable, isDue, newItem} from './srs';
+import {COMFORTABLE_BOX, INTERVALS, type ItemState, boxLabel, dueItems, grade, isComfortable, isDue, newItem, retrievability} from './srs';
 import {addDays, diffDays} from './dates';
 
 const D = '2026-03-02';
@@ -103,5 +103,87 @@ describe('spaced review (Leitner boxes)', () => {
       day = s.due;
     }
     expect(isComfortable(s)).toBe(true);
+  });
+});
+
+describe('adaptive FSRS scheduling', () => {
+  it('tracks stability, difficulty, and lapses across reviews and lapses', () => {
+    let s = newItem('w-resilient', D);
+    s = grade(s, true, D);
+    expect(s.stability).toBe(1);
+    expect(s.difficulty).toBeLessThan(5);
+    expect(s.lapses).toBe(0);
+
+    // Promote to box 3, then lapse
+    s = grade(s, true, s.due); // box 2, stability 2
+    s = grade(s, true, s.due); // box 3, stability 4
+    const beforeLapseDiff = s.difficulty!;
+    s = grade(s, false, s.due);
+
+    expect(s.lapses).toBe(1);
+    expect(s.difficulty).toBeGreaterThan(beforeLapseDiff);
+    expect(s.stability).toBeLessThan(4);
+    expect(s.box).toBe(1);
+  });
+
+  it('shortens intervals for items with prior lapses compared to clean items', () => {
+    // Clean item reaching box 4
+    let clean = newItem('w-clean', D);
+    let day = D;
+    for (let i = 0; i < 4; i++) {
+      clean = grade(clean, true, day);
+      day = clean.due;
+    }
+    const cleanGap = clean.stability!;
+
+    // Lapsed item (2 lapses, high difficulty) reaching box 4 on its due date
+    let leech: ItemState = {
+      ...newItem('w-leech', D),
+      box: 3,
+      lapses: 2,
+      difficulty: 8,
+      stability: 2,
+      lastSeen: D,
+      due: addDays(D, 2),
+    };
+    leech = grade(leech, true, addDays(D, 2));
+    expect(leech.box).toBe(4);
+    expect(diffDays(addDays(D, 2), leech.due)).toBeLessThan(cleanGap);
+  });
+
+  it('adapts intervals by recall quality (Hard < Good < Easy)', () => {
+    const base: ItemState = {...newItem('w-qual', D), box: 2, stability: 2, difficulty: 5, lapses: 0, lastSeen: D, due: addDays(D, 2)};
+    const reviewDay = addDays(D, 2);
+
+    const hard = grade(base, true, reviewDay, 2);
+    const good = grade(base, true, reviewDay, 3);
+    const easy = grade(base, true, reviewDay, 4);
+
+    const hardGap = diffDays(reviewDay, hard.due);
+    const goodGap = diffDays(reviewDay, good.due);
+    const easyGap = diffDays(reviewDay, easy.due);
+
+    expect(hardGap).toBeLessThan(goodGap);
+    expect(easyGap).toBeGreaterThan(goodGap);
+    expect(hard.difficulty!).toBeGreaterThan(good.difficulty!);
+    expect(easy.difficulty!).toBeLessThan(good.difficulty!);
+  });
+
+  it('rewards overdue successful recalls with higher stability', () => {
+    const base: ItemState = {...newItem('w-overdue', D), box: 2, stability: 2, difficulty: 5, lapses: 0, lastSeen: D, due: addDays(D, 2)};
+    const onTime = grade(base, true, addDays(D, 2), 3);
+    const late = grade(base, true, addDays(D, 10), 3);
+
+    expect(diffDays(addDays(D, 10), late.due)).toBeGreaterThan(diffDays(addDays(D, 2), onTime.due));
+  });
+
+  it('computes decaying retrievability over elapsed days', () => {
+    const s = grade(newItem('w-ret', D), true, D);
+    expect(retrievability(s, D)).toBe(1);
+    const rAfter5Days = retrievability(s, addDays(D, 5));
+    const rAfter20Days = retrievability(s, addDays(D, 20));
+    expect(rAfter5Days).toBeLessThan(1);
+    expect(rAfter20Days).toBeLessThan(rAfter5Days);
+    expect(rAfter20Days).toBeGreaterThan(0);
   });
 });

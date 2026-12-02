@@ -142,6 +142,11 @@ function FeedbackPanel({sub, delta, onRevise}: {sub: WritingSubmission; delta: R
                     <span>
                       <strong>Fix:</strong> {i.fix}
                     </span>
+                    {i.band9Rewrite ? (
+                      <span>
+                        <strong>Band 9.0 versiyasi:</strong> {i.band9Rewrite}
+                      </span>
+                    ) : null}
                   </li>
                 ))}
               </ul>

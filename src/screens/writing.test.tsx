@@ -34,7 +34,7 @@ vi.mock('../lib/aiClient', async orig => ({
   requestWritingFeedback: (...args: unknown[]) => mockRequest(...args),
 }));
 
-const crit = {band: 6.5, summary: 'Clear position, some underdeveloped ideas.', issues: [{quote: 'people agree', problem: 'Vague subject', fix: 'Name who agrees'}]};
+const crit = {band: 6.5, summary: 'Clear position, some underdeveloped ideas.', issues: [{quote: 'people agree', problem: 'Vague subject', fix: 'Name who agrees', band9Rewrite: 'Many urban planners contend that...'}]};
 const feedback: WritingFeedback = {criteria: {taskResponse: crit, coherence: crit, lexical: crit, grammar: crit}, overall: 6.5, nextSteps: ['Add one example per paragraph'], model: 'gpt-oss:120b', estimate: true};
 const words = (n: number) => Array.from({length: n}, (_, i) => `word${i}`).join(' ');
 
@@ -109,6 +109,7 @@ describe('IELTS Writing screen', () => {
     expect(await screen.findByText(/Taxminiy baho — rasmiy IELTS bali emas/)).toBeInTheDocument();
     expect(screen.getByText(/Estimate, not an official IELTS score/)).toBeInTheDocument();
     expect(screen.getByRole('heading', {level: 3, name: 'Task Response'})).toBeInTheDocument();
+    expect(screen.getAllByText(/Band 9\.0 versiyasi:/).length).toBeGreaterThan(0);
     expect(mockRequest).toHaveBeenCalledTimes(1);
   });
 

@@ -6,11 +6,18 @@
 
 export type WritingKind = 'task1' | 'task2';
 
+export interface WritingIssue {
+  quote: string;
+  problem: string;
+  fix: string;
+  band9Rewrite?: string;
+}
+
 export interface CriterionFeedback {
   band: number;
   summary: string;
   summaryUz?: string;
-  issues: {quote: string; problem: string; fix: string}[];
+  issues: WritingIssue[];
 }
 
 /** The shape returned by /api/ai/writing-feedback (validated on the server and again here). */
@@ -151,7 +158,14 @@ function isCriterion(v: unknown): v is CriterionFeedback {
     Number.isInteger(v.band * 2) &&
     typeof v.summary === 'string' &&
     Array.isArray(v.issues) &&
-    v.issues.every(i => isObj(i) && typeof i.quote === 'string' && typeof i.problem === 'string' && typeof i.fix === 'string')
+    v.issues.every(
+      i =>
+        isObj(i) &&
+        typeof i.quote === 'string' &&
+        typeof i.problem === 'string' &&
+        typeof i.fix === 'string' &&
+        (i.band9Rewrite === undefined || typeof i.band9Rewrite === 'string'),
+    )
   );
 }
 

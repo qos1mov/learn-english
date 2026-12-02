@@ -13,6 +13,10 @@ const Words = lazy(() => import('./screens/Words').then(m => ({default: m.Words}
 const Tenses = lazy(() => import('./screens/Tenses').then(m => ({default: m.Tenses})));
 const Me = lazy(() => import('./screens/Me').then(m => ({default: m.Me})));
 const WritingScreen = lazy(() => import('./screens/WritingScreen').then(m => ({default: m.WritingScreen})));
+const PlacementScreen = lazy(() => import('./screens/PlacementScreen').then(m => ({default: m.PlacementScreen})));
+const ReadingScreen = lazy(() => import('./screens/ReadingScreen').then(m => ({default: m.ReadingScreen})));
+const ListeningScreen = lazy(() => import('./screens/ListeningScreen').then(m => ({default: m.ListeningScreen})));
+const SpeakingScreen = lazy(() => import('./screens/SpeakingScreen').then(m => ({default: m.SpeakingScreen})));
 
 function ScreenLoading() {
   return (
@@ -39,6 +43,10 @@ export const routes: RouteObject[] = [
       {path: 'tenses', element: load(<Tenses />)},
       {path: 'words', element: load(<Words />)},
       {path: 'writing', element: load(<WritingScreen />)},
+      {path: 'placement', element: load(<PlacementScreen />)},
+      {path: 'reading', element: load(<ReadingScreen />)},
+      {path: 'listening', element: load(<ListeningScreen />)},
+      {path: 'speaking', element: load(<SpeakingScreen />)},
       {path: 'me', element: load(<Me />)},
     ],
   },

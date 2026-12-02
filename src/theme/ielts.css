@@ -1,0 +1,475 @@
+/* IELTS Reading Lab & Listening Studio styles. Colours, spacing and radii come from tokens.css. */
+@layer app {
+  .screen.ielts-screen {
+    gap: var(--space-4);
+  }
+
+  .ielts-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+  }
+
+  .ielts-passage-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
+
+  .ielts-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    padding: 8px 14px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: var(--paper);
+    color: var(--ink);
+    font-weight: 600;
+    font-size: 0.92rem;
+    cursor: pointer;
+    transition: background var(--cx-duration-fast) var(--cx-ease), border-color var(--cx-duration-fast) var(--cx-ease);
+  }
+
+  .ielts-pill:hover {
+    border-color: var(--line-strong);
+  }
+
+  .ielts-pill[aria-pressed='true'],
+  .ielts-pill[aria-selected='true'] {
+    background: var(--track-g1-tint);
+    border-color: var(--track-g1);
+    color: var(--track-g1);
+  }
+
+  .ielts-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    background: var(--sun-tint);
+    color: var(--g-time-text);
+    border: 1px solid var(--g-time-border);
+  }
+
+  .ielts-timer-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2);
+    padding: var(--space-2) var(--space-3);
+    border-radius: var(--radius-tile);
+    background: var(--paper);
+    box-shadow: var(--ring);
+  }
+
+  .ielts-timer-clock {
+    font-variant-numeric: tabular-nums;
+    font-weight: 800;
+    font-size: 1.05rem;
+    min-width: 56px;
+  }
+
+  .ielts-timer-clock.is-low {
+    color: var(--g-verb-text);
+  }
+
+  /* Mobile-only Matn / Savollar switcher */
+  .ielts-mobile-tabs {
+    display: flex;
+  }
+
+  .ielts-mobile-hidden {
+    display: none;
+  }
+
+  /* Reading Split Layout */
+  .ielts-reading-grid {
+    display: grid;
+    gap: var(--space-4);
+  }
+
+  .ielts-panel {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    padding: var(--space-4);
+    border-radius: var(--radius-tile);
+    background: var(--paper);
+    box-shadow: var(--ring);
+    min-width: 0;
+  }
+
+  .ielts-passage-header {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+    padding-bottom: var(--space-3);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .ielts-passage-title {
+    font-size: 1.25rem;
+    font-weight: 800;
+    line-height: 1.3;
+  }
+
+  .ielts-vocab-strip {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    padding: var(--space-3);
+    border-radius: 12px;
+    background: var(--page);
+    border: 1px solid var(--line);
+  }
+
+  .ielts-vocab-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
+
+  .ielts-vocab-chip {
+    padding: 4px 10px;
+    border-radius: 999px;
+    border: 1px solid var(--g-object-border);
+    background: var(--g-object-bg);
+    color: var(--g-object-text);
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .ielts-vocab-chip.is-active {
+    background: var(--track-g1);
+    color: #ffffff;
+    border-color: var(--track-g1);
+  }
+
+  .ielts-vocab-inline {
+    background: var(--g-object-bg);
+    color: var(--g-object-text);
+    border: 0;
+    border-bottom: 2px dotted var(--g-object-border);
+    border-radius: 4px;
+    padding: 0 3px;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .ielts-vocab-card {
+    padding: var(--space-2) var(--space-3);
+    border-radius: 10px;
+    background: var(--paper);
+    border: 1px solid var(--g-object-border);
+    font-size: 0.92rem;
+  }
+
+  .ielts-paragraph {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: var(--space-3);
+    padding: var(--space-3);
+    border-radius: 12px;
+    border: 1px solid transparent;
+    transition: background var(--cx-duration-fast) var(--cx-ease), border-color var(--cx-duration-fast) var(--cx-ease);
+  }
+
+  .ielts-paragraph.is-highlighted {
+    background: var(--sun-tint);
+    border-color: var(--g-time-border);
+  }
+
+  .ielts-paragraph.is-evidence-focus {
+    background: var(--track-g1-tint);
+    border-color: var(--track-g1);
+  }
+
+  .ielts-para-btn {
+    align-self: start;
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    border: 1px solid var(--line-strong);
+    background: var(--page);
+    color: var(--ink);
+    font-weight: 800;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .ielts-paragraph.is-highlighted .ielts-para-btn {
+    background: var(--sun);
+    border-color: var(--g-time-border);
+    color: var(--g-time-text);
+  }
+
+  .ielts-para-text {
+    line-height: 1.7;
+    font-size: 1rem;
+    text-wrap: pretty;
+  }
+
+  .ielts-evidence-mark {
+    background: var(--sun);
+    color: var(--ink);
+    padding: 2px 4px;
+    border-radius: 4px;
+    font-weight: 600;
+    box-shadow: 0 0 0 2px var(--g-time-border);
+  }
+
+  /* Questions */
+  .ielts-question-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+  }
+
+  .ielts-question-card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    padding: var(--space-3);
+    border-radius: 14px;
+    border: 1px solid var(--line);
+    background: var(--page);
+  }
+
+  .ielts-question-card.is-correct {
+    border-color: var(--g-subject-border);
+    background: var(--g-subject-bg);
+  }
+
+  .ielts-question-card.is-wrong {
+    border-color: var(--g-verb-border);
+    background: var(--g-verb-bg);
+  }
+
+  .ielts-question-card.is-selected {
+    box-shadow: 0 0 0 2px var(--track-g1);
+  }
+
+  .ielts-q-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2);
+  }
+
+  .ielts-q-num {
+    font-weight: 800;
+    font-size: 0.9rem;
+    color: var(--track-g1);
+  }
+
+  .ielts-q-type {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--slate);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+
+  .ielts-q-prompt {
+    font-weight: 600;
+    line-height: 1.5;
+  }
+
+  .ielts-tfng-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
+
+  .ielts-option-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+  }
+
+  .ielts-option-btn {
+    text-align: start;
+    padding: 10px 14px;
+    border-radius: 12px;
+    border: 1px solid var(--line);
+    background: var(--paper);
+    color: var(--ink);
+    font: inherit;
+    line-height: 1.45;
+    cursor: pointer;
+  }
+
+  .ielts-option-btn[aria-pressed='true'] {
+    border-color: var(--track-g1);
+    background: var(--track-g1-tint);
+    font-weight: 700;
+  }
+
+  .ielts-gap-input {
+    width: 100%;
+    padding: 10px 14px;
+    border-radius: 12px;
+    border: 1px solid var(--line-strong);
+    background: var(--paper);
+    color: var(--ink);
+    font: inherit;
+    font-weight: 600;
+  }
+
+  .ielts-gap-input:focus-visible {
+    outline: 3px solid var(--track-g1);
+    outline-offset: 2px;
+  }
+
+  .ielts-trap-box {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    padding: var(--space-3);
+    border-radius: 10px;
+    background: var(--paper);
+    border: 1px solid var(--line-strong);
+    font-size: 0.92rem;
+    line-height: 1.55;
+  }
+
+  .ielts-band-card {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+    padding: var(--space-4);
+    border-radius: var(--radius-tile);
+    background: var(--sun-tint);
+    border: 1px solid var(--g-time-border);
+  }
+
+  .ielts-band-score {
+    font-size: 1.75rem;
+    font-weight: 900;
+    font-variant-numeric: tabular-nums;
+    color: var(--ink);
+  }
+
+  /* Listening Studio */
+  .ielts-player {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    padding: var(--space-4);
+    border-radius: var(--radius-tile);
+    background: var(--paper);
+    box-shadow: var(--ring);
+  }
+
+  .ielts-player-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+  }
+
+  .ielts-progress-track {
+    width: 100%;
+    height: 8px;
+    border-radius: 999px;
+    background: var(--locked);
+    overflow: hidden;
+  }
+
+  .ielts-progress-fill {
+    height: 100%;
+    background: var(--track-g1);
+    transition: width var(--cx-duration-fast) var(--cx-ease);
+  }
+
+  .ielts-transcript-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    max-height: 460px;
+    overflow-y: auto;
+  }
+
+  .ielts-transcript-line {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: var(--space-3);
+    border-radius: 12px;
+    border: 1px solid var(--line);
+    background: var(--page);
+    text-align: start;
+    cursor: pointer;
+    font: inherit;
+  }
+
+  .ielts-transcript-line.is-speaking {
+    border-color: var(--track-g1);
+    background: var(--track-g1-tint);
+  }
+
+  .ielts-transcript-line.is-trap-focus {
+    border-color: var(--g-time-border);
+    background: var(--sun-tint);
+    box-shadow: 0 0 0 2px var(--g-time-border);
+  }
+
+  .ielts-speaker {
+    font-size: 0.82rem;
+    font-weight: 800;
+    color: var(--track-g1);
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+  }
+
+  .ielts-paraphrase-note {
+    font-size: 0.85rem;
+    color: var(--g-time-text);
+    font-weight: 600;
+  }
+
+  @media (min-width: 1024px) {
+    .screen.ielts-screen {
+      max-width: 1180px;
+    }
+
+    .ielts-mobile-tabs {
+      display: none;
+    }
+
+    .ielts-mobile-hidden {
+      display: flex;
+    }
+
+    .ielts-reading-grid {
+      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+      align-items: start;
+    }
+
+    .ielts-reading-passage-pane {
+      max-height: calc(100dvh - 180px);
+      overflow-y: auto;
+      position: sticky;
+      top: var(--space-3);
+    }
+
+    .ielts-listening-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+      gap: var(--space-4);
+      align-items: start;
+    }
+  }
+}
