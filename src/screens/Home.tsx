@@ -14,17 +14,17 @@ type Mode = 'login' | 'signup';
 function errorText(r: Extract<AuthResult, {ok: false}>): string {
   switch (r.reason) {
     case 'invalid_credentials':
-      return 'Incorrect email or password.';
+      return 'Email yoki parol noto‘g‘ri.';
     case 'email_taken':
-      return 'An account with this email already exists. Try logging in.';
+      return 'Bu email bilan hisob allaqachon bor. Kirib ko‘ring.';
     case 'weak_password':
-      return 'Password must be at least 6 characters.';
+      return 'Parol kamida 6 ta belgidan iborat bo‘lsin.';
     case 'invalid_email':
-      return 'Please enter a valid email address.';
+      return 'To‘g‘ri email manzilini kiriting.';
     case 'network':
-      return 'Could not reach the server. Check your internet connection.';
+      return 'Serverga ulanib bo‘lmadi. Internetni tekshiring.';
     default:
-      return r.message || 'Something went wrong. Please try again.';
+      return r.message || 'Nimadir xato ketdi. Qayta urinib ko‘ring.';
   }
 }
 
@@ -76,25 +76,25 @@ export function Home() {
         </header>
         <main className="home-main" id="main">
           <div>
-            <h1 className="screen-title">{mode === 'login' ? 'Welcome back!' : 'Create your account'}</h1>
+            <h1 className="screen-title">{mode === 'login' ? 'Xush kelibsiz!' : 'Hisob yaratish'}</h1>
             <p className="home-lead">
               {mode === 'login'
-                ? 'Log in to continue your lessons and keep your streak.'
-                : 'Create your account and start practising in minutes.'}
+                ? 'Darslaringizni davom ettirish uchun kiring.'
+                : 'Hisob yarating va bir necha daqiqada birinchi darsni boshlang.'}
             </p>
           </div>
 
           {offline ? (
-            <Banner status="error" title="Not connected to the server" description="This copy of the app was built without the server settings." />
+            <Banner status="error" title="Serverga ulanmagan" description="Ilovaning bu nusxasi server sozlamalarisiz yig‘ilgan." />
           ) : null}
           {canSave ? null : (
             <p className="save-warning" role="status">
-              This browser can't keep a local copy (private mode or full storage). Your progress still goes to the server while you are online.
+              Bu brauzer mahalliy nusxani saqlay olmaydi (maxfiy rejim yoki xotira to‘lgan). Internet bor paytda natijalaringiz serverga saqlanadi.
             </p>
           )}
 
           <SegmentedControl
-            label="Account action"
+            label="Hisob amali"
             value={mode}
             onChange={v => {
               setMode(v as Mode);
@@ -103,20 +103,20 @@ export function Home() {
             layout="fill"
             size="lg"
           >
-            <SegmentedControlItem value="login" label="Log in" />
-            <SegmentedControlItem value="signup" label="Create account" />
+            <SegmentedControlItem value="login" label="Kirish" />
+            <SegmentedControlItem value="signup" label="Ro‘yxatdan o‘tish" />
           </SegmentedControl>
 
           <form className="auth-form" onSubmit={submit}>
             {mode === 'signup' ? (
               <label className="auth-field">
-                <span className="auth-label">Your name</span>
+                <span className="auth-label">Ismingiz</span>
                 <input
                   className="auth-input"
                   type="text"
                   name="displayName"
                   autoComplete="name"
-                  placeholder="e.g. Ali"
+                  placeholder="masalan, Ali"
                   required
                   value={displayName}
                   onChange={e => setDisplayName(e.target.value)}
@@ -139,13 +139,13 @@ export function Home() {
             </label>
 
             <label className="auth-field">
-              <span className="auth-label">Password</span>
+              <span className="auth-label">Parol</span>
               <input
                 className="auth-input"
                 type="password"
                 name="password"
                 autoComplete={mode === 'signup' ? 'new-password' : 'current-password'}
-                placeholder="At least 6 characters"
+                placeholder="Kamida 6 ta belgi"
                 minLength={6}
                 required
                 value={password}
@@ -157,7 +157,7 @@ export function Home() {
 
             <Button
               type="submit"
-              label={mode === 'login' ? 'Log in' : 'Start learning'}
+              label={mode === 'login' ? 'Kirish' : 'O‘qishni boshlash'}
               variant="primary"
               size="lg"
               width="100%"
@@ -167,7 +167,7 @@ export function Home() {
           </form>
         </main>
         <footer className="home-footer">
-          <span>Your progress is saved to your account, so you can learn on any device.</span>
+          <span>Natijalaringiz hisobingizga saqlanadi, istalgan qurilmada davom ettirishingiz mumkin.</span>
         </footer>
       </div>
     </div>

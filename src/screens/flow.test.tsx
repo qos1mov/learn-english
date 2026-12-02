@@ -70,14 +70,14 @@ beforeEach(() => {
 describe('screens', () => {
   it('home lets a new user create an account and enter lessons', async () => {
     const router = show('/');
-    expect(await screen.findByRole('heading', {level: 1, name: 'Welcome back!'}, {timeout: 5000})).toBeInTheDocument();
-    await userEvent.click(screen.getByRole('radio', {name: 'Create account'}));
-    expect(screen.getByRole('heading', {level: 1, name: 'Create your account'})).toBeInTheDocument();
+    expect(await screen.findByRole('heading', {level: 1, name: 'Xush kelibsiz!'}, {timeout: 5000})).toBeInTheDocument();
+    await userEvent.click(screen.getByRole('radio', {name: 'Ro‘yxatdan o‘tish'}));
+    expect(screen.getByRole('heading', {level: 1, name: 'Hisob yaratish'})).toBeInTheDocument();
 
-    await userEvent.type(screen.getByLabelText('Your name'), 'Alixon');
+    await userEvent.type(screen.getByLabelText('Ismingiz'), 'Alixon');
     await userEvent.type(screen.getByLabelText('Email'), 'alixon@example.com');
-    await userEvent.type(screen.getByLabelText('Password'), 'secret12');
-    await userEvent.click(screen.getByRole('button', {name: 'Start learning'}));
+    await userEvent.type(screen.getByLabelText('Parol'), 'secret12');
+    await userEvent.click(screen.getByRole('button', {name: 'O‘qishni boshlash'}));
 
     await waitFor(() => expect(router.state.location.pathname).toMatch(/^\/learn\//));
     expect(await screen.findByRole('heading', {level: 1, name: /Alixon/})).toBeInTheDocument();
