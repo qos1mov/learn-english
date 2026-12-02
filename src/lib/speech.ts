@@ -6,6 +6,7 @@
  * Nothing ever blocks a lesson: with no sound at all, the task shows a
  * "Show the word" fallback.
  */
+import {notifyAudioEnd, notifyAudioReset, notifyAudioStart} from './audioActivity';
 import {normalize} from './clipKey';
 
 export interface VoiceLike {
@@ -96,6 +97,7 @@ export function _setManifestForTests(value: Record<string, string> | null): void
 }
 
 export function stopSpeaking(): void {
+  notifyAudioReset();
   synth()?.cancel();
   if (current) {
     current.pause();
@@ -170,15 +172,20 @@ async function deviceVoice(text: string, rate?: number): Promise<void> {
 /** Speaks (or plays) once; resolves when it ends or fails, never rejects. */
 export async function speak(text: string, opts: {rate?: number; audio?: string} = {}): Promise<void> {
   stopSpeaking();
-  const slow = isSlow(opts.rate);
-  const canPlayFiles = typeof Audio !== 'undefined';
-  if (opts.audio && canPlayFiles && (await playFile(audioUrl(opts.audio), slow))) return;
-  if (canPlayFiles) {
-    await loadManifest();
-    const url = clipUrl(text);
-    if (url && (await playFile(url, slow))) return;
+  notifyAudioStart();
+  try {
+    const slow = isSlow(opts.rate);
+    const canPlayFiles = typeof Audio !== 'undefined';
+    if (opts.audio && canPlayFiles && (await playFile(audioUrl(opts.audio), slow))) return;
+    if (canPlayFiles) {
+      await loadManifest();
+      const url = clipUrl(text);
+      if (url && (await playFile(url, slow))) return;
+    }
+    await deviceVoice(text, opts.rate);
+  } finally {
+    notifyAudioEnd();
   }
-  await deviceVoice(text, opts.rate);
 }
 
 // ---------- Sentences from chunks (Tenses lab) ----------
@@ -211,32 +218,37 @@ function bufferFor(url: string, c: AudioContext): Promise<AudioBuffer | null> {
  */
 export async function speakSequence(chunks: string[], fullText: string, opts: {rate?: number} = {}): Promise<void> {
   stopSpeaking();
-  await loadManifest();
-  if (clipUrl(fullText)) return speak(fullText, opts);
-  const urls = chunks.map(clipUrl);
-  const c = audioContext();
-  if (!c || urls.some(u => !u)) return speak(fullText, opts);
+  notifyAudioStart();
   try {
-    await c.resume();
-    const list = await Promise.all(urls.map(u => bufferFor(u!, c)));
-    if (list.some(b => !b)) return speak(fullText, opts);
-    const rate = isSlow(opts.rate) ? 0.75 : 1;
-    const GAP = 0.08;
-    let at = c.currentTime + 0.05;
-    await new Promise<void>(resolve => {
-      list.forEach((buf, i) => {
-        const src = c.createBufferSource();
-        src.buffer = buf!;
-        src.playbackRate.value = rate;
-        src.connect(c.destination);
-        src.start(at);
-        at += buf!.duration / rate + GAP;
-        playingSources.push(src);
-        if (i === list.length - 1) src.onended = () => resolve();
+    await loadManifest();
+    if (clipUrl(fullText)) return speak(fullText, opts);
+    const urls = chunks.map(clipUrl);
+    const c = audioContext();
+    if (!c || urls.some(u => !u)) return speak(fullText, opts);
+    try {
+      await c.resume();
+      const list = await Promise.all(urls.map(u => bufferFor(u!, c)));
+      if (list.some(b => !b)) return speak(fullText, opts);
+      const rate = isSlow(opts.rate) ? 0.75 : 1;
+      const GAP = 0.08;
+      let at = c.currentTime + 0.05;
+      await new Promise<void>(resolve => {
+        list.forEach((buf, i) => {
+          const src = c.createBufferSource();
+          src.buffer = buf!;
+          src.playbackRate.value = rate;
+          src.connect(c.destination);
+          src.start(at);
+          at += buf!.duration / rate + GAP;
+          playingSources.push(src);
+          if (i === list.length - 1) src.onended = () => resolve();
+        });
       });
-    });
-  } catch {
-    await speak(fullText, opts);
+    } catch {
+      await speak(fullText, opts);
+    }
+  } finally {
+    notifyAudioEnd();
   }
 }
 

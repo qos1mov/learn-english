@@ -17,6 +17,7 @@ const PlacementScreen = lazy(() => import('./screens/PlacementScreen').then(m =>
 const ReadingScreen = lazy(() => import('./screens/ReadingScreen').then(m => ({default: m.ReadingScreen})));
 const ListeningScreen = lazy(() => import('./screens/ListeningScreen').then(m => ({default: m.ListeningScreen})));
 const SpeakingScreen = lazy(() => import('./screens/SpeakingScreen').then(m => ({default: m.SpeakingScreen})));
+const DailyReportScreen = lazy(() => import('./screens/DailyReportScreen').then(m => ({default: m.DailyReportScreen})));
 
 function ScreenLoading() {
   return (
@@ -47,6 +48,7 @@ export const routes: RouteObject[] = [
       {path: 'reading', element: load(<ReadingScreen />)},
       {path: 'listening', element: load(<ListeningScreen />)},
       {path: 'speaking', element: load(<SpeakingScreen />)},
+      {path: 'report', element: load(<DailyReportScreen />)},
       {path: 'me', element: load(<Me />)},
     ],
   },

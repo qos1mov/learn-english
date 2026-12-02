@@ -6,6 +6,8 @@ import type {Backend} from '../server/backend';
 import {getLearnerSession} from './session';
 import {KEYS, readJSON, storageOk, writeJSON} from './storage';
 import {
+  applyActivityTick,
+  applyAnswerMetrics,
   applyFlashcard,
   applySentence,
   applySession,
@@ -33,6 +35,10 @@ export interface ProgressApi {
   saveWritingDraft: (learnerId: string, draft: WritingDraft) => void;
   /** A submitted essay with its feedback (the last few are kept). */
   addWritingSubmission: (learnerId: string, submission: WritingSubmission) => void;
+  /** Records open/active seconds and tab-leave count for the day. */
+  recordActivityTick: (learnerId: string, day: DayKey, delta: {openDelta: number; activeDelta: number; leftDelta: number}) => void;
+  /** Records answer count, correct count, and too-fast answers for the day. */
+  recordAnswerMetrics: (learnerId: string, day: DayKey, metrics: {total: number; correct: number; tooFast?: number}) => void;
   /** After login: fetch the server copy and merge it into this phone's. */
   pullFromServer: (learnerId: string) => Promise<void>;
   /** Push any unsent changes now (before logging out). */
@@ -171,12 +177,28 @@ export function ProgressProvider({children, backend}: {children: ReactNode; back
     [commit],
   );
 
+  const recordActivityTick = useCallback(
+    (learnerId: string, day: DayKey, delta: {openDelta: number; activeDelta: number; leftDelta: number}) => {
+      const base = latest.current[learnerId] ?? loadLearner(learnerId, 'g1');
+      commit(applyActivityTick(base, day, delta, now()));
+    },
+    [commit],
+  );
+
+  const recordAnswerMetrics = useCallback(
+    (learnerId: string, day: DayKey, metrics: {total: number; correct: number; tooFast?: number}) => {
+      const base = latest.current[learnerId] ?? loadLearner(learnerId, 'g1');
+      commit(applyAnswerMetrics(base, day, metrics, now()));
+    },
+    [commit],
+  );
+
   const pullFromServer = useCallback((learnerId: string) => engine.pull(learnerId), [engine]);
   const flush = useCallback(() => engine.flush(), [engine]);
 
   const api = useMemo<ProgressApi>(
-    () => ({all, get, ensureLearner, completeSession, gradeFlashcard, setHint, addSentence, saveWritingDraft, addWritingSubmission, pullFromServer, flush, sync: engine, canSave}),
-    [all, get, ensureLearner, completeSession, gradeFlashcard, setHint, addSentence, saveWritingDraft, addWritingSubmission, pullFromServer, flush, engine, canSave],
+    () => ({all, get, ensureLearner, completeSession, gradeFlashcard, setHint, addSentence, saveWritingDraft, addWritingSubmission, recordActivityTick, recordAnswerMetrics, pullFromServer, flush, sync: engine, canSave}),
+    [all, get, ensureLearner, completeSession, gradeFlashcard, setHint, addSentence, saveWritingDraft, addWritingSubmission, recordActivityTick, recordAnswerMetrics, pullFromServer, flush, engine, canSave],
   );
   return <ProgressContext value={api}>{children}</ProgressContext>;
 }
