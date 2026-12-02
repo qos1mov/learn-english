@@ -8,6 +8,7 @@ import {BottomTabs} from '../components/BottomTabs';
 import {useLearnerSession} from '../state/session';
 import {useNavLayout} from '../state/navLayout';
 import {useProgress} from '../state/ProgressContext';
+import {useActivityTracker} from '../lib/useActivityTracker';
 import type {LearnerCtx} from './learnerContext';
 
 /**
@@ -34,6 +35,7 @@ export function LearnerLayout() {
   const track = getTrack(session.trackId);
   const learner = {id: session.userId, name: session.displayName};
   const today = currentDay();
+  useActivityTracker(learner.id, today, Boolean(session && allowed));
   const ctx: LearnerCtx = {learner, track, today};
   const inPlayer = /\/lesson\//.test(pathname);
   return (

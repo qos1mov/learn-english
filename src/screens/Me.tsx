@@ -46,9 +46,12 @@ export function Me() {
       </header>
 
       <section className="me-section" aria-labelledby="stats-title">
-        <h2 className="section-title" id="stats-title">
-          My progress
-        </h2>
+        <div className="ielts-hub-head">
+          <h2 className="section-title" id="stats-title">
+            My progress
+          </h2>
+          <Button label="Kunlik hisobot →" variant="secondary" size="md" href={`/learn/${learner.id}/report`} />
+        </div>
         <dl className="stat-grid">
           <div className="stat">
             <dt>Streak now</dt>

@@ -4,6 +4,7 @@ import {emptyStreak, recordActivity, type StreakState} from '../lib/streak';
 import type {SessionSummary} from '../lib/session';
 import {xpFor} from '../lib/xp';
 import {isValidDayKey, type DayKey} from '../lib/dates';
+import {emptyDailyActivity, isTooFastAnswer, normalizeActivity, type DailyActivity} from '../lib/activity';
 import {normalizeWriting, type WritingState} from '../lib/writing';
 
 /** Everything one learner's phone remembers. Stored under le:v1:learner:<id>. */
@@ -23,6 +24,8 @@ export interface LearnerProgress {
   settings: {hint: HintLang};
   /** IELTS Writing drafts and the last submissions with their feedback (absent in older saves). */
   writing?: WritingState;
+  /** Per-day activity & accuracy tracking (absent in older saves). */
+  activity?: Record<DayKey, DailyActivity>;
 }
 
 /** One sentence a learner built and saved in the Tenses lab. */
@@ -117,6 +120,7 @@ export function isLearnerProgress(v: unknown): v is LearnerProgress {
     Array.isArray(v.history) &&
     (v.sentences === undefined || Array.isArray(v.sentences)) &&
     (v.writing === undefined || isObj(v.writing)) &&
+    (v.activity === undefined || isObj(v.activity)) &&
     isObj(v.settings)
   );
 }
@@ -130,6 +134,7 @@ export function normalizeProgress(p: LearnerProgress): LearnerProgress {
     sentences: Array.isArray(p.sentences) ? p.sentences : [],
     settings: {...p.settings, hint: hint === 'uz' || hint === 'none' ? hint : 'uz'},
     ...(p.writing !== undefined ? {writing: normalizeWriting(p.writing)} : {}),
+    ...(p.activity !== undefined ? {activity: normalizeActivity(p.activity)} : {}),
   };
 }
 
@@ -158,6 +163,50 @@ export function gradeInSession(s: ItemState, correct: boolean, today: DayKey): I
  * is graded for spaced review, the streak counts today, XP is added.
  * Pure: `today` and `now` are passed in.
  */
+export function applyActivityTick(
+  p: LearnerProgress,
+  day: DayKey,
+  delta: {openDelta: number; activeDelta: number; leftDelta: number},
+  now: string,
+): LearnerProgress {
+  const prevMap = p.activity ?? {};
+  const cur = prevMap[day] ?? emptyDailyActivity();
+  const openSeconds = cur.openSeconds + Math.max(0, Math.round(delta.openDelta));
+  const activeSeconds = Math.min(openSeconds, cur.activeSeconds + Math.max(0, Math.round(delta.activeDelta)));
+  const timesLeft = cur.timesLeft + Math.max(0, Math.round(delta.leftDelta));
+  return {
+    ...p,
+    updatedAt: now,
+    activity: normalizeActivity({...prevMap, [day]: {...cur, openSeconds, activeSeconds, timesLeft}}),
+  };
+}
+
+export function applyAnswerMetrics(
+  p: LearnerProgress,
+  day: DayKey,
+  metrics: {total: number; correct: number; tooFast?: number},
+  now: string,
+): LearnerProgress {
+  const prevMap = p.activity ?? {};
+  const cur = prevMap[day] ?? emptyDailyActivity();
+  const addTotal = Math.max(0, Math.round(metrics.total));
+  const addCorrect = Math.min(addTotal, Math.max(0, Math.round(metrics.correct)));
+  const addFast = Math.min(addTotal, Math.max(0, Math.round(metrics.tooFast ?? 0)));
+  return {
+    ...p,
+    updatedAt: now,
+    activity: normalizeActivity({
+      ...prevMap,
+      [day]: {
+        ...cur,
+        answers: cur.answers + addTotal,
+        correctAnswers: cur.correctAnswers + addCorrect,
+        tooFastAnswers: cur.tooFastAnswers + addFast,
+      },
+    }),
+  };
+}
+
 export function applySession(p: LearnerProgress, input: SessionInput, today: DayKey, now: string): LearnerProgress {
   const items = {...p.items};
   for (const id of input.lesson?.newItems ?? []) {
@@ -188,7 +237,9 @@ export function applySession(p: LearnerProgress, input: SessionInput, today: Day
     mistakes: input.summary.mistakes,
     xp,
   };
-  return {
+  const avgMs = input.summary.total > 0 ? (input.seconds * 1000) / input.summary.total : 0;
+  const tooFast = input.seconds > 0 && isTooFastAnswer(avgMs) ? input.summary.total : 0;
+  const withSession: LearnerProgress = {
     ...p,
     updatedAt: now,
     xp: p.xp + xp,
@@ -197,12 +248,14 @@ export function applySession(p: LearnerProgress, input: SessionInput, today: Day
     items,
     history: [...p.history, entry].slice(-HISTORY_LIMIT),
   };
+  return applyAnswerMetrics(withSession, today, {total: input.summary.total, correct: input.summary.firstTryCorrect, tooFast}, now);
 }
 
 /** One flashcard graded on the Words screen ("I knew it" / "Not yet"). */
 export function applyFlashcard(p: LearnerProgress, itemId: string, correct: boolean, today: DayKey, now: string): LearnerProgress {
   const prev = p.items[itemId] ?? newItem(itemId, today);
-  return {...p, updatedAt: now, items: {...p.items, [itemId]: gradeInSession(prev, correct, today)}};
+  const next = {...p, updatedAt: now, items: {...p.items, [itemId]: gradeInSession(prev, correct, today)}};
+  return applyAnswerMetrics(next, today, {total: 1, correct: correct ? 1 : 0}, now);
 }
 
 /** A sentence saved in the Tenses lab (newest kept, at most SENTENCE_LIMIT). */
