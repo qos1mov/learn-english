@@ -1,3 +1,4 @@
+import {useState} from 'react';
 import {Link} from 'react-router';
 import {Button} from '@curialy/ui/Button';
 import {ProgressBar} from '@curialy/ui/ProgressBar';
@@ -8,6 +9,8 @@ import {useProgress} from '../state/ProgressContext';
 import {dueCount, lessonStatuses, lessonsToday, nextLesson, streakNow, todayGoalDone, type LessonStatus} from '../state/selectors';
 import {StreakChip} from '../components/StreakChip';
 import {useLearner} from './learnerContext';
+import {WelcomeChoice} from './WelcomeChoice';
+import {needsOnboarding} from '../lib/onboarding';
 
 const ROLE_NAME = {subject: 'Who', verb: 'Action', object: 'What', time: 'When'} as const;
 
@@ -52,6 +55,19 @@ export function LearnerHome() {
   const doneToday = Math.min(lessonsToday(p, today), track.dailyGoal.lessons);
   const goalDone = todayGoalDone(track, p, today);
   let prev: Lesson | undefined;
+  const [firstRun, setFirstRun] = useState(() => needsOnboarding(learner.id, Object.keys(p.completed).length));
+  if (firstRun) {
+    const first = track.units.flatMap(u => u.lessons)[0] ?? next;
+    return (
+      <WelcomeChoice
+        learnerId={learner.id}
+        name={learner.nickname ?? learner.name}
+        firstLessonHref={`${base}/lesson/${first.id}`}
+        placementHref={`${base}/placement`}
+        onChosen={() => setFirstRun(false)}
+      />
+    );
+  }
 
   return (
     <main className="screen tab-screen" id="main">

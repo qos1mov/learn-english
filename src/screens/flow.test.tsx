@@ -11,6 +11,7 @@ import {RouterLink} from '../components/RouterLink';
 import {_resetSessionsForTests, setLearnerSession} from '../state/session';
 import {_setBackendForTests} from '../server/index';
 import {createFakeBackend} from '../server/fakeBackend';
+import {saveOnboarding} from '../lib/onboarding';
 
 // Lazy route screens (src/routes.tsx) are loaded once before the tests, so the first
 // findBy/waitFor never races a cold module transform on a busy machine.
@@ -89,6 +90,7 @@ describe('screens', () => {
 
   it('home shows a streak counter', async () => {
     const uid = await logIn('u-std@example.com', 'g1', 'Abdulloh');
+    saveOnboarding(uid, 'zero'); // returning learner: start choice already made
     show(`/learn/${uid}`);
     expect(await screen.findByRole('heading', {level: 1, name: /Abdulloh/}, {timeout: 5000})).toBeInTheDocument();
     expect(screen.getAllByText(/day streak/).length).toBeGreaterThan(0);

@@ -1,0 +1,86 @@
+import {cleanup, render, screen, waitFor} from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import {RouterProvider, createMemoryRouter} from 'react-router';
+import {Theme} from '@curialy/ui/theme';
+import {LinkProvider} from '@curialy/ui/Link';
+import {routes} from '../routes';
+import {ProgressProvider} from '../state/ProgressContext';
+import {_resetStorageForTests} from '../state/storage';
+import {learnTheme} from '../theme/themes';
+import {RouterLink} from '../components/RouterLink';
+import {_resetSessionsForTests, setLearnerSession} from '../state/session';
+import {_setBackendForTests} from '../server/index';
+import {createFakeBackend} from '../server/fakeBackend';
+import {loadOnboarding} from '../lib/onboarding';
+
+beforeAll(async () => {
+  await Promise.all([import('./LearnerLayout'), import('./LearnerHome'), import('./LessonPlayer'), import('./PlacementScreen')]);
+}, 30_000);
+
+function show(path: string) {
+  const router = createMemoryRouter(routes, {initialEntries: [path]});
+  render(
+    <Theme theme={learnTheme} mode="light">
+      <LinkProvider component={RouterLink}>
+        <ProgressProvider>
+          <RouterProvider router={router} />
+        </ProgressProvider>
+      </LinkProvider>
+    </Theme>,
+  );
+  return router;
+}
+
+let backend = createFakeBackend();
+
+async function logIn(email: string, name: string) {
+  const r = await backend.signUp(email, 'password123', name, 'g1');
+  if (!r.ok) throw new Error(`fake signup failed: ${r.reason}`);
+  setLearnerSession({token: r.token, userId: r.userId, email: r.email, displayName: r.displayName, trackId: r.trackId, expiresAt: r.expiresAt});
+  return r.userId;
+}
+
+beforeEach(() => {
+  localStorage.clear();
+  _resetStorageForTests();
+  _resetSessionsForTests();
+  backend = createFakeBackend();
+  _setBackendForTests(backend);
+});
+
+describe('zero-level onboarding (ROADMAP 3)', () => {
+  it('a new learner sees the Uzbek first-run choice, and Noldan boshlayman opens lesson 1 in one tap', async () => {
+    const uid = await logIn('zero@example.com', 'Dilnoza');
+    const router = show(`/learn/${uid}`);
+    expect(await screen.findByRole('heading', {level: 1, name: /Xush kelibsiz, Dilnoza/}, {timeout: 5000})).toBeInTheDocument();
+    expect(screen.getByRole('button', {name: 'Darajamni aniqlash'})).toBeInTheDocument();
+    await userEvent.click(screen.getByRole('button', {name: 'Noldan boshlayman'}));
+    await waitFor(() => expect(router.state.location.pathname).toMatch(new RegExp(`^/learn/${uid}/lesson/`)));
+    expect(loadOnboarding(uid)?.choice).toBe('zero');
+  });
+
+  it('Darajamni aniqlash opens the placement test with Noldan boshlayman on its first screen', async () => {
+    const uid = await logIn('place@example.com', 'Bekzod');
+    const router = show(`/learn/${uid}`);
+    await userEvent.click(await screen.findByRole('button', {name: 'Darajamni aniqlash'}, {timeout: 5000}));
+    await waitFor(() => expect(router.state.location.pathname).toBe(`/learn/${uid}/placement`));
+    expect(await screen.findByRole('heading', {level: 1, name: 'Qayerdan boshlaymiz?'}, {timeout: 5000})).toBeInTheDocument();
+    expect(screen.getAllByText('Noldan boshlayman').length).toBeGreaterThan(0);
+    await userEvent.click(screen.getByRole('button', {name: 'Testni boshlash'}));
+    expect(await screen.findByRole('button', {name: 'Bilmayman'})).toBeInTheDocument();
+    expect(screen.getByRole('button', {name: 'O‘tkazib yuborish'})).toBeInTheDocument();
+  });
+
+  it('after the choice, a reload or a returning visit lands on Home with Continue', async () => {
+    const uid = await logIn('back@example.com', 'Madina');
+    show(`/learn/${uid}`);
+    await userEvent.click(await screen.findByRole('button', {name: 'Noldan boshlayman'}, {timeout: 5000}));
+    cleanup();
+    _resetStorageForTests();
+    _resetSessionsForTests();
+    show(`/learn/${uid}`);
+    expect(await screen.findByRole('heading', {level: 1, name: /Madina/}, {timeout: 5000})).toBeInTheDocument();
+    expect(screen.queryByRole('button', {name: 'Darajamni aniqlash'})).toBeNull();
+    expect(screen.getAllByText(/Continue/).length).toBeGreaterThan(0);
+  });
+});
