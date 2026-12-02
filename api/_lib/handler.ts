@@ -1,8 +1,8 @@
-import {bearerToken, createServiceClient, createUserClient, supabaseEnv, verifyUser, type ClientFactory, type ServiceClientFactory} from './auth';
-import {providerFromEnv} from './provider';
-import {consumeAllowance, dailyLimit, refundAllowance} from './rateLimit';
-import {AiError, type AiProvider} from './types';
-import {parseWritingInput} from './validate';
+import {bearerToken, createServiceClient, createUserClient, supabaseEnv, verifyUser, type ClientFactory, type ServiceClientFactory} from './auth.js';
+import {providerFromEnv} from './provider.js';
+import {consumeAllowance, dailyLimit, refundAllowance} from './rateLimit.js';
+import {AiError, type AiProvider} from './types.js';
+import {parseWritingInput} from './validate.js';
 
 export interface HandlerDeps {
   env: Record<string, string | undefined>;

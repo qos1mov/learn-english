@@ -8,7 +8,7 @@ import {
   type SpeakingInput,
   type WritingFeedback,
   type WritingInput,
-} from './types';
+} from './types.js';
 
 export const PROMPT_MAX_CHARS = 2000;
 export const ESSAY_MIN_WORDS = 50;

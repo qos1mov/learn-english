@@ -1,9 +1,9 @@
 // @vitest-environment node
 import type {SupabaseClient} from '@supabase/supabase-js';
 import {describe, expect, it, vi} from 'vitest';
-import {createOllamaProvider} from '../_lib/ollama';
-import {handleSpeakingFeedback, type SpeakingHandlerDeps} from '../_lib/speakingHandler';
-import {parseSpeakingInput, parseSpeakingModelFeedback} from '../_lib/validate';
+import {createOllamaProvider} from '../_lib/ollama.js';
+import {handleSpeakingFeedback, type SpeakingHandlerDeps} from '../_lib/speakingHandler.js';
+import {parseSpeakingInput, parseSpeakingModelFeedback} from '../_lib/validate.js';
 
 const TOKEN = 'eyJhbGciOiJIUzI1NiJ9.test-token-payload.signature';
 const ENV = {

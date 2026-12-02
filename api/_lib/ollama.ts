@@ -1,5 +1,5 @@
-import {parseModelFeedback, parseSpeakingModelFeedback} from './validate';
-import {AiError, type AiProvider, type SpeakingInput, type WritingInput} from './types';
+import {parseModelFeedback, parseSpeakingModelFeedback} from './validate.js';
+import {AiError, type AiProvider, type SpeakingInput, type WritingInput} from './types.js';
 
 export const OLLAMA_URL = 'https://ollama.com/api/chat';
 /** Verified against GET https://ollama.com/api/tags. Override with OLLAMA_MODEL. */

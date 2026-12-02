@@ -1,9 +1,9 @@
 // @vitest-environment node
 import type {SupabaseClient} from '@supabase/supabase-js';
 import {describe, expect, it, vi} from 'vitest';
-import {handleWritingFeedback, type HandlerDeps} from '../_lib/handler';
-import {createOllamaProvider} from '../_lib/ollama';
-import {parseModelFeedback, parseWritingInput} from '../_lib/validate';
+import {handleWritingFeedback, type HandlerDeps} from '../_lib/handler.js';
+import {createOllamaProvider} from '../_lib/ollama.js';
+import {parseModelFeedback, parseWritingInput} from '../_lib/validate.js';
 
 const TOKEN = 'eyJhbGciOiJIUzI1NiJ9.test-token-payload.signature';
 const ENV = {SUPABASE_URL: 'https://example.supabase.co', SUPABASE_PUBLISHABLE_KEY: 'pk_test', OLLAMA_API_KEY: 'test-key-do-not-leak', AI_DAILY_LIMIT: '10'};

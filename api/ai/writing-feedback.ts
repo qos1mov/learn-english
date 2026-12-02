@@ -1,4 +1,4 @@
-import {handleWritingFeedback} from '../_lib/handler';
+import {handleWritingFeedback} from '../_lib/handler.js';
 
 /**
  * Vercel Function (Node.js runtime, Web Request/Response signature). POST only:
