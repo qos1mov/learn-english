@@ -216,3 +216,39 @@ Status per ROADMAP section 20: PASS (exit gate proven with evidence), PARTIAL (s
 ## Earlier history (from the branch merge, not re-measured)
 
 - Levels, coach Phase 1 activity tracking, Writing Path merged into this branch before d5b5066.
+
+## Phase 2 - zero-level onboarding and A1-first placement: PARTIAL (2026-12-02)
+
+Commits: ddca9c0 (staged placement), add8624 (Uzbek first-run choice), 88ce589 (Uzbek login, html lang uz).
+
+Done, with evidence:
+- Placement bank v2: stage A has 5 A1 anchors and stage B has 5 A1/A2 basics, all with Uzbek instructions. Stage C has bands A2-C2 (13 items, at least 2 per band). Bands open one at a time and the test stops at the first band that fails.
+- Scoring is a pure function (src/lib/placement.ts). Bilmayman, skip and timeout count as not correct, never as a penalty. Failed anchors give A1 from zero; only A1 correct never reaches B2; mixed evidence starts lower. 15 tests in src/lib/placement.test.ts replace the old tests, which asserted the A2 floor the roadmap removes.
+- Result screen: 'Tavsiya etilgan boshlang`ich daraja', stated as not an official CEFR/IELTS score. It keeps 'Noldan boshlayman' and grants no mastery. Local record: version, recommendation, time and answers only (src/lib/placementStore.ts).
+- First-run choice for new learners (src/screens/WelcomeChoice.tsx, src/lib/onboarding.ts): Noldan boshlayman opens lesson 1 in one tap. The choice persists, so a reload or a returning visit lands on Home with Continue. 3 tests in src/screens/onboarding.test.tsx.
+- Login/signup copy is in Uzbek; html lang is uz.
+
+Checks on 88ce589:
+- tsc exit 0
+- npm test 569/569 (41 files)
+- STRICT_CLIPS=1 npm test 569/569
+- validate:content 0 errors
+- build exit 0
+- supabase DB tests exit 0 (rls.sql, ai_tickets.sql)
+
+Open in Phase 2:
+- Optional audio anchor item in stage A (needs a TTS clip).
+- Viewport check at 360/390/768/1280 not yet run on the new screens.
+- Lesson, Home path and tab labels are still partly English (Continue, My path).
+- New Uzbek and placement content is agent-written; human linguistic review is pending.
+
+## Not started in this session
+Phases 3-11 are NOT STARTED:
+- A1 content to the section 5 targets
+- guided day and one-CTA Home
+- audio audit
+- writing
+- tutor/coach fallback
+- A2-C2 batches
+- release hardening
+- FINAL_REPORT.md
