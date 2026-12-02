@@ -162,8 +162,7 @@ export const FAMILY_SUBJECTS: {id: string; text: string}[] = [
   {id: 'w-teacher', text: 'my teacher'},
 ];
 
-/** The boys' own names as subjects (third person, like he / she). */
+/** Example names as subjects (third person, like he / she). */
 export const NAME_SUBJECTS: Record<TrackId, string[]> = {
-  g1: ['Abdulloh', 'Umar'],
-  g2: ['Ali', 'Amir'],
+  g1: ['Ali', 'Umar'],
 };

@@ -82,26 +82,10 @@ describe('course content', () => {
             }
           });
 
-          if (track.mode === 'kids') {
-            it('stays short for kids (≤ 6 exercises, ≤ 4 options)', () => {
-              expect(lesson.exercises.length).toBeLessThanOrEqual(6);
-              for (const e of lesson.exercises) {
-                if (e.type === 'fill-gap' || e.type === 'listen-sentence') expect(e.options.length).toBeLessThanOrEqual(4);
-                if (e.type === 'listen-type') throw new Error('Typing tasks are for Group 1 only');
-              }
-            });
-
-            it('has a picture on every picture-word task', () => {
-              for (const e of lesson.exercises) {
-                if (e.type === 'pick-word') expect(getItem(e.itemId)?.picture, e.itemId).toBeTruthy();
-              }
-            });
-          } else {
-            it('has about 10 exercises', () => {
-              expect(lesson.exercises.length).toBeGreaterThanOrEqual(8);
-              expect(lesson.exercises.length).toBeLessThanOrEqual(12);
-            });
-          }
+          it('has about 10 exercises', () => {
+            expect(lesson.exercises.length).toBeGreaterThanOrEqual(8);
+            expect(lesson.exercises.length).toBeLessThanOrEqual(12);
+          });
         });
       }
 
@@ -115,7 +99,7 @@ describe('course content', () => {
       });
 
       it('grows the word bank across lessons', () => {
-        expect(trackItemIds(track).length).toBeGreaterThanOrEqual(track.mode === 'kids' ? 60 : 80);
+        expect(trackItemIds(track).length).toBeGreaterThanOrEqual(80);
       });
     });
   }

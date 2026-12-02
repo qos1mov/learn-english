@@ -1,6 +1,5 @@
 import type {Track} from './types';
 import {g1Units} from './g1/units';
-import {g2Units} from './g2/units';
 
 export const g1: Track = {
   id: 'g1',
@@ -20,23 +19,4 @@ export const g1: Track = {
   speechRate: 0.9,
 };
 
-export const g2: Track = {
-  id: 'g2',
-  name: 'Kids',
-  shortName: 'Kids',
-  description: 'Short, colourful lessons with big buttons: about 3 minutes each.',
-  mode: 'kids',
-  goal: {
-    title: 'Tell about my day — and about yesterday',
-    description:
-      'By week 12: say 5 sentences in present simple about my day and 5 in past simple about yesterday, and know 200 everyday words by ear.',
-    targets: {words: 200, sentences: 10},
-  },
-  units: g2Units,
-  dailyGoal: {lessons: 1},
-  sessionReviewCap: 3,
-  reviewSessionCap: 5,
-  speechRate: 0.8,
-};
-
-export const tracks: Track[] = [g1, g2];
+export const tracks: Track[] = [g1];

@@ -54,7 +54,6 @@ export function SessionPlayer({track, learnerId, hintLang, initialQueue, pool, s
   const index = currentIndex(queue);
   const task = index >= 0 ? queue[index] : null;
   const {done, total} = progressOf(queue);
-  const kids = track.mode === 'kids';
 
   const advance = (correct: boolean) => {
     const next = answer(queue, index, correct);
@@ -96,7 +95,7 @@ export function SessionPlayer({track, learnerId, hintLang, initialQueue, pool, s
           {task.isReview ? <Badge variant="orange" label="Review" /> : null}
           {isRetry ? <Badge variant="neutral" label="Try again" /> : null}
         </div>
-        <h1 className={`task-title${kids ? ' is-kids' : ''}`}>{instructionFor(ex, kids)}</h1>
+        <h1 className="task-title">{instructionFor(ex)}</h1>
         {ex.type === 'formula' ? (
           <FormulaStep card={ex.card} rate={track.speechRate} />
         ) : (

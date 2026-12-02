@@ -7,7 +7,6 @@ import {isAtRisk} from '../lib/streak';
 import {useProgress} from '../state/ProgressContext';
 import {dueCount, lessonStatuses, lessonsToday, nextLesson, streakNow, todayGoalDone, type LessonStatus} from '../state/selectors';
 import {StreakChip} from '../components/StreakChip';
-import {GoalCard} from '../components/GoalCard';
 import {useLearner} from './learnerContext';
 
 const ROLE_NAME = {subject: 'Who', verb: 'Action', object: 'What', time: 'When'} as const;
@@ -52,7 +51,6 @@ export function LearnerHome() {
   const statuses = lessonStatuses(track, p);
   const doneToday = Math.min(lessonsToday(p, today), track.dailyGoal.lessons);
   const goalDone = todayGoalDone(track, p, today);
-  const kids = track.mode === 'kids';
   let prev: Lesson | undefined;
 
   return (
@@ -75,8 +73,6 @@ export function LearnerHome() {
           <p className="today-goal-text">{goalDone ? 'Goal done for today. Well done!' : 'One lesson keeps your streak going.'}</p>
         </div>
       </header>
-
-      {kids ? <GoalCard track={track} progress={p} /> : null}
 
       <div className="home-actions">
         <Button

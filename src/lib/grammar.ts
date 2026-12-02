@@ -70,12 +70,12 @@ export function expectedVerb(verb: VerbForms, {tense, form, subject}: Ctx): stri
 }
 
 /** The forms offered as tiles for the verb slot (a few wrong ones included on purpose). */
-export function verbChoices(verb: VerbForms, tense: TenseId, form: FormId, kids = false): string[] {
+export function verbChoices(verb: VerbForms, tense: TenseId, form: FormId): string[] {
   const s = thirdPerson(verb.v1, verb.s);
   let list: string[];
   if (form !== 'positive') list = [verb.v1, s, verb.v2];
   else if (tense === 'present-simple') list = [verb.v1, s];
-  else list = kids ? [verb.v1, verb.v2] : [verb.v1, verb.v2, verb.v3];
+  else list = [verb.v1, verb.v2, verb.v3];
   return [...new Set(list)];
 }
 

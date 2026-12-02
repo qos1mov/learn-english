@@ -9,7 +9,6 @@ import type {LearnerProgress} from '../state/model';
 import {dueCount, streakNow} from '../state/selectors';
 import {prefersReducedMotion} from '../lib/viewTransition';
 import {Picture} from '../components/Picture';
-import {GoalCard} from '../components/GoalCard';
 
 interface Props {
   track: Track;
@@ -44,7 +43,7 @@ function useCountUp(from: number, to: number): number {
   return value;
 }
 
-export function FinishScreen({track, learner, today, kind, lesson, summary, before, after}: Props) {
+export function FinishScreen({learner, today, kind, lesson, summary, before, after}: Props) {
   const base = `/learn/${learner.id}`;
   const streakBefore = streakNow(before, today);
   const streakAfter = streakNow(after, today);
@@ -54,7 +53,6 @@ export function FinishScreen({track, learner, today, kind, lesson, summary, befo
   const newWords = (lesson?.newItems ?? []).map(id => getItem(id)).filter(x => x !== undefined).slice(0, 6);
   const practise = summary.mistakes.map(id => getItem(id)).filter(x => x !== undefined);
   const hint = after.settings.hint;
-  const kids = track.mode === 'kids';
 
   return (
     <div className="screen finish">
@@ -119,8 +117,6 @@ export function FinishScreen({track, learner, today, kind, lesson, summary, befo
             <p className="muted">They will come back in your next lessons until you know them.</p>
           </section>
         ) : null}
-
-        {kids ? <GoalCard track={track} progress={after} compact /> : null}
       </main>
       <footer className="finish-actions">
         <Button label="Back to my path" variant="primary" size="lg" width="100%" href={base} />

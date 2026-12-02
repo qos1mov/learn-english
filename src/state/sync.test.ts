@@ -20,7 +20,7 @@ function engine() {
   });
 }
 
-async function signIn(email = 'ali@example.com', trackId: 'g1' | 'g2' = 'g1') {
+async function signIn(email = 'ali@example.com', trackId: 'g1' = 'g1') {
   const r = await backend.signUp(email, 'password123', email.split('@')[0], trackId);
   if (!r.ok) throw new Error(`signup failed: ${r.reason}`);
   setLearnerSession({
@@ -86,8 +86,8 @@ describe('sync engine', () => {
   });
 
   it('pull after login brings the server copy into this phone', async () => {
-    const u = await signIn('kids@example.com', 'g2');
-    await backend.saveProgress(u.token, {...emptyProgress(u.userId, 'g2'), xp: 40}, 0);
+    const u = await signIn('user2@example.com', 'g1');
+    await backend.saveProgress(u.token, {...emptyProgress(u.userId, 'g1'), xp: 40}, 0);
     const e = engine();
     await e.pull(u.userId);
     expect(local[u.userId].xp).toBe(40);

@@ -34,32 +34,3 @@ export const learnTheme = defineTheme({
     '--size-element-lg': '52px',
   },
 });
-
-export const kidsTheme = defineTheme({
-  name: 'learn-kids',
-  extends: learnTheme,
-  color: {accent: ['#1D5FD1', '#7AA7FF'], neutralStyle: 'cool'},
-  // typography replaces the whole block when extending, so restate the families.
-  typography: {heading, body, scale: {base: 20, ratio: 1.25}},
-  radius: {base: 8, multiplier: 2},
-  tokens: {
-    ...surfaces,
-    '--size-element-sm': '44px',
-    '--size-element-md': '56px',
-    '--size-element-lg': '64px',
-  },
-});
-
-export const teacherTheme = defineTheme({
-  name: 'learn-teacher',
-  extends: learnTheme,
-  color: {accent: ['#1D5FD1', '#7AA7FF'], neutralStyle: 'cool'},
-  typography: {heading, body, scale: {base: 15, ratio: 1.2}},
-  radius: {base: 6, multiplier: 1.25},
-  tokens: {
-    ...surfaces,
-    '--size-element-sm': '28px',
-    '--size-element-md': '36px',
-    '--size-element-lg': '44px',
-  },
-});

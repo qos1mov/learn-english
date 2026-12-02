@@ -26,7 +26,7 @@ export const TENSES: Tense[] = [
   {
     id: 'present-simple',
     name: 'Present simple',
-    unitIds: {g1: 'g1-u3', g2: 'g2-u2'},
+    unitIds: {g1: 'g1-u3'},
     forms: {
       positive: {
         slots: ['subject', 'mid', 'verb', 'object', 'time'],
@@ -55,7 +55,7 @@ export const TENSES: Tense[] = [
   {
     id: 'past-simple',
     name: 'Past simple',
-    unitIds: {g1: 'g1-u4', g2: 'g2-u4'},
+    unitIds: {g1: 'g1-u4'},
     forms: {
       positive: {
         slots: ['subject', 'verb', 'object', 'time'],
@@ -87,9 +87,8 @@ export function getTense(id: TenseId): Tense {
   return TENSES.find(t => t.id === id)!;
 }
 
-/** Group 2 builds positive sentences only. */
-export function formsFor(trackId: TrackId): FormId[] {
-  return trackId === 'g2' ? ['positive'] : ['positive', 'negative', 'question'];
+export function formsFor(_trackId: TrackId): FormId[] {
+  return ['positive', 'negative', 'question'];
 }
 
 export const FORM_NAMES: Record<FormId, string> = {positive: 'Yes (+)', negative: 'Not (−)', question: 'Question (?)'};

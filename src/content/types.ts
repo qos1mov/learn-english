@@ -1,4 +1,4 @@
-export type TrackId = 'g1' | 'g2';
+export type TrackId = 'g1';
 export type GrammarRole = 'subject' | 'verb' | 'object' | 'time';
 export type HintLang = 'uz' | 'none';
 
@@ -101,7 +101,7 @@ export interface Track {
   name: string;
   shortName: string;
   description: string;
-  mode: 'standard' | 'kids';
+  mode: 'standard';
   goal: {title: string; description: string; targets: {words: number; sentences: number}};
   units: Unit[];
   dailyGoal: {lessons: number};

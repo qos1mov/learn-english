@@ -106,7 +106,7 @@ export function isLearnerProgress(v: unknown): v is LearnerProgress {
     isObj(v) &&
     v.version === 1 &&
     typeof v.learnerId === 'string' &&
-    (v.trackId === 'g1' || v.trackId === 'g2') &&
+    v.trackId === 'g1' &&
     typeof v.xp === 'number' &&
     isStreak(v.streak) &&
     isObj(v.completed) &&

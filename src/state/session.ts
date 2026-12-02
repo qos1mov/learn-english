@@ -21,7 +21,7 @@ const isSession = (v: unknown): v is AuthSession => {
       typeof o.token === 'string' &&
       typeof o.userId === 'string' &&
       typeof o.displayName === 'string' &&
-      (o.trackId === 'g1' || o.trackId === 'g2') &&
+      o.trackId === 'g1' &&
       typeof o.expiresAt === 'string',
   );
 };

@@ -10,7 +10,7 @@ export interface Choice {
   picture?: string;
 }
 
-export const choiceCount = (track: Track) => (track.mode === 'kids' ? 4 : 4);
+export const choiceCount = (_track: Track) => 4;
 
 /** The right answer as words, for the feedback panel. */
 export function correctText(e: TaskContent): string {
@@ -74,21 +74,21 @@ export function textChoices(options: string[], seed: number, role?: GrammarRole)
   return shuffle(options, seed).map(text => ({key: text, text, role}));
 }
 
-/** Short instructions, in kid words for Group 2. */
-export function instructionFor(e: TaskContent, kids: boolean): string {
+/** Task instructions. */
+export function instructionFor(e: TaskContent): string {
   switch (e.type) {
     case 'pick-word':
-      return kids ? 'Tap the right word' : 'Which word is it?';
+      return 'Which word is it?';
     case 'listen-pick':
-      return kids ? 'Tap the word you hear' : 'Listen and pick the word';
+      return 'Listen and pick the word';
     case 'listen-type':
       return 'Type what you hear';
     case 'verb-form':
       return e.ask === 'v2' ? 'Pick V2 — the past simple form' : 'Pick V3 — the third form';
     case 'build-sentence':
-      return e.prompt ?? (kids ? 'Make the sentence' : 'Build the sentence');
+      return e.prompt ?? 'Build the sentence';
     case 'fill-gap':
-      return kids ? 'Tap the missing word' : 'Fill the gap';
+      return 'Fill the gap';
     case 'listen-sentence':
       return e.question ?? 'Listen. When is it?';
     case 'flashcard':

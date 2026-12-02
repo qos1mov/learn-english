@@ -83,10 +83,9 @@ describe('grammar engine', () => {
     expect(checkTime('past-simple', {text: 'today', timeOf: 'any'}).ok).toBe(true);
   });
 
-  it('verb choices: kids get no V3, aux sentences get mixed forms', () => {
+  it('verb choices: irregulars include V3, aux sentences get mixed forms', () => {
     expect(verbChoices(go, 'present-simple', 'positive')).toEqual(['go', 'goes']);
     expect(verbChoices(go, 'past-simple', 'positive')).toEqual(['go', 'went', 'gone']);
-    expect(verbChoices(go, 'past-simple', 'positive', true)).toEqual(['go', 'went']);
     expect(verbChoices(play, 'past-simple', 'positive')).toEqual(['play', 'played']);
     expect(verbChoices(drink, 'past-simple', 'question')).toEqual(['drink', 'drinks', 'drank']);
     expect(expectedVerb(drink, {tense: 'present-simple', form: 'question', subject: 'she'})).toBe('drink');

@@ -50,7 +50,7 @@ export function distractors(item: Item, poolIds: readonly string[], n: number, s
 }
 
 /** The exercise type for a review, rotating with the box so the task feels different each time. */
-export function reviewTypeFor(track: Track, item: Item, box: number, seen: number): Exercise {
+export function reviewTypeFor(_track: Track, item: Item, box: number, seen: number): Exercise {
   const flip = seen % 2 === 0;
   if (box <= 1) {
     if (item.picture || item.hint) return flip ? {type: 'listen-pick', itemId: item.id} : {type: 'pick-word', itemId: item.id};
@@ -60,7 +60,6 @@ export function reviewTypeFor(track: Track, item: Item, box: number, seen: numbe
     if (item.kind === 'verb' && item.verb) return flip ? {type: 'verb-form', verbId: item.id, ask: box === 2 ? 'v2' : 'v3'} : {type: 'listen-pick', itemId: item.id};
     return {type: 'listen-pick', itemId: item.id};
   }
-  if (track.mode === 'kids') return {type: 'listen-pick', itemId: item.id};
   return {type: 'listen-type', itemId: item.id};
 }
 

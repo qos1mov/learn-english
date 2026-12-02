@@ -1,7 +1,7 @@
 import {createFakeBackend} from './fakeBackend';
 import {InvalidSession} from './backend';
 
-async function signUp(b: ReturnType<typeof createFakeBackend>, email: string, password = 'password123', displayName = 'Ali', trackId: 'g1' | 'g2' = 'g1') {
+async function signUp(b: ReturnType<typeof createFakeBackend>, email: string, password = 'password123', displayName = 'Ali', trackId: 'g1' = 'g1') {
   const r = await b.signUp(email, password, displayName, trackId);
   if (!r.ok) throw new Error(`signUp failed: ${r.reason}`);
   return r;
@@ -10,9 +10,9 @@ async function signUp(b: ReturnType<typeof createFakeBackend>, email: string, pa
 describe('fake backend follows the server rules', () => {
   it('registers a user, prevents duplicate emails, and signs in with email + password', async () => {
     const b = createFakeBackend();
-    const u = await signUp(b, 'ali@example.com', 'secret12', 'Ali', 'g2');
+    const u = await signUp(b, 'ali@example.com', 'secret12', 'Ali', 'g1');
     expect(u.displayName).toBe('Ali');
-    expect(u.trackId).toBe('g2');
+    expect(u.trackId).toBe('g1');
 
     expect(await b.signUp('ali@example.com', 'secret12', 'Ali 2', 'g1')).toMatchObject({ok: false, reason: 'email_taken'});
     expect(await b.signIn('ali@example.com', 'wrong')).toMatchObject({ok: false, reason: 'invalid_credentials'});

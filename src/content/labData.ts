@@ -64,7 +64,7 @@ export function subjectTiles(trackId: TrackId, learned: ReadonlySet<string>): La
 
 /** Every piece the lab can say, for the clip generator: sentences play as these chunks. */
 export function labChunks(): string[] {
-  const out: string[] = [...PRONOUNS, ...FAMILY_SUBJECTS.map(f => f.text), ...NAME_SUBJECTS.g1, ...NAME_SUBJECTS.g2];
+  const out: string[] = [...PRONOUNS, ...FAMILY_SUBJECTS.map(f => f.text), ...NAME_SUBJECTS.g1];
   out.push("don't", "doesn't", "didn't", 'do', 'does', 'did');
   for (const v of LAB_VERB_TILES) out.push(v.v1, thirdPerson(v.v1, v.s), v.v2, v.v3);
   for (const o of OBJECT_TILES) out.push(o.text);

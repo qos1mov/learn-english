@@ -3,7 +3,7 @@ import {Navigate, Outlet, useLocation, useParams} from 'react-router';
 import {Theme} from '@curialy/ui/theme';
 import {getTrack} from '../content/index';
 import {currentDay} from '../lib/clock';
-import {kidsTheme, learnTheme} from '../theme/themes';
+import {learnTheme} from '../theme/themes';
 import {BottomTabs} from '../components/BottomTabs';
 import {useLearnerSession} from '../state/session';
 import {useProgress} from '../state/ProgressContext';
@@ -35,7 +35,7 @@ export function LearnerLayout() {
   const ctx: LearnerCtx = {learner, track, today};
   const inPlayer = /\/lesson\//.test(pathname);
   return (
-    <Theme theme={track.mode === 'kids' ? kidsTheme : learnTheme} mode="light">
+    <Theme theme={learnTheme} mode="light">
       <div className="app-frame" data-track={track.id}>
         <Outlet context={ctx} />
         {inPlayer ? null : <BottomTabs learnerId={learner.id} track={track} today={today} />}

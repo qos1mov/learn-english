@@ -11,7 +11,6 @@ import {useProgress} from '../state/ProgressContext';
 import {distractorPool, lessonStatus, previousLesson, streakNow} from '../state/selectors';
 import type {LearnerProgress} from '../state/model';
 import {FormulaRows} from '../components/Formula';
-import {GoalCard} from '../components/GoalCard';
 import {StreakChip} from '../components/StreakChip';
 import {SessionPlayer} from './SessionPlayer';
 import {FinishScreen} from './FinishScreen';
@@ -97,7 +96,6 @@ export function LessonPlayer() {
             <FormulaRows card={lesson.formula} />
           </section>
         ) : null}
-        {track.mode === 'kids' ? <GoalCard track={track} progress={progress} compact /> : null}
       </main>
       <footer className="intro-actions">
         <Button label={status === 'done' ? 'Practise again' : 'Start lesson'} variant="primary" size="lg" width="100%" onClick={start} />

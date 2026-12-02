@@ -65,7 +65,6 @@ export function Tenses() {
   const {learner, track, today} = useLearner();
   const {get, addSentence, gradeFlashcard} = useProgress();
   const progress = get(learner.id);
-  const kids = track.mode === 'kids';
   const lessons = allLessons(track);
 
   const tenseInfo = TENSES.map(t => {
@@ -111,7 +110,7 @@ export function Tenses() {
   const objectTiles = (() => {
     const all = objectsFor(chosenVerbId ?? undefined);
     const mine = all.filter(o => learned.has(o.id));
-    return (mine.length >= 2 ? mine : all).slice(0, kids ? 6 : 10);
+    return (mine.length >= 2 ? mine : all).slice(0, 10);
   })();
   const timeTiles = LAB_TIME_TILES.filter(t => (current === 'mid' ? t.mid : !t.mid));
 
@@ -366,7 +365,7 @@ export function Tenses() {
                       </button>
                     </p>
                     <TextTiles
-                      options={verbChoices(labVerb(chosenVerbId)!, tenseId, form, kids)}
+                      options={verbChoices(labVerb(chosenVerbId)!, tenseId, form)}
                       role="verb"
                       disabled={!subjectReady || !auxReady}
                       highlight={(misses.verb ?? 0) >= 2 ? expectedVerb(labVerb(chosenVerbId)!, {...ctx, subject: values.subject?.text}) : null}

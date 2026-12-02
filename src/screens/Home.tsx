@@ -3,8 +3,6 @@ import {Navigate, useNavigate} from 'react-router';
 import {Banner} from '@curialy/ui/Banner';
 import {Button} from '@curialy/ui/Button';
 import {SegmentedControl, SegmentedControlItem} from '@curialy/ui/SegmentedControl';
-import {tracks} from '../content/index';
-import type {TrackId} from '../content/types';
 import {serverMode} from '../server/index';
 import type {AuthResult} from '../server/backend';
 import {signInWithEmail, signUpWithEmail} from '../state/auth';
@@ -41,7 +39,6 @@ export function Home() {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [displayName, setDisplayName] = useState('');
-  const [trackId, setTrackId] = useState<TrackId>('g1');
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const offline = serverMode === 'none';
@@ -56,7 +53,7 @@ export function Home() {
     try {
       const r =
         mode === 'signup'
-          ? await signUpWithEmail(email, password, displayName, trackId)
+          ? await signUpWithEmail(email, password, displayName, 'g1')
           : await signInWithEmail(email, password);
       if (!r.ok) {
         setError(errorText(r));
@@ -83,7 +80,7 @@ export function Home() {
             <p className="home-lead">
               {mode === 'login'
                 ? 'Log in to continue your lessons and keep your streak.'
-                : 'Pick your learning style and start practising in minutes.'}
+                : 'Create your account and start practising in minutes.'}
             </p>
           </div>
 
@@ -155,29 +152,6 @@ export function Home() {
                 onChange={e => setPassword(e.target.value)}
               />
             </label>
-
-            {mode === 'signup' ? (
-              <fieldset className="auth-tracks">
-                <legend className="auth-label">Choose your course</legend>
-                <div className="track-picker">
-                  {tracks.map(t => {
-                    const selected = trackId === t.id;
-                    return (
-                      <button
-                        key={t.id}
-                        type="button"
-                        className={`track-choice${selected ? ' is-selected' : ''}`}
-                        aria-pressed={selected}
-                        onClick={() => setTrackId(t.id)}
-                      >
-                        <span className="track-choice-title">{t.name}</span>
-                        <span className="track-choice-desc">{t.description}</span>
-                      </button>
-                    );
-                  })}
-                </div>
-              </fieldset>
-            ) : null}
 
             {error ? <Banner status="error" title={error} /> : null}
 

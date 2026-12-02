@@ -1,5 +1,5 @@
 import {describe, expect, it} from 'vitest';
-import {g1, g2} from '../content/tracks';
+import {g1} from '../content/tracks';
 import {getItem} from '../content/index';
 import {newItem} from './srs';
 import {distractors, reviewExercisesFor, reviewTypeFor, shuffle} from './reviewTasks';
@@ -37,8 +37,6 @@ describe('review tasks', () => {
     expect(reviewTypeFor(g1, go, 2, 0)).toEqual({type: 'verb-form', verbId: 'v-go', ask: 'v2'});
     expect(reviewTypeFor(g1, go, 3, 0)).toEqual({type: 'verb-form', verbId: 'v-go', ask: 'v3'});
     expect(reviewTypeFor(g1, apple, 4, 0).type).toBe('listen-type');
-    // Kids never get typing tasks.
-    expect(reviewTypeFor(g2, apple, 5, 0).type).toBe('listen-pick');
   });
 
   it('picks distractors from the pool only, same kind first, deterministic', () => {

@@ -46,8 +46,7 @@ export function ListenPick({exercise, track, pool, seed, locked, autoPlay, onPen
   const [selected, setSelected] = useState<string | null>(null);
   const [revealed, setRevealed] = useState(false);
   if (!item) return null;
-  const kids = track.mode === 'kids';
-  const choices = wordChoices(item.id, pool, track, seed, kids);
+  const choices = wordChoices(item.id, pool, track, seed, false);
   return (
     <div className="task-body">
       <div className="prompt-box">

@@ -12,7 +12,7 @@ import {_resetSessionsForTests, setLearnerSession} from '../state/session';
 import {_setBackendForTests} from '../server/index';
 import {createFakeBackend} from '../server/fakeBackend';
 
-function signIn(userId: string, trackId: 'g1' | 'g2', displayName = 'Ali') {
+function signIn(userId: string, trackId: 'g1', displayName = 'Ali') {
   setLearnerSession({
     token: 'test',
     userId,
@@ -39,7 +39,7 @@ function show(path: string) {
 
 let backend = createFakeBackend();
 
-async function logIn(email: string, trackId: 'g1' | 'g2', displayName: string) {
+async function logIn(email: string, trackId: 'g1', displayName: string) {
   const r = await backend.signUp(email, 'password123', displayName, trackId);
   if (!r.ok) throw new Error(`fake signup failed: ${r.reason}`);
   setLearnerSession({
@@ -62,7 +62,7 @@ beforeEach(() => {
 });
 
 describe('screens', () => {
-  it('home lets a new user create an account, choose a course, and enter lessons', async () => {
+  it('home lets a new user create an account and enter lessons', async () => {
     const router = show('/');
     expect(screen.getByRole('heading', {level: 1, name: 'Welcome back!'})).toBeInTheDocument();
     await userEvent.click(screen.getByRole('radio', {name: 'Create account'}));
@@ -71,7 +71,6 @@ describe('screens', () => {
     await userEvent.type(screen.getByLabelText('Your name'), 'Alixon');
     await userEvent.type(screen.getByLabelText('Email'), 'alixon@example.com');
     await userEvent.type(screen.getByLabelText('Password'), 'secret12');
-    await userEvent.click(screen.getByRole('button', {name: /Kids/}));
     await userEvent.click(screen.getByRole('button', {name: 'Start learning'}));
 
     await waitFor(() => expect(router.state.location.pathname).toMatch(/^\/learn\//));
@@ -83,14 +82,7 @@ describe('screens', () => {
     expect(router.state.location.pathname).toBe('/');
   });
 
-  it('Group 2 home shows the goal', () => {
-    signIn('u-kids', 'g2', 'Alixon');
-    show('/learn/u-kids');
-    expect(screen.getAllByText(/Tell about my day/).length).toBeGreaterThan(0);
-    expect(screen.getByRole('progressbar', {name: /Words I know/})).toBeInTheDocument();
-  });
-
-  it('Group 1 home shows a streak counter and no kids goal', () => {
+  it('home shows a streak counter', () => {
     signIn('u-std', 'g1', 'Abdulloh');
     show('/learn/u-std');
     expect(screen.getByRole('heading', {level: 1, name: /Abdulloh/})).toBeInTheDocument();

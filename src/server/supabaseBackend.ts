@@ -23,20 +23,19 @@ export function createSupabaseBackend(url: string, key: string): Backend {
 
   async function readProfile(user: User): Promise<{displayName: string; trackId: TrackId}> {
     const metaName = typeof user.user_metadata?.display_name === 'string' ? user.user_metadata.display_name.trim() : '';
-    const metaTrack: TrackId = user.user_metadata?.track_id === 'g2' ? 'g2' : 'g1';
     const fallbackName = metaName || (user.email ? user.email.split('@')[0] : 'Learner');
     try {
-      const {data} = await client.from('le_profiles').select('display_name, track_id').eq('id', user.id).maybeSingle();
+      const {data} = await client.from('le_profiles').select('display_name').eq('id', user.id).maybeSingle();
       if (data) {
         return {
           displayName: String(data.display_name || fallbackName),
-          trackId: data.track_id === 'g2' ? 'g2' : 'g1',
+          trackId: 'g1',
         };
       }
     } catch {
       /* fall back to user metadata */
     }
-    return {displayName: fallbackName, trackId: metaTrack};
+    return {displayName: fallbackName, trackId: 'g1'};
   }
 
   function toAuthOk(session: Session, user: User, displayName: string, trackId: TrackId): AuthResult {
