@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Runs the migrations (twice, to prove idempotency) and rls.sql on a throwaway local Postgres.
+# Runs the migrations (twice, to prove idempotency) and every supabase/tests/*.sql check on a throwaway local Postgres.
 # Never touches a real Supabase project.
 set -euo pipefail
 cd "$(dirname "$0")/../.."
@@ -14,4 +14,7 @@ for pass in 1 2; do
   for f in supabase/migrations/*.sql; do "${PSQL[@]}" -f "$f"; done
   echo "migrations applied (pass $pass)"
 done
-"${PSQL[@]}" -f supabase/tests/rls.sql
+for t in supabase/tests/*.sql; do
+  [ "$(basename "$t")" = 00_harness.sql ] && continue
+  "${PSQL[@]}" -f "$t"
+done

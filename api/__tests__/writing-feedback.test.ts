@@ -77,7 +77,7 @@ describe('POST /api/ai/writing-feedback', () => {
     const res = await handleWritingFeedback(request(), deps(client, fetchImpl as unknown as typeof fetch));
     expect(res.status).toBe(429);
     expect(await res.json()).toEqual({error: 'rate_limited', limit: 10, resetsAt: '2026-12-04T00:00:00+00:00'});
-    expect(client.rpc).toHaveBeenCalledWith('le_ai_consume', {p_limit: 10});
+    expect(client.rpc).toHaveBeenCalledWith('le_ai_take', {p_limit: 10, p_global_limit: 5000});
     expect(fetchImpl).not.toHaveBeenCalled();
   });
 
@@ -85,7 +85,7 @@ describe('POST /api/ai/writing-feedback', () => {
     const client = fakeClient();
     const fetchImpl = vi.fn(async () => modelResponse(JSON.stringify(VALID)));
     await handleWritingFeedback(request({...BODY, userId: 'user-b', user_id: 'user-b'}), deps(client, fetchImpl as unknown as typeof fetch));
-    expect(client.rpc).toHaveBeenCalledWith('le_ai_consume', {p_limit: 10});
+    expect(client.rpc).toHaveBeenCalledWith('le_ai_take', {p_limit: 10, p_global_limit: 5000});
   });
 
   it('503 ai_not_configured with no OLLAMA_API_KEY', async () => {

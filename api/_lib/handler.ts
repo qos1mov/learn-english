@@ -1,6 +1,6 @@
 import {bearerToken, createServiceClient, createUserClient, supabaseEnv, verifyUser, type ClientFactory, type ServiceClientFactory} from './auth.js';
 import {providerFromEnv} from './provider.js';
-import {consumeAllowance, dailyLimit, refundAllowance} from './rateLimit.js';
+import {consumeAllowance, dailyLimit, globalLimit, refundAllowance} from './rateLimit.js';
 import {AiError, type AiProvider} from './types.js';
 import {parseWritingInput} from './validate.js';
 
@@ -51,8 +51,8 @@ export async function handleWritingFeedback(req: Request, deps: HandlerDeps): Pr
   const input = parseWritingInput(body);
   if (!input.ok) return json(400, {error: input.error});
 
-  const allowance = await consumeAllowance(client, dailyLimit(deps.env.AI_DAILY_LIMIT));
-  if ('error' in allowance) return json(503, {error: 'ai_unavailable'});
+  const allowance = await consumeAllowance(client, dailyLimit(deps.env.AI_DAILY_LIMIT), globalLimit(deps.env.AI_GLOBAL_DAILY_LIMIT));
+  if ('error' in allowance) return json(503, {error: allowance.error === 'busy' ? 'ai_busy' : 'ai_unavailable'});
   if (!allowance.ok) {
     return json(429, {error: 'rate_limited', limit: allowance.limit, resetsAt: allowance.resetsAt});
   }
@@ -61,11 +61,13 @@ export async function handleWritingFeedback(req: Request, deps: HandlerDeps): Pr
     const feedback = await provider.writingFeedback(input.value, req.signal);
     return json(200, {feedback, usage: {used: allowance.used, limit: allowance.limit, resetsAt: allowance.resetsAt}});
   } catch (e) {
-    const serviceKey = deps.env.SUPABASE_SERVICE_ROLE_KEY?.trim();
-    if (serviceKey) {
-      const serviceClient = (deps.createServiceClient ?? createServiceClient)(sb, serviceKey);
-      await refundAllowance(serviceClient, userId);
-    }
+    await refundAllowance({
+      client,
+      ticket: allowance.ticket,
+      userId,
+      serviceKey: deps.env.SUPABASE_SERVICE_ROLE_KEY?.trim(),
+      serviceClient: key => (deps.createServiceClient ?? createServiceClient)(sb, key),
+    });
     if (e instanceof AiError) return json(e.status, {error: e.code});
     return json(502, {error: 'ai_unavailable'});
   }

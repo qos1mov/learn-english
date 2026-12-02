@@ -8,7 +8,7 @@ import {
   type ServiceClientFactory,
 } from './auth.js';
 import {DEFAULT_MODEL, OLLAMA_URL, TIMEOUT_MS} from './ollama.js';
-import {consumeAllowance, dailyLimit, refundAllowance} from './rateLimit.js';
+import {consumeAllowance, dailyLimit, globalLimit, refundAllowance} from './rateLimit.js';
 import {AiError} from './types.js';
 
 export interface TutorHistoryMessage {
@@ -237,8 +237,8 @@ export async function handleTutor(req: Request, deps: TutorHandlerDeps): Promise
   const input = parseTutorInput(body);
   if (!input.ok) return json(400, {error: input.error});
 
-  const allowance = await consumeAllowance(client, dailyLimit(deps.env.AI_DAILY_LIMIT));
-  if ('error' in allowance) return json(503, {error: 'ai_unavailable'});
+  const allowance = await consumeAllowance(client, dailyLimit(deps.env.AI_DAILY_LIMIT), globalLimit(deps.env.AI_GLOBAL_DAILY_LIMIT));
+  if ('error' in allowance) return json(503, {error: allowance.error === 'busy' ? 'ai_busy' : 'ai_unavailable'});
   if (!allowance.ok) {
     return json(429, {error: 'rate_limited', limit: allowance.limit, resetsAt: allowance.resetsAt});
   }
@@ -258,11 +258,13 @@ export async function handleTutor(req: Request, deps: TutorHandlerDeps): Promise
       usage: {used: allowance.used, limit: allowance.limit, resetsAt: allowance.resetsAt},
     });
   } catch (e) {
-    const serviceKey = deps.env.SUPABASE_SERVICE_ROLE_KEY?.trim();
-    if (serviceKey) {
-      const serviceClient = (deps.createServiceClient ?? createServiceClient)(sb, serviceKey);
-      await refundAllowance(serviceClient, userId);
-    }
+    await refundAllowance({
+      client,
+      ticket: allowance.ticket,
+      userId,
+      serviceKey: deps.env.SUPABASE_SERVICE_ROLE_KEY?.trim(),
+      serviceClient: key => (deps.createServiceClient ?? createServiceClient)(sb, key),
+    });
     if (e instanceof AiError) return json(e.status, {error: e.code});
     return json(502, {error: 'ai_unavailable'});
   }
