@@ -1,10 +1,9 @@
 export type TrackId = 'g1' | 'g2';
 export type GrammarRole = 'subject' | 'verb' | 'object' | 'time';
-export type HintLang = 'uz' | 'ar' | 'none';
+export type HintLang = 'uz' | 'none';
 
 export interface Hint {
   uz?: string;
-  ar?: string;
 }
 
 /** One vocabulary item. `id` starts with "w-". */

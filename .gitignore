@@ -8,3 +8,5 @@ dist
 tools/tts/node_modules
 dist-demo
 supabase/.temp
+.vercel
+.env*

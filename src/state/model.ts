@@ -124,7 +124,7 @@ export function normalizeProgress(p: LearnerProgress): LearnerProgress {
     ...p,
     updatedAt: typeof p.updatedAt === 'string' ? p.updatedAt : new Date(0).toISOString(),
     sentences: Array.isArray(p.sentences) ? p.sentences : [],
-    settings: {...p.settings, hint: hint === 'uz' || hint === 'ar' || hint === 'none' ? hint : 'uz'},
+    settings: {...p.settings, hint: hint === 'uz' || hint === 'none' ? hint : 'uz'},
   };
 }
 

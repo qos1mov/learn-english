@@ -131,8 +131,7 @@ export function Me() {
         </h2>
         <SegmentedControl label="Show help words in" value={p.settings.hint} onChange={v => setHint(learner.id, v as HintLang)} layout="fill" size="lg">
           <SegmentedControlItem value="uz" label="Uzbek" />
-          <SegmentedControlItem value="ar" label="Arabic" />
-          <SegmentedControlItem value="none" label="None" />
+          <SegmentedControlItem value="none" label="English only" />
         </SegmentedControl>
       </section>
 
