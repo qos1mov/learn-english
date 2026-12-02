@@ -17,7 +17,7 @@ import {
   type SessionInput,
 } from './model';
 import {SyncEngine, type SyncStatus} from './sync';
-import {applyDraft, applySubmission, emptyWriting, type WritingDraft, type WritingSubmission} from '../lib/writing';
+import {applyDraft, applySubmission, emptyWriting, type WritingDraft, type WritingState, type WritingSubmission} from '../lib/writing';
 
 export interface ProgressApi {
   /** Progress per learner id (the local copies; the logged-in learner's is kept in sync with the server). */
@@ -33,6 +33,8 @@ export interface ProgressApi {
   saveWritingDraft: (learnerId: string, draft: WritingDraft) => void;
   /** A submitted essay with its feedback (the last few are kept). */
   addWritingSubmission: (learnerId: string, submission: WritingSubmission) => void;
+  /** Applies a pure transform to the learner's writing state (offline checks, mistakes, versions). */
+  updateWriting: (learnerId: string, fn: (w: WritingState) => WritingState) => void;
   /** After login: fetch the server copy and merge it into this phone's. */
   pullFromServer: (learnerId: string) => Promise<void>;
   /** Push any unsent changes now (before logging out). */
@@ -171,12 +173,20 @@ export function ProgressProvider({children, backend}: {children: ReactNode; back
     [commit],
   );
 
+  const updateWriting = useCallback(
+    (learnerId: string, fn: (w: WritingState) => WritingState) => {
+      const base = latest.current[learnerId] ?? loadLearner(learnerId, 'g1');
+      commit({...base, writing: fn(base.writing ?? emptyWriting()), updatedAt: now()});
+    },
+    [commit],
+  );
+
   const pullFromServer = useCallback((learnerId: string) => engine.pull(learnerId), [engine]);
   const flush = useCallback(() => engine.flush(), [engine]);
 
   const api = useMemo<ProgressApi>(
-    () => ({all, get, ensureLearner, completeSession, gradeFlashcard, setHint, addSentence, saveWritingDraft, addWritingSubmission, pullFromServer, flush, sync: engine, canSave}),
-    [all, get, ensureLearner, completeSession, gradeFlashcard, setHint, addSentence, saveWritingDraft, addWritingSubmission, pullFromServer, flush, engine, canSave],
+    () => ({all, get, ensureLearner, completeSession, gradeFlashcard, setHint, addSentence, saveWritingDraft, addWritingSubmission, updateWriting, pullFromServer, flush, sync: engine, canSave}),
+    [all, get, ensureLearner, completeSession, gradeFlashcard, setHint, addSentence, saveWritingDraft, addWritingSubmission, updateWriting, pullFromServer, flush, engine, canSave],
   );
   return <ProgressContext value={api}>{children}</ProgressContext>;
 }

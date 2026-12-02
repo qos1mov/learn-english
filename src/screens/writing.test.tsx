@@ -138,4 +138,40 @@ describe('IELTS Writing screen', () => {
     await waitFor(() => expect(screen.getByRole('alert')).toHaveTextContent('AI feedback is not set up yet'));
     expect(screen.queryByText(/Taxminiy baho/)).not.toBeInTheDocument();
   });
+
+  it('shows A1 without a timer, locks A2 until A1 is passed, and supports offline check + version comparison', async () => {
+    show();
+    await screen.findByRole('heading', {level: 1, name: 'IELTS Writing'});
+
+    // A1 has no timer
+    expect(screen.queryByRole('timer')).not.toBeInTheDocument();
+
+    // A2 is locked initially
+    fireEvent.click(screen.getByRole('button', {name: /A2/}));
+    expect(screen.getByText(/A2 bosqichini ochish uchun avval A1/)).toBeInTheDocument();
+
+    // Lesson tabs work (Namuna & Mashq)
+    fireEvent.click(screen.getByRole('tab', {name: '2. Namuna'}));
+    expect(screen.getByText(/I am Sardor, and I am from Samarkand\./)).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('tab', {name: '3. Mashq'}));
+    expect(screen.getByTestId('guided-practice')).toBeInTheDocument();
+
+    // First offline check with mistakes saves a version & surfaces recurring mistake
+    fireEvent.change(editor(), {target: {value: 'i am Ali in Tashkent'}});
+    fireEvent.click(screen.getByRole('button', {name: 'Oflayn tekshirish'}));
+    const offlineBox = screen.getByTestId('offline-feedback');
+    expect(offlineBox).toHaveTextContent('Yana biroz tuzatish kerak');
+    expect(offlineBox).toHaveTextContent('Oflayn tekshiruv ma’no');
+    expect(screen.getByTestId('mistake-reminder')).toBeInTheDocument();
+
+    // Second offline check passes & enables side-by-side version comparison
+    fireEvent.change(editor(), {target: {value: 'I am Ali, and I live in Tashkent.'}});
+    fireEvent.click(screen.getByRole('button', {name: 'Oflayn tekshirish'}));
+    expect(screen.getByTestId('offline-feedback')).toHaveTextContent("Oflayn tekshiruvdan o'tdi!");
+
+    fireEvent.click(screen.getByRole('button', {name: /Versiyalarni solishtirish/}));
+    const compareGrid = screen.getByTestId('version-compare-grid');
+    expect(compareGrid).toHaveTextContent('Oldingi versiya');
+    expect(compareGrid).toHaveTextContent('Yangi versiya');
+  });
 });

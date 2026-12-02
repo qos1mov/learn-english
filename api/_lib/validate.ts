@@ -8,12 +8,26 @@ import {
   type SpeakingInput,
   type WritingFeedback,
   type WritingInput,
+  type WritingStage,
 } from './types.js';
 
 export const PROMPT_MAX_CHARS = 2000;
 export const ESSAY_MIN_WORDS = 50;
 export const ESSAY_MAX_WORDS = 1200;
 export const ESSAY_MAX_CHARS = 12000;
+
+const STAGE_MIN_WORDS: Record<WritingStage, number> = {
+  A1: 4,
+  A2: 15,
+  B1: 40,
+  B2: 50,
+  C1: 50,
+  C2: 50,
+};
+
+function isStage(v: unknown): v is WritingStage {
+  return v === 'A1' || v === 'A2' || v === 'B1' || v === 'B2' || v === 'C1' || v === 'C2';
+}
 
 export const SPEAKING_MIN_WORDS = 15;
 export const SPEAKING_MAX_WORDS = 800;
@@ -32,14 +46,16 @@ export type InputCheck = {ok: true; value: WritingInput} | {ok: false; error: st
 /** Validates the browser's request body. Unknown fields are ignored; no user id is ever read from it. */
 export function parseWritingInput(body: unknown): InputCheck {
   if (!isObj(body)) return {ok: false, error: 'body_not_object'};
-  const {task, prompt, essay} = body;
+  const {task, stage, prompt, essay} = body;
   if (task !== 'task1' && task !== 'task2') return {ok: false, error: 'invalid_task'};
+  if (stage !== undefined && !isStage(stage)) return {ok: false, error: 'invalid_stage'};
   if (typeof prompt !== 'string' || !prompt.trim() || prompt.length > PROMPT_MAX_CHARS) return {ok: false, error: 'invalid_prompt'};
   if (typeof essay !== 'string' || essay.length > ESSAY_MAX_CHARS) return {ok: false, error: 'invalid_essay'};
   const words = countWords(essay);
-  if (words < ESSAY_MIN_WORDS) return {ok: false, error: 'essay_too_short'};
+  const minWords = stage ? STAGE_MIN_WORDS[stage] : ESSAY_MIN_WORDS;
+  if (words < minWords) return {ok: false, error: 'essay_too_short'};
   if (words > ESSAY_MAX_WORDS) return {ok: false, error: 'essay_too_long'};
-  return {ok: true, value: {task, prompt: prompt.trim(), essay: essay.trim()}};
+  return {ok: true, value: {task, ...(stage ? {stage} : {}), prompt: prompt.trim(), essay: essay.trim()}};
 }
 
 const str = (v: unknown, max: number): v is string => typeof v === 'string' && v.trim().length > 0 && v.length <= max;

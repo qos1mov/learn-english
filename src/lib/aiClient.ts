@@ -1,6 +1,6 @@
 import {serverMode} from '../server/index';
 import {getLearnerSession, isSessionValid} from '../state/session';
-import {isWritingFeedback, type WritingFeedback, type WritingKind} from './writing';
+import {isWritingFeedback, type WritingFeedback, type WritingKind, type WritingStage} from './writing';
 
 /**
  * Browser side of POST /api/ai/writing-feedback (api/ai/writing-feedback.ts).
@@ -17,6 +17,7 @@ const CLIENT_TIMEOUT_MS = 45_000;
 
 export interface FeedbackRequest {
   task: WritingKind;
+  stage?: WritingStage;
   prompt: string;
   essay: string;
 }
