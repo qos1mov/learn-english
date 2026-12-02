@@ -3,14 +3,14 @@
     "id": "g1",
     "name": "Standard",
     "shortName": "Standard",
-    "description": "Core English, step by step: present simple, past simple, V1 · V2 · V3.",
+    "description": "Complete English path from A1 basics to C2 (IELTS 9.0): grammar, vocabulary, listening & sentence building.",
     "mode": "standard",
     "goal": {
-      "title": "Use present simple and past simple with confidence",
-      "description": "Make S + V + O sentences in present and past, and know 24 irregular verbs in all three forms.",
+      "title": "Master English from A1 to C2 (IELTS 9.0)",
+      "description": "Build a rock-solid foundation in tenses, irregular verbs, academic vocabulary, complex structures, and Band 9 precision.",
       "targets": {
-        "words": 120,
-        "sentences": 14
+        "words": 250,
+        "sentences": 50
       }
     },
     "dailyGoal": {
@@ -753,6 +753,314 @@
       "🕑",
       "time",
       "I called my uncle two hours ago."
+    ],
+    [
+      "ticket",
+      "chipta",
+      "🎫",
+      "object",
+      "I bought a train ticket."
+    ],
+    [
+      "museum",
+      "muzey",
+      "🏛️",
+      "object",
+      "We visited the history museum."
+    ],
+    [
+      "umbrella",
+      "soyabon",
+      "☂️",
+      "object",
+      "Take an umbrella today."
+    ],
+    [
+      "weather",
+      "ob-havo",
+      "🌤️",
+      "object",
+      "The weather was sunny yesterday."
+    ],
+    [
+      "market",
+      "bozor",
+      "🛒",
+      "object",
+      "She went to the market."
+    ],
+    [
+      "present",
+      "sovg'a",
+      "🎁",
+      "object",
+      "He gave me a nice present."
+    ],
+    [
+      "photo",
+      "surat",
+      "📷",
+      "object",
+      "We took a photo together."
+    ],
+    [
+      "future",
+      "kelajak",
+      "🚀",
+      "object",
+      "She is planning her future."
+    ],
+    [
+      "advice",
+      "maslahat",
+      "💡",
+      "object",
+      "Thank you for your good advice."
+    ],
+    [
+      "habit",
+      "odat",
+      "🔄",
+      "object",
+      "Reading daily is a healthy habit."
+    ],
+    [
+      "decision",
+      "qaror",
+      "⚖️",
+      "object",
+      "We made an important decision."
+    ],
+    [
+      "experience",
+      "tajriba",
+      "🌍",
+      "object",
+      "She has great work experience."
+    ],
+    [
+      "journey",
+      "sayohat",
+      "🧭",
+      "object",
+      "Our journey took three hours."
+    ],
+    [
+      "healthy",
+      "sog'lom",
+      "🥗",
+      "object",
+      "A healthy diet gives energy."
+    ],
+    [
+      "important",
+      "muhim",
+      "⭐",
+      "object",
+      "Time management is important."
+    ],
+    [
+      "already",
+      "allaqachon",
+      "⏱️",
+      "time",
+      "They have already arrived."
+    ],
+    [
+      "environment",
+      "atrof-muhit",
+      "🌿",
+      "object",
+      "We must protect the environment."
+    ],
+    [
+      "pollution",
+      "ifloslanish",
+      "🏭",
+      "object",
+      "Air pollution is a global issue."
+    ],
+    [
+      "technology",
+      "texnologiya",
+      "💻",
+      "object",
+      "Technology changes how we learn."
+    ],
+    [
+      "opportunity",
+      "imkoniyat",
+      "🚪",
+      "object",
+      "This job is a great opportunity."
+    ],
+    [
+      "challenge",
+      "qiyinchilik / sinov",
+      "⛰️",
+      "object",
+      "Every challenge teaches us something."
+    ],
+    [
+      "solution",
+      "yechim",
+      "🧩",
+      "object",
+      "We found a practical solution."
+    ],
+    [
+      "benefit",
+      "foyda",
+      "📈",
+      "object",
+      "Exercise brings many health benefits."
+    ],
+    [
+      "responsibility",
+      "mas'uliyat",
+      "🛡️",
+      "object",
+      "Education is a shared responsibility."
+    ],
+    [
+      "efficient",
+      "samarali",
+      "⚡",
+      "object",
+      "Solar power is an efficient source."
+    ],
+    [
+      "reliable",
+      "ishonchli",
+      "🤝",
+      "object",
+      "He is a very reliable colleague."
+    ],
+    [
+      "significant",
+      "sezilarli / muhim",
+      "📊",
+      "object",
+      "There was a significant increase."
+    ],
+    [
+      "evidence",
+      "dalil",
+      "🔍",
+      "object",
+      "The study provides strong evidence."
+    ],
+    [
+      "consequently",
+      "natijada",
+      "➡️",
+      "time",
+      "Prices rose; consequently, demand fell."
+    ],
+    [
+      "nevertheless",
+      "shunga qaramay",
+      "🔀",
+      "time",
+      "It was hard; nevertheless, we succeeded."
+    ],
+    [
+      "albeit",
+      "garchi ... bo'lsa-da",
+      "⚖️",
+      "time",
+      "He agreed, albeit reluctantly."
+    ],
+    [
+      "infrastructure",
+      "infratuzilma",
+      "🌉",
+      "object",
+      "Modern cities need good infrastructure."
+    ],
+    [
+      "phenomenon",
+      "hodisa",
+      "🌌",
+      "object",
+      "Climate change is a complex phenomenon."
+    ],
+    [
+      "perspective",
+      "nuqtai nazar",
+      "🔭",
+      "object",
+      "Look at the issue from a new perspective."
+    ],
+    [
+      "sustainable",
+      "barqaror",
+      "♻️",
+      "object",
+      "We need sustainable economic growth."
+    ],
+    [
+      "comprehensive",
+      "keng qamrovli",
+      "📘",
+      "object",
+      "She wrote a comprehensive report."
+    ],
+    [
+      "ubiquitous",
+      "hamma joyda uchraydigan",
+      "🌐",
+      "object",
+      "Smartphones have become ubiquitous."
+    ],
+    [
+      "paradigm",
+      "paradigma / namuna",
+      "🧠",
+      "object",
+      "AI created a new paradigm in work."
+    ],
+    [
+      "ramification",
+      "oqibat / ta'sir",
+      "🌊",
+      "object",
+      "Consider every possible ramification."
+    ],
+    [
+      "unprecedented",
+      "misli ko'rilmagan",
+      "🏆",
+      "object",
+      "The city saw unprecedented growth."
+    ],
+    [
+      "quintessential",
+      "eng yorqin namuna",
+      "💎",
+      "object",
+      "Tea is the quintessential British drink."
+    ],
+    [
+      "ambiguity",
+      "noaniqlik",
+      "🌫️",
+      "object",
+      "Academic writing avoids ambiguity."
+    ],
+    [
+      "empirical",
+      "tajribaga asoslangan",
+      "🧪",
+      "object",
+      "The claim lacks empirical support."
+    ],
+    [
+      "catalyst",
+      "turtki / katalizator",
+      "🔥",
+      "object",
+      "Education is a catalyst for progress."
     ]
   ],
   "verbs": [
@@ -1081,6 +1389,90 @@
       "got up",
       "got up",
       "⏰"
+    ],
+    [
+      "achieve",
+      "erishmoq",
+      "r",
+      null,
+      "🎯"
+    ],
+    [
+      "improve",
+      "yaxshilamoq",
+      "r",
+      null,
+      "📈"
+    ],
+    [
+      "protect",
+      "himoya qilmoq",
+      "r",
+      null,
+      "🛡️"
+    ],
+    [
+      "develop",
+      "rivojlantirmoq",
+      "r",
+      null,
+      "🌱"
+    ],
+    [
+      "analyze",
+      "tahlil qilmoq",
+      "r",
+      null,
+      "🔬"
+    ],
+    [
+      "demonstrate",
+      "ko'rsatib bermoq",
+      "r",
+      null,
+      "📊"
+    ],
+    [
+      "mitigate",
+      "yumshatmoq / kamaytirmoq",
+      "r",
+      null,
+      "🌿"
+    ],
+    [
+      "exacerbate",
+      "og'irlashtirmoq",
+      "r",
+      null,
+      "⚠️"
+    ],
+    [
+      "corroborate",
+      "tasdiqlamoq (dalil bilan)",
+      "r",
+      null,
+      "✅"
+    ],
+    [
+      "advocate",
+      "qo'llab-quvvatlamoq",
+      "r",
+      null,
+      "📣"
+    ],
+    [
+      "implement",
+      "joriy qilmoq",
+      "r",
+      null,
+      "⚙️"
+    ],
+    [
+      "facilitate",
+      "osonlashtirmoq",
+      "r",
+      null,
+      "🤝"
     ]
   ],
   "units": [
@@ -1183,7 +1575,8 @@
             ]
           ]
         }
-      ]
+      ],
+      "level": "A1 · IELTS 3.5"
     },
     {
       "id": "g1-u2",
@@ -1467,7 +1860,8 @@
             ]
           ]
         }
-      ]
+      ],
+      "level": "A1 · IELTS 4.0"
     },
     {
       "id": "g1-u3",
@@ -1839,7 +2233,8 @@
             ]
           ]
         }
-      ]
+      ],
+      "level": "A2 · IELTS 4.2"
     },
     {
       "id": "g1-u4",
@@ -2112,40 +2507,51 @@
             ]
           ]
         }
-      ]
+      ],
+      "level": "A2 · IELTS 4.5"
     },
     {
       "id": "g1-u5",
-      "title": "Irregular verbs: V1 · V2 · V3",
+      "title": "Past simple: irregular verbs",
       "role": "verb",
-      "description": "24 verbs that don’t take -ed, in three batches of eight.",
+      "level": "A2 · IELTS 4.5",
+      "description": "Use went, saw, took, bought, and gave naturally in past stories.",
       "lessons": [
         {
-          "id": "g1-irr-1",
-          "title": "Batch 1: go, eat, see…",
-          "minutes": 8,
+          "id": "g1-u5-l1",
+          "title": "Out and about yesterday",
+          "minutes": 6,
           "newItems": [
-            "v-go",
-            "v-eat",
-            "v-drink",
-            "v-see",
-            "v-come",
-            "v-do",
-            "v-have",
-            "v-get"
+            "w-ticket",
+            "w-museum",
+            "w-photo",
+            "w-market"
           ],
           "formula": {
-            "title": "V1 · V2 · V3",
-            "parts": "go:v went:v gone:v",
+            "title": "Past simple with irregular V2",
+            "parts": "We:s bought:v a_ticket:o yesterday:t",
             "examples": [
-              "eat · ate · eaten",
-              "see · saw · seen",
-              "have · had · had"
-            ],
-            "joiner": "·",
-            "note": "Irregular verbs don’t take -ed. Learn the three forms together."
+              "We bought a ticket yesterday.",
+              "She went to the market."
+            ]
           },
           "exercises": [
+            [
+              "pick",
+              "w-ticket"
+            ],
+            [
+              "listen",
+              "w-museum"
+            ],
+            [
+              "type",
+              "w-photo"
+            ],
+            [
+              "card",
+              "w-market"
+            ],
             [
               "verb",
               "v-go",
@@ -2153,92 +2559,65 @@
             ],
             [
               "verb",
-              "v-eat",
-              "v2"
-            ],
-            [
-              "verb",
               "v-see",
-              "v3"
-            ],
-            [
-              "verb",
-              "v-drink",
               "v2"
-            ],
-            [
-              "verb",
-              "v-come",
-              "v2"
-            ],
-            [
-              "verb",
-              "v-have",
-              "v2"
-            ],
-            [
-              "card",
-              "v-get"
-            ],
-            [
-              "listen",
-              "v-do"
-            ],
-            [
-              "hear",
-              "I saw my friend yesterday.",
-              "Which verb did you hear?",
-              "saw",
-              [
-                "see",
-                "saw",
-                "seen"
-              ]
             ],
             [
               "build",
-              "We:s ate:v rice:o yesterday:t",
+              "We:s went:v to_the_museum:o yesterday:t",
               {
-                "extra": "eat:v"
+                "extra": "go:v"
               }
+            ],
+            [
+              "gap",
+              "Yesterday she ___ a train ticket.",
+              "bought",
+              [
+                "buy",
+                "bought",
+                "buys"
+              ],
+              "v-buy"
+            ],
+            [
+              "hear",
+              "We visited the museum yesterday and took a photo.",
+              "When did they visit?",
+              "yesterday",
+              [
+                "yesterday",
+                "tomorrow",
+                "every day"
+              ]
             ]
           ]
         },
         {
-          "id": "g1-irr-2",
-          "title": "Batch 2: make, take, write…",
-          "minutes": 8,
+          "id": "g1-u5-l2",
+          "title": "Gifts and weather",
+          "minutes": 6,
           "newItems": [
-            "v-make",
-            "v-take",
-            "v-give",
-            "v-write",
-            "v-read",
-            "v-say",
-            "v-buy",
-            "v-sleep",
-            "w-shop"
+            "w-umbrella",
+            "w-weather",
+            "w-present"
           ],
-          "formula": {
-            "title": "V1 · V2 · V3",
-            "parts": "write:v wrote:v written:v",
-            "examples": [
-              "make · made · made",
-              "buy · bought · bought",
-              "read · read · read (say \"red\")"
-            ],
-            "joiner": "·"
-          },
           "exercises": [
             [
-              "verb",
-              "v-make",
-              "v2"
+              "pick",
+              "w-umbrella"
             ],
             [
-              "verb",
-              "v-take",
-              "v3"
+              "listen",
+              "w-weather"
+            ],
+            [
+              "type",
+              "w-present"
+            ],
+            [
+              "card",
+              "w-umbrella"
             ],
             [
               "verb",
@@ -2247,127 +2626,36 @@
             ],
             [
               "verb",
-              "v-write",
+              "v-take",
               "v2"
-            ],
-            [
-              "verb",
-              "v-say",
-              "v2"
-            ],
-            [
-              "verb",
-              "v-buy",
-              "v2"
-            ],
-            [
-              "card",
-              "v-read"
-            ],
-            [
-              "listen",
-              "v-write"
-            ],
-            [
-              "hear",
-              "My father bought bread this morning.",
-              "Which verb did you hear?",
-              "bought",
-              [
-                "buy",
-                "bought",
-                "buys"
-              ]
             ],
             [
               "build",
-              "I:s slept:v at_night:t",
+              "He:s gave:v a_present:o yesterday:t",
               {
-                "extra": "sleep:v"
+                "extra": "give:v"
               }
-            ]
-          ]
-        },
-        {
-          "id": "g1-irr-3",
-          "title": "Batch 3: run, swim, ride…",
-          "minutes": 8,
-          "newItems": [
-            "v-run",
-            "v-swim",
-            "v-sit",
-            "v-speak",
-            "v-know",
-            "v-think",
-            "v-find",
-            "v-ride",
-            "w-bike",
-            "w-park"
-          ],
-          "formula": {
-            "title": "V1 · V2 · V3",
-            "parts": "ride:v rode:v ridden:v",
-            "examples": [
-              "run · ran · run",
-              "swim · swam · swum",
-              "think · thought · thought"
-            ],
-            "joiner": "·"
-          },
-          "exercises": [
-            [
-              "verb",
-              "v-run",
-              "v2"
             ],
             [
-              "verb",
-              "v-swim",
-              "v3"
-            ],
-            [
-              "verb",
-              "v-sit",
-              "v2"
-            ],
-            [
-              "verb",
-              "v-speak",
-              "v2"
-            ],
-            [
-              "verb",
-              "v-know",
-              "v2"
-            ],
-            [
-              "verb",
-              "v-think",
-              "v2"
-            ],
-            [
-              "verb",
-              "v-find",
-              "v2"
-            ],
-            [
-              "verb",
-              "v-ride",
-              "v3"
-            ],
-            [
-              "listen",
-              "v-speak"
+              "gap",
+              "I ___ an umbrella because the weather was rainy.",
+              "took",
+              [
+                "take",
+                "took",
+                "taken"
+              ],
+              "v-take"
             ],
             [
               "hear",
-              "He rode his bike to the park.",
-              "Which verb did you hear?",
-              "rode",
+              "My friend gave me a nice present last week.",
+              "What did the friend give?",
+              "a present",
               [
-                "ride",
-                "rode",
-                "ridden"
+                "a present",
+                "a ticket",
+                "an umbrella"
               ]
             ]
           ]
@@ -2376,24 +2664,486 @@
     },
     {
       "id": "g1-u6",
-      "title": "Past simple: didn't and Did you…?",
-      "role": "time",
-      "status": "coming-soon",
-      "lessons": []
+      "title": "Present perfect: have / has + V3",
+      "role": "verb",
+      "level": "B1 · IELTS 5.0",
+      "description": "Connect past actions to now with have/has + V3 and already.",
+      "lessons": [
+        {
+          "id": "g1-u6-l1",
+          "title": "Already done!",
+          "minutes": 7,
+          "newItems": [
+            "w-homework",
+            "w-already",
+            "w-experience"
+          ],
+          "formula": {
+            "title": "Present perfect",
+            "parts": "I:s have_done:v my_homework:o already:t",
+            "examples": [
+              "I have already done my homework.",
+              "She has seen that film."
+            ],
+            "note": "Use have with I/you/we/they and has with he/she/it, followed by V3."
+          },
+          "exercises": [
+            [
+              "pick",
+              "w-homework"
+            ],
+            [
+              "listen",
+              "w-already"
+            ],
+            [
+              "type",
+              "w-experience"
+            ],
+            [
+              "card",
+              "w-homework"
+            ],
+            [
+              "verb",
+              "v-do",
+              "v3"
+            ],
+            [
+              "verb",
+              "v-see",
+              "v3"
+            ],
+            [
+              "build",
+              "I:s have_done:v my_homework:o already:t",
+              {
+                "extra": "did:v"
+              }
+            ],
+            [
+              "gap",
+              "They have ___ arrived at the station.",
+              "already",
+              [
+                "already",
+                "yesterday",
+                "tomorrow"
+              ],
+              "w-already"
+            ],
+            [
+              "hear",
+              "She has visited London twice and has great experience.",
+              "How many times has she visited London?",
+              "twice",
+              [
+                "once",
+                "twice",
+                "never"
+              ]
+            ]
+          ]
+        }
+      ]
     },
     {
       "id": "g1-u7",
-      "title": "Present continuous: am / is / are + -ing",
-      "role": "verb",
-      "status": "coming-soon",
-      "lessons": []
+      "title": "Future plans & advice",
+      "role": "time",
+      "level": "B1 · IELTS 5.5",
+      "description": "Talk about tomorrow, future goals, habits, and good advice.",
+      "lessons": [
+        {
+          "id": "g1-u7-l1",
+          "title": "Planning the future",
+          "minutes": 7,
+          "newItems": [
+            "w-tomorrow",
+            "w-future",
+            "w-advice",
+            "w-habit",
+            "w-decision",
+            "w-journey",
+            "w-healthy",
+            "w-important"
+          ],
+          "formula": {
+            "title": "Future with will & modals",
+            "parts": "We:s will_achieve:v our_goal:o tomorrow:t",
+            "examples": [
+              "I will study tomorrow.",
+              "You should build a healthy habit."
+            ]
+          },
+          "exercises": [
+            [
+              "pick",
+              "w-tomorrow"
+            ],
+            [
+              "listen",
+              "w-future"
+            ],
+            [
+              "type",
+              "w-advice"
+            ],
+            [
+              "card",
+              "w-decision"
+            ],
+            [
+              "pick",
+              "w-healthy"
+            ],
+            [
+              "listen",
+              "w-important"
+            ],
+            [
+              "build",
+              "We:s will_make:v a_decision:o tomorrow:t",
+              {
+                "extra": "made:v"
+              }
+            ],
+            [
+              "gap",
+              "Reading every day is an ___ habit for your future.",
+              "important",
+              [
+                "important",
+                "yesterday",
+                "already"
+              ],
+              "w-important"
+            ],
+            [
+              "hear",
+              "He gave me useful advice before my long journey.",
+              "When did he give advice?",
+              "before the journey",
+              [
+                "before the journey",
+                "after the journey",
+                "next year"
+              ]
+            ]
+          ]
+        }
+      ]
     },
     {
       "id": "g1-u8",
-      "title": "Future: going to / will",
-      "role": "time",
-      "status": "coming-soon",
-      "lessons": []
+      "title": "Conditionals & global topics",
+      "role": "object",
+      "level": "B2 · IELTS 6.0",
+      "description": "Discuss environment, technology, and cause-and-effect with conditionals.",
+      "lessons": [
+        {
+          "id": "g1-u8-l1",
+          "title": "Environment & technology",
+          "minutes": 8,
+          "newItems": [
+            "w-environment",
+            "w-pollution",
+            "w-technology",
+            "w-opportunity",
+            "w-challenge",
+            "w-solution",
+            "w-benefit",
+            "w-responsibility",
+            "w-efficient",
+            "w-reliable",
+            "v-protect",
+            "v-develop",
+            "v-improve",
+            "v-achieve"
+          ],
+          "formula": {
+            "title": "First & Second Conditional",
+            "parts": "If_we:s protect:v the_environment:o we_will_benefit:t",
+            "examples": [
+              "If we use clean technology, pollution will drop.",
+              "If governments invested more, cities would be cleaner."
+            ]
+          },
+          "exercises": [
+            [
+              "pick",
+              "w-environment"
+            ],
+            [
+              "listen",
+              "w-pollution"
+            ],
+            [
+              "type",
+              "w-technology"
+            ],
+            [
+              "card",
+              "w-solution"
+            ],
+            [
+              "pick",
+              "w-opportunity"
+            ],
+            [
+              "listen",
+              "w-efficient"
+            ],
+            [
+              "build",
+              "We:s must_protect:v the_environment:o today:t",
+              {
+                "extra": "protects:v"
+              }
+            ],
+            [
+              "gap",
+              "Solar energy is an ___ and reliable solution to pollution.",
+              "efficient",
+              [
+                "efficient",
+                "polluted",
+                "impossible"
+              ],
+              "w-efficient"
+            ],
+            [
+              "gap",
+              "If we ___ clean technology, we will reduce air pollution.",
+              "develop",
+              [
+                "develop",
+                "developed",
+                "developing"
+              ],
+              "v-develop"
+            ],
+            [
+              "hear",
+              "Every challenge creates an opportunity to find a better solution.",
+              "What does a challenge create?",
+              "an opportunity",
+              [
+                "an opportunity",
+                "pollution",
+                "a delay"
+              ]
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "g1-u9",
+      "title": "Academic English & evidence",
+      "role": "subject",
+      "level": "C1 · IELTS 7.5",
+      "description": "Master C1 academic connectors, evidence, and structured arguments.",
+      "lessons": [
+        {
+          "id": "g1-u9-l1",
+          "title": "Evidence, contrast & impact",
+          "minutes": 9,
+          "newItems": [
+            "w-significant",
+            "w-evidence",
+            "w-consequently",
+            "w-nevertheless",
+            "w-albeit",
+            "w-infrastructure",
+            "w-phenomenon",
+            "w-perspective",
+            "w-sustainable",
+            "w-comprehensive",
+            "v-analyze",
+            "v-demonstrate",
+            "v-implement"
+          ],
+          "formula": {
+            "title": "Academic concession & result",
+            "parts": "The_data:s demonstrates:v a_significant_shift:o nevertheless:t",
+            "examples": [
+              "The study provides strong evidence; nevertheless, further research is needed.",
+              "Prices rose; consequently, demand fell."
+            ]
+          },
+          "exercises": [
+            [
+              "pick",
+              "w-significant"
+            ],
+            [
+              "listen",
+              "w-evidence"
+            ],
+            [
+              "type",
+              "w-infrastructure"
+            ],
+            [
+              "card",
+              "w-sustainable"
+            ],
+            [
+              "pick",
+              "w-perspective"
+            ],
+            [
+              "listen",
+              "w-comprehensive"
+            ],
+            [
+              "build",
+              "The_report:s demonstrates:v clear_evidence:o today:t",
+              {
+                "extra": "demonstrate:v"
+              }
+            ],
+            [
+              "gap",
+              "Costs were high; ___, the city built sustainable infrastructure.",
+              "nevertheless",
+              [
+                "nevertheless",
+                "consequently",
+                "yesterday"
+              ],
+              "w-nevertheless"
+            ],
+            [
+              "gap",
+              "Researchers must ___ the data before implementing new policies.",
+              "analyze",
+              [
+                "analyze",
+                "analyzes",
+                "analyzed"
+              ],
+              "v-analyze"
+            ],
+            [
+              "hear",
+              "Although the plan was expensive, it delivered a significant and sustainable benefit.",
+              "What kind of benefit did it deliver?",
+              "significant and sustainable",
+              [
+                "significant and sustainable",
+                "temporary",
+                "unclear"
+              ]
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "g1-u10",
+      "title": "C2 Precision & IELTS Band 9",
+      "role": "verb",
+      "level": "C2 · IELTS 9.0",
+      "description": "Band 9 lexical resource, hedging, inversion, and academic precision.",
+      "lessons": [
+        {
+          "id": "g1-u10-l1",
+          "title": "Band 9 lexical precision",
+          "minutes": 10,
+          "newItems": [
+            "w-ubiquitous",
+            "w-paradigm",
+            "w-ramification",
+            "w-unprecedented",
+            "w-quintessential",
+            "w-ambiguity",
+            "w-empirical",
+            "w-catalyst",
+            "v-mitigate",
+            "v-exacerbate",
+            "v-corroborate",
+            "v-advocate",
+            "v-facilitate"
+          ],
+          "formula": {
+            "title": "C2 Precision & Inversion",
+            "parts": "Empirical_evidence:s corroborates:v this_paradigm:o today:t",
+            "examples": [
+              "Smartphones have become ubiquitous, creating unprecedented ramifications.",
+              "Had governments mitigated emissions earlier, the crisis would not have been exacerbated."
+            ],
+            "note": "Band 9 writing pairs precise verbs (mitigate, corroborate, exacerbate) with inversion and zero ambiguity."
+          },
+          "exercises": [
+            [
+              "pick",
+              "w-ubiquitous"
+            ],
+            [
+              "listen",
+              "w-paradigm"
+            ],
+            [
+              "type",
+              "w-empirical"
+            ],
+            [
+              "card",
+              "w-unprecedented"
+            ],
+            [
+              "pick",
+              "w-catalyst"
+            ],
+            [
+              "listen",
+              "w-ambiguity"
+            ],
+            [
+              "build",
+              "Empirical_data:s corroborates:v the_paradigm:o clearly:t",
+              {
+                "extra": "corroborate:v"
+              }
+            ],
+            [
+              "gap",
+              "Targeted policies can ___ the economic ramifications of rapid automation.",
+              "mitigate",
+              [
+                "mitigate",
+                "exacerbate",
+                "ignore"
+              ],
+              "v-mitigate"
+            ],
+            [
+              "gap",
+              "Unclear regulations often ___ existing inequalities rather than solving them.",
+              "exacerbate",
+              [
+                "exacerbate",
+                "corroborate",
+                "facilitate"
+              ],
+              "v-exacerbate"
+            ],
+            [
+              "hear",
+              "Education acts as a quintessential catalyst for unprecedented social mobility.",
+              "What role does education play?",
+              "a catalyst",
+              [
+                "a catalyst",
+                "an ambiguity",
+                "a barrier"
+              ]
+            ]
+          ]
+        }
+      ]
     }
   ]
 }

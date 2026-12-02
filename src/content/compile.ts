@@ -26,6 +26,7 @@ interface RawUnit {
   id: string;
   title: string;
   role: GrammarRole;
+  level?: string;
   description?: string;
   status?: 'ready' | 'coming-soon';
   lessons: RawLesson[];
@@ -74,6 +75,7 @@ export function compileCurriculum(raw: RawCurriculum): {words: Word[]; verbs: Ve
     id: u.id,
     title: u.title,
     role: u.role,
+    level: u.level,
     description: u.description,
     status: u.status,
     lessons: u.lessons.map(l => ({

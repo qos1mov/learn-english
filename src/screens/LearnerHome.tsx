@@ -106,7 +106,7 @@ export function LearnerHome() {
             <div key={unit.id} className={`path-unit role-${unit.role}`}>
               <div className="path-unit-head">
                 <span className={`unit-tag role-tag-${unit.role}`}>
-                  {ROLE_NAME[unit.role]} · {done} of {unit.lessons.length} done
+                  {unit.level ? `${unit.level} · ` : ''}{ROLE_NAME[unit.role]} · {done} of {unit.lessons.length} done
                 </span>
                 <h3 className="section-title">{unit.title}</h3>
                 {unit.description ? <p className="muted">{unit.description}</p> : null}

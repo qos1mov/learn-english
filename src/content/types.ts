@@ -84,6 +84,7 @@ export interface Unit {
   title: string;
   /** Colours the unit on the lesson path. */
   role: GrammarRole;
+  level?: string;
   description?: string;
   lessons: Lesson[];
   status?: 'ready' | 'coming-soon';
