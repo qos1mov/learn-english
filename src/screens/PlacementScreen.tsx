@@ -143,7 +143,7 @@ export function PlacementScreen({onComplete}: PlacementScreenProps = {}) {
                 aria-checked={selected === idx}
                 className={`choice${selected === idx ? ' is-selected' : ''}`}
                 onClick={() => setSelected(idx)}
-                lang={current.stage === 'A' && current.skill === 'vocab' ? 'uz' : 'en'}
+                lang={current.stage === 'A' && (current.skill === 'vocab' || current.skill === 'listening') ? 'uz' : 'en'}
               >
                 <span className="choice-text">{opt}</span>
               </button>

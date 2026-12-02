@@ -12,6 +12,7 @@ import {_resetSessionsForTests, setLearnerSession} from '../state/session';
 import {_setBackendForTests} from '../server/index';
 import {createFakeBackend} from '../server/fakeBackend';
 import {loadOnboarding, saveOnboarding} from '../lib/onboarding';
+import {_setManifestForTests} from '../lib/speech';
 
 beforeAll(async () => {
   await Promise.all([import('./LearnerLayout'), import('./LearnerHome'), import('./LessonPlayer'), import('./PlacementScreen')]);
@@ -94,5 +95,30 @@ describe('zero-level onboarding (ROADMAP 3)', () => {
       for (const re of english) expect(re.test(text), `English label "${text}"`).toBe(false);
     }
     expect(screen.getByRole('link', {name: /O‘rganish/})).toBeInTheDocument();
+  });
+
+  async function reachAudioAnchor(email: string) {
+    const uid = await logIn(email, 'Nodira');
+    show(`/learn/${uid}/placement`);
+    await userEvent.click(await screen.findByRole('button', {name: 'Testni boshlash'}, {timeout: 5000}));
+    for (let i = 0; i < 3; i++) await userEvent.click(await screen.findByRole('button', {name: 'Bilmayman'}));
+  }
+
+  it('the stage A audio anchor falls back to its English text when no sound is available', async () => {
+    _setManifestForTests({});
+    await reachAudioAnchor('noaudio@example.com');
+    const heading = await screen.findByRole('heading', {level: 2, name: 'Good morning'}, {timeout: 5000});
+    expect(heading).toHaveAttribute('lang', 'en');
+    expect(screen.getByRole('radio', {name: 'Xayrli tong'})).toHaveAttribute('lang', 'uz');
+    _setManifestForTests(null);
+  });
+
+  it('the stage A audio anchor asks what was heard when a clip exists', async () => {
+    _setManifestForTests({'good morning': 'f17ab010.mp3'});
+    await reachAudioAnchor('audio@example.com');
+    expect(await screen.findByRole('heading', {level: 2, name: 'Nimani eshitdingiz?'}, {timeout: 5000})).toBeInTheDocument();
+    expect(screen.queryByRole('heading', {level: 2, name: 'Good morning'})).toBeNull();
+    expect(screen.getByRole('radio', {name: 'Xayrli tong'})).toHaveAttribute('lang', 'uz');
+    _setManifestForTests(null);
   });
 });
