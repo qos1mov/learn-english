@@ -252,3 +252,25 @@ Phases 3-11 are NOT STARTED:
 - A2-C2 batches
 - release hardening
 - FINAL_REPORT.md
+
+## Phase 2 - zero-level onboarding and A1-first placement: PARTIAL (2026-12-02)
+
+Commits: ddca9c0 (staged placement), add8624 (Uzbek first-run choice), 88ce589 (Uzbek login, html lang uz).
+
+Done, with evidence:
+- Placement bank v2: stage A 5 A1 anchors and stage B 5 A1/A2 basics, all with Uzbek instructions; stage C bands A2-C2 (at least 2 items per band, 13 items). Bands open one at a time and the test stops at the first band that fails.
+- Scoring is pure (`src/lib/placement.ts`): Bilmayman, skip and timeout count as not correct, never as a penalty; failed anchors give A1 from zero; only A1 correct never reaches B2; mixed evidence starts lower. 15 tests in `src/lib/placement.test.ts` (replaced the old tests that asserted the A2 floor the roadmap removes).
+- Result screen says 'Tavsiya etilgan boshlang`ich daraja', states it is not an official CEFR/IELTS score, keeps 'Noldan boshlayman', grants no mastery. Local record: version, recommendation, time, answers only (`src/lib/placementStore.ts`).
+- First-run choice for a new learner (`src/screens/WelcomeChoice.tsx`, `src/lib/onboarding.ts`): Noldan boshlayman opens lesson 1 in one tap after signup; the choice persists, so reload and returning visits land on Home with Continue. 3 tests in `src/screens/onboarding.test.tsx`.
+- Login/signup copy in Uzbek; `<html lang="uz">`.
+
+Checks on 88ce589: tsc exit 0; npm test 569/569 (41 files); STRICT_CLIPS=1 npm test 569/569; validate:content 0 errors; build exit 0; supabase DB tests exit 0 (rls.sql, ai_tickets.sql).
+
+Open in Phase 2:
+- Optional audio anchor item in stage A (needs a TTS clip).
+- Viewport check at 360/390/768/1280 not yet run on the new screens.
+- Lesson, Home path and tab labels are still partly English (Continue, My path); Phase 5 replaces Home with the single Uzbek CTA.
+- New Uzbek and placement content is agent-written; human linguistic review pending.
+
+## Not started
+Phases 3-11 are NOT STARTED in this session (A1 content to section 5 targets, guided day and one-CTA Home, audio audit, writing, tutor/coach fallback, A2-C2 batches, release hardening, FINAL_REPORT.md).
