@@ -827,16 +827,18 @@ Har doim eng oldingi tugallanmagan bosqichdan yur. Oldingi bosqichda critical se
 
 ## PHASE 1 — CORRECTNESS & SECURITY BLOCKERS
 **Maqsad:** katta kontent qo‘shishdan oldin noto‘g‘ri inglizcha va xavfsizlik risklarini tuzatish.
-- [ ] Regular past tense: `-e`, consonant+y, CVC doubling, irregular forms.
-- [ ] Har spelling class uchun regression tests.
-- [ ] Content compiler va barcha auto-inflectionlarni audit.
-- [ ] Direct Supabase grants/versioned save pathni qayta tekshir.
-- [ ] Payload limit va field bounds.
-- [ ] RLS va DB test.
-- [ ] Barcha AI endpoint auth/validation/rate limit.
-- [ ] AI allowance refund semantics.
-- [ ] `.env.local` va recovery data untracked; redacted scan clean.
+- [x] Regular past tense: `-e`, consonant+y, CVC doubling, irregular forms.
+- [x] Har spelling class uchun regression tests.
+- [x] Content compiler va barcha auto-inflectionlarni audit.
+- [x] Direct Supabase grants/versioned save pathni qayta tekshir.
+- [x] Payload limit va field bounds.
+- [x] RLS va DB test.
+- [x] Barcha AI endpoint auth/validation/rate limit.
+- [x] AI allowance refund semantics.
+- [x] `.env.local` va recovery data untracked; redacted scan clean.
 **Exit:** ma’lum noto‘g‘ri generated English yo‘q; security risklar tuzatilgan yoki owner risk-accept qilgan; testlar yashil.
+
+**Status: PASS** (2026-12-02, `feat/complete`). Dalil: PROGRESS.md › Phase 1 — tsc 0, test 558/558, strict 558/558, validate:content 0 xato, DB testlar 0 (f01bf69, 5b46d4e, 263aec7).
 
 ## PHASE 2 — ZERO ONBOARDING & PLACEMENT
 **Maqsad:** haqiqiy beginner inglizcha bilmasdan boshlay olsin.

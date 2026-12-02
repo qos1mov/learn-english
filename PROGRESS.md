@@ -82,6 +82,25 @@ Coverage only; decode (ffprobe), linguistic audit and human listening QA are Pha
 
 No value was printed. Owner action still open from RECOVERY_REPORT.md: the shell command-history log (outside the repo) held three Curialy connection tokens; they should be revoked by the owner. They are not in the repository.
 
+
+## Phase 1 — correctness and security blockers (2026-12-02)
+
+Commits on feat/complete: f01bf69 (inflection), 5b46d4e (AI allowance tickets, global cap), 263aec7 (save shape, .env.example).
+
+| Check | Result |
+|---|---|
+| npx tsc -b | exit 0 |
+| npm test | 40 files, 558/558 passed |
+| STRICT_CLIPS=1 npm test | 40 files, 558/558 passed |
+| npm run validate:content | exit 0, 0 errors |
+| bash supabase/tests/run-local.sh | exit 0; rls.sql and ai_tickets.sql: all assertions passed; migrations idempotent (applied twice) |
+
+Notes:
+- Track value check already existed (public_auth.sql: track_id in (g1,g2)); profile updates are revoked.
+- The global cap (AI_GLOBAL_DAILY_LIMIT, default 5000) returns 503 ai_busy and does not charge the learner.
+- Legacy le_ai_consume/le_ai_refund kept for databases where the ticket migration is not yet applied.
+- Migrations are not applied to any real Supabase project from here: owner deploys them.
+
 ## Traceability matrix
 
 Status per ROADMAP section 20: PASS (exit gate proven with evidence), PARTIAL (some code exists or some items done, gate not proven), BLOCKED (external dependency), NOT STARTED. "Exists" means code was found but not yet verified against the requirement.
@@ -99,14 +118,14 @@ Status per ROADMAP section 20: PASS (exit gate proven with evidence), PARTIAL (s
 | P0 redacted secret scan | PASS | — | — | Secret scan table |
 | P0 secrets not staged/tracked | PASS | .gitignore | — | `.env.local` untracked and ignored |
 | P0 execution log | PASS | PROGRESS.md | — | this file |
-| P1 regular past: -e, consonant+y, CVC doubling, irregular | PARTIAL | src/content/compile.ts `regularPast` | handles -e, consonant+y, -c; no CVC doubling | regularPast.test.ts exists; doubling untested |
-| P1 regression test per spelling class | PARTIAL | src/content/regularPast.test.ts | add doubling, -s/-es, -ing, plural tables | — |
-| P1 compiler and auto-inflection audit | NOT STARTED | src/content/compile.ts, helpers.ts | audit every generated form | — |
-| P1 direct Supabase grants / single save path | PARTIAL | supabase/migrations/20261203000000_harden.sql | verify grants revoked | rls.sql passes; assertions to be read |
-| P1 payload limit and field bounds | PARTIAL | harden.sql | verify size cap, display_name, track | — |
-| P1 RLS and DB test | PARTIAL | supabase/tests | extend allow/deny cases | run-local.sh exit 0 |
-| P1 AI endpoint auth/validation/rate limit | PARTIAL | api/_lib/* | audit every endpoint | api/__tests__ exist |
-| P1 allowance refund semantics | NOT STARTED | api/_lib/rateLimit.ts | refund on provider failure; no charge when unconfigured | — |
+| P1 regular past: -e, consonant+y, CVC doubling, irregular | PASS | src/content/inflect.ts, compile.ts | shared regularPast with CVC doubling and stressed-final list | inflect.test.ts; all 66 generated past forms listed and correct (f01bf69) |
+| P1 regression test per spelling class | PASS | src/content/inflect.test.ts | tables for past, -s/-es, -ing, plural, doubling | 39 files 542 tests green after f01bf69 |
+| P1 compiler and auto-inflection audit | PASS | compile.ts, lib/grammar.ts | compiler and Tenses lab both use inflect.ts; options.ts naive past kept on purpose as the "goed" distractor | generated forms dump (66 regular verbs) |
+| P1 direct Supabase grants / single save path | PASS | harden.sql, 20261204000001_save_shape.sql | direct insert/update/delete revoked; le_save_progress only path | rls.sql deny cases pass |
+| P1 payload limit and field bounds | PASS | harden.sql, public_auth.sql, save_shape.sql | 512 kB cap, display_name 1-80, track_id in (g1,g2), schema version 1-99 and learnerId required | 6 new rls.sql rejection cases (263aec7) |
+| P1 RLS and DB test | PASS | supabase/tests/run-local.sh, rls.sql, ai_tickets.sql | run-local now runs every tests/*.sql; migrations applied twice | run-local.sh exit 0, both files pass |
+| P1 AI endpoint auth/validation/rate limit | PASS | api/_lib/{tutorHandler,handler,speakingHandler,rateLimit}.ts | bearer auth, body/message bounds, per-user + global daily cap | api tests 54/54 (5b46d4e) |
+| P1 allowance refund semantics | PASS | rateLimit.ts, 20261204000000_ai_tickets.sql | ticket release with learner token, legacy service-role fallback; no charge on 401/400/413/503 unconfigured | allowance.test.ts: refund without service key, timeout 504 + refund, key never in body |
 | P1 .env.local untracked, scan clean | PASS | — | — | Secret scan table |
 | P2 "0 dan boshlayman" first-class | NOT STARTED | src/screens/PlacementScreen.tsx, Home | build Welcome + start-point screen | — |
 | P2 A1 anchors first | NOT STARTED | src/content/placementTest.ts, src/lib/placement.ts | staged adaptive test | — |
