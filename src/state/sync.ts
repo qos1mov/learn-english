@@ -69,7 +69,7 @@ export class SyncEngine {
 
   private activeSession(learnerId?: string): AuthSession | null {
     const s = this.deps.session();
-    if (!isSessionValid(s) || s.role !== 'learner') return null;
+    if (!isSessionValid(s)) return null;
     if (learnerId && s.userId !== learnerId) return null;
     return s;
   }

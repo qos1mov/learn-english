@@ -1,28 +1,49 @@
+import type {TrackId} from '../content/types';
 import {getBackend} from '../server/index';
-import type {Role} from '../server/backend';
-import type {PinResult} from '../components/PinPad';
-import {getLearnerSession, getTeacherSession, setLearnerSession, setTeacherSession} from './session';
+import type {AuthResult} from '../server/backend';
+import {getLearnerSession, setLearnerSession} from './session';
 
-/**
- * Logs a learner or the teacher in with a PIN. On success the session is
- * stored; the caller then pulls the progress and moves on.
- */
-export async function loginWithPin(userId: string, pin: string, role: Role): Promise<PinResult> {
-  const backend = await getBackend();
-  const r = await backend.login(userId, pin);
+function saveResultSession(r: AuthResult): AuthResult {
   if (!r.ok) return r;
-  if (r.role !== role || r.userId !== userId) return {ok: false, reason: 'unknown'};
-  const session = {token: r.token, userId: r.userId, role: r.role, trackId: r.trackId, expiresAt: r.expiresAt};
-  if (role === 'teacher') setTeacherSession(session);
-  else setLearnerSession(session);
+  setLearnerSession({
+    token: r.token,
+    userId: r.userId,
+    email: r.email,
+    displayName: r.displayName,
+    trackId: r.trackId,
+    expiresAt: r.expiresAt,
+  });
   return r;
 }
 
+export async function signUpWithEmail(email: string, password: string, displayName: string, trackId: TrackId): Promise<AuthResult> {
+  const backend = await getBackend();
+  const r = await backend.signUp(email, password, displayName, trackId);
+  return saveResultSession(r);
+}
+
+export async function signInWithEmail(email: string, password: string): Promise<AuthResult> {
+  const backend = await getBackend();
+  const r = await backend.signIn(email, password);
+  return saveResultSession(r);
+}
+
+export async function switchTrack(trackId: TrackId): Promise<void> {
+  const s = getLearnerSession();
+  if (!s) return;
+  setLearnerSession({...s, trackId});
+  try {
+    const backend = await getBackend();
+    await backend.updateTrack(s.token, trackId);
+  } catch {
+    /* offline or best effort */
+  }
+}
+
 /** Ends the session on the server (best effort) and forgets it here. */
-export async function logout(role: Role): Promise<void> {
-  const s = role === 'teacher' ? getTeacherSession() : getLearnerSession();
-  if (role === 'teacher') setTeacherSession(null);
-  else setLearnerSession(null);
+export async function logout(): Promise<void> {
+  const s = getLearnerSession();
+  setLearnerSession(null);
   if (!s) return;
   try {
     const backend = await getBackend();

@@ -1,75 +1,50 @@
-import {createFakeBackend, FAKE_LEARNER_PIN, FAKE_TEACHER_PIN} from './fakeBackend';
+import {createFakeBackend} from './fakeBackend';
 import {InvalidSession} from './backend';
 
-async function token(b: ReturnType<typeof createFakeBackend>, user: string, pin: string) {
-  const r = await b.login(user, pin);
-  if (!r.ok) throw new Error(`login failed: ${r.reason}`);
-  return r.token;
+async function signUp(b: ReturnType<typeof createFakeBackend>, email: string, password = 'password123', displayName = 'Ali', trackId: 'g1' | 'g2' = 'g1') {
+  const r = await b.signUp(email, password, displayName, trackId);
+  if (!r.ok) throw new Error(`signUp failed: ${r.reason}`);
+  return r;
 }
 
 describe('fake backend follows the server rules', () => {
-  it('counts down wrong PINs and locks after 5, even for the right PIN', async () => {
+  it('registers a user, prevents duplicate emails, and signs in with email + password', async () => {
     const b = createFakeBackend();
-    const tries: unknown[] = [];
-    for (let i = 0; i < 5; i++) tries.push(await b.login('said-ali', '0000'));
-    expect(tries[0]).toEqual({ok: false, reason: 'wrong_pin', triesLeft: 4});
-    expect(tries[4]).toMatchObject({ok: false, reason: 'locked'});
-    expect(await b.login('said-ali', FAKE_LEARNER_PIN)).toMatchObject({ok: false, reason: 'locked'});
-    // Other learners are not affected.
-    expect((await b.login('said-amir', FAKE_LEARNER_PIN)).ok).toBe(true);
-  });
+    const u = await signUp(b, 'ali@example.com', 'secret12', 'Ali', 'g2');
+    expect(u.displayName).toBe('Ali');
+    expect(u.trackId).toBe('g2');
 
-  it('unlocks after 15 minutes', async () => {
-    let t = 1_000_000;
-    const b = createFakeBackend({now: () => t});
-    for (let i = 0; i < 5; i++) await b.login('abdulloh', '9999');
-    t += 15 * 60 * 1000 + 1;
-    expect((await b.login('abdulloh', FAKE_LEARNER_PIN)).ok).toBe(true);
+    expect(await b.signUp('ali@example.com', 'secret12', 'Ali 2', 'g1')).toMatchObject({ok: false, reason: 'email_taken'});
+    expect(await b.signIn('ali@example.com', 'wrong')).toMatchObject({ok: false, reason: 'invalid_credentials'});
+    const login = await b.signIn('ali@example.com', 'secret12');
+    expect(login.ok).toBe(true);
   });
 
   it('refuses a save made on top of an old version and returns the newer copy', async () => {
     const b = createFakeBackend();
-    const tk = await token(b, 'abdulloh', FAKE_LEARNER_PIN);
-    const doc = {learnerId: 'abdulloh', xp: 1};
-    expect(await b.saveProgress(tk, doc, 0)).toEqual({ok: true, version: 1});
-    expect(await b.saveProgress(tk, {...doc, xp: 2}, 1)).toEqual({ok: true, version: 2});
-    const stale = await b.saveProgress(tk, {...doc, xp: 99}, 1);
-    expect(stale).toEqual({ok: false, version: 2, doc: {learnerId: 'abdulloh', xp: 2}});
-    expect(await b.getProgress(tk)).toEqual({doc: {learnerId: 'abdulloh', xp: 2}, version: 2});
+    const u = await signUp(b, 'ali@example.com');
+    const doc = {learnerId: u.userId, xp: 1};
+    expect(await b.saveProgress(u.token, doc, 0)).toEqual({ok: true, version: 1});
+    expect(await b.saveProgress(u.token, {...doc, xp: 2}, 1)).toEqual({ok: true, version: 2});
+    const stale = await b.saveProgress(u.token, {...doc, xp: 99}, 1);
+    expect(stale).toEqual({ok: false, version: 2, doc: {learnerId: u.userId, xp: 2}});
+    expect(await b.getProgress(u.token)).toEqual({doc: {learnerId: u.userId, xp: 2}, version: 2});
   });
 
-  it("won't save another learner's progress", async () => {
+  it('updates the user track on the server', async () => {
     const b = createFakeBackend();
-    const tk = await token(b, 'abdulloh', FAKE_LEARNER_PIN);
-    await expect(b.saveProgress(tk, {learnerId: 'said-ali'}, 0)).rejects.toThrow();
-  });
-
-  it('only the teacher sees the overview', async () => {
-    const b = createFakeBackend();
-    const learner = await token(b, 'said-ali', FAKE_LEARNER_PIN);
-    await expect(b.teacherOverview(learner)).rejects.toThrow();
-    const teacher = await token(b, 'teacher', FAKE_TEACHER_PIN);
-    const rows = await b.teacherOverview(teacher);
-    expect(rows.map(r => r.userId).sort()).toEqual(['abdulloh', 'said-ali', 'said-amir', 'said-umar']);
+    const u = await signUp(b, 'ali@example.com', 'secret12', 'Ali', 'g1');
+    await b.updateTrack(u.token, 'g2');
+    const login = await b.signIn('ali@example.com', 'secret12');
+    expect(login.ok && login.trackId).toBe('g2');
   });
 
   it('an unknown or expired token is an InvalidSession', async () => {
     let t = 1_000_000;
     const b = createFakeBackend({now: () => t});
     await expect(b.getProgress('nope')).rejects.toBeInstanceOf(InvalidSession);
-    const tk = await token(b, 'said-amir', FAKE_LEARNER_PIN);
+    const u = await signUp(b, 'ali@example.com');
     t += 61 * 24 * 3600 * 1000;
-    await expect(b.getProgress(tk)).rejects.toBeInstanceOf(InvalidSession);
-  });
-
-  it('changing a PIN logs that learner out and the old PIN stops working', async () => {
-    const b = createFakeBackend();
-    const learner = await token(b, 'said-ali', FAKE_LEARNER_PIN);
-    const teacher = await token(b, 'teacher', FAKE_TEACHER_PIN);
-    await expect(b.setPin(teacher, 'said-ali', '12')).rejects.toThrow();
-    await b.setPin(teacher, 'said-ali', '4821');
-    await expect(b.getProgress(learner)).rejects.toBeInstanceOf(InvalidSession);
-    expect(await b.login('said-ali', FAKE_LEARNER_PIN)).toMatchObject({ok: false, reason: 'wrong_pin'});
-    expect((await b.login('said-ali', '4821')).ok).toBe(true);
+    await expect(b.getProgress(u.token)).rejects.toBeInstanceOf(InvalidSession);
   });
 });

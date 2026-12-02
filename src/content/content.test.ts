@@ -3,7 +3,6 @@ import {words} from './words';
 import {verbs} from './verbs';
 import {tracks} from './tracks';
 import {allLessons, getItem, hasItem, trackItemIds} from './index';
-import {roadmaps} from './teacher/roadmap';
 import type {Exercise} from './types';
 
 const exerciseRefs = (e: Exercise): string[] => {
@@ -32,11 +31,6 @@ describe('course content', () => {
     ];
     const dupes = ids.filter((id, i) => ids.indexOf(id) !== i);
     expect(dupes).toEqual([]);
-  });
-
-  it('has unique learner ids across tracks', () => {
-    const ids = tracks.flatMap(t => t.learners.map(l => l.id));
-    expect(new Set(ids).size).toBe(ids.length);
   });
 
   for (const track of tracks) {
@@ -125,13 +119,4 @@ describe('course content', () => {
       });
     });
   }
-
-  it('links roadmap homework only to real lessons', () => {
-    for (const r of roadmaps) {
-      const track = tracks.find(t => t.id === r.trackId)!;
-      const ids = new Set(allLessons(track).map(l => l.id));
-      for (const w of r.weeks) for (const id of w.homeworkLessonIds) expect(ids.has(id), id).toBe(true);
-      expect(r.weeks.length).toBe(12);
-    }
-  });
 });

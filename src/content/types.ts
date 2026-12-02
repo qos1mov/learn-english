@@ -102,7 +102,6 @@ export interface Track {
   name: string;
   shortName: string;
   description: string;
-  learners: Learner[];
   mode: 'standard' | 'kids';
   goal: {title: string; description: string; targets: {words: number; sentences: number}};
   units: Unit[];

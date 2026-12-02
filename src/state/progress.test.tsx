@@ -1,7 +1,7 @@
 import {act, render, screen} from '@testing-library/react';
 import {ProgressProvider, useProgress, type ProgressApi} from './ProgressContext';
 import {KEYS, _resetStorageForTests} from './storage';
-import {getLearner} from '../content/index';
+import {getTrack} from '../content/index';
 import {answer, buildQueue, isFinished, summarize} from '../lib/session';
 import type {SessionInput} from './model';
 
@@ -27,7 +27,7 @@ const mount = (id = 'abdulloh') =>
 
 /** The first Group 1 lesson, every task answered right on the first try. */
 function perfectFirstLesson(): SessionInput {
-  const {track} = getLearner('abdulloh')!;
+  const track = getTrack('g1');
   const lesson = track.units[0].lessons[0];
   let q = buildQueue(lesson, []);
   for (let guard = 0; !isFinished(q) && guard < 100; guard++) {

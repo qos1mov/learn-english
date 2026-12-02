@@ -2342,9 +2342,40 @@
 }
 
 @layer app {
-  .pin-dialog-body { display: flex; flex-direction: column; align-items: center; gap: var(--space-3); padding: var(--space-4) var(--space-6) var(--space-6); }
-  .pin-dialog-note { margin: 0; color: var(--slate); text-align: center; font-size: 0.9em; }
-  .voice-list { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-3); }
-  .voice-row { display: flex; align-items: center; gap: var(--space-3); }
-  .lab-sentence-cell { font-weight: 600; }
+  .auth-form { display: flex; flex-direction: column; gap: var(--space-4); }
+  .auth-field { display: flex; flex-direction: column; gap: var(--space-2); }
+  .auth-label { font-weight: 600; font-size: 0.95rem; color: var(--ink); }
+  .auth-input {
+    width: 100%;
+    padding: 12px 14px;
+    border-radius: 14px;
+    border: 2px solid rgba(23, 32, 51, 0.14);
+    background: var(--paper, #fff);
+    color: var(--ink);
+    font: inherit;
+    font-size: 1rem;
+    box-sizing: border-box;
+  }
+  .auth-input:focus { outline: none; border-color: var(--marker, #1d5fd1); }
+  .auth-tracks { border: 0; padding: 0; margin: 0; display: flex; flex-direction: column; gap: var(--space-2); }
+  .track-picker { display: grid; gap: var(--space-2); }
+  .track-choice {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    text-align: left;
+    padding: 14px 16px;
+    border-radius: 16px;
+    border: 2px solid rgba(23, 32, 51, 0.14);
+    background: var(--paper, #fff);
+    color: var(--ink);
+    font: inherit;
+    cursor: pointer;
+  }
+  .track-choice.is-selected {
+    border-color: var(--marker, #1d5fd1);
+    background: #eef4ff;
+  }
+  .track-choice-title { font-weight: 700; font-size: 1.05rem; }
+  .track-choice-desc { font-size: 0.9rem; color: var(--slate); }
 }

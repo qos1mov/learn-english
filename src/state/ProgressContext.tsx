@@ -1,9 +1,9 @@
 import {createContext, use, useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore, type ReactNode} from 'react';
-import type {HintLang} from '../content/types';
-import {allLearners} from '../content/index';
+import type {HintLang, TrackId} from '../content/types';
 import type {DayKey} from '../lib/dates';
 import {getBackend} from '../server/index';
 import type {Backend} from '../server/backend';
+import {getLearnerSession} from './session';
 import {KEYS, readJSON, storageOk, writeJSON} from './storage';
 import {
   applyFlashcard,
@@ -21,13 +21,15 @@ import {SyncEngine, type SyncStatus} from './sync';
 export interface ProgressApi {
   /** Progress per learner id (the local copies; the logged-in learner's is kept in sync with the server). */
   all: Record<string, LearnerProgress>;
-  get: (learnerId: string) => LearnerProgress;
+  get: (learnerId: string, trackId?: TrackId) => LearnerProgress;
+  ensureLearner: (learnerId: string, trackId: TrackId) => LearnerProgress;
   completeSession: (learnerId: string, input: SessionInput, today: DayKey) => LearnerProgress;
   gradeFlashcard: (learnerId: string, itemId: string, correct: boolean, today: DayKey) => void;
   setHint: (learnerId: string, hint: HintLang) => void;
+  setTrack: (learnerId: string, trackId: TrackId) => void;
   /** A sentence made in the Tenses lab. */
   addSentence: (learnerId: string, sentence: LabSentence) => void;
-  /** After a PIN login: fetch the server copy and merge it into this phone's. */
+  /** After login: fetch the server copy and merge it into this phone's. */
   pullFromServer: (learnerId: string) => Promise<void>;
   /** Push any unsent changes now (before logging out). */
   flush: () => Promise<void>;
@@ -38,21 +40,22 @@ export interface ProgressApi {
 
 export const ProgressContext = createContext<ProgressApi | null>(null);
 
-export function loadLearner(learnerId: string, trackId: 'g1' | 'g2'): LearnerProgress {
+export function loadLearner(learnerId: string, trackId: TrackId): LearnerProgress {
   const fallback = emptyProgress(learnerId, trackId);
   const p = readJSON(KEYS.learner(learnerId), fallback, isLearnerProgress);
-  // A stored blob for another learner/track is not trusted.
-  return p.learnerId === learnerId && p.trackId === trackId ? normalizeProgress(p) : fallback;
+  if (p.learnerId !== learnerId) return fallback;
+  const normalized = normalizeProgress(p);
+  return normalized.trackId === trackId ? normalized : {...normalized, trackId};
 }
 
-export function loadAll(): Record<string, LearnerProgress> {
-  const out: Record<string, LearnerProgress> = {};
-  for (const {track, learner} of allLearners()) out[learner.id] = loadLearner(learner.id, track.id);
-  return out;
+function loadInitial(): Record<string, LearnerProgress> {
+  const s = getLearnerSession();
+  if (!s) return {};
+  return {[s.userId]: loadLearner(s.userId, s.trackId)};
 }
 
 export function ProgressProvider({children, backend}: {children: ReactNode; backend?: () => Promise<Backend>}) {
-  const [all, setAll] = useState(loadAll);
+  const [all, setAll] = useState<Record<string, LearnerProgress>>(loadInitial);
   const [canSave, setCanSave] = useState(true);
   // The latest value, so two actions in one event both build on each other.
   const latest = useRef(all);
@@ -65,11 +68,33 @@ export function ProgressProvider({children, backend}: {children: ReactNode; back
     setAll(latest.current);
   }, []);
 
+  const ensureLearner = useCallback(
+    (learnerId: string, trackId: TrackId): LearnerProgress => {
+      const existing = latest.current[learnerId];
+      if (existing) {
+        if (existing.trackId !== trackId) {
+          const updated = {...existing, trackId};
+          store(updated);
+          return updated;
+        }
+        return existing;
+      }
+      const loaded = loadLearner(learnerId, trackId);
+      store(loaded);
+      return loaded;
+    },
+    [store],
+  );
+
   const [engine] = useState(
     () =>
       new SyncEngine({
         backend: backend ?? getBackend,
-        read: id => latest.current[id],
+        read: id => {
+          if (latest.current[id]) return latest.current[id];
+          const s = getLearnerSession();
+          return loadLearner(id, s?.userId === id ? s.trackId : 'g1');
+        },
         // Writes coming from a merge: store them, but they don't need pushing again by themselves.
         write: next => store(next),
       }),
@@ -86,12 +111,16 @@ export function ProgressProvider({children, backend}: {children: ReactNode; back
     [store, engine],
   );
 
-  const get = useCallback((id: string) => latest.current[id] ?? all[id], [all]);
+  const get = useCallback(
+    (id: string, trackId: TrackId = 'g1') => latest.current[id] ?? all[id] ?? loadLearner(id, trackId),
+    [all],
+  );
   const now = () => new Date().toISOString();
 
   const completeSession = useCallback(
     (learnerId: string, input: SessionInput, today: DayKey) => {
-      const next = applySession(latest.current[learnerId], input, today, now());
+      const base = latest.current[learnerId] ?? loadLearner(learnerId, 'g1');
+      const next = applySession(base, input, today, now());
       commit(next);
       return next;
     },
@@ -100,21 +129,33 @@ export function ProgressProvider({children, backend}: {children: ReactNode; back
 
   const gradeFlashcard = useCallback(
     (learnerId: string, itemId: string, correct: boolean, today: DayKey) => {
-      commit(applyFlashcard(latest.current[learnerId], itemId, correct, today, now()));
+      const base = latest.current[learnerId] ?? loadLearner(learnerId, 'g1');
+      commit(applyFlashcard(base, itemId, correct, today, now()));
     },
     [commit],
   );
 
   const setHint = useCallback(
     (learnerId: string, hint: HintLang) => {
-      const p = latest.current[learnerId];
-      commit({...p, settings: {...p.settings, hint}, updatedAt: now()});
+      const base = latest.current[learnerId] ?? loadLearner(learnerId, 'g1');
+      commit({...base, settings: {...base.settings, hint}, updatedAt: now()});
+    },
+    [commit],
+  );
+
+  const setTrack = useCallback(
+    (learnerId: string, trackId: TrackId) => {
+      const base = latest.current[learnerId] ?? loadLearner(learnerId, trackId);
+      commit({...base, trackId, updatedAt: now()});
     },
     [commit],
   );
 
   const addSentence = useCallback(
-    (learnerId: string, sentence: LabSentence) => commit(applySentence(latest.current[learnerId], sentence, now())),
+    (learnerId: string, sentence: LabSentence) => {
+      const base = latest.current[learnerId] ?? loadLearner(learnerId, 'g1');
+      commit(applySentence(base, sentence, now()));
+    },
     [commit],
   );
 
@@ -122,8 +163,8 @@ export function ProgressProvider({children, backend}: {children: ReactNode; back
   const flush = useCallback(() => engine.flush(), [engine]);
 
   const api = useMemo<ProgressApi>(
-    () => ({all, get, completeSession, gradeFlashcard, setHint, addSentence, pullFromServer, flush, sync: engine, canSave}),
-    [all, get, completeSession, gradeFlashcard, setHint, addSentence, pullFromServer, flush, engine, canSave],
+    () => ({all, get, ensureLearner, completeSession, gradeFlashcard, setHint, setTrack, addSentence, pullFromServer, flush, sync: engine, canSave}),
+    [all, get, ensureLearner, completeSession, gradeFlashcard, setHint, setTrack, addSentence, pullFromServer, flush, engine, canSave],
   );
   return <ProgressContext value={api}>{children}</ProgressContext>;
 }

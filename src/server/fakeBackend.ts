@@ -1,41 +1,26 @@
-import {allLearners} from '../content/index';
 import type {TrackId} from '../content/types';
-import {InvalidSession, ServerError, isPinFormat, type Backend, type LoginResult, type Role, type SaveResult} from './backend';
+import {InvalidSession, ServerError, type AuthResult, type Backend, type SaveResult} from './backend';
 
 /**
  * A stand-in server that runs inside the browser, for `npm run dev` without a
- * Supabase project and for the tests. Same rules as the real one (lockout
- * after 5 wrong PINs in 15 minutes, versioned saves). Every learner's PIN is
- * 1234 and the teacher's is 123456. Never used by a production build.
+ * Supabase project and for the tests. Never used by a production build.
  */
-export const FAKE_LEARNER_PIN = '1234';
-export const FAKE_TEACHER_PIN = '123456';
-
 interface User {
   id: string;
-  role: Role;
-  trackId: TrackId | null;
-  name: string;
-  pin: string | null;
+  email: string;
+  password: string;
+  displayName: string;
+  trackId: TrackId;
 }
 interface Db {
-  users: Record<string, User>;
+  usersByEmail: Record<string, User>;
+  usersById: Record<string, User>;
   progress: Record<string, {doc: unknown; version: number; updatedAt: string}>;
-  teacher: {doc: unknown; version: number};
-  sessions: Record<string, {userId: string; role: Role; expiresAt: number}>;
-  fails: Record<string, number[]>;
+  sessions: Record<string, {userId: string; expiresAt: number}>;
 }
 
-const MAX_TRIES = 5;
-const WINDOW_MS = 15 * 60 * 1000;
-
 function seed(): Db {
-  const users: Record<string, User> = {};
-  for (const {track, learner} of allLearners()) {
-    users[learner.id] = {id: learner.id, role: 'learner', trackId: track.id, name: learner.name, pin: FAKE_LEARNER_PIN};
-  }
-  users.teacher = {id: 'teacher', role: 'teacher', trackId: null, name: 'Teacher', pin: FAKE_TEACHER_PIN};
-  return {users, progress: {}, teacher: {doc: {}, version: 0}, sessions: {}, fails: {}};
+  return {usersByEmail: {}, usersById: {}, progress: {}, sessions: {}};
 }
 
 export interface FakeOptions {
@@ -79,7 +64,6 @@ export function createFakeBackend(opts: FakeOptions = {}): FakeBackend {
   const clone = <T,>(v: T): T => (v === undefined || v === null ? v : (JSON.parse(JSON.stringify(v)) as T));
 
   async function gate() {
-    // Behave like a network call: async, and failable.
     await Promise.resolve();
     if (opts.offline?.()) throw new TypeError('Failed to fetch');
   }
@@ -96,106 +80,85 @@ export function createFakeBackend(opts: FakeOptions = {}): FakeBackend {
       return clone(r);
     };
   }
-  function storePin(userId: string, pin: string) {
-    const u = db.users[userId];
-    if (!u) throw new ServerError('unknown_user');
-    if (!isPinFormat(pin, u.role)) throw new ServerError('pin_format');
-    u.pin = pin;
-    for (const [t, s] of Object.entries(db.sessions)) if (s.userId === userId) delete db.sessions[t];
-    delete db.fails[userId];
+  function issueSession(u: User): AuthResult {
+    const token = `fake-${Math.random().toString(36).slice(2)}-${now()}`;
+    const expiresAt = now() + 7 * 24 * 3600 * 1000;
+    db.sessions[token] = {userId: u.id, expiresAt};
+    save();
+    return {
+      ok: true,
+      token,
+      userId: u.id,
+      email: u.email,
+      displayName: u.displayName,
+      trackId: u.trackId,
+      expiresAt: new Date(expiresAt).toISOString(),
+    };
   }
 
   return {
     kind: 'fake',
 
-    async login(userId, pin): Promise<LoginResult> {
+    async signUp(email, password, displayName, trackId): Promise<AuthResult> {
       try {
         await gate();
       } catch {
         return {ok: false, reason: 'network'};
       }
-      const u = db.users[userId];
-      if (!u) return {ok: false, reason: 'unknown'};
-      if (!u.pin) return {ok: false, reason: 'no_pin'};
-      const t = now();
-      const recent = (db.fails[userId] ?? []).filter(at => at > t - WINDOW_MS);
-      db.fails[userId] = recent;
-      if (recent.length >= MAX_TRIES) {
-        save();
-        return {ok: false, reason: 'locked', retryAfterS: Math.max(1, Math.ceil((recent[0] + WINDOW_MS - t) / 1000))};
+      const normEmail = email.trim().toLowerCase();
+      if (!normEmail || !normEmail.includes('@')) return {ok: false, reason: 'invalid_email'};
+      if (password.length < 6) return {ok: false, reason: 'weak_password'};
+      if (db.usersByEmail[normEmail]) return {ok: false, reason: 'email_taken'};
+      const id = `u-${Math.random().toString(36).slice(2, 10)}`;
+      const u: User = {
+        id,
+        email: normEmail,
+        password,
+        displayName: displayName.trim() || normEmail.split('@')[0],
+        trackId,
+      };
+      db.usersByEmail[normEmail] = u;
+      db.usersById[id] = u;
+      return issueSession(u);
+    },
+
+    async signIn(email, password): Promise<AuthResult> {
+      try {
+        await gate();
+      } catch {
+        return {ok: false, reason: 'network'};
       }
-      if (pin !== u.pin) {
-        recent.push(t);
-        save();
-        if (recent.length >= MAX_TRIES) return {ok: false, reason: 'locked', retryAfterS: WINDOW_MS / 1000};
-        return {ok: false, reason: 'wrong_pin', triesLeft: MAX_TRIES - recent.length};
-      }
-      delete db.fails[userId];
-      const token = `fake-${userId}-${t.toString(36)}-${Math.random().toString(36).slice(2)}`;
-      const days = u.role === 'teacher' ? 14 : 60;
-      const expiresAt = t + days * 86_400_000;
-      db.sessions[token] = {userId, role: u.role, expiresAt};
-      save();
-      return {ok: true, token, userId, role: u.role, trackId: u.trackId, expiresAt: new Date(expiresAt).toISOString()};
+      const normEmail = email.trim().toLowerCase();
+      const u = db.usersByEmail[normEmail];
+      if (!u || u.password !== password) return {ok: false, reason: 'invalid_credentials'};
+      return issueSession(u);
     },
 
     logout: wrap((token: string) => {
       delete db.sessions[token];
     }),
 
+    updateTrack: wrap((token: string, trackId: TrackId) => {
+      const s = session(token);
+      const u = db.usersById[s.userId];
+      if (!u) throw new ServerError('unknown_user');
+      u.trackId = trackId;
+    }),
+
     getProgress: wrap((token: string) => {
       const s = session(token);
-      if (s.role !== 'learner') throw new ServerError('forbidden');
-      const r = db.progress[s.userId];
-      return r ? {doc: r.doc, version: r.version} : null;
+      const row = db.progress[s.userId];
+      return row ? {doc: row.doc, version: row.version} : null;
     }),
 
-    saveProgress: wrap((token: string, doc: unknown, expected: number): SaveResult => {
+    saveProgress: wrap((token: string, doc: unknown, expectedVersion: number): SaveResult => {
       const s = session(token);
-      if (s.role !== 'learner') throw new ServerError('forbidden');
-      if (!doc || typeof doc !== 'object' || (doc as {learnerId?: unknown}).learnerId !== s.userId) throw new ServerError('bad_doc');
-      const cur = db.progress[s.userId];
-      const version = cur?.version ?? 0;
-      if (version !== expected) return {ok: false, version, doc: cur?.doc ?? null};
-      db.progress[s.userId] = {doc: clone(doc), version: version + 1, updatedAt: new Date(now()).toISOString()};
-      return {ok: true, version: version + 1};
-    }),
-
-    teacherOverview: wrap((token: string) => {
-      const s = session(token);
-      if (s.role !== 'teacher') throw new ServerError('forbidden');
-      return Object.values(db.users)
-        .filter(u => u.role === 'learner')
-        .map(u => ({
-          userId: u.id,
-          trackId: u.trackId,
-          displayName: u.name,
-          hasPin: Boolean(u.pin),
-          doc: db.progress[u.id]?.doc ?? null,
-          version: db.progress[u.id]?.version ?? 0,
-          updatedAt: db.progress[u.id]?.updatedAt ?? null,
-          lastLogin: null,
-        }));
-    }),
-
-    getTeacherState: wrap((token: string) => {
-      const s = session(token);
-      if (s.role !== 'teacher') throw new ServerError('forbidden');
-      return {doc: db.teacher.doc, version: db.teacher.version};
-    }),
-
-    saveTeacherState: wrap((token: string, doc: unknown, expected: number): SaveResult => {
-      const s = session(token);
-      if (s.role !== 'teacher') throw new ServerError('forbidden');
-      if (db.teacher.version !== expected) return {ok: false, version: db.teacher.version, doc: db.teacher.doc};
-      db.teacher = {doc: clone(doc), version: db.teacher.version + 1};
-      return {ok: true, version: db.teacher.version};
-    }),
-
-    setPin: wrap((token: string, userId: string, pin: string) => {
-      const s = session(token);
-      if (s.role !== 'teacher') throw new ServerError('forbidden');
-      storePin(userId, pin);
+      const row = db.progress[s.userId];
+      const current = row?.version ?? 0;
+      if (current !== expectedVersion) return {ok: false, version: current, doc: row?.doc ?? null};
+      const version = current + 1;
+      db.progress[s.userId] = {doc, version, updatedAt: new Date(now()).toISOString()};
+      return {ok: true, version};
     }),
 
     _db: () => db,

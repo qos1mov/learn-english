@@ -7,3 +7,4 @@ dist
 !.env.example
 tools/tts/node_modules
 dist-demo
+supabase/.temp

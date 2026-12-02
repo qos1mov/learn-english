@@ -15,9 +15,6 @@ export const KEYS = {
   syncVersion: (id: string) => `le:v1:sync-version:${id}`,
   /** The logged-in learner on this phone (one at a time). */
   session: 'le:v1:session',
-  teacherSession: 'le:v1:teacher-session',
-  /** Before the server: the teacher's ticks and notes lived here. Uploaded once, then removed. */
-  teacher: 'le:v1:teacher',
 } as const;
 
 function store(): Storage | null {

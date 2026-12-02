@@ -1,51 +1,73 @@
-import {useRef, useState} from 'react';
-import {Link, useLocation, useNavigate} from 'react-router';
-import {BottomSheet} from '@curialy/ui/BottomSheet';
+import {useState, type FormEvent} from 'react';
+import {Navigate, useNavigate} from 'react-router';
 import {Banner} from '@curialy/ui/Banner';
-import {Theme} from '@curialy/ui/theme';
-import {tracks, getLearner} from '../content/index';
-import {currentDay} from '../lib/clock';
-import {useProgress} from '../state/ProgressContext';
-import {streakNow} from '../state/selectors';
-import {loginWithPin} from '../state/auth';
+import {Button} from '@curialy/ui/Button';
+import {SegmentedControl, SegmentedControlItem} from '@curialy/ui/SegmentedControl';
+import {tracks} from '../content/index';
+import type {TrackId} from '../content/types';
 import {serverMode} from '../server/index';
-import {StreakChip} from '../components/StreakChip';
-import {PinPad, type PinResult} from '../components/PinPad';
-import {kidsTheme, learnTheme} from '../theme/themes';
+import type {AuthResult} from '../server/backend';
+import {signInWithEmail, signUpWithEmail} from '../state/auth';
+import {useProgress} from '../state/ProgressContext';
+import {useLearnerSession} from '../state/session';
+
+type Mode = 'login' | 'signup';
+
+function errorText(r: Extract<AuthResult, {ok: false}>): string {
+  switch (r.reason) {
+    case 'invalid_credentials':
+      return 'Incorrect email or password.';
+    case 'email_taken':
+      return 'An account with this email already exists. Try logging in.';
+    case 'weak_password':
+      return 'Password must be at least 6 characters.';
+    case 'invalid_email':
+      return 'Please enter a valid email address.';
+    case 'network':
+      return 'Could not reach the server. Check your internet connection.';
+    default:
+      return r.message || 'Something went wrong. Please try again.';
+  }
+}
 
 /**
- * #/ — pick who is learning. Tapping a name always asks for that learner's
- * PIN (on a number pad drawn on the page), so on a shared phone nobody can
- * open someone else's lessons.
+ * #/ — Welcome & authentication screen (Log in or Create account).
  */
 export function Home() {
-  const {get, canSave, pullFromServer} = useProgress();
+  const session = useLearnerSession();
+  const {canSave, ensureLearner, pullFromServer} = useProgress();
   const navigate = useNavigate();
-  const location = useLocation();
-  const today = currentDay();
-  // A deep link without a session sends the learner here with {pinFor}.
-  const asked = (location.state as {pinFor?: string} | null)?.pinFor;
-  const [pinFor, setPinFor] = useState<string | null>(asked && getLearner(asked) ? asked : null);
-  const triggers = useRef<Record<string, HTMLButtonElement | null>>({});
-  const finalFocus = useRef<HTMLElement | null>(null);
-  const chosen = pinFor ? getLearner(pinFor) : undefined;
+  const [mode, setMode] = useState<Mode>('login');
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
+  const [displayName, setDisplayName] = useState('');
+  const [trackId, setTrackId] = useState<TrackId>('g1');
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<string | null>(null);
   const offline = serverMode === 'none';
 
-  const open = (id: string) => {
-    finalFocus.current = triggers.current[id];
-    setPinFor(id);
-  };
+  if (session) return <Navigate to={`/learn/${session.userId}`} replace />;
 
-  const submit = async (pin: string): Promise<PinResult> => {
-    if (!chosen) return {ok: false, reason: 'unknown'};
-    const r = await loginWithPin(chosen.learner.id, pin, 'learner');
-    if (r.ok) {
-      // Merge in what the server has before showing the path (quick; offline it gives up).
-      await Promise.race([pullFromServer(chosen.learner.id), new Promise(res => setTimeout(res, 4000))]);
-      setPinFor(null);
-      navigate(`/learn/${chosen.learner.id}`, {replace: Boolean(asked)});
+  const submit = async (e: FormEvent) => {
+    e.preventDefault();
+    if (offline || busy) return;
+    setError(null);
+    setBusy(true);
+    try {
+      const r =
+        mode === 'signup'
+          ? await signUpWithEmail(email, password, displayName, trackId)
+          : await signInWithEmail(email, password);
+      if (!r.ok) {
+        setError(errorText(r));
+        return;
+      }
+      ensureLearner(r.userId, r.trackId);
+      await Promise.race([pullFromServer(r.userId), new Promise(res => setTimeout(res, 4000))]);
+      navigate(`/learn/${r.userId}`, {replace: true});
+    } finally {
+      setBusy(false);
     }
-    return r;
   };
 
   return (
@@ -57,87 +79,123 @@ export function Home() {
         </header>
         <main className="home-main" id="main">
           <div>
-            <h1 className="screen-title">Who's learning today?</h1>
-            <p className="home-lead">Tap your name, then type your PIN.</p>
+            <h1 className="screen-title">{mode === 'login' ? 'Welcome back!' : 'Create your account'}</h1>
+            <p className="home-lead">
+              {mode === 'login'
+                ? 'Log in to continue your lessons and keep your streak.'
+                : 'Pick your learning style and start practising in minutes.'}
+            </p>
           </div>
+
           {offline ? (
-            <Banner status="error" title="Not connected to the server" description="This copy of the app was built without the server settings. Ask your teacher." />
+            <Banner status="error" title="Not connected to the server" description="This copy of the app was built without the server settings." />
           ) : null}
           {canSave ? null : (
             <p className="save-warning" role="status">
-              This browser can't keep a copy (private mode or full storage). Your progress still goes to the server while you are online.
+              This browser can't keep a local copy (private mode or full storage). Your progress still goes to the server while you are online.
             </p>
           )}
-          {tracks.map(track => {
-            const kids = track.mode === 'kids';
-            return (
-              <section key={track.id} className={`home-track${kids ? ' is-kids' : ''}`} aria-labelledby={`track-${track.id}`}>
-                <h2 className="section-title" id={`track-${track.id}`}>
-                  {track.name}
-                </h2>
-                <p className="track-desc">{track.description}</p>
-                <ul className="learner-list">
-                  {track.learners.map(l => {
-                    const streak = streakNow(get(l.id), today);
+
+          <SegmentedControl
+            label="Account action"
+            value={mode}
+            onChange={v => {
+              setMode(v as Mode);
+              setError(null);
+            }}
+            layout="fill"
+            size="lg"
+          >
+            <SegmentedControlItem value="login" label="Log in" />
+            <SegmentedControlItem value="signup" label="Create account" />
+          </SegmentedControl>
+
+          <form className="auth-form" onSubmit={submit}>
+            {mode === 'signup' ? (
+              <label className="auth-field">
+                <span className="auth-label">Your name</span>
+                <input
+                  className="auth-input"
+                  type="text"
+                  name="displayName"
+                  autoComplete="name"
+                  placeholder="e.g. Ali"
+                  required
+                  value={displayName}
+                  onChange={e => setDisplayName(e.target.value)}
+                />
+              </label>
+            ) : null}
+
+            <label className="auth-field">
+              <span className="auth-label">Email</span>
+              <input
+                className="auth-input"
+                type="email"
+                name="email"
+                autoComplete="email"
+                placeholder="you@example.com"
+                required
+                value={email}
+                onChange={e => setEmail(e.target.value)}
+              />
+            </label>
+
+            <label className="auth-field">
+              <span className="auth-label">Password</span>
+              <input
+                className="auth-input"
+                type="password"
+                name="password"
+                autoComplete={mode === 'signup' ? 'new-password' : 'current-password'}
+                placeholder="At least 6 characters"
+                minLength={6}
+                required
+                value={password}
+                onChange={e => setPassword(e.target.value)}
+              />
+            </label>
+
+            {mode === 'signup' ? (
+              <fieldset className="auth-tracks">
+                <legend className="auth-label">Choose your course</legend>
+                <div className="track-picker">
+                  {tracks.map(t => {
+                    const selected = trackId === t.id;
                     return (
-                      <li key={l.id}>
-                        <button
-                          type="button"
-                          className="learner-link"
-                          ref={el => {
-                            triggers.current[l.id] = el;
-                          }}
-                          disabled={offline}
-                          onClick={() => open(l.id)}
-                          aria-haspopup="dialog"
-                        >
-                          <span className="avatar" aria-hidden="true">
-                            {(l.nickname ?? l.name).charAt(0)}
-                          </span>
-                          <span className="learner-name">
-                            {l.name}
-                            {l.nickname ? <span className="learner-nick">{l.nickname}</span> : null}
-                          </span>
-                          <StreakChip count={streak} compact />
-                        </button>
-                      </li>
+                      <button
+                        key={t.id}
+                        type="button"
+                        className={`track-choice${selected ? ' is-selected' : ''}`}
+                        aria-pressed={selected}
+                        onClick={() => setTrackId(t.id)}
+                      >
+                        <span className="track-choice-title">{t.name}</span>
+                        <span className="track-choice-desc">{t.description}</span>
+                      </button>
                     );
                   })}
-                </ul>
-              </section>
-            );
-          })}
+                </div>
+              </fieldset>
+            ) : null}
+
+            {error ? <Banner status="error" title={error} /> : null}
+
+            <Button
+              type="submit"
+              label={mode === 'login' ? 'Log in' : 'Start learning'}
+              variant="primary"
+              size="lg"
+              width="100%"
+              isLoading={busy}
+              isDisabled={offline}
+            />
+          </form>
         </main>
         <footer className="home-footer">
-          <Link className="plain-link" to="/teacher">
-            Teacher panel
-          </Link>
-          <span>Progress is saved on the server, so the teacher sees it too.</span>
+          <span>Your progress is saved to your account, so you can learn on any device.</span>
         </footer>
       </div>
-
-      <BottomSheet
-        label={chosen ? `PIN for ${chosen.learner.name}` : 'PIN'}
-        isOpen={Boolean(chosen)}
-        onOpenChange={o => {
-          if (!o) setPinFor(null);
-        }}
-        height="hug"
-        purpose="form"
-        finalFocusRef={finalFocus}
-      >
-        {chosen ? (
-          <Theme theme={chosen.track.mode === 'kids' ? kidsTheme : learnTheme} mode="light">
-            <div className="pin-sheet" data-track={chosen.track.id}>
-              <span className="avatar avatar-lg" aria-hidden="true">
-                {(chosen.learner.nickname ?? chosen.learner.name).charAt(0)}
-              </span>
-              <h2 className="pin-title">Hi {chosen.learner.nickname ?? chosen.learner.name}! Type your PIN</h2>
-              <PinPad key={chosen.learner.id} length={4} label={`PIN for ${chosen.learner.name}`} onSubmit={submit} />
-            </div>
-          </Theme>
-        ) : null}
-      </BottomSheet>
     </div>
   );
 }

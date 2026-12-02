@@ -2,10 +2,12 @@ import {useState} from 'react';
 import {useNavigate} from 'react-router';
 import {Button} from '@curialy/ui/Button';
 import {SegmentedControl, SegmentedControlItem} from '@curialy/ui/SegmentedControl';
-import type {HintLang} from '../content/types';
+import type {HintLang, TrackId} from '../content/types';
+import {tracks} from '../content/index';
 import {formatDay, weekday} from '../lib/dates';
 import {useProgress} from '../state/ProgressContext';
-import {logout} from '../state/auth';
+import {logout, switchTrack} from '../state/auth';
+import {useLearnerSession} from '../state/session';
 import {SyncStatusLine} from '../components/SyncStatusLine';
 import {comfortableCount, lessonsDone, streakNow, weekCalendar} from '../state/selectors';
 import {useLearner} from './learnerContext';
@@ -15,9 +17,10 @@ const DAY_NAMES = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
 /** #/learn/:id/me — calendar, totals, hint language, sync status and Log out. */
 export function Me() {
   const {learner, track, today} = useLearner();
-  const {get, setHint, flush} = useProgress();
+  const {get, setHint, setTrack, flush} = useProgress();
+  const session = useLearnerSession();
   const navigate = useNavigate();
-  const p = get(learner.id);
+  const p = get(learner.id, track.id);
   const [leaving, setLeaving] = useState(false);
   const {done, total} = lessonsDone(track, p);
   const weeks = weekCalendar(p, today);
@@ -27,15 +30,21 @@ export function Me() {
     setLeaving(true);
     // Send anything not yet on the server before the session ends.
     await Promise.race([flush(), new Promise(res => setTimeout(res, 3000))]);
-    await logout('learner');
+    await logout();
     navigate('/', {replace: true});
+  };
+
+  const changeTrack = async (next: TrackId) => {
+    if (next === track.id) return;
+    setTrack(learner.id, next);
+    await switchTrack(next);
   };
 
   return (
     <main className="screen tab-screen" id="main">
       <header className="screen-head">
         <h1 className="screen-title">{learner.nickname ?? learner.name}</h1>
-        <span className="muted">{track.name}</span>
+        <span className="muted">{session?.email || track.name}</span>
       </header>
 
       <section className="me-section" aria-labelledby="stats-title">
@@ -105,6 +114,17 @@ export function Me() {
         </div>
       </section>
 
+      <section className="me-section" aria-labelledby="track-title">
+        <h2 className="section-title" id="track-title">
+          Course
+        </h2>
+        <SegmentedControl label="Learning course" value={track.id} onChange={v => void changeTrack(v as TrackId)} layout="fill" size="lg">
+          {tracks.map(t => (
+            <SegmentedControlItem key={t.id} value={t.id} label={t.shortName} />
+          ))}
+        </SegmentedControl>
+      </section>
+
       <section className="me-section" aria-labelledby="hint-title">
         <h2 className="section-title" id="hint-title">
           Help words
@@ -122,7 +142,7 @@ export function Me() {
         </h2>
         <p>Signed in as {learner.name}.</p>
         <SyncStatusLine />
-        <p className="note">Your progress is saved on the server, so it is safe if this phone is lost, and your teacher can see it.</p>
+        <p className="note">Your progress is saved to your account, so you can continue on any device.</p>
         <Button label="Log out" variant="secondary" size="lg" width="100%" isLoading={leaving} onClick={() => void leave()} />
       </section>
     </main>

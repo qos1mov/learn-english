@@ -1,4 +1,4 @@
-import type {Hint, HintLang, Learner, Lesson, Track, TrackId, Unit, Verb, Word} from './types';
+import type {Hint, HintLang, Lesson, Track, TrackId, Unit, Verb, Word} from './types';
 import {words} from './words';
 import {verbs} from './verbs';
 import {tracks} from './tracks';
@@ -51,15 +51,7 @@ export function hintText(item: Item | undefined, lang: HintLang): string | undef
 }
 
 export function getTrack(id: TrackId): Track {
-  return tracks.find(t => t.id === id)!;
-}
-
-export function allLearners(): {track: Track; learner: Learner}[] {
-  return tracks.flatMap(track => track.learners.map(learner => ({track, learner})));
-}
-
-export function getLearner(learnerId: string | undefined): {track: Track; learner: Learner} | undefined {
-  return allLearners().find(x => x.learner.id === learnerId);
+  return tracks.find(t => t.id === id) ?? tracks[0];
 }
 
 export function readyUnits(track: Track): Unit[] {

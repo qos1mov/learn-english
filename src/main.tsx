@@ -14,14 +14,6 @@ import {loadManifest} from './lib/speech';
 void loadManifest();
 
 async function start() {
-  // Demo build only: sample data and `?as=<learner>` (the real build drops this branch).
-  if (import.meta.env.MODE === 'demo') {
-    try {
-      await (await import('./dev/demo')).startDemo();
-    } catch (e) {
-      console.warn('Demo data could not be loaded', e);
-    }
-  }
   createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <Theme theme={learnTheme} mode="light">
