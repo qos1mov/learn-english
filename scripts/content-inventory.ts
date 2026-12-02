@@ -78,6 +78,7 @@ for (const {id, data} of levels) {
   const verbs: Json[] = data.verbs ?? [];
   const units: Json[] = data.units ?? [];
   const lessons: Json[] = units.flatMap((u: Json) => u.lessons ?? []);
+  const reentries = new Map<string, string>(((data.reentries ?? []) as Json[]).map((r: Json) => [String(r.headword).trim().toLowerCase(), String(r.from).toUpperCase()]));
 
   const levelHeadwords = new Set<string>();
   const seenInLevel = new Map<string, number>();
@@ -94,7 +95,9 @@ for (const {id, data} of levels) {
 
   let added = 0;
   for (const hw of levelHeadwords) {
-    if (cumulative.has(hw)) {
+    if (cumulative.has(hw) && reentries.has(hw)) {
+      if (reentries.get(hw) !== headwordLevel.get(hw)) errors.push(`${L}: re-entry "${hw}" says from ${reentries.get(hw)} but it was introduced in ${headwordLevel.get(hw)}`);
+    } else if (cumulative.has(hw)) {
       warnings.push(`${L}: headword "${hw}" already introduced in ${headwordLevel.get(hw)} (level leakage / re-entry)`);
     } else {
       cumulative.add(hw);

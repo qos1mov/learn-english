@@ -111,6 +111,8 @@ export interface LevelExam {
 
 export interface LevelContent {
   level: 'A1' | 'A2' | 'B1' | 'B2' | 'C1' | 'C2';
+  /** Headwords deliberately re-introduced from a lower level with a new sense. */
+  reentries?: {headword: string; from: string; reasonUz: string}[];
   syllabus: LevelSyllabus;
   words: RawWord[];
   verbs: RawVerb[];

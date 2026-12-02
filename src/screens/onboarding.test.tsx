@@ -11,7 +11,7 @@ import {RouterLink} from '../components/RouterLink';
 import {_resetSessionsForTests, setLearnerSession} from '../state/session';
 import {_setBackendForTests} from '../server/index';
 import {createFakeBackend} from '../server/fakeBackend';
-import {loadOnboarding} from '../lib/onboarding';
+import {loadOnboarding, saveOnboarding} from '../lib/onboarding';
 
 beforeAll(async () => {
   await Promise.all([import('./LearnerLayout'), import('./LearnerHome'), import('./LessonPlayer'), import('./PlacementScreen')]);
@@ -81,6 +81,18 @@ describe('zero-level onboarding (ROADMAP 3)', () => {
     show(`/learn/${uid}`);
     expect(await screen.findByRole('heading', {level: 1, name: /Madina/}, {timeout: 5000})).toBeInTheDocument();
     expect(screen.queryByRole('button', {name: 'Darajamni aniqlash'})).toBeNull();
-    expect(screen.getAllByText(/Continue/).length).toBeGreaterThan(0);
+    expect(screen.getAllByText(/Davom ettirish/).length).toBeGreaterThan(0);
+  });
+  it('the A1 Home and tab bar carry no English-only functional labels', async () => {
+    const uid = await logIn('uzbek@example.com', 'Sardor');
+    saveOnboarding(uid, 'zero');
+    show(`/learn/${uid}`);
+    expect(await screen.findByRole('heading', {level: 1, name: /Sardor/}, {timeout: 5000})).toBeInTheDocument();
+    const english = [/^Continue/, /^My path$/, /^Learn$/, /^Review/, /^Coming soon$/, /day streak/, /Today's goal/, /^Practise/, /^Back to my path$/];
+    for (const el of document.querySelectorAll('button, a, h1, h2, h3, [role="tab"], .tab span, .streak-text')) {
+      const text = (el.textContent ?? '').trim();
+      for (const re of english) expect(re.test(text), `English label "${text}"`).toBe(false);
+    }
+    expect(screen.getByRole('link', {name: /O‘rganish/})).toBeInTheDocument();
   });
 });

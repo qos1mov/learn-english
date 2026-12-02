@@ -119,8 +119,8 @@ export function FinishScreen({learner, today, kind, lesson, summary, before, aft
         ) : null}
       </main>
       <footer className="finish-actions">
-        <Button label="Back to my path" variant="primary" size="lg" width="100%" href={base} />
-        {due > 0 ? <Button label={`Review now · ${due} due`} variant="secondary" size="lg" width="100%" href={`${base}/review`} /> : null}
+        <Button label="Mening yo‘limga qaytish" variant="primary" size="lg" width="100%" href={base} />
+        {due > 0 ? <Button label={`Hozir takrorlash · ${due} ta`} variant="secondary" size="lg" width="100%" href={`${base}/review`} /> : null}
       </footer>
     </div>
   );

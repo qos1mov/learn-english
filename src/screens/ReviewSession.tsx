@@ -47,14 +47,14 @@ export function ReviewSession() {
   return (
     <main className="screen tab-screen" id="main">
       <header className="screen-head">
-        <h1 className="screen-title">Review</h1>
+        <h1 className="screen-title">Takrorlash</h1>
         <StreakChip count={streakNow(progress, today)} />
       </header>
       {exercises.length === 0 ? (
         <section className="empty-state">
           <h2 className="section-title">Nothing to review — come back tomorrow</h2>
           <p className="muted">Words come back on their own: after 1 day, 2 days, 4 days, a week, two weeks and a month.</p>
-          <Button label="Practise words" variant="primary" size="lg" width="100%" href={`${base}/words`} />
+          <Button label="So‘zlarni mashq qilish" variant="primary" size="lg" width="100%" href={`${base}/words`} />
         </section>
       ) : (
         <section className="review-start">

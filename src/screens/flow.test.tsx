@@ -93,14 +93,14 @@ describe('screens', () => {
     saveOnboarding(uid, 'zero'); // returning learner: start choice already made
     show(`/learn/${uid}`);
     expect(await screen.findByRole('heading', {level: 1, name: /Abdulloh/}, {timeout: 5000})).toBeInTheDocument();
-    expect(screen.getAllByText(/day streak/).length).toBeGreaterThan(0);
+    expect(screen.getAllByText(/kunlik seriya/).length).toBeGreaterThan(0);
     expect(screen.queryByText(/Tell about my day/)).toBeNull();
   });
 
   it('has a Tenses tab where the learner builds a sentence with live help', async () => {
     const uid = await logIn('tenses@example.com', 'g1', 'Abdulloh');
     show(`/learn/${uid}/tenses`);
-    expect(await screen.findByRole('link', {name: /Tenses/}, {timeout: 5000})).toBeInTheDocument();
+    expect(await screen.findByRole('link', {name: /Zamonlar/}, {timeout: 5000})).toBeInTheDocument();
     expect(await screen.findByRole('heading', {level: 1, name: 'Make sentences'}, {timeout: 5000})).toBeInTheDocument();
     expect(screen.getByText(/finish ".*" first/i)).toBeInTheDocument();
   });

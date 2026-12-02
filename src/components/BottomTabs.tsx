@@ -5,12 +5,12 @@ import {useProgress} from '../state/ProgressContext';
 import {dueCount} from '../state/selectors';
 
 const TABS = [
-  {to: '', label: 'Learn', Icon: MapIcon},
-  {to: 'review', label: 'Review', Icon: ArrowPathIcon},
-  {to: 'tenses', label: 'Tenses', Icon: ClockIcon},
-  {to: 'words', label: 'Words', Icon: BookOpenIcon},
-  {to: 'writing', label: 'Writing', Icon: PencilSquareIcon},
-  {to: 'me', label: 'Me', Icon: UserCircleIcon},
+  {to: '', label: 'O‘rganish', Icon: MapIcon},
+  {to: 'review', label: 'Takrorlash', Icon: ArrowPathIcon},
+  {to: 'tenses', label: 'Zamonlar', Icon: ClockIcon},
+  {to: 'words', label: 'So‘zlar', Icon: BookOpenIcon},
+  {to: 'writing', label: 'Yozish', Icon: PencilSquareIcon},
+  {to: 'me', label: 'Men', Icon: UserCircleIcon},
 ] as const;
 
 function activeIndex(pathname: string, base: string): number {
@@ -27,17 +27,17 @@ export function BottomTabs({learnerId, today}: {learnerId: string; track: Track;
   const due = dueCount(get(learnerId), today);
   const index = activeIndex(pathname, base);
   return (
-    <nav className="tabbar" aria-label="Learner">
+    <nav className="tabbar" aria-label="Asosiy menyu">
       <div className="tabbar-inner">
         <span className="tab-indicator" aria-hidden="true" style={{'--tab-index': index} as React.CSSProperties} />
         {TABS.map(({to, label, Icon}) => (
           <NavLink key={label} to={to ? `${base}/${to}` : base} end={to === ''} className="tab">
             <Icon aria-hidden="true" />
             <span>{label}</span>
-            {label === 'Review' && due > 0 ? (
+            {to === 'review' && due > 0 ? (
               <span className="tab-badge">
                 {due}
-                <span className="visually-hidden"> due</span>
+                <span className="visually-hidden"> ta takrorlash</span>
               </span>
             ) : null}
           </NavLink>

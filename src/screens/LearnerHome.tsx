@@ -12,7 +12,7 @@ import {useLearner} from './learnerContext';
 import {WelcomeChoice} from './WelcomeChoice';
 import {needsOnboarding} from '../lib/onboarding';
 
-const ROLE_NAME = {subject: 'Who', verb: 'Action', object: 'What', time: 'When'} as const;
+const ROLE_NAME = {subject: 'Kim', verb: 'Harakat', object: 'Nima', time: 'Qachon'} as const;
 
 function PathNode({lesson, status, prev, href}: {lesson: Lesson; status: LessonStatus; prev?: Lesson; href: string}) {
   const icon = status === 'done' ? <CheckIcon aria-hidden="true" /> : status === 'current' ? <PlayIcon aria-hidden="true" /> : <LockClosedIcon aria-hidden="true" />;
@@ -22,7 +22,7 @@ function PathNode({lesson, status, prev, href}: {lesson: Lesson; status: LessonS
       <span className="path-label">
         <span className="path-title">{lesson.title}</span>
         <span className="path-state">
-          {status === 'done' ? 'Done · play again' : status === 'current' ? `Next · about ${lesson.minutes} min` : `Finish "${prev?.title ?? 'the lesson before'}" first`}
+          {status === 'done' ? 'Bajarildi · qayta o‘ynash' : status === 'current' ? `Keyingi · taxminan ${lesson.minutes} daqiqa` : `Avval "${prev?.title ?? 'oldingi dars'}" darsini tugating`}
         </span>
       </span>
     </>
@@ -73,32 +73,32 @@ export function LearnerHome() {
     <main className="screen tab-screen" id="main">
       <header className="learner-top">
         <div className="screen-head">
-          <h1 className="screen-title">Hi, {learner.nickname ?? learner.name}</h1>
+          <h1 className="screen-title">Salom, {learner.nickname ?? learner.name}</h1>
           <StreakChip count={streak} active={p.streak.lastActive === today} />
         </div>
-        {atRisk ? <p className="streak-risk">Do a lesson today to keep your streak.</p> : null}
+        {atRisk ? <p className="streak-risk">Bugun bitta dars seriyani davom ettiradi.</p> : null}
         <div className="today-goal">
           <ProgressBar
-            label="Today's goal"
+            label="Bugungi maqsad"
             value={doneToday}
             max={track.dailyGoal.lessons}
             variant={goalDone ? 'success' : 'accent'}
             hasValueLabel
-            formatValueLabel={(v: number, max: number) => `${v} of ${max} lesson${max === 1 ? '' : 's'}`}
+            formatValueLabel={(v: number, max: number) => `${v} / ${max} dars`}
           />
-          <p className="today-goal-text">{goalDone ? 'Goal done for today. Well done!' : 'One lesson keeps your streak going.'}</p>
+          <p className="today-goal-text">{goalDone ? 'Bugungi maqsad bajarildi. Barakalla!' : 'Bitta dars seriyani davom ettiradi.'}</p>
         </div>
       </header>
 
       <div className="home-actions">
         <Button
-          label={allDone ? `Practise again: ${next.title}` : `Continue: ${next.title}`}
+          label={allDone ? `Qayta mashq: ${next.title}` : `Davom ettirish: ${next.title}`}
           variant="primary"
           size="lg"
           width="100%"
           href={`${base}/lesson/${next.id}`}
         />
-        {due > 0 ? <Button label={`Review · ${due} due`} variant="secondary" size="lg" width="100%" href={`${base}/review`} /> : null}
+        {due > 0 ? <Button label={`Takrorlash · ${due} ta`} variant="secondary" size="lg" width="100%" href={`${base}/review`} /> : null}
       </div>
 
       <section className="ielts-hub" aria-labelledby="ielts-hub-title">
@@ -136,7 +136,7 @@ export function LearnerHome() {
 
       <section className="path" aria-labelledby="path-title">
         <h2 className="section-title" id="path-title">
-          My path
+          Mening yo‘lim
         </h2>
         {track.units.map(unit => {
           const soon = unit.status === 'coming-soon' || unit.lessons.length === 0;
@@ -144,7 +144,7 @@ export function LearnerHome() {
             return (
               <div key={unit.id} className="path-unit coming-soon">
                 <div className="path-unit-head">
-                  <span className="unit-tag">Coming soon</span>
+                  <span className="unit-tag">Tez orada</span>
                   <h3 className="section-title">{unit.title}</h3>
                 </div>
               </div>
@@ -155,7 +155,7 @@ export function LearnerHome() {
             <div key={unit.id} className={`path-unit role-${unit.role}`}>
               <div className="path-unit-head">
                 <span className={`unit-tag role-tag-${unit.role}`}>
-                  {unit.level ? `${unit.level} · ` : ''}{ROLE_NAME[unit.role]} · {done} of {unit.lessons.length} done
+                  {unit.level ? `${unit.level} · ` : ''}{ROLE_NAME[unit.role]} · {done} / {unit.lessons.length} bajarildi
                 </span>
                 <h3 className="section-title">{unit.title}</h3>
                 {unit.description ? <p className="muted">{unit.description}</p> : null}

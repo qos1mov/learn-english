@@ -41,7 +41,7 @@ export function LessonPlayer() {
       <main className="screen center-screen" id="main">
         <h1 className="screen-title">{lesson.title} is locked</h1>
         <p>{prev ? `Finish “${prev.title}” first.` : 'This lesson is not ready yet.'}</p>
-        <Button label="Back to my path" variant="primary" size="lg" href={base} />
+        <Button label="Mening yo‘limga qaytish" variant="primary" size="lg" href={base} />
       </main>
     );
   }
@@ -81,7 +81,7 @@ export function LessonPlayer() {
   return (
     <div className="screen lesson-intro">
       <header className="intro-top">
-        <Button label="Back to my path" variant="ghost" icon={<ArrowLeftIcon aria-hidden="true" />} href={base} />
+        <Button label="Mening yo‘limga qaytish" variant="ghost" icon={<ArrowLeftIcon aria-hidden="true" />} href={base} />
         <StreakChip count={streakNow(progress, today)} />
       </header>
       <main className="intro-main" id="main">

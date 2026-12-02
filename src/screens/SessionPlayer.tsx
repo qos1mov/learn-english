@@ -92,7 +92,7 @@ export function SessionPlayer({track, learnerId, hintLang, initialQueue, pool, s
 
       <main className="player-main" id="main">
         <div className="task-head">
-          {task.isReview ? <Badge variant="orange" label="Review" /> : null}
+          {task.isReview ? <Badge variant="orange" label="Takrorlash" /> : null}
           {isRetry ? <Badge variant="neutral" label="Try again" /> : null}
         </div>
         <h1 className="task-title">{instructionFor(ex)}</h1>
@@ -132,10 +132,10 @@ export function SessionPlayer({track, learnerId, hintLang, initialQueue, pool, s
           {ex.type === 'formula' ? (
             <Button label="Got it" variant="primary" size="lg" width="100%" onClick={() => advance(true)} />
           ) : feedback ? (
-            <Button label="Continue" variant="primary" size="lg" width="100%" onClick={() => advance(feedback.correct)} />
+            <Button label="Davom etish" variant="primary" size="lg" width="100%" onClick={() => advance(feedback.correct)} />
           ) : (
             <>
-              <Button label="Check" variant="primary" size="lg" width="100%" isDisabled={!pending} onClick={check} />
+              <Button label="Tekshirish" variant="primary" size="lg" width="100%" isDisabled={!pending} onClick={check} />
               {!pending ? <p className="action-help">{ex.type === 'build-sentence' ? 'Tap the words to build the sentence' : ex.type === 'listen-type' ? 'Type an answer' : 'Pick an answer'}</p> : null}
             </>
           )}
