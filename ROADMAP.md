@@ -850,7 +850,7 @@ Har doim eng oldingi tugallanmagan bosqichdan yur. Oldingi bosqichda critical se
 - [ ] Skip A1 va first lessonga olib borsin.
 **Exit:** zero-level flow mobile/desktopda ishlaydi; user tanlamaguncha advanced English ko‘rinmaydi.
 
-**Status: PARTIAL** (2026-12-02, `feat/complete`). Bajarildi: staged A1-first placement (ddca9c0), Uzbek first-run choice (add8624), Uzbek login (88ce589). Qolgan: audio anchor savoli, viewport tekshiruvi, inson tomonidan kontent review. Dalil: PROGRESS.md > Phase 2.
+**Status: PASS** (feat/complete @ 341f8d9). Dalil: PROGRESS.md > Phase 2 - tsc 0, test 572/572, strict 572/572, validate:content 0 xato 0 ogohlantirish, viewport 360/390/768/1280: 28 qator, overflow 0, 44px dan kichik 0. Inson tomonidan o‘zbekcha matn tekshiruvi: PENDING.
 
 ## PHASE 3 — A1 SURVIVAL PACK: FIRST 7 DAYS
 **Maqsad:** birinchi hafta to‘liq, foydali, audio bilan va motivatsion.

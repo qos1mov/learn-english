@@ -101,6 +101,15 @@ Notes:
 - Legacy le_ai_consume/le_ai_refund kept for databases where the ticket migration is not yet applied.
 - Migrations are not applied to any real Supabase project from here: owner deploys them.
 
+### Phase 2 closure (commits 94d4047, 88edf25, 341f8d9)
+
+- Audio anchor: stage A item `pa-listen-morning` (replaces `pa-yes`, stage A stays at 5). Text is collected by spokenTexts(); clip f17ab010.mp3, 0.67 s, ffprobe decodes, 941 clips total. Generated with `FFMPEG_BIN=/usr/bin/ffmpeg npm run audio` (ffmpeg-static binary absent).
+- Fallback: with no clip and no voice the English text is shown (lang="en"); with a clip the prompt is "Nimani eshitdingiz?". Tests: src/screens/onboarding.test.tsx (2 new). Options carry lang="uz".
+- Uzbek labels: PlayButton (So‘zni eshitish, Sekin eshitish, So‘zni ko‘rsatish), SentenceTasks (Gapni eshitish), Home link Darajamni aniqlash.
+- Viewport check (playwright-core 1.65.2 in /tmp/le-pw, demo build, cached chromium headless shell): 360x800, 390x844, 768x1024, 1280x800 x {login, welcome, placement intro, question, result, home, lesson} = 28 rows. Overflow 0, controls under 44 px 0 (after fixing the 22 px Home link), html lang uz, 3 px focus outline on every screen, 0 console errors.
+- Gates at 341f8d9: tsc 0; npm test 572/572 (41 files); STRICT_CLIPS=1 572/572; validate:content 0 errors, 0 warnings.
+- Phase 2 status: PASS. Pending (needs a human): Uzbek copy review.
+
 ## Traceability matrix
 
 Status per ROADMAP section 20: PASS (exit gate proven with evidence), PARTIAL (some code exists or some items done, gate not proven), BLOCKED (external dependency), NOT STARTED. "Exists" means code was found but not yet verified against the requirement.
