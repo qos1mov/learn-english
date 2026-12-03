@@ -49,7 +49,7 @@ export interface CriterionFeedback {
   issues: WritingIssue[];
 }
 
-/** The shape returned by /api/ai/writing-feedback (validated on the server and again here). */
+/** Feedback stored by older app versions; still read so saved history loads. */
 export interface WritingFeedback {
   criteria: {taskResponse: CriterionFeedback; coherence: CriterionFeedback; lexical: CriterionFeedback; grammar: CriterionFeedback};
   overall: number;

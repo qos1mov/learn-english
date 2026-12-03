@@ -1,11 +1,9 @@
-import {requestWritingFeedback} from './aiClient';
 import {canSubmit, countWords, emptyWriting, mergeWriting, normalizeWriting, applySubmission, type WritingFeedback, type WritingSubmission} from './writing';
 
 const crit = {band: 6, summary: 'ok', issues: []};
 const feedback: WritingFeedback = {criteria: {taskResponse: crit, coherence: crit, lexical: crit, grammar: crit}, overall: 6, nextSteps: ['Plan first'], model: 'gpt-oss:120b', estimate: true};
 const sub = (id: string, at: string): WritingSubmission => ({id, taskId: 't2-remote-work', kind: 'task2', text: 'x', words: 1, elapsedSec: 0, submittedAt: at, feedback});
 const words = (n: number) => Array.from({length: n}, () => 'word').join(' ');
-const res = (status: number, body: unknown) => async () => new Response(JSON.stringify(body), {status});
 
 describe('writing helpers', () => {
   it('counts words like an examiner', () => {
@@ -31,35 +29,5 @@ describe('writing helpers', () => {
   });
   it('drops malformed stored data instead of failing', () => {
     expect(normalizeWriting({drafts: {a: {bad: true}}, submissions: [{id: 1}]})).toEqual(emptyWriting());
-  });
-});
-
-describe('aiClient', () => {
-  const req = {task: 'task2' as const, prompt: 'p', essay: words(60)};
-  it('never calls the API in demo mode', async () => {
-    const fetchImpl = vi.fn();
-    expect(await requestWritingFeedback(req, {mode: 'fake', fetchImpl})).toEqual({ok: false, error: 'demo'});
-    expect(fetchImpl).not.toHaveBeenCalled();
-  });
-  it('maps 429, 503 and invalid replies', async () => {
-    const base = {mode: 'supabase' as const, token: () => 'tok'};
-    expect(await requestWritingFeedback(req, {...base, fetchImpl: res(429, {error: 'rate_limited', limit: 10, resetsAt: '2026-12-04T00:00:00Z'})})).toEqual({ok: false, error: 'rate_limited', limit: 10, resetsAt: '2026-12-04T00:00:00Z'});
-    expect(await requestWritingFeedback(req, {...base, fetchImpl: res(503, {error: 'ai_not_configured'})})).toEqual({ok: false, error: 'not_configured'});
-    expect(await requestWritingFeedback(req, {...base, fetchImpl: res(200, {feedback: {overall: 9}})})).toEqual({ok: false, error: 'invalid_response'});
-    const ok = await requestWritingFeedback(req, {...base, fetchImpl: res(200, {feedback})});
-    expect(ok.ok).toBe(true);
-    const withRewrite: WritingFeedback = {
-      ...feedback,
-      criteria: {
-        ...feedback.criteria,
-        lexical: {band: 6, summary: 'ok', issues: [{quote: 'good', problem: 'basic', fix: 'use precise word', band9Rewrite: 'exemplary'}]},
-      },
-    };
-    const okRewrite = await requestWritingFeedback(req, {...base, fetchImpl: res(200, {feedback: withRewrite})});
-    expect(okRewrite.ok).toBe(true);
-    if (okRewrite.ok) expect(okRewrite.feedback.criteria.lexical.issues[0].band9Rewrite).toBe('exemplary');
-  });
-  it('asks to sign in without a token', async () => {
-    expect(await requestWritingFeedback(req, {mode: 'supabase', token: () => null})).toEqual({ok: false, error: 'unauthorized'});
   });
 });

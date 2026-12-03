@@ -4,7 +4,6 @@ import {
   formatClock,
   isSpeakingFeedback,
   paceLabel,
-  requestSpeakingFeedback,
   wordsPerMinute,
   type SpeakingFeedback,
 } from './speaking';
@@ -20,7 +19,6 @@ const validFeedback: SpeakingFeedback = {
 };
 
 const words = (n: number) => Array.from({length: n}, () => 'word').join(' ');
-const res = (status: number, body: unknown) => async () => new Response(JSON.stringify(body), {status});
 
 describe('speaking helpers', () => {
   it('counts words and calculates speaking pace', () => {
@@ -48,33 +46,5 @@ describe('speaking helpers', () => {
     expect(isSpeakingFeedback({...validFeedback, band9SampleAnswer: '   '})).toBe(false);
     expect(isSpeakingFeedback({...validFeedback, criteria: {...validFeedback.criteria, fluency: {...crit, band: 7.3}}})).toBe(false);
     expect(isSpeakingFeedback(null)).toBe(false);
-  });
-});
-
-describe('requestSpeakingFeedback', () => {
-  const req = {part: 'part1' as const, prompt: 'Tell me about your hometown.', transcript: words(25), durationSec: 20};
-
-  it('never calls the API in demo mode', async () => {
-    const fetchImpl = vi.fn();
-    expect(await requestSpeakingFeedback(req, {mode: 'fake', fetchImpl})).toEqual({ok: false, error: 'demo'});
-    expect(fetchImpl).not.toHaveBeenCalled();
-  });
-
-  it('asks to sign in without a token', async () => {
-    expect(await requestSpeakingFeedback(req, {mode: 'supabase', token: () => null})).toEqual({ok: false, error: 'unauthorized'});
-  });
-
-  it('maps 429, 503, invalid replies and 200', async () => {
-    const base = {mode: 'supabase' as const, token: () => 'tok'};
-    expect(await requestSpeakingFeedback(req, {...base, fetchImpl: res(429, {error: 'rate_limited', limit: 10, resetsAt: '2026-12-04T00:00:00Z'})})).toEqual({
-      ok: false,
-      error: 'rate_limited',
-      limit: 10,
-      resetsAt: '2026-12-04T00:00:00Z',
-    });
-    expect(await requestSpeakingFeedback(req, {...base, fetchImpl: res(503, {error: 'ai_not_configured'})})).toEqual({ok: false, error: 'not_configured'});
-    expect(await requestSpeakingFeedback(req, {...base, fetchImpl: res(200, {feedback: {overall: 9}})})).toEqual({ok: false, error: 'invalid_response'});
-    const ok = await requestSpeakingFeedback(req, {...base, fetchImpl: res(200, {feedback: validFeedback})});
-    expect(ok).toEqual({ok: true, feedback: validFeedback, usage: undefined});
   });
 });
