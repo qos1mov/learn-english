@@ -2133,6 +2133,279 @@
       null,
       null,
       "I feel better now."
+    ],
+    [
+      "animal",
+      "hayvon",
+      null,
+      "object",
+      "A cow is a farm animal."
+    ],
+    [
+      "cow",
+      "sigir",
+      null,
+      "object",
+      "The cow is in the field."
+    ],
+    [
+      "sheep",
+      "qo'y",
+      null,
+      "object",
+      "We have ten sheep."
+    ],
+    [
+      "chicken",
+      "tovuq",
+      null,
+      "object",
+      "The chickens are in the garden."
+    ],
+    [
+      "duck",
+      "o'rdak",
+      null,
+      "object",
+      "A duck can swim."
+    ],
+    [
+      "rabbit",
+      "quyon",
+      null,
+      "object",
+      "My rabbit is small and white."
+    ],
+    [
+      "farm",
+      "ferma",
+      null,
+      "object",
+      "My grandpa lives on a farm."
+    ],
+    [
+      "village",
+      "qishloq",
+      null,
+      "object",
+      "Our village is near the river."
+    ],
+    [
+      "field",
+      "dala",
+      null,
+      "object",
+      "The horses are in the field."
+    ],
+    [
+      "lion",
+      "sher",
+      null,
+      "object",
+      "The lion is a big cat."
+    ],
+    [
+      "tiger",
+      "yo'lbars",
+      null,
+      "object",
+      "The tiger is orange and black."
+    ],
+    [
+      "elephant",
+      "fil",
+      null,
+      "object",
+      "Elephants are very big."
+    ],
+    [
+      "monkey",
+      "maymun",
+      null,
+      "object",
+      "The monkey is in the tree."
+    ],
+    [
+      "bird",
+      "qush",
+      null,
+      "object",
+      "I can see a bird in the sky."
+    ],
+    [
+      "fish",
+      "baliq",
+      null,
+      "object",
+      "The fish are in the river."
+    ],
+    [
+      "tree",
+      "daraxt",
+      null,
+      "object",
+      "There is a tall tree in our garden."
+    ],
+    [
+      "flower",
+      "gul",
+      null,
+      "object",
+      "These flowers are for my mum."
+    ],
+    [
+      "river",
+      "daryo",
+      null,
+      "object",
+      "The river is long."
+    ],
+    [
+      "forest",
+      "o'rmon",
+      null,
+      "object",
+      "There are many trees in the forest."
+    ],
+    [
+      "long",
+      "uzun",
+      null,
+      null,
+      "Her hair is long."
+    ],
+    [
+      "short",
+      "qisqa; past bo'yli",
+      null,
+      null,
+      "The film is short."
+    ],
+    [
+      "tall",
+      "baland bo'yli",
+      null,
+      null,
+      "My father is tall."
+    ],
+    [
+      "young",
+      "yosh",
+      null,
+      null,
+      "The teacher is young."
+    ],
+    [
+      "fast",
+      "tez",
+      null,
+      null,
+      "This car is fast."
+    ],
+    [
+      "slow",
+      "sekin",
+      null,
+      null,
+      "My computer is slow."
+    ],
+    [
+      "easy",
+      "oson",
+      null,
+      null,
+      "This lesson is easy."
+    ],
+    [
+      "difficult",
+      "qiyin",
+      null,
+      null,
+      "Maths is difficult for me."
+    ],
+    [
+      "beautiful",
+      "chiroyli",
+      null,
+      null,
+      "Samarkand is a beautiful city."
+    ],
+    [
+      "quiet",
+      "jim, tinch",
+      null,
+      null,
+      "Please be quiet in the library."
+    ],
+    [
+      "subject",
+      "fan (maktabda)",
+      null,
+      "object",
+      "My favourite subject is art."
+    ],
+    [
+      "maths",
+      "matematika",
+      null,
+      "object",
+      "We have maths on Monday."
+    ],
+    [
+      "science",
+      "tabiiy fanlar",
+      null,
+      "object",
+      "Science is interesting."
+    ],
+    [
+      "history",
+      "tarix",
+      null,
+      "object",
+      "I read a history book."
+    ],
+    [
+      "art",
+      "tasviriy san'at",
+      null,
+      "object",
+      "In art we draw and paint."
+    ],
+    [
+      "lesson",
+      "dars",
+      null,
+      "object",
+      "The English lesson starts at nine."
+    ],
+    [
+      "class",
+      "sinf",
+      null,
+      "object",
+      "There are twenty students in my class."
+    ],
+    [
+      "test",
+      "test, nazorat ishi",
+      null,
+      "object",
+      "The test is on Friday."
+    ],
+    [
+      "exam",
+      "imtihon",
+      null,
+      "object",
+      "I have an exam in June."
+    ],
+    [
+      "board",
+      "doska",
+      null,
+      "object",
+      "The teacher writes on the board."
     ]
   ],
   "verbs": [
@@ -6364,6 +6637,367 @@
       ]
     },
     {
+      "id": "g1-a1-u8",
+      "title": "Hayvonlar, tabiat, sifatlar va maktab fanlari (7-hafta)",
+      "description": "Farm and wild animals, nature words, describing words (long, short, tall, easy, difficult) and school subjects, with short texts about a farm, a zoo and a school day.",
+      "explanationUz": "Bu haftada uy va yovvoyi hayvonlar, tabiat so'zlari, narsani tasvirlovchi so'zlar (long, tall, easy, difficult) va maktab fanlarini (maths, science, history) o'rganasiz.",
+      "level": "A1 · IELTS 3.5",
+      "role": "subject",
+      "lessons": [
+        {
+          "id": "g1-a1-8-1",
+          "title": "Fermada: cow, sheep, chicken",
+          "minutes": 9,
+          "newItems": [
+            "w-animal",
+            "w-cow",
+            "w-sheep",
+            "w-chicken",
+            "w-duck",
+            "w-rabbit",
+            "w-farm",
+            "w-village",
+            "w-field"
+          ],
+          "formula": {
+            "title": "There is / There are ...",
+            "parts": "There_are:s three_cows:o on_the_farm:o",
+            "examples": [
+              "There is a duck.",
+              "There are three cows on the farm.",
+              "There are ten sheep in the field."
+            ]
+          },
+          "exercises": [
+            [
+              "card",
+              "w-animal"
+            ],
+            [
+              "card",
+              "w-cow"
+            ],
+            [
+              "listen",
+              "w-sheep"
+            ],
+            [
+              "card",
+              "w-chicken"
+            ],
+            [
+              "pick",
+              "w-duck"
+            ],
+            [
+              "card",
+              "w-rabbit"
+            ],
+            [
+              "listen",
+              "w-farm"
+            ],
+            [
+              "card",
+              "w-village"
+            ],
+            [
+              "card",
+              "w-field"
+            ],
+            [
+              "gap",
+              "There ___ three cows on the farm.",
+              "are",
+              [
+                "is",
+                "are",
+                "am"
+              ]
+            ],
+            [
+              "hear",
+              "My grandpa has a farm with sheep and cows.",
+              "Bobosining fermasida qaysi hayvonlar bor?",
+              "qo'y va sigir",
+              [
+                "qo'y va sigir",
+                "tovuq va o'rdak",
+                "quyon va ot"
+              ]
+            ]
+          ]
+        },
+        {
+          "id": "g1-a1-8-2",
+          "title": "Yovvoyi hayvonlar va tabiat",
+          "minutes": 10,
+          "newItems": [
+            "w-lion",
+            "w-tiger",
+            "w-elephant",
+            "w-monkey",
+            "w-bird",
+            "w-fish",
+            "w-tree",
+            "w-flower",
+            "w-river",
+            "w-forest"
+          ],
+          "formula": {
+            "title": "It is ... / They are ...",
+            "parts": "The_elephant:s is:v big:o",
+            "examples": [
+              "The elephant is big.",
+              "Monkeys are funny.",
+              "The river is long."
+            ]
+          },
+          "exercises": [
+            [
+              "card",
+              "w-lion"
+            ],
+            [
+              "card",
+              "w-tiger"
+            ],
+            [
+              "listen",
+              "w-elephant"
+            ],
+            [
+              "card",
+              "w-monkey"
+            ],
+            [
+              "pick",
+              "w-bird"
+            ],
+            [
+              "card",
+              "w-fish"
+            ],
+            [
+              "listen",
+              "w-tree"
+            ],
+            [
+              "card",
+              "w-flower"
+            ],
+            [
+              "card",
+              "w-river"
+            ],
+            [
+              "pick",
+              "w-forest"
+            ],
+            [
+              "gap",
+              "An elephant ___ very big.",
+              "is",
+              [
+                "is",
+                "are",
+                "am"
+              ]
+            ],
+            [
+              "hear",
+              "Look! There is a monkey in the tree.",
+              "Maymun qayerda?",
+              "daraxtda",
+              [
+                "daraxtda",
+                "daryoda",
+                "dalada"
+              ]
+            ]
+          ]
+        },
+        {
+          "id": "g1-a1-8-3",
+          "title": "Tasvirlash: long, tall, easy, difficult",
+          "minutes": 10,
+          "newItems": [
+            "w-long",
+            "w-short",
+            "w-tall",
+            "w-young",
+            "w-fast",
+            "w-slow",
+            "w-easy",
+            "w-difficult",
+            "w-beautiful",
+            "w-quiet"
+          ],
+          "formula": {
+            "title": "He is tall. / It is easy.",
+            "parts": "My_father:s is:v tall:o",
+            "examples": [
+              "My father is tall.",
+              "This car is fast.",
+              "The test is not difficult."
+            ]
+          },
+          "exercises": [
+            [
+              "card",
+              "w-long"
+            ],
+            [
+              "card",
+              "w-short"
+            ],
+            [
+              "listen",
+              "w-tall"
+            ],
+            [
+              "card",
+              "w-young"
+            ],
+            [
+              "pick",
+              "w-fast"
+            ],
+            [
+              "card",
+              "w-slow"
+            ],
+            [
+              "listen",
+              "w-easy"
+            ],
+            [
+              "card",
+              "w-difficult"
+            ],
+            [
+              "card",
+              "w-beautiful"
+            ],
+            [
+              "pick",
+              "w-quiet"
+            ],
+            [
+              "gap",
+              "The test is not difficult. It is ___.",
+              "easy",
+              [
+                "easy",
+                "long",
+                "tall"
+              ]
+            ],
+            [
+              "hear",
+              "My sister is young and tall.",
+              "Opasi qanday?",
+              "yosh va baland bo'yli",
+              [
+                "yosh va baland bo'yli",
+                "katta va past bo'yli",
+                "tez va jim"
+              ]
+            ]
+          ]
+        },
+        {
+          "id": "g1-a1-8-4",
+          "title": "Maktab fanlari: maths, science, history",
+          "minutes": 10,
+          "newItems": [
+            "w-subject",
+            "w-maths",
+            "w-science",
+            "w-history",
+            "w-art",
+            "w-lesson",
+            "w-class",
+            "w-test",
+            "w-exam",
+            "w-board"
+          ],
+          "formula": {
+            "title": "My favourite subject is ...",
+            "parts": "We:s have:v maths:o on_Monday:t",
+            "examples": [
+              "My favourite subject is science.",
+              "We have art on Tuesday.",
+              "The test is on Friday."
+            ]
+          },
+          "exercises": [
+            [
+              "card",
+              "w-subject"
+            ],
+            [
+              "card",
+              "w-maths"
+            ],
+            [
+              "listen",
+              "w-science"
+            ],
+            [
+              "card",
+              "w-history"
+            ],
+            [
+              "pick",
+              "w-art"
+            ],
+            [
+              "card",
+              "w-lesson"
+            ],
+            [
+              "listen",
+              "w-class"
+            ],
+            [
+              "card",
+              "w-test"
+            ],
+            [
+              "card",
+              "w-exam"
+            ],
+            [
+              "pick",
+              "w-board"
+            ],
+            [
+              "gap",
+              "We ___ a maths test on Monday.",
+              "have",
+              [
+                "have",
+                "has",
+                "is"
+              ]
+            ],
+            [
+              "hear",
+              "My favourite subject is history.",
+              "Uning sevimli fani qaysi?",
+              "tarix",
+              [
+                "tarix",
+                "matematika",
+                "tasviriy san'at"
+              ]
+            ]
+          ]
+        }
+      ]
+    },
+    {
       "id": "g1-u1",
       "title": "Quick check",
       "role": "subject",
@@ -7982,6 +8616,130 @@
           "explanationUz": "Uchinchi xatboshida ular yakshanba kuni ('on Sunday') kinoga borishi aytilgan."
         }
       ]
+    },
+    {
+      "id": "a1-r13",
+      "title": "At the Farm",
+      "paragraphs": [
+        {
+          "id": "p1",
+          "text": "My grandpa lives in a small village. He has a farm."
+        },
+        {
+          "id": "p2",
+          "text": "On the farm there are two cows, ten sheep and many chickens."
+        },
+        {
+          "id": "p3",
+          "text": "In summer I go to the farm. I help my grandpa in the field."
+        }
+      ],
+      "questions": [
+        {
+          "id": "a1-r13-q1",
+          "type": "mcq",
+          "prompt": "Where does the grandpa live?",
+          "options": [
+            "in a small village",
+            "in a big city",
+            "in a forest"
+          ],
+          "answer": "in a small village",
+          "evidenceParagraphId": "p1",
+          "evidenceQuote": "My grandpa lives in a small village.",
+          "explanationUz": "Birinchi xatboshida bobosi kichik qishloqda ('in a small village') yashashi yozilgan."
+        },
+        {
+          "id": "a1-r13-q2",
+          "type": "gap",
+          "prompt": "On the farm there are ten ___.",
+          "options": [
+            "sheep",
+            "cows",
+            "ducks"
+          ],
+          "answer": "sheep",
+          "evidenceParagraphId": "p2",
+          "evidenceQuote": "two cows, ten sheep and many chickens",
+          "explanationUz": "Ikkinchi xatboshida o'nta qo'y ('ten sheep') borligi aytilgan."
+        },
+        {
+          "id": "a1-r13-q3",
+          "type": "mcq",
+          "prompt": "When does the writer go to the farm?",
+          "options": [
+            "in summer",
+            "in winter",
+            "every day"
+          ],
+          "answer": "in summer",
+          "evidenceParagraphId": "p3",
+          "evidenceQuote": "In summer I go to the farm.",
+          "explanationUz": "Uchinchi xatboshida yozda ('in summer') fermaga borishi yozilgan."
+        }
+      ]
+    },
+    {
+      "id": "a1-r14",
+      "title": "My School Day",
+      "paragraphs": [
+        {
+          "id": "p1",
+          "text": "I am Malika. I am in class five. There are twenty students in my class."
+        },
+        {
+          "id": "p2",
+          "text": "On Monday we have maths and science. Maths is difficult for me, but science is easy."
+        },
+        {
+          "id": "p3",
+          "text": "My favourite subject is art. Our art teacher is young and kind."
+        }
+      ],
+      "questions": [
+        {
+          "id": "a1-r14-q1",
+          "type": "mcq",
+          "prompt": "How many students are in Malika's class?",
+          "options": [
+            "twenty",
+            "five",
+            "twelve"
+          ],
+          "answer": "twenty",
+          "evidenceParagraphId": "p1",
+          "evidenceQuote": "There are twenty students in my class.",
+          "explanationUz": "Birinchi xatboshida sinfda yigirmata ('twenty') o'quvchi borligi yozilgan."
+        },
+        {
+          "id": "a1-r14-q2",
+          "type": "gap",
+          "prompt": "For Malika, ___ is difficult.",
+          "options": [
+            "maths",
+            "science",
+            "art"
+          ],
+          "answer": "maths",
+          "evidenceParagraphId": "p2",
+          "evidenceQuote": "Maths is difficult for me",
+          "explanationUz": "Ikkinchi xatboshida matematika qiyin ('Maths is difficult') ekani aytilgan."
+        },
+        {
+          "id": "a1-r14-q3",
+          "type": "mcq",
+          "prompt": "What is Malika's favourite subject?",
+          "options": [
+            "art",
+            "history",
+            "science"
+          ],
+          "answer": "art",
+          "evidenceParagraphId": "p3",
+          "evidenceQuote": "My favourite subject is art.",
+          "explanationUz": "Uchinchi xatboshida sevimli fani tasviriy san'at ('art') ekani yozilgan."
+        }
+      ]
     }
   ],
   "listening": [
@@ -8915,6 +9673,195 @@
           "explanationUz": "Kafe kitob do'koni va park orasida, demak park uning yonida."
         }
       ]
+    },
+    {
+      "id": "a1-l15",
+      "title": "At the Zoo",
+      "transcript": [
+        {
+          "speaker": "Boy",
+          "text": "Mum, look at the elephant!"
+        },
+        {
+          "speaker": "Mum",
+          "text": "Yes, it is very big."
+        },
+        {
+          "speaker": "Boy",
+          "text": "Where are the lions?"
+        },
+        {
+          "speaker": "Mum",
+          "text": "They are next to the tigers."
+        }
+      ],
+      "questions": [
+        {
+          "id": "a1-l15-q1",
+          "type": "mcq",
+          "prompt": "What does the boy look at first?",
+          "options": [
+            "the elephant",
+            "the lion",
+            "the monkey"
+          ],
+          "answer": "the elephant",
+          "transcriptLineIndex": 0,
+          "explanationUz": "Bola avval filga ('the elephant') qaraydi."
+        },
+        {
+          "id": "a1-l15-q2",
+          "type": "gap",
+          "prompt": "The elephant is very ___.",
+          "options": [
+            "big",
+            "small",
+            "fast"
+          ],
+          "answer": "big",
+          "transcriptLineIndex": 1,
+          "explanationUz": "Onasi fil juda katta ('very big') deydi."
+        },
+        {
+          "id": "a1-l15-q3",
+          "type": "mcq",
+          "prompt": "Where are the lions?",
+          "options": [
+            "next to the tigers",
+            "in the river",
+            "in the tree"
+          ],
+          "answer": "next to the tigers",
+          "transcriptLineIndex": 3,
+          "explanationUz": "Sherlar yo'lbarslar yonida ('next to the tigers')."
+        }
+      ]
+    },
+    {
+      "id": "a1-l16",
+      "title": "A New Student",
+      "transcript": [
+        {
+          "speaker": "Teacher",
+          "text": "Good morning, class. This is Jasur. He is a new student."
+        },
+        {
+          "speaker": "Jasur",
+          "text": "Hello, everyone!"
+        },
+        {
+          "speaker": "Teacher",
+          "text": "Jasur, please sit next to Kamola."
+        },
+        {
+          "speaker": "Teacher",
+          "text": "Now look at the board. Today we have a history lesson."
+        }
+      ],
+      "questions": [
+        {
+          "id": "a1-l16-q1",
+          "type": "mcq",
+          "prompt": "Who is Jasur?",
+          "options": [
+            "a new student",
+            "a teacher",
+            "Kamola's brother"
+          ],
+          "answer": "a new student",
+          "transcriptLineIndex": 0,
+          "explanationUz": "O'qituvchi Jasur yangi o'quvchi ('a new student') deydi."
+        },
+        {
+          "id": "a1-l16-q2",
+          "type": "gap",
+          "prompt": "Jasur sits next to ___.",
+          "options": [
+            "Kamola",
+            "the teacher",
+            "the board"
+          ],
+          "answer": "Kamola",
+          "transcriptLineIndex": 2,
+          "explanationUz": "Jasur Kamolaning yonida ('next to Kamola') o'tiradi."
+        },
+        {
+          "id": "a1-l16-q3",
+          "type": "mcq",
+          "prompt": "What lesson do they have today?",
+          "options": [
+            "history",
+            "maths",
+            "art"
+          ],
+          "answer": "history",
+          "transcriptLineIndex": 3,
+          "explanationUz": "Bugun tarix darsi ('a history lesson') bor."
+        }
+      ]
+    },
+    {
+      "id": "a1-l17",
+      "title": "In the Village",
+      "transcript": [
+        {
+          "speaker": "Girl",
+          "text": "Our village is beautiful."
+        },
+        {
+          "speaker": "Girl",
+          "text": "There is a long river and a big forest."
+        },
+        {
+          "speaker": "Girl",
+          "text": "In spring there are many flowers in the field."
+        },
+        {
+          "speaker": "Girl",
+          "text": "In the morning it is very quiet."
+        }
+      ],
+      "questions": [
+        {
+          "id": "a1-l17-q1",
+          "type": "mcq",
+          "prompt": "What is the village like?",
+          "options": [
+            "beautiful",
+            "noisy",
+            "small and dirty"
+          ],
+          "answer": "beautiful",
+          "transcriptLineIndex": 0,
+          "explanationUz": "Qiz qishlog'i chiroyli ('beautiful') deydi."
+        },
+        {
+          "id": "a1-l17-q2",
+          "type": "gap",
+          "prompt": "There is a long ___.",
+          "options": [
+            "river",
+            "road",
+            "bridge"
+          ],
+          "answer": "river",
+          "transcriptLineIndex": 1,
+          "explanationUz": "Qishloqda uzun daryo ('a long river') bor."
+        },
+        {
+          "id": "a1-l17-q3",
+          "type": "mcq",
+          "prompt": "When are there many flowers?",
+          "options": [
+            "in spring",
+            "in winter",
+            "in the evening"
+          ],
+          "answer": "in spring",
+          "transcriptLineIndex": 2,
+          "explanationUz": "Bahorda ('in spring') dalada gullar ko'p bo'ladi."
+        }
+      ]
     }
   ],
   "speaking": [
@@ -9097,6 +10044,42 @@
       ],
       "tipUz": "'I have a headache.' kabi 'I have a ...' iborasidan foydalaning.",
       "sampleAnswer": "I have a headache and a sore throat. I do not have a fever. I feel a little better today."
+    },
+    {
+      "id": "a1-s17",
+      "part": 1,
+      "prompt": "Talk about your favourite animal.",
+      "bullets": [
+        "What is your favourite animal?",
+        "What colour is it?",
+        "Is it big or small?"
+      ],
+      "tipUz": "'My favourite animal is ...' bilan boshlang. Bitta gap ham yetarli.",
+      "sampleAnswer": "My favourite animal is the rabbit. It is white. It is small and quiet."
+    },
+    {
+      "id": "a1-s18",
+      "part": 1,
+      "prompt": "Talk about your school subjects.",
+      "bullets": [
+        "What is your favourite subject?",
+        "Which subject is difficult?",
+        "Which subject is easy?"
+      ],
+      "tipUz": "'My favourite subject is ...' va '... is difficult for me' iboralaridan foydalaning.",
+      "sampleAnswer": "My favourite subject is science. History is difficult for me. Art is easy."
+    },
+    {
+      "id": "a1-s19",
+      "part": 1,
+      "prompt": "Describe a person in your family.",
+      "bullets": [
+        "Who is the person?",
+        "Is he or she tall or short?",
+        "Is he or she young?"
+      ],
+      "tipUz": "'My brother is tall.' kabi 'He is / She is + sifat' tuzilmasidan foydalaning.",
+      "sampleAnswer": "This is my brother. He is tall and young. He is a fast runner."
     }
   ],
   "writing": [
@@ -9245,6 +10228,30 @@
         "1-gap: above (The clock is above the door.).",
         "2-gap: between (My bag is between the bed and the desk.).",
         "3-gap: inside (My books are inside the bag.)."
+      ]
+    },
+    {
+      "id": "a1-w13",
+      "title": "Animals on a Farm",
+      "prompt": "Write three sentences about animals on a farm. Use there is or there are.",
+      "minWords": 12,
+      "tipUz": "Har gapda bitta hayvon nomini yozing: 'There are two cows.'",
+      "sampleOutlineUz": [
+        "1-gap: There is ... (There is a duck.).",
+        "2-gap: There are ... (There are three cows.).",
+        "3-gap: Qayerda (The sheep are in the field.)."
+      ]
+    },
+    {
+      "id": "a1-w14",
+      "title": "My Timetable",
+      "prompt": "Write about your school subjects on two days of the week.",
+      "minWords": 12,
+      "tipUz": "Har kun uchun bitta gap yozing: 'On Monday we have maths.' Oxirida sevimli faningizni yozing.",
+      "sampleOutlineUz": [
+        "1-gap: Dushanba (On Monday we have maths and art.).",
+        "2-gap: Seshanba (On Tuesday we have science.).",
+        "3-gap: Sevimli fan (My favourite subject is art.)."
       ]
     }
   ],
