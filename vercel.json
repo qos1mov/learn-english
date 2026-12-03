@@ -28,5 +28,10 @@
         }
       ]
     }
-  ]
+  ],
+  "functions": {
+    "api/speech/transcribe.ts": {
+      "maxDuration": 30
+    }
+  }
 }
