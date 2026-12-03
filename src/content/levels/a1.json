@@ -1874,6 +1874,265 @@
       null,
       "object",
       "Please fill in this form."
+    ],
+    [
+      "plate",
+      "tarelka",
+      null,
+      "object",
+      "The plate is on the table."
+    ],
+    [
+      "glass",
+      "stakan",
+      null,
+      "object",
+      "I want a glass of water."
+    ],
+    [
+      "spoon",
+      "qoshiq",
+      null,
+      "object",
+      "I eat soup with a spoon."
+    ],
+    [
+      "fork",
+      "sanchqi",
+      null,
+      "object",
+      "Where is my fork?"
+    ],
+    [
+      "knife",
+      "pichoq",
+      null,
+      "object",
+      "Be careful with the knife."
+    ],
+    [
+      "cheese",
+      "pishloq",
+      null,
+      "object",
+      "I have bread and cheese for breakfast."
+    ],
+    [
+      "butter",
+      "sariyog'",
+      null,
+      "object",
+      "Can I have some butter, please?"
+    ],
+    [
+      "vegetable",
+      "sabzavot",
+      null,
+      "object",
+      "Carrots are vegetables."
+    ],
+    [
+      "carrot",
+      "sabzi",
+      null,
+      "object",
+      "This carrot is long."
+    ],
+    [
+      "potato",
+      "kartoshka",
+      null,
+      "object",
+      "My mum cooks potatoes."
+    ],
+    [
+      "tomato",
+      "pomidor",
+      null,
+      "object",
+      "The tomatoes are red."
+    ],
+    [
+      "onion",
+      "piyoz",
+      null,
+      "object",
+      "Plov has onions and carrots."
+    ],
+    [
+      "cucumber",
+      "bodring",
+      null,
+      "object",
+      "I like cucumber salad."
+    ],
+    [
+      "salad",
+      "salat",
+      null,
+      "object",
+      "We make a salad every day."
+    ],
+    [
+      "hobby",
+      "sevimli mashg'ulot",
+      null,
+      "object",
+      "My hobby is music."
+    ],
+    [
+      "music",
+      "musiqa",
+      null,
+      "object",
+      "I listen to music in the evening."
+    ],
+    [
+      "film",
+      "film",
+      null,
+      "object",
+      "We watch a film on Friday."
+    ],
+    [
+      "game",
+      "o'yin",
+      null,
+      "object",
+      "This game is very easy."
+    ],
+    [
+      "guitar",
+      "gitara",
+      null,
+      "object",
+      "My brother plays the guitar."
+    ],
+    [
+      "piano",
+      "pianino",
+      null,
+      "object",
+      "She plays the piano."
+    ],
+    [
+      "cinema",
+      "kinoteatr",
+      null,
+      "object",
+      "We go to the cinema on Saturday."
+    ],
+    [
+      "between",
+      "orasida",
+      null,
+      null,
+      "The bank is between the shop and the park."
+    ],
+    [
+      "above",
+      "ustida, tepasida",
+      null,
+      null,
+      "The clock is above the door."
+    ],
+    [
+      "below",
+      "ostida, pastda",
+      null,
+      null,
+      "The shoes are below the bed."
+    ],
+    [
+      "inside",
+      "ichida",
+      null,
+      null,
+      "The keys are inside my bag."
+    ],
+    [
+      "outside",
+      "tashqarida",
+      null,
+      null,
+      "The children are outside."
+    ],
+    [
+      "opposite",
+      "qarshisida",
+      null,
+      null,
+      "The cafe is opposite the school."
+    ],
+    [
+      "corner",
+      "burchak",
+      null,
+      "object",
+      "The shop is on the corner."
+    ],
+    [
+      "bridge",
+      "ko'prik",
+      null,
+      "object",
+      "We walk over the bridge."
+    ],
+    [
+      "headache",
+      "bosh og'rig'i",
+      null,
+      "object",
+      "I have a headache."
+    ],
+    [
+      "throat",
+      "tomoq",
+      null,
+      "object",
+      "Open your mouth and show me your throat."
+    ],
+    [
+      "sore",
+      "og'riyotgan",
+      null,
+      null,
+      "My throat is sore."
+    ],
+    [
+      "cough",
+      "yo'tal",
+      null,
+      "object",
+      "He has a cough."
+    ],
+    [
+      "fever",
+      "isitma",
+      null,
+      "object",
+      "She has a fever."
+    ],
+    [
+      "rest",
+      "dam olish",
+      null,
+      "object",
+      "You need rest."
+    ],
+    [
+      "well",
+      "sog', yaxshi (holat)",
+      null,
+      null,
+      "I am not well today."
+    ],
+    [
+      "better",
+      "yaxshiroq",
+      null,
+      null,
+      "I feel better now."
     ]
   ],
   "verbs": [
@@ -2063,6 +2322,19 @@
       "i",
       "rode",
       "ridden"
+    ],
+    [
+      "draw",
+      "chizmoq (rasm)",
+      "i",
+      "drew",
+      "drawn"
+    ],
+    [
+      "paint",
+      "bo'yamoq, rasm solmoq",
+      "r",
+      "painted"
     ]
   ],
   "units": [
@@ -5684,6 +5956,414 @@
       ]
     },
     {
+      "id": "g1-a1-u7",
+      "title": "Uy, ovqat, sevimli mashg'ulot va salomatlik (6-hafta)",
+      "description": "The kitchen and the table, vegetables, hobbies, words for place (between, above, opposite), and feeling unwell, with short dialogues at the table, at the doctor and in the street.",
+      "explanationUz": "Bu haftada oshxona buyumlari, sabzavotlar, sevimli mashg'ulotlar, joy so'zlari (between, above, opposite) va o'zingizni qanday his qilayotganingizni aytishni (I have a headache) o'rganasiz.",
+      "level": "A1 · IELTS 3.5",
+      "role": "subject",
+      "lessons": [
+        {
+          "id": "g1-a1-7-1",
+          "title": "Oshxona: plate, spoon, fork",
+          "minutes": 8,
+          "newItems": [
+            "w-plate",
+            "w-glass",
+            "w-spoon",
+            "w-fork",
+            "w-knife",
+            "w-cheese",
+            "w-butter"
+          ],
+          "formula": {
+            "title": "Can I have ..., please?",
+            "parts": "I:s want:v a_plate:o",
+            "examples": [
+              "Can I have a spoon, please?",
+              "I want a plate.",
+              "The knife is on the table."
+            ]
+          },
+          "exercises": [
+            [
+              "card",
+              "w-plate"
+            ],
+            [
+              "card",
+              "w-glass"
+            ],
+            [
+              "listen",
+              "w-spoon"
+            ],
+            [
+              "card",
+              "w-fork"
+            ],
+            [
+              "pick",
+              "w-knife"
+            ],
+            [
+              "card",
+              "w-cheese"
+            ],
+            [
+              "listen",
+              "w-butter"
+            ],
+            [
+              "gap",
+              "I eat soup with a ___.",
+              "spoon",
+              [
+                "spoon",
+                "plate",
+                "glass"
+              ]
+            ],
+            [
+              "build",
+              "I:s want:v a_glass_of_water:o"
+            ],
+            [
+              "hear",
+              "Can I have a fork, please?",
+              "U nima so'rayapti?",
+              "sanchqi",
+              [
+                "sanchqi",
+                "qoshiq",
+                "pichoq"
+              ]
+            ]
+          ]
+        },
+        {
+          "id": "g1-a1-7-2",
+          "title": "Sabzavotlar: carrot, potato, tomato",
+          "minutes": 8,
+          "newItems": [
+            "w-vegetable",
+            "w-carrot",
+            "w-potato",
+            "w-tomato",
+            "w-onion",
+            "w-cucumber",
+            "w-salad"
+          ],
+          "formula": {
+            "title": "I like ... / I don't like ...",
+            "parts": "We:s make:v a_salad:o",
+            "examples": [
+              "I like tomatoes.",
+              "I don't like onions.",
+              "Carrots are orange."
+            ]
+          },
+          "exercises": [
+            [
+              "card",
+              "w-vegetable"
+            ],
+            [
+              "card",
+              "w-carrot"
+            ],
+            [
+              "listen",
+              "w-potato"
+            ],
+            [
+              "card",
+              "w-tomato"
+            ],
+            [
+              "pick",
+              "w-onion"
+            ],
+            [
+              "card",
+              "w-cucumber"
+            ],
+            [
+              "listen",
+              "w-salad"
+            ],
+            [
+              "gap",
+              "Carrots ___ orange.",
+              "are",
+              [
+                "is",
+                "are",
+                "am"
+              ]
+            ],
+            [
+              "build",
+              "We:s make:v a_salad:o every_day:t"
+            ],
+            [
+              "hear",
+              "I like tomatoes and cucumbers.",
+              "U nimani yoqtiradi?",
+              "pomidor va bodring",
+              [
+                "pomidor va bodring",
+                "kartoshka va piyoz",
+                "sabzi va non"
+              ]
+            ]
+          ]
+        },
+        {
+          "id": "g1-a1-7-3",
+          "title": "Sevimli mashg'ulot: music, film, draw",
+          "minutes": 9,
+          "newItems": [
+            "w-hobby",
+            "w-music",
+            "w-film",
+            "w-game",
+            "w-guitar",
+            "w-piano",
+            "w-cinema",
+            "v-draw",
+            "v-paint"
+          ],
+          "formula": {
+            "title": "My hobby is ...",
+            "parts": "My_hobby:s is:v music:o",
+            "examples": [
+              "My hobby is music.",
+              "He plays the guitar.",
+              "I draw in the evening."
+            ]
+          },
+          "exercises": [
+            [
+              "card",
+              "w-hobby"
+            ],
+            [
+              "card",
+              "w-music"
+            ],
+            [
+              "listen",
+              "w-film"
+            ],
+            [
+              "card",
+              "w-game"
+            ],
+            [
+              "card",
+              "w-guitar"
+            ],
+            [
+              "pick",
+              "w-piano"
+            ],
+            [
+              "card",
+              "w-cinema"
+            ],
+            [
+              "card",
+              "v-draw"
+            ],
+            [
+              "card",
+              "v-paint"
+            ],
+            [
+              "gap",
+              "My sister ___ the piano.",
+              "plays",
+              [
+                "play",
+                "plays",
+                "playing"
+              ]
+            ],
+            [
+              "hear",
+              "My hobby is drawing.",
+              "Uning sevimli mashg'uloti nima?",
+              "rasm chizish",
+              [
+                "rasm chizish",
+                "musiqa",
+                "futbol"
+              ]
+            ]
+          ]
+        },
+        {
+          "id": "g1-a1-7-4",
+          "title": "Joy so'zlari: between, above, opposite",
+          "minutes": 9,
+          "newItems": [
+            "w-between",
+            "w-above",
+            "w-below",
+            "w-inside",
+            "w-outside",
+            "w-opposite",
+            "w-corner",
+            "w-bridge"
+          ],
+          "formula": {
+            "title": "It is between / above / opposite ...",
+            "parts": "The_bank:s is:v opposite_the_park:o",
+            "examples": [
+              "The bank is opposite the park.",
+              "The lamp is above the table.",
+              "My bag is between the chairs."
+            ]
+          },
+          "exercises": [
+            [
+              "card",
+              "w-between"
+            ],
+            [
+              "card",
+              "w-above"
+            ],
+            [
+              "listen",
+              "w-below"
+            ],
+            [
+              "card",
+              "w-inside"
+            ],
+            [
+              "pick",
+              "w-outside"
+            ],
+            [
+              "card",
+              "w-opposite"
+            ],
+            [
+              "listen",
+              "w-corner"
+            ],
+            [
+              "card",
+              "w-bridge"
+            ],
+            [
+              "gap",
+              "The clock is ___ the door.",
+              "above",
+              [
+                "above",
+                "between",
+                "inside"
+              ]
+            ],
+            [
+              "hear",
+              "The bank is opposite the park.",
+              "Bank qayerda?",
+              "park qarshisida",
+              [
+                "park qarshisida",
+                "park ichida",
+                "park orqasida"
+              ]
+            ]
+          ]
+        },
+        {
+          "id": "g1-a1-7-5",
+          "title": "Salomatlik: I have a headache",
+          "minutes": 9,
+          "newItems": [
+            "w-headache",
+            "w-throat",
+            "w-sore",
+            "w-cough",
+            "w-fever",
+            "w-rest",
+            "w-well",
+            "w-better"
+          ],
+          "formula": {
+            "title": "I have a ... / I feel ...",
+            "parts": "I:s have:v a_headache:o today:t",
+            "examples": [
+              "I have a headache.",
+              "She has a cough.",
+              "I feel better now."
+            ]
+          },
+          "exercises": [
+            [
+              "card",
+              "w-headache"
+            ],
+            [
+              "card",
+              "w-sore"
+            ],
+            [
+              "listen",
+              "w-throat"
+            ],
+            [
+              "card",
+              "w-cough"
+            ],
+            [
+              "pick",
+              "w-fever"
+            ],
+            [
+              "card",
+              "w-rest"
+            ],
+            [
+              "listen",
+              "w-well"
+            ],
+            [
+              "card",
+              "w-better"
+            ],
+            [
+              "gap",
+              "She ___ a fever.",
+              "has",
+              [
+                "have",
+                "has",
+                "is"
+              ]
+            ],
+            [
+              "hear",
+              "I have a headache and a sore throat.",
+              "Unga nima bo'ldi?",
+              "boshi va tomog'i og'riyapti",
+              [
+                "boshi va tomog'i og'riyapti",
+                "oyog'i og'riyapti",
+                "qorni och"
+              ]
+            ]
+          ]
+        }
+      ]
+    },
+    {
       "id": "g1-u1",
       "title": "Quick check",
       "role": "subject",
@@ -7178,6 +7858,130 @@
           "explanationUz": "Samolyot soat uchda ('at three o'clock'). Yakshanba buvisining tug'ilgan kuni."
         }
       ]
+    },
+    {
+      "id": "a1-r11",
+      "title": "Our Kitchen",
+      "paragraphs": [
+        {
+          "id": "p1",
+          "text": "This is our kitchen. It is small and clean."
+        },
+        {
+          "id": "p2",
+          "text": "On the table there are plates, glasses and spoons. The knives are in a box."
+        },
+        {
+          "id": "p3",
+          "text": "For breakfast we have bread, cheese and butter. My dad makes tea."
+        }
+      ],
+      "questions": [
+        {
+          "id": "a1-r11-q1",
+          "type": "mcq",
+          "prompt": "Is the kitchen big?",
+          "options": [
+            "No, it is small.",
+            "Yes, it is big.",
+            "No, it is dirty."
+          ],
+          "answer": "No, it is small.",
+          "evidenceParagraphId": "p1",
+          "evidenceQuote": "It is small and clean.",
+          "explanationUz": "Birinchi xatboshida oshxona kichik ('small') ekani yozilgan."
+        },
+        {
+          "id": "a1-r11-q2",
+          "type": "gap",
+          "prompt": "The knives are in a ___.",
+          "options": [
+            "box",
+            "bag",
+            "glass"
+          ],
+          "answer": "box",
+          "evidenceParagraphId": "p2",
+          "evidenceQuote": "The knives are in a box.",
+          "explanationUz": "Ikkinchi xatboshida pichoqlar qutida ('in a box') ekani aytilgan."
+        },
+        {
+          "id": "a1-r11-q3",
+          "type": "mcq",
+          "prompt": "Who makes tea?",
+          "options": [
+            "Dad",
+            "Mum",
+            "Brother"
+          ],
+          "answer": "Dad",
+          "evidenceParagraphId": "p3",
+          "evidenceQuote": "My dad makes tea.",
+          "explanationUz": "Uchinchi xatboshida choyni dadasi ('my dad') qilishi yozilgan."
+        }
+      ]
+    },
+    {
+      "id": "a1-r12",
+      "title": "My Hobby",
+      "paragraphs": [
+        {
+          "id": "p1",
+          "text": "Hi! I am Bekzod. My hobby is music. I play the guitar."
+        },
+        {
+          "id": "p2",
+          "text": "My sister Lola likes drawing. She draws animals and flowers."
+        },
+        {
+          "id": "p3",
+          "text": "On Sunday we go to the cinema and watch a film."
+        }
+      ],
+      "questions": [
+        {
+          "id": "a1-r12-q1",
+          "type": "mcq",
+          "prompt": "What is Bekzod's hobby?",
+          "options": [
+            "music",
+            "sport",
+            "drawing"
+          ],
+          "answer": "music",
+          "evidenceParagraphId": "p1",
+          "evidenceQuote": "My hobby is music.",
+          "explanationUz": "Birinchi xatboshida Bekzodning sevimli mashg'uloti musiqa ('music') ekani aytilgan."
+        },
+        {
+          "id": "a1-r12-q2",
+          "type": "gap",
+          "prompt": "Lola draws animals and ___.",
+          "options": [
+            "flowers",
+            "cars",
+            "houses"
+          ],
+          "answer": "flowers",
+          "evidenceParagraphId": "p2",
+          "evidenceQuote": "She draws animals and flowers.",
+          "explanationUz": "Ikkinchi xatboshida Lola hayvonlar va gullarni ('flowers') chizishi yozilgan."
+        },
+        {
+          "id": "a1-r12-q3",
+          "type": "mcq",
+          "prompt": "When do they go to the cinema?",
+          "options": [
+            "on Sunday",
+            "on Monday",
+            "every day"
+          ],
+          "answer": "on Sunday",
+          "evidenceParagraphId": "p3",
+          "evidenceQuote": "On Sunday we go to the cinema",
+          "explanationUz": "Uchinchi xatboshida ular yakshanba kuni ('on Sunday') kinoga borishi aytilgan."
+        }
+      ]
     }
   ],
   "listening": [
@@ -7918,6 +8722,199 @@
           "explanationUz": "Oxirgi gapda 'but I can dance' (lekin raqs tusha olaman) deyiladi."
         }
       ]
+    },
+    {
+      "id": "a1-l12",
+      "title": "At the Table",
+      "transcript": [
+        {
+          "speaker": "Mum",
+          "text": "Ali, dinner is ready!"
+        },
+        {
+          "speaker": "Ali",
+          "text": "Great! Where is my fork?"
+        },
+        {
+          "speaker": "Mum",
+          "text": "It is next to your plate."
+        },
+        {
+          "speaker": "Ali",
+          "text": "Can I have some cheese, please?"
+        }
+      ],
+      "questions": [
+        {
+          "id": "a1-l12-q1",
+          "type": "mcq",
+          "prompt": "What does Ali look for?",
+          "options": [
+            "his fork",
+            "his spoon",
+            "his glass"
+          ],
+          "answer": "his fork",
+          "transcriptLineIndex": 1,
+          "explanationUz": "Ali sanchqisini ('my fork') so'raydi."
+        },
+        {
+          "id": "a1-l12-q2",
+          "type": "gap",
+          "prompt": "The fork is next to the ___.",
+          "options": [
+            "plate",
+            "glass",
+            "bread"
+          ],
+          "answer": "plate",
+          "transcriptLineIndex": 2,
+          "explanationUz": "Onasi sanchqi tarelka yonida ('next to your plate') deydi."
+        },
+        {
+          "id": "a1-l12-q3",
+          "type": "mcq",
+          "prompt": "What does Ali want?",
+          "options": [
+            "cheese",
+            "butter",
+            "salad"
+          ],
+          "answer": "cheese",
+          "transcriptLineIndex": 3,
+          "explanationUz": "Ali pishloq ('some cheese') so'raydi."
+        }
+      ]
+    },
+    {
+      "id": "a1-l13",
+      "title": "At the Doctor",
+      "transcript": [
+        {
+          "speaker": "Doctor",
+          "text": "Hello. What is the matter?"
+        },
+        {
+          "speaker": "Girl",
+          "text": "I have a headache and a fever."
+        },
+        {
+          "speaker": "Doctor",
+          "text": "Do you have a cough?"
+        },
+        {
+          "speaker": "Girl",
+          "text": "No, but my throat is sore."
+        },
+        {
+          "speaker": "Doctor",
+          "text": "Drink water and rest at home."
+        }
+      ],
+      "questions": [
+        {
+          "id": "a1-l13-q1",
+          "type": "mcq",
+          "prompt": "What does the girl have?",
+          "options": [
+            "a headache and a fever",
+            "a cough",
+            "a sore leg"
+          ],
+          "answer": "a headache and a fever",
+          "transcriptLineIndex": 1,
+          "explanationUz": "Qiz boshi og'rishini va isitmasi borligini aytadi."
+        },
+        {
+          "id": "a1-l13-q2",
+          "type": "gap",
+          "prompt": "Her ___ is sore.",
+          "options": [
+            "throat",
+            "hand",
+            "foot"
+          ],
+          "answer": "throat",
+          "transcriptLineIndex": 3,
+          "explanationUz": "Qiz tomog'i og'riyotganini ('my throat is sore') aytadi."
+        },
+        {
+          "id": "a1-l13-q3",
+          "type": "mcq",
+          "prompt": "What does the doctor say?",
+          "options": [
+            "drink water and rest",
+            "go to school",
+            "play outside"
+          ],
+          "answer": "drink water and rest",
+          "transcriptLineIndex": 4,
+          "explanationUz": "Shifokor suv ichib, uyda dam olishni ('rest at home') maslahat beradi."
+        }
+      ]
+    },
+    {
+      "id": "a1-l14",
+      "title": "Where Is the Cafe?",
+      "transcript": [
+        {
+          "speaker": "Man",
+          "text": "Excuse me, where is the cafe?"
+        },
+        {
+          "speaker": "Woman",
+          "text": "It is opposite the bank."
+        },
+        {
+          "speaker": "Man",
+          "text": "Is it next to the bridge?"
+        },
+        {
+          "speaker": "Woman",
+          "text": "No. It is on the corner, between the bookshop and the park."
+        }
+      ],
+      "questions": [
+        {
+          "id": "a1-l14-q1",
+          "type": "mcq",
+          "prompt": "Where is the cafe?",
+          "options": [
+            "opposite the bank",
+            "inside the bank",
+            "above the bank"
+          ],
+          "answer": "opposite the bank",
+          "transcriptLineIndex": 1,
+          "explanationUz": "Ayol kafe bank qarshisida ('opposite the bank') deydi."
+        },
+        {
+          "id": "a1-l14-q2",
+          "type": "gap",
+          "prompt": "The cafe is on the ___.",
+          "options": [
+            "corner",
+            "bridge",
+            "street"
+          ],
+          "answer": "corner",
+          "transcriptLineIndex": 3,
+          "explanationUz": "Kafe burchakda ('on the corner') joylashgan."
+        },
+        {
+          "id": "a1-l14-q3",
+          "type": "mcq",
+          "prompt": "What is next to the cafe?",
+          "options": [
+            "the park",
+            "the bridge",
+            "the school"
+          ],
+          "answer": "the park",
+          "transcriptLineIndex": 3,
+          "explanationUz": "Kafe kitob do'koni va park orasida, demak park uning yonida."
+        }
+      ]
     }
   ],
   "speaking": [
@@ -8064,6 +9061,42 @@
       ],
       "tipUz": "'I am from ...', 'I live in ...', 'I speak ...' bilan uchta qisqa gap ayting.",
       "sampleAnswer": "I am from Uzbekistan. I live in Bukhara. I speak Uzbek and a little English."
+    },
+    {
+      "id": "a1-s14",
+      "part": 1,
+      "prompt": "Talk about your hobby.",
+      "bullets": [
+        "What is your hobby?",
+        "When do you do it?",
+        "Who do you do it with?"
+      ],
+      "tipUz": "'My hobby is ...' bilan boshlang. Bitta gap ham yetarli: 'My hobby is music.'",
+      "sampleAnswer": "My hobby is drawing. I draw in the evening. I draw with my sister."
+    },
+    {
+      "id": "a1-s15",
+      "part": 1,
+      "prompt": "Describe your kitchen.",
+      "bullets": [
+        "Is it big or small?",
+        "What is on the table?",
+        "What do you eat there?"
+      ],
+      "tipUz": "'There is a ...' va 'There are ...' iboralaridan foydalaning.",
+      "sampleAnswer": "My kitchen is small. There is a table and four chairs. We eat breakfast there."
+    },
+    {
+      "id": "a1-s16",
+      "part": 1,
+      "prompt": "Tell the doctor how you feel.",
+      "bullets": [
+        "What is the matter?",
+        "Do you have a fever?",
+        "Do you feel better today?"
+      ],
+      "tipUz": "'I have a headache.' kabi 'I have a ...' iborasidan foydalaning.",
+      "sampleAnswer": "I have a headache and a sore throat. I do not have a fever. I feel a little better today."
     }
   ],
   "writing": [
@@ -8188,6 +9221,30 @@
         "1-gap: Tug'ilgan kuningiz qaysi oyda (My birthday is in ...).",
         "2-gap: Bu qaysi fasl (It is in spring.).",
         "3-gap: Ob-havo qanday (It is warm and sunny.)."
+      ]
+    },
+    {
+      "id": "a1-w11",
+      "title": "A Shopping List",
+      "prompt": "Write a list of five things you need for dinner. Then write one sentence about them.",
+      "minWords": 10,
+      "tipUz": "Har qatorga bitta narsa yozing (two tomatoes, an onion ...), oxirida bitta gap yozing: 'I need these for a salad.'",
+      "sampleOutlineUz": [
+        "1-2 qator: birinchi narsalar (two tomatoes, a cucumber).",
+        "3-5 qator: qolgan narsalar (an onion, some cheese, bread).",
+        "6-qator: bitta gap (I need these for a salad.)."
+      ]
+    },
+    {
+      "id": "a1-w12",
+      "title": "Where Is It?",
+      "prompt": "Write three sentences about things in your room. Use between, above or inside.",
+      "minWords": 12,
+      "tipUz": "Har gapda bitta joy so'zini ishlating: 'The lamp is above the desk.'",
+      "sampleOutlineUz": [
+        "1-gap: above (The clock is above the door.).",
+        "2-gap: between (My bag is between the bed and the desk.).",
+        "3-gap: inside (My books are inside the bag.)."
       ]
     }
   ],
