@@ -1,9 +1,11 @@
 /**
  * Prints SQL that loads the course content into the content tables as one release, then makes it current.
+ * Source: the pulled release (npm run content:pull). A new release: edit the snapshot or the DB, then reseed.
  * Usage: CONTENT_RELEASE=1 vite-node scripts/content-seed.ts > seed.sql; psql "$DB" -v ON_ERROR_STOP=1 -f seed.sql
  * Idempotent: re-running a release replaces its rows.
  */
-import {readFileSync} from 'node:fs';
+import {loadSnapshot} from '../src/test/content';
+import type {LevelId} from '../src/content/levelSchema';
 import {CONSTANTS, ID_BANKS} from './content-banks';
 
 type Json = Record<string, unknown>;
@@ -15,8 +17,8 @@ const CHILD_KEYS = ['words', 'verbs', 'units', 'checkpoints', ...TASK_SKILLS];
 const release = Number(process.env.CONTENT_RELEASE ?? 1);
 if (!Number.isInteger(release) || release < 1) throw new Error('CONTENT_RELEASE must be a positive integer');
 
-const read = (name: string): Json =>
-  JSON.parse(readFileSync(new URL(`../src/content/levels/${name}.json`, import.meta.url), 'utf8'));
+const snapshot = loadSnapshot();
+const read = (name: string): Json => (name === 'track' ? snapshot.track : snapshot.levels[name as LevelId]) as Json;
 
 function jsonb(value: unknown): string {
   const text = JSON.stringify(value);

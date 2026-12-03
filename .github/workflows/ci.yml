@@ -22,6 +22,11 @@ jobs:
           node-version: 20
           cache: npm
       - run: npm ci
+      - name: Content snapshot from the database (public anon read)
+        run: npm run content:pull
+        env:
+          VITE_SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL }}
+          VITE_SUPABASE_PUBLISHABLE_KEY: ${{ secrets.VITE_SUPABASE_PUBLISHABLE_KEY }}
       - name: Typecheck (app, node config, api)
         run: npx tsc -b
       - name: Tests (every text must have a voice clip)

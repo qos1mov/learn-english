@@ -12,7 +12,9 @@ import {_resetSessionsForTests, setLearnerSession} from '../state/session';
 import {_setBackendForTests} from '../server/index';
 import {createFakeBackend} from '../server/fakeBackend';
 import {saveOnboarding} from '../lib/onboarding';
-import a1 from '../content/levels/a1.json';
+import {loadSnapshot} from '../test/content';
+
+const a1 = loadSnapshot().levels.a1;
 
 beforeAll(async () => {
   await Promise.all([import('./LearnerLayout'), import('./LevelExamScreen')]);

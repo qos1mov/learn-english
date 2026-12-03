@@ -5,13 +5,15 @@
  *   npm run validate:content -- --json  machine-readable report
  *   npm run validate:content -- --strict (or STRICT_CLIPS=1) missing clips become errors
  *
- * Counts come from src/content/levels/*.json and the compiled course, never from
+ * Counts come from the pulled content release and the compiled course, never from
  * hand-written numbers. Exit code 1 when a hard error is found:
  * duplicate structural IDs, broken item references, identical lessons,
  * duplicate headwords inside one level, manifest entries pointing at missing or
  * empty files, two texts sharing one clip file, and (strict) missing clips.
  */
 import './with-snapshot';
+import {loadSnapshot} from '../src/test/content';
+type ContentLevels = ReturnType<typeof loadSnapshot>['levels'];
 import fs from 'node:fs';
 import path from 'node:path';
 import {spokenTexts} from '../src/content/spoken';
@@ -33,7 +35,7 @@ const warnings: string[] = [];
 
 const levels = LEVELS.map(id => ({
   id,
-  data: JSON.parse(fs.readFileSync(path.join(root, 'src/content/levels', `${id}.json`), 'utf8')) as Json,
+  data: loadSnapshot().levels[id as keyof ContentLevels] as Json,
 }));
 
 // ---------- structural IDs ----------
@@ -373,7 +375,7 @@ const report = {
 if (asJson) {
   console.log(JSON.stringify(report, null, 2));
 } else {
-  console.log('Content inventory (measured from src/content/levels/*.json)\n');
+  console.log('Content inventory (measured from the pulled content release)\n');
   console.table(rows);
   for (const [lv, list] of untaughtByLevel) if (list.length) console.log(`${lv}: ${list.length} headword(s) listed but not taught in any lesson: ${list.slice(0, 40).join(', ')}${list.length > 40 ? ' ...' : ''}`);
   console.log('ROADMAP section 6 targets (vocab = cumulative taught headwords):');

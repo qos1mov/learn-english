@@ -1,14 +1,13 @@
 /**
  * Proves the database rebuilds the course content exactly, by comparing le_level_content and
  * le_content_manifest with a frozen baseline (docs/content-db/baseline.json).
- * Write the baseline once, while the source files still exist:
- *   CONTENT_BASELINE_WRITE=1 vite-node scripts/content-parity.ts
+ * The baseline was written once from the original source files and is now frozen.
  * Check a database (psql, or the anon REST API, which also proves RLS read):
  *   CONTENT_DB_URL=... vite-node scripts/content-parity.ts
  *   CONTENT_REST_URL=... CONTENT_ANON_KEY=... vite-node scripts/content-parity.ts
  */
 import {execFileSync} from 'node:child_process';
-import {readFileSync, writeFileSync} from 'node:fs';
+import {readFileSync} from 'node:fs';
 
 type Json = Record<string, unknown>;
 interface Baseline {track: unknown; levels: Record<string, unknown>; banks: Record<string, unknown>; constants: unknown}
@@ -16,21 +15,6 @@ interface Baseline {track: unknown; levels: Record<string, unknown>; banks: Reco
 const LEVELS = ['a1', 'a2', 'b1', 'b2', 'c1', 'c2'] as const;
 const BASELINE = new URL('../docs/content-db/baseline.json', import.meta.url);
 const plain = (v: unknown): unknown => JSON.parse(JSON.stringify(v));
-
-if (process.env.CONTENT_BASELINE_WRITE === '1') {
-  const {CONSTANTS, ID_BANKS} = await import('./content-banks');
-  const source = (name: string): unknown =>
-    JSON.parse(readFileSync(new URL(`../src/content/levels/${name}.json`, import.meta.url), 'utf8'));
-  const baseline: Baseline = {
-    track: source('track'),
-    levels: Object.fromEntries(LEVELS.map(id => [id, source(id)])),
-    banks: plain(ID_BANKS) as Record<string, unknown>,
-    constants: plain(CONSTANTS),
-  };
-  writeFileSync(BASELINE, JSON.stringify(baseline, null, 2) + '\n');
-  console.log('content baseline written');
-  process.exit(0);
-}
 
 const db = process.env.CONTENT_DB_URL;
 const rest = process.env.CONTENT_REST_URL;

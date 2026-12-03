@@ -1,12 +1,9 @@
 import {describe, expect, it} from 'vitest';
 import {agreementIssues, answerKeyIssues, baseVerbSet, duplicateExamples, englishTexts, fillGap} from './qa';
 import {verbs} from './index';
-import a1 from './levels/a1.json';
-import a2 from './levels/a2.json';
-import b1 from './levels/b1.json';
-import b2 from './levels/b2.json';
-import c1 from './levels/c1.json';
-import c2 from './levels/c2.json';
+import {loadSnapshot} from '../test/content';
+
+const {a1, a2, b1, b2, c1, c2} = loadSnapshot().levels;
 
 const BASE = new Set(['work', 'live', 'like', 'play', 'have', 'go']);
 
