@@ -445,3 +445,34 @@ CI (ci.yml) runs tsc, npm test, build, bundle secret grep and DB tests; it does 
 - RLS: anon le_content_manifest returns 200 (version 1, 6 levels, 13 banks); anon insert into le_content_release returns 401.
 - Parity: `scripts/content-parity.ts` now also runs through the public REST API with the anon key. Production 20/20 identical; local run-local.sh 20/20 identical, all RLS assertions passed.
 - The deployed app still reads the bundled JSON; learners see no change yet.
+
+## Release state before main push (2026-12-03)
+
+Commits on feat/complete not yet on main (origin/main 1c5f79f):
+
+- c28ba2f feat(ui): svg pictures and icons
+- 5aa19bf feat(pictures): svg icon sprite and emoji picture map
+- 9e7e1d3 feat(writing): deterministic rule engine and AI removal inventory
+- 0c8b8d7 feat(content-db): remove bundled content; app reads the content release
+- ee2270b test(content-db): clip keys from the content release match the audio manifest
+- 2728b26 feat(content-db): tests, seed and content checks read the pulled snapshot
+- b4a6d63 feat(content-db): compile, level loader and spoken texts read from the content store
+- 6c21f6a feat(content-db): reading, listening, writing, speaking, lab and tenses banks read from the content store
+- e87a19d feat(content-db): placement bank reads from the content store
+- b15f1eb feat(content-db): frozen parity baseline and one track per release
+- f9c2b3c feat(content-db): content:pull snapshot and test loader
+- 627b4be feat(content-db): load the content release before importing screens
+- da1cb01 feat(content-db): cached content repository
+- c1abc53 feat(content-db): parity check through the anon REST API; production seeded
+- 95d4aa8 feat(content-db): seed and parity cover course-wide banks
+- ccf9241 feat(content-db): content schema with RLS, read RPCs, seed and parity check
+- bacaf76 docs(content-db): inventory of content sources, consumers and baseline
+
+Gates at c28ba2f: content:pull release 1 (6 levels, 29 units, 13 banks); npx tsc -b 0; npm test 1023/1023 (58 files); STRICT_CLIPS=1 npm test 1023/1023; validate:content 0 errors 0 warnings; npm run build 0; run-local.sh RLS assertions passed, content parity 20/20; dist secret grep 0.
+
+Open items (not done, not claimed):
+
+- Content release 2 without emoji is not seeded; live pictures still use the legacy emoji branch in Picture.tsx.
+- src/test/noEmoji.test.ts guard does not exist yet.
+- AI removal is not finished: api/ai endpoints and AI clients are still present and consistent; le_ai_* drop migration, OLLAMA_API_KEY removal, speaking without ASR and the Yordam screen are still to do. Writing engine exists (9e7e1d3) but is not wired into WritingScreen.
+- Human linguistic review, audio listening QA and expert calibration remain PENDING.
