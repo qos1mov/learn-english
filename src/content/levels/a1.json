@@ -8740,6 +8740,378 @@
           "explanationUz": "Uchinchi xatboshida sevimli fani tasviriy san'at ('art') ekani yozilgan."
         }
       ]
+    },
+    {
+      "id": "a1-r15",
+      "title": "Bekzod and Football",
+      "paragraphs": [
+        {
+          "id": "p1",
+          "text": "My name is Bekzod. I am twelve years old."
+        },
+        {
+          "id": "p2",
+          "text": "My hobby is football. I play football with my friends after school."
+        },
+        {
+          "id": "p3",
+          "text": "On Sunday I watch football on TV with my father."
+        }
+      ],
+      "questions": [
+        {
+          "id": "a1-r15-q1",
+          "type": "mcq",
+          "prompt": "How old is Bekzod?",
+          "options": [
+            "twelve",
+            "ten",
+            "eleven"
+          ],
+          "answer": "twelve",
+          "evidenceParagraphId": "p1",
+          "evidenceQuote": "I am twelve years old.",
+          "explanationUz": "Birinchi xatboshida Bekzod o'n ikki yoshda ('twelve years old') ekani yozilgan."
+        },
+        {
+          "id": "a1-r15-q2",
+          "type": "gap",
+          "prompt": "Bekzod plays football with his ___.",
+          "options": [
+            "friends",
+            "sister",
+            "teacher"
+          ],
+          "answer": "friends",
+          "evidenceParagraphId": "p2",
+          "evidenceQuote": "I play football with my friends after school.",
+          "explanationUz": "Ikkinchi xatboshida u do'stlari bilan ('with my friends') futbol o'ynashi aytilgan."
+        },
+        {
+          "id": "a1-r15-q3",
+          "type": "mcq",
+          "prompt": "When does Bekzod watch football on TV?",
+          "options": [
+            "on Sunday",
+            "on Monday",
+            "every morning"
+          ],
+          "answer": "on Sunday",
+          "evidenceParagraphId": "p3",
+          "evidenceQuote": "On Sunday I watch football on TV with my father.",
+          "explanationUz": "Uchinchi xatboshida yakshanba kuni ('On Sunday') televizorda futbol ko'rishi yozilgan."
+        }
+      ]
+    },
+    {
+      "id": "a1-r16",
+      "title": "A Rainy Day",
+      "paragraphs": [
+        {
+          "id": "p1",
+          "text": "Today it is cold and rainy."
+        },
+        {
+          "id": "p2",
+          "text": "I am at home with my brother. We read books and drink tea."
+        },
+        {
+          "id": "p3",
+          "text": "In the evening my mum cooks soup for dinner."
+        }
+      ],
+      "questions": [
+        {
+          "id": "a1-r16-q1",
+          "type": "mcq",
+          "prompt": "What is the weather like today?",
+          "options": [
+            "cold and rainy",
+            "hot and sunny",
+            "warm and windy"
+          ],
+          "answer": "cold and rainy",
+          "evidenceParagraphId": "p1",
+          "evidenceQuote": "Today it is cold and rainy.",
+          "explanationUz": "Birinchi xatboshida bugun sovuq va yomg'irli ('cold and rainy') ekani yozilgan."
+        },
+        {
+          "id": "a1-r16-q2",
+          "type": "gap",
+          "prompt": "They read books and drink ___.",
+          "options": [
+            "tea",
+            "milk",
+            "water"
+          ],
+          "answer": "tea",
+          "evidenceParagraphId": "p2",
+          "evidenceQuote": "We read books and drink tea.",
+          "explanationUz": "Ikkinchi xatboshida ular choy ('tea') ichishi aytilgan."
+        },
+        {
+          "id": "a1-r16-q3",
+          "type": "mcq",
+          "prompt": "Who cooks soup for dinner?",
+          "options": [
+            "mum",
+            "dad",
+            "brother"
+          ],
+          "answer": "mum",
+          "evidenceParagraphId": "p3",
+          "evidenceQuote": "In the evening my mum cooks soup for dinner.",
+          "explanationUz": "Uchinchi xatboshida kechki ovqatga onasi ('my mum') sho'rva pishirishi yozilgan."
+        }
+      ]
+    },
+    {
+      "id": "a1-r17",
+      "title": "In the Park",
+      "paragraphs": [
+        {
+          "id": "p1",
+          "text": "There is a big park near my house."
+        },
+        {
+          "id": "p2",
+          "text": "In the park there are many trees and flowers. Children play there every day."
+        },
+        {
+          "id": "p3",
+          "text": "I walk my dog in the park in the morning."
+        }
+      ],
+      "questions": [
+        {
+          "id": "a1-r17-q1",
+          "type": "mcq",
+          "prompt": "Where is the park?",
+          "options": [
+            "near my house",
+            "near the school",
+            "in the village"
+          ],
+          "answer": "near my house",
+          "evidenceParagraphId": "p1",
+          "evidenceQuote": "There is a big park near my house.",
+          "explanationUz": "Birinchi xatboshida bog' uyining yonida ('near my house') ekani yozilgan."
+        },
+        {
+          "id": "a1-r17-q2",
+          "type": "gap",
+          "prompt": "In the park there are many trees and ___.",
+          "options": [
+            "flowers",
+            "cars",
+            "shops"
+          ],
+          "answer": "flowers",
+          "evidenceParagraphId": "p2",
+          "evidenceQuote": "there are many trees and flowers",
+          "explanationUz": "Ikkinchi xatboshida bog'da daraxtlar va gullar ('trees and flowers') ko'p ekani aytilgan."
+        },
+        {
+          "id": "a1-r17-q3",
+          "type": "mcq",
+          "prompt": "When does the writer walk the dog?",
+          "options": [
+            "in the morning",
+            "in the evening",
+            "at night"
+          ],
+          "answer": "in the morning",
+          "evidenceParagraphId": "p3",
+          "evidenceQuote": "I walk my dog in the park in the morning.",
+          "explanationUz": "Uchinchi xatboshida itini ertalab ('in the morning') sayr qildirishi yozilgan."
+        }
+      ]
+    },
+    {
+      "id": "a1-r18",
+      "title": "My Friend Aziza",
+      "paragraphs": [
+        {
+          "id": "p1",
+          "text": "This is my friend Aziza. She is from Bukhara."
+        },
+        {
+          "id": "p2",
+          "text": "She is tall and she has long black hair."
+        },
+        {
+          "id": "p3",
+          "text": "Aziza can speak English and Russian. She can't swim."
+        }
+      ],
+      "questions": [
+        {
+          "id": "a1-r18-q1",
+          "type": "mcq",
+          "prompt": "Where is Aziza from?",
+          "options": [
+            "Bukhara",
+            "Tashkent",
+            "Samarkand"
+          ],
+          "answer": "Bukhara",
+          "evidenceParagraphId": "p1",
+          "evidenceQuote": "She is from Bukhara.",
+          "explanationUz": "Birinchi xatboshida Aziza Buxorodan ('from Bukhara') ekani yozilgan."
+        },
+        {
+          "id": "a1-r18-q2",
+          "type": "gap",
+          "prompt": "Aziza has long ___ hair.",
+          "options": [
+            "black",
+            "brown",
+            "white"
+          ],
+          "answer": "black",
+          "evidenceParagraphId": "p2",
+          "evidenceQuote": "she has long black hair",
+          "explanationUz": "Ikkinchi xatboshida uning uzun qora sochi ('long black hair') borligi aytilgan."
+        },
+        {
+          "id": "a1-r18-q3",
+          "type": "mcq",
+          "prompt": "What can't Aziza do?",
+          "options": [
+            "swim",
+            "speak English",
+            "speak Russian"
+          ],
+          "answer": "swim",
+          "evidenceParagraphId": "p3",
+          "evidenceQuote": "She can't swim.",
+          "explanationUz": "Uchinchi xatboshida Aziza suza olmasligi ('She can't swim') yozilgan."
+        }
+      ]
+    },
+    {
+      "id": "a1-r19",
+      "title": "At the Shop",
+      "paragraphs": [
+        {
+          "id": "p1",
+          "text": "I am at the shop with my mum."
+        },
+        {
+          "id": "p2",
+          "text": "We need bread, eggs and milk."
+        },
+        {
+          "id": "p3",
+          "text": "The bread is cheap, but the cheese is expensive."
+        }
+      ],
+      "questions": [
+        {
+          "id": "a1-r19-q1",
+          "type": "mcq",
+          "prompt": "Who is at the shop with the writer?",
+          "options": [
+            "mum",
+            "dad",
+            "sister"
+          ],
+          "answer": "mum",
+          "evidenceParagraphId": "p1",
+          "evidenceQuote": "I am at the shop with my mum.",
+          "explanationUz": "Birinchi xatboshida u do'konda onasi bilan ('with my mum') ekani yozilgan."
+        },
+        {
+          "id": "a1-r19-q2",
+          "type": "gap",
+          "prompt": "They need bread, eggs and ___.",
+          "options": [
+            "milk",
+            "rice",
+            "tea"
+          ],
+          "answer": "milk",
+          "evidenceParagraphId": "p2",
+          "evidenceQuote": "We need bread, eggs and milk.",
+          "explanationUz": "Ikkinchi xatboshida ularga sut ('milk') kerakligi aytilgan."
+        },
+        {
+          "id": "a1-r19-q3",
+          "type": "mcq",
+          "prompt": "What is expensive?",
+          "options": [
+            "the cheese",
+            "the bread",
+            "the milk"
+          ],
+          "answer": "the cheese",
+          "evidenceParagraphId": "p3",
+          "evidenceQuote": "the cheese is expensive",
+          "explanationUz": "Uchinchi xatboshida pishloq qimmat ('the cheese is expensive') ekani yozilgan."
+        }
+      ]
+    },
+    {
+      "id": "a1-r20",
+      "title": "Lessons, Books and Grandma",
+      "paragraphs": [
+        {
+          "id": "p1",
+          "text": "On Monday and Wednesday I have English lessons."
+        },
+        {
+          "id": "p2",
+          "text": "On Friday I go to the library. I read books there."
+        },
+        {
+          "id": "p3",
+          "text": "On Saturday I visit my grandma. She lives in a village."
+        }
+      ],
+      "questions": [
+        {
+          "id": "a1-r20-q1",
+          "type": "mcq",
+          "prompt": "When does the writer have English lessons?",
+          "options": [
+            "on Monday and Wednesday",
+            "on Tuesday",
+            "on Friday"
+          ],
+          "answer": "on Monday and Wednesday",
+          "evidenceParagraphId": "p1",
+          "evidenceQuote": "On Monday and Wednesday I have English lessons.",
+          "explanationUz": "Birinchi xatboshida ingliz tili darslari dushanba va chorshanbada ('On Monday and Wednesday') ekani yozilgan."
+        },
+        {
+          "id": "a1-r20-q2",
+          "type": "gap",
+          "prompt": "On Friday the writer goes to the ___.",
+          "options": [
+            "library",
+            "cinema",
+            "market"
+          ],
+          "answer": "library",
+          "evidenceParagraphId": "p2",
+          "evidenceQuote": "On Friday I go to the library.",
+          "explanationUz": "Ikkinchi xatboshida juma kuni kutubxonaga ('to the library') borishi aytilgan."
+        },
+        {
+          "id": "a1-r20-q3",
+          "type": "mcq",
+          "prompt": "Where does the grandma live?",
+          "options": [
+            "in a village",
+            "in a big city",
+            "near the park"
+          ],
+          "answer": "in a village",
+          "evidenceParagraphId": "p3",
+          "evidenceQuote": "She lives in a village.",
+          "explanationUz": "Uchinchi xatboshida buvisi qishloqda ('in a village') yashashi yozilgan."
+        }
+      ]
     }
   ],
   "listening": [
