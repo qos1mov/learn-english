@@ -159,6 +159,14 @@ Measured by `npm run validate:content` after each batch:
 - A2 after the moves: 13 lessons, 82 headwords.
 - Human linguistic review of all new A1 items: PENDING (agent review only).
 
+
+### Integration gap: level skill items (commits 83b8951, 0979a41)
+
+- Found: the reading, listening, speaking and writing arrays in src/content/levels/*.json are read only by src/screens/LevelExamScreen.tsx (via loadLevelContent), and that screen was never imported or routed. The A1 skill counts recorded for batches 1-5 were therefore authored and validated, but not reachable by learners until 83b8951.
+- Fixed: 83b8951 adds the lazy `exam` route; 0979a41 adds the Uzbek Home link 'Daraja mashqlari' (the link claimed in 83b8951's message was not in that commit).
+- Gates after 0979a41: tsc 0; npm test 844/844 (42 files); build 0 (LevelExamScreen is its own chunk).
+- Still open (Phase 5-8): Home shows a grid of four equal 'IELTS 9.0 Studio' cards (conflicts with ROADMAP 2.3 one-button Home); Reading, Listening and Speaking screens use their own IELTS content files and show 'Band' scores to every learner, including A1 (conflicts with the IELTS lock below B2); no component test yet proves the exam route renders A1 items.
+
 ## Traceability matrix
 
 Status per ROADMAP section 20: PASS (exit gate proven with evidence), PARTIAL (some code exists or some items done, gate not proven), BLOCKED (external dependency), NOT STARTED. "Exists" means code was found but not yet verified against the requirement.
