@@ -1,4 +1,5 @@
 import {useCallback, useEffect, useRef, useState} from 'react';
+import {CheckIcon, LockClosedIcon} from '@heroicons/react/24/outline';
 import {Button} from '@curialy/ui/Button';
 import {Skeleton} from '@curialy/ui/Skeleton';
 import {TextArea} from '@curialy/ui/TextArea';
@@ -831,7 +832,7 @@ export function WritingScreen() {
               onClick={() => selectStage(s)}
             >
               <span className="stage-pill-code">
-                {s} {!unlocked && !hasSaved ? '🔒' : prog.complete ? '✓' : ''}
+                {s} {!unlocked && !hasSaved ? <LockClosedIcon role="img" aria-label="Qulflangan" width={16} height={16} /> : prog.complete ? <CheckIcon role="img" aria-label="Bajarildi" width={16} height={16} /> : null}
               </span>
               <span className="stage-pill-count">
                 {prog.passed}/{prog.total}
@@ -870,7 +871,7 @@ export function WritingScreen() {
               <span>
                 {idx + 1}. {t.titleUz}
               </span>
-              {passed ? <span aria-label="Bajarildi">✓</span> : hasDraft ? <span className="muted">· qoralama</span> : null}
+              {passed ? <CheckIcon role="img" aria-label="Bajarildi" width={16} height={16} /> : hasDraft ? <span className="muted">· qoralama</span> : null}
             </button>
           );
         })}
