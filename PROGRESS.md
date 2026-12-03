@@ -138,6 +138,27 @@ Measured by `npm run validate:content` after each batch:
 - Checkpoints: day 7 (g1-a1-0-7), day 14 (g1-a1-1-7), day 21 (g1-a1-2-7), day 30 (g1-a1-5-9).
 - Not done: section 5.2 ranges (lessons 39/45-60, headwords 228/450-600, reading 8/20-25, listening 8/25-35, speaking 9/25-35, writing 8/20-25, retrieval 458/500+); pronunciation and alphabet drills; agreement and near-duplicate checks in the validator. Human linguistic review of every new A1 item: PENDING (agent review only).
 
+
+### Phase 4 batch 5 and language QA (commits e997a4a, f73c9b6)
+
+- e997a4a: validate:content and src/content/qa.test.ts check pronoun/verb agreement, answer keys among options and reused example sentences across all levels; six reused A1 examples rewritten.
+- f73c9b6: week-5 unit g1-a1-u6, 11 lessons (months, seasons and weather, body, feeling sick, countries and languages, transport, clothes, can/can't, present continuous, short messages and forms, week-5 review); 58 words and 6 verbs; swim, run, ride moved from A2 (no A2 lesson used them).
+
+| Measure (A1) | After f73c9b6 | Section 5.2 target | Met |
+|---|---|---|---|
+| Units | 9 | 10-14 | no |
+| Lessons | 50 | 45-60 | yes |
+| Unique headwords | 292 | 450-600 | no |
+| Reading | 10 | 20-25 | no |
+| Listening | 11 | 25-35 | no |
+| Speaking | 12 | 25-35 | no |
+| Writing | 10 | 20-25 | no |
+| Retrieval items | 597 | 500+ | yes |
+
+- Gates on f73c9b6: tsc 0; npm test 844/844 (42 files); STRICT_CLIPS=1 844/844; validate:content 0 errors, 0 warnings; language QA 1470 texts, 0 agreement, 0 answer-key, 0 reused examples; audio 1422 texts / 1422 manifest / 1422 files, 0 missing, orphan, zero-byte or shared; 162 new clips decode with ffprobe, 0 bad.
+- A2 after the moves: 13 lessons, 82 headwords.
+- Human linguistic review of all new A1 items: PENDING (agent review only).
+
 ## Traceability matrix
 
 Status per ROADMAP section 20: PASS (exit gate proven with evidence), PARTIAL (some code exists or some items done, gate not proven), BLOCKED (external dependency), NOT STARTED. "Exists" means code was found but not yet verified against the requirement.

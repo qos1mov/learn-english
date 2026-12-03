@@ -877,7 +877,7 @@ Har doim eng oldingi tugallanmagan bosqichdan yur. Oldingi bosqichda critical se
 - [ ] Har batchda content/audio QA.
 **Exit:** A1 hajmi, skill balansi, audio va beginner usability isbotlangan.
 
-**Status: PARTIAL** (feat/complete, e52d9d4). A1: 39/45-60 dars, 228/450-600 so'z, reading 8, listening 8, speaking 9, writing 8, retrieval 458. Dalil: PROGRESS.md > Phase 3 batches 2-4.
+**Status: PARTIAL** (feat/complete, f73c9b6). A1: 9/10-14 unit, 50/45-60 dars [OK], 292/450-600 so'z, reading 10/20-25, listening 11/25-35, speaking 12/25-35, writing 10/20-25, retrieval 597/500+ [OK]. Dalil: PROGRESS.md > Phase 4 batch 5.
 
 ## PHASE 5 — GUIDED DAY & MASTERY INTEGRATION
 **Maqsad:** bitta tugma end-to-end ishlasin.
