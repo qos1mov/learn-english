@@ -10234,6 +10234,510 @@
           "explanationUz": "Bahorda ('in spring') dalada gullar ko'p bo'ladi."
         }
       ]
+    },
+    {
+      "id": "a1-l18",
+      "title": "Ordering at a Cafe",
+      "transcript": [
+        {
+          "speaker": "Waiter",
+          "text": "Good afternoon. What would you like?"
+        },
+        {
+          "speaker": "Girl",
+          "text": "A cup of tea, please."
+        },
+        {
+          "speaker": "Waiter",
+          "text": "Anything to eat?"
+        },
+        {
+          "speaker": "Girl",
+          "text": "Yes, a piece of cake, please."
+        }
+      ],
+      "questions": [
+        {
+          "id": "a1-l18-q1",
+          "type": "mcq",
+          "prompt": "Who speaks first?",
+          "options": [
+            "the waiter",
+            "the girl",
+            "the cook"
+          ],
+          "answer": "the waiter",
+          "transcriptLineIndex": 0,
+          "explanationUz": "Birinchi bo'lib ofitsiant ('the waiter') gapiradi."
+        },
+        {
+          "id": "a1-l18-q2",
+          "type": "mcq",
+          "prompt": "What does the girl want to drink?",
+          "options": [
+            "tea",
+            "coffee",
+            "milk"
+          ],
+          "answer": "tea",
+          "transcriptLineIndex": 1,
+          "explanationUz": "Qiz bir piyola choy ('a cup of tea') so'raydi."
+        },
+        {
+          "id": "a1-l18-q3",
+          "type": "gap",
+          "prompt": "She also wants a piece of ___.",
+          "options": [
+            "cake",
+            "bread",
+            "cheese"
+          ],
+          "answer": "cake",
+          "transcriptLineIndex": 3,
+          "explanationUz": "Qiz bir bo'lak tort ('a piece of cake') ham so'raydi."
+        }
+      ]
+    },
+    {
+      "id": "a1-l19",
+      "title": "A Phone Call to Madina",
+      "transcript": [
+        {
+          "speaker": "Ali",
+          "text": "Hello, Madina. Where are you?"
+        },
+        {
+          "speaker": "Madina",
+          "text": "I am at the library."
+        },
+        {
+          "speaker": "Ali",
+          "text": "Can you come to my house at six?"
+        },
+        {
+          "speaker": "Madina",
+          "text": "Sorry, I can't. I have a test tomorrow."
+        }
+      ],
+      "questions": [
+        {
+          "id": "a1-l19-q1",
+          "type": "mcq",
+          "prompt": "Where is Madina?",
+          "options": [
+            "at the library",
+            "at home",
+            "at the shop"
+          ],
+          "answer": "at the library",
+          "transcriptLineIndex": 1,
+          "explanationUz": "Madina kutubxonada ('at the library') ekanini aytadi."
+        },
+        {
+          "id": "a1-l19-q2",
+          "type": "gap",
+          "prompt": "Ali asks her to come at ___.",
+          "options": [
+            "six",
+            "five",
+            "seven"
+          ],
+          "answer": "six",
+          "transcriptLineIndex": 2,
+          "explanationUz": "Ali uni soat oltida ('at six') chaqiradi."
+        },
+        {
+          "id": "a1-l19-q3",
+          "type": "mcq",
+          "prompt": "Why can't Madina come?",
+          "options": [
+            "she has a test tomorrow",
+            "she is ill",
+            "she is at the cinema"
+          ],
+          "answer": "she has a test tomorrow",
+          "transcriptLineIndex": 3,
+          "explanationUz": "Madinaning ertaga testi bor ('I have a test tomorrow')."
+        }
+      ]
+    },
+    {
+      "id": "a1-l20",
+      "title": "Weather on the Radio",
+      "transcript": [
+        {
+          "speaker": "Radio",
+          "text": "Good morning! Here is the weather."
+        },
+        {
+          "speaker": "Radio",
+          "text": "In Tashkent it is sunny and hot."
+        },
+        {
+          "speaker": "Radio",
+          "text": "In Samarkand it is cloudy."
+        },
+        {
+          "speaker": "Radio",
+          "text": "In the mountains it is cold and windy."
+        }
+      ],
+      "questions": [
+        {
+          "id": "a1-l20-q1",
+          "type": "mcq",
+          "prompt": "What is the weather like in Tashkent?",
+          "options": [
+            "sunny and hot",
+            "cold and windy",
+            "cloudy"
+          ],
+          "answer": "sunny and hot",
+          "transcriptLineIndex": 1,
+          "explanationUz": "Toshkentda quyoshli va issiq ('sunny and hot')."
+        },
+        {
+          "id": "a1-l20-q2",
+          "type": "gap",
+          "prompt": "In Samarkand it is ___.",
+          "options": [
+            "cloudy",
+            "rainy",
+            "snowy"
+          ],
+          "answer": "cloudy",
+          "transcriptLineIndex": 2,
+          "explanationUz": "Samarqandda bulutli ('cloudy')."
+        },
+        {
+          "id": "a1-l20-q3",
+          "type": "mcq",
+          "prompt": "Where is it cold and windy?",
+          "options": [
+            "in the mountains",
+            "in Tashkent",
+            "in Samarkand"
+          ],
+          "answer": "in the mountains",
+          "transcriptLineIndex": 3,
+          "explanationUz": "Tog'larda ('in the mountains') sovuq va shamolli."
+        }
+      ]
+    },
+    {
+      "id": "a1-l21",
+      "title": "Where Are the Keys?",
+      "transcript": [
+        {
+          "speaker": "Mum",
+          "text": "Jasur, where are my keys?"
+        },
+        {
+          "speaker": "Jasur",
+          "text": "Are they on the table?"
+        },
+        {
+          "speaker": "Mum",
+          "text": "No, they aren't."
+        },
+        {
+          "speaker": "Jasur",
+          "text": "Look! They are under the sofa."
+        }
+      ],
+      "questions": [
+        {
+          "id": "a1-l21-q1",
+          "type": "mcq",
+          "prompt": "What is Mum looking for?",
+          "options": [
+            "her keys",
+            "her bag",
+            "her phone"
+          ],
+          "answer": "her keys",
+          "transcriptLineIndex": 0,
+          "explanationUz": "Onasi kalitlarini ('my keys') qidiryapti."
+        },
+        {
+          "id": "a1-l21-q2",
+          "type": "mcq",
+          "prompt": "Are the keys on the table?",
+          "options": [
+            "no",
+            "yes",
+            "we don't know"
+          ],
+          "answer": "no",
+          "transcriptLineIndex": 2,
+          "explanationUz": "Onasi 'No, they aren't' deydi: kalitlar stolda emas."
+        },
+        {
+          "id": "a1-l21-q3",
+          "type": "gap",
+          "prompt": "The keys are under the ___.",
+          "options": [
+            "sofa",
+            "bed",
+            "table"
+          ],
+          "answer": "sofa",
+          "transcriptLineIndex": 3,
+          "explanationUz": "Kalitlar divan ostida ('under the sofa')."
+        }
+      ]
+    },
+    {
+      "id": "a1-l22",
+      "title": "A Birthday Party",
+      "transcript": [
+        {
+          "speaker": "Girl",
+          "text": "Tomorrow is my birthday. I am nine."
+        },
+        {
+          "speaker": "Girl",
+          "text": "My party is at four o'clock."
+        },
+        {
+          "speaker": "Girl",
+          "text": "My friends and my cousins can come."
+        },
+        {
+          "speaker": "Girl",
+          "text": "My mum makes a big chocolate cake."
+        }
+      ],
+      "questions": [
+        {
+          "id": "a1-l22-q1",
+          "type": "mcq",
+          "prompt": "How old is the girl tomorrow?",
+          "options": [
+            "nine",
+            "eight",
+            "ten"
+          ],
+          "answer": "nine",
+          "transcriptLineIndex": 0,
+          "explanationUz": "Qiz ertaga to'qqiz yoshga ('I am nine') to'ladi."
+        },
+        {
+          "id": "a1-l22-q2",
+          "type": "gap",
+          "prompt": "The party is at ___ o'clock.",
+          "options": [
+            "four",
+            "five",
+            "three"
+          ],
+          "answer": "four",
+          "transcriptLineIndex": 1,
+          "explanationUz": "Bayram soat to'rtda ('at four o'clock')."
+        },
+        {
+          "id": "a1-l22-q3",
+          "type": "mcq",
+          "prompt": "Who makes the cake?",
+          "options": [
+            "her mum",
+            "her friend",
+            "her cousin"
+          ],
+          "answer": "her mum",
+          "transcriptLineIndex": 3,
+          "explanationUz": "Tortni onasi ('my mum') tayyorlaydi."
+        }
+      ]
+    },
+    {
+      "id": "a1-l23",
+      "title": "The Boy with a Headache",
+      "transcript": [
+        {
+          "speaker": "Doctor",
+          "text": "Hello. What's the matter?"
+        },
+        {
+          "speaker": "Boy",
+          "text": "I have a headache and I am tired."
+        },
+        {
+          "speaker": "Doctor",
+          "text": "Drink water and sleep early."
+        },
+        {
+          "speaker": "Boy",
+          "text": "Thank you, doctor."
+        }
+      ],
+      "questions": [
+        {
+          "id": "a1-l23-q1",
+          "type": "mcq",
+          "prompt": "What is the matter with the boy?",
+          "options": [
+            "he has a headache",
+            "he is hungry",
+            "he is cold"
+          ],
+          "answer": "he has a headache",
+          "transcriptLineIndex": 1,
+          "explanationUz": "Bolaning boshi og'riyapti ('I have a headache')."
+        },
+        {
+          "id": "a1-l23-q2",
+          "type": "gap",
+          "prompt": "The doctor says: drink ___.",
+          "options": [
+            "water",
+            "tea",
+            "milk"
+          ],
+          "answer": "water",
+          "transcriptLineIndex": 2,
+          "explanationUz": "Shifokor suv ichishni ('Drink water') maslahat beradi."
+        },
+        {
+          "id": "a1-l23-q3",
+          "type": "mcq",
+          "prompt": "Who says thank you?",
+          "options": [
+            "the boy",
+            "the doctor",
+            "the nurse"
+          ],
+          "answer": "the boy",
+          "transcriptLineIndex": 3,
+          "explanationUz": "Oxirida bola ('the boy') rahmat aytadi."
+        }
+      ]
+    },
+    {
+      "id": "a1-l24",
+      "title": "A Train Ticket",
+      "transcript": [
+        {
+          "speaker": "Man",
+          "text": "One ticket to Bukhara, please."
+        },
+        {
+          "speaker": "Woman",
+          "text": "For today?"
+        },
+        {
+          "speaker": "Man",
+          "text": "Yes, for the train at ten."
+        },
+        {
+          "speaker": "Woman",
+          "text": "That is fifty thousand som."
+        }
+      ],
+      "questions": [
+        {
+          "id": "a1-l24-q1",
+          "type": "mcq",
+          "prompt": "Where is the man going?",
+          "options": [
+            "Bukhara",
+            "Samarkand",
+            "Tashkent"
+          ],
+          "answer": "Bukhara",
+          "transcriptLineIndex": 0,
+          "explanationUz": "Erkak Buxoroga ('to Bukhara') chipta so'raydi."
+        },
+        {
+          "id": "a1-l24-q2",
+          "type": "gap",
+          "prompt": "The train is at ___.",
+          "options": [
+            "ten",
+            "two",
+            "twelve"
+          ],
+          "answer": "ten",
+          "transcriptLineIndex": 2,
+          "explanationUz": "Poyezd soat o'nda ('at ten')."
+        },
+        {
+          "id": "a1-l24-q3",
+          "type": "mcq",
+          "prompt": "How much is the ticket?",
+          "options": [
+            "fifty thousand som",
+            "fifteen thousand som",
+            "five thousand som"
+          ],
+          "answer": "fifty thousand som",
+          "transcriptLineIndex": 3,
+          "explanationUz": "Chipta ellik ming so'm ('fifty thousand som')."
+        }
+      ]
+    },
+    {
+      "id": "a1-l25",
+      "title": "Mosh the Cat",
+      "transcript": [
+        {
+          "speaker": "Boy",
+          "text": "I have a cat. Her name is Mosh."
+        },
+        {
+          "speaker": "Boy",
+          "text": "She is grey and white."
+        },
+        {
+          "speaker": "Boy",
+          "text": "She sleeps on my bed."
+        },
+        {
+          "speaker": "Boy",
+          "text": "Every morning I give her milk."
+        }
+      ],
+      "questions": [
+        {
+          "id": "a1-l25-q1",
+          "type": "mcq",
+          "prompt": "What pet does the boy have?",
+          "options": [
+            "a cat",
+            "a dog",
+            "a rabbit"
+          ],
+          "answer": "a cat",
+          "transcriptLineIndex": 0,
+          "explanationUz": "Bolaning mushugi ('a cat') bor."
+        },
+        {
+          "id": "a1-l25-q2",
+          "type": "gap",
+          "prompt": "She is grey and ___.",
+          "options": [
+            "white",
+            "black",
+            "brown"
+          ],
+          "answer": "white",
+          "transcriptLineIndex": 1,
+          "explanationUz": "Mushuk kulrang va oq ('grey and white')."
+        },
+        {
+          "id": "a1-l25-q3",
+          "type": "mcq",
+          "prompt": "Where does the cat sleep?",
+          "options": [
+            "on the boy's bed",
+            "in the garden",
+            "under the table"
+          ],
+          "answer": "on the boy's bed",
+          "transcriptLineIndex": 2,
+          "explanationUz": "Mushuk bolaning karavotida ('on my bed') uxlaydi."
+        }
+      ]
     }
   ],
   "speaking": [
@@ -10452,6 +10956,90 @@
       ],
       "tipUz": "'My brother is tall.' kabi 'He is / She is + sifat' tuzilmasidan foydalaning.",
       "sampleAnswer": "This is my brother. He is tall and young. He is a fast runner."
+    },
+    {
+      "id": "a1-s20",
+      "part": 1,
+      "prompt": "Talk about your home.",
+      "bullets": [
+        "Do you live in a house or a flat?",
+        "How many rooms are there?",
+        "What is your room like?"
+      ],
+      "tipUz": "'I live in a ...' va 'There are ... rooms' bilan boshlang.",
+      "sampleAnswer": "I live in a flat. There are three rooms. My bedroom is small but nice."
+    },
+    {
+      "id": "a1-s21",
+      "part": 1,
+      "prompt": "Talk about your morning routine.",
+      "bullets": [
+        "What time do you get up?",
+        "What do you do first?",
+        "What do you have for breakfast?"
+      ],
+      "tipUz": "Har bir harakatni alohida qisqa gapda ayting: 'I get up at seven.'",
+      "sampleAnswer": "I get up at seven. I wash my face. I have bread and tea for breakfast."
+    },
+    {
+      "id": "a1-s22",
+      "part": 1,
+      "prompt": "Talk about the weather today.",
+      "bullets": [
+        "Is it sunny or rainy?",
+        "Is it hot or cold?",
+        "Do you like this weather?"
+      ],
+      "tipUz": "'Today it is ...' iborasidan foydalaning.",
+      "sampleAnswer": "Today it is sunny. It is not cold. I like this weather."
+    },
+    {
+      "id": "a1-s23",
+      "part": 1,
+      "prompt": "Order food and a drink in a cafe.",
+      "bullets": [
+        "What drink do you want?",
+        "What food do you want?",
+        "How do you say thank you?"
+      ],
+      "tipUz": "Har bir buyurtma oxirida 'please' deng.",
+      "sampleAnswer": "A cup of tea, please. And a piece of cake, please. Thank you."
+    },
+    {
+      "id": "a1-s24",
+      "part": 1,
+      "prompt": "Tell me three things you can or can't do.",
+      "bullets": [
+        "Can you swim?",
+        "Can you ride a bike?",
+        "What can't you do?"
+      ],
+      "tipUz": "'can' dan keyin fe'lga -s qo'shilmaydi: 'He can swim.'",
+      "sampleAnswer": "I can swim. I can ride a bike. I can't play the guitar."
+    },
+    {
+      "id": "a1-s25",
+      "part": 1,
+      "prompt": "Talk about your best friend.",
+      "bullets": [
+        "What is your friend's name?",
+        "Is he or she kind or funny?",
+        "What do you do together?"
+      ],
+      "tipUz": "'My best friend is ...' bilan boshlang, keyin 'He is / She is + sifat'.",
+      "sampleAnswer": "My best friend is Kamola. She is kind. We play together after school."
+    },
+    {
+      "id": "a1-s26",
+      "part": 1,
+      "prompt": "Talk about your weekend.",
+      "bullets": [
+        "What do you do on Saturday?",
+        "What do you do on Sunday?",
+        "Do you like weekends?"
+      ],
+      "tipUz": "Kun nomidan oldin 'on' ishlating: 'On Saturday I ...'",
+      "sampleAnswer": "On Saturday I visit my grandma. On Sunday I play football. I like weekends."
     }
   ],
   "writing": [
@@ -10624,6 +11212,78 @@
         "1-gap: Dushanba (On Monday we have maths and art.).",
         "2-gap: Seshanba (On Tuesday we have science.).",
         "3-gap: Sevimli fan (My favourite subject is art.)."
+      ]
+    },
+    {
+      "id": "a1-w15",
+      "title": "Three Things I Do Every Morning",
+      "prompt": "Write three sentences about your morning.",
+      "minWords": 12,
+      "tipUz": "Har gapni 'I' bilan boshlang va vaqtni yozing: 'I get up at seven.'",
+      "sampleOutlineUz": [
+        "1-gap: Turish vaqti (I get up at seven.).",
+        "2-gap: Yuvinish (I wash my face.).",
+        "3-gap: Nonushta (I have breakfast with my family.)."
+      ]
+    },
+    {
+      "id": "a1-w16",
+      "title": "A Message to a Friend",
+      "prompt": "Write a short message to a friend. Invite them to the park.",
+      "minWords": 12,
+      "tipUz": "Salom bilan boshlang, vaqtni ayting, oxirida ismingizni yozing.",
+      "sampleOutlineUz": [
+        "1-qator: Salom (Hi Aziz!).",
+        "2-qator: Taklif va vaqt (Can you come to the park at five?).",
+        "3-qator: Xayrlashuv va ism (See you, Ali)."
+      ]
+    },
+    {
+      "id": "a1-w17",
+      "title": "Describe Your Room",
+      "prompt": "Write three sentences about your room.",
+      "minWords": 12,
+      "tipUz": "'There is / There are' va joy so'zlaridan (on, in, next to) foydalaning.",
+      "sampleOutlineUz": [
+        "1-gap: Xona qanday (My room is small.).",
+        "2-gap: There is ... (There is a bed next to the window.).",
+        "3-gap: There are ... (There are books on the desk.)."
+      ]
+    },
+    {
+      "id": "a1-w18",
+      "title": "A Birthday Invitation",
+      "prompt": "Write an invitation to your birthday party.",
+      "minWords": 12,
+      "tipUz": "Kun, vaqt va joyni yozing.",
+      "sampleOutlineUz": [
+        "1-qator: Kimga (Dear Malika,).",
+        "2-qator: Kun va vaqt (My party is on Sunday at four.).",
+        "3-qator: Joy (It is at my house. Please come!)."
+      ]
+    },
+    {
+      "id": "a1-w19",
+      "title": "Food I Like and Don't Like",
+      "prompt": "Write about two foods you like and one food you don't like.",
+      "minWords": 12,
+      "tipUz": "'I like ...' va 'I don't like ...' tuzilmalaridan foydalaning.",
+      "sampleOutlineUz": [
+        "1-gap: I like ... (I like plov.).",
+        "2-gap: I like ... (I like apples too.).",
+        "3-gap: I don't like ... (I don't like fish.)."
+      ]
+    },
+    {
+      "id": "a1-w20",
+      "title": "A Postcard from the Village",
+      "prompt": "Write a short postcard to your family from a village.",
+      "minWords": 12,
+      "tipUz": "Ob-havo va nima qilayotganingizni yozing.",
+      "sampleOutlineUz": [
+        "1-qator: Salom (Dear Mum and Dad,).",
+        "2-qator: Ob-havo (It is sunny and warm here.).",
+        "3-qator: Nima qilyapsiz va ism (I am helping Grandpa on the farm. Love, Sardor)."
       ]
     }
   ],
