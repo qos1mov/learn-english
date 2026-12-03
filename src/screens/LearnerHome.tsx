@@ -7,7 +7,8 @@ import type {Lesson} from '../content/types';
 import {isAtRisk} from '../lib/streak';
 import {useProgress} from '../state/ProgressContext';
 import {lessonStatuses, lessonsToday, nextLesson, streakNow, todayGoalDone, type LessonStatus} from '../state/selectors';
-import {buildGuidedDayPlan, guidedDayProgress, loadGuidedDay} from '../lib/guidedDay';
+import {buildGuidedDayPlan, guidedDayProgress} from '../lib/guidedDay';
+import {loadGuidedState, toLegacyView} from '../lib/guidedState';
 import {StreakChip} from '../components/StreakChip';
 import {useLearner} from './learnerContext';
 import {WelcomeChoice} from './WelcomeChoice';
@@ -53,7 +54,7 @@ export function LearnerHome() {
   const {lesson: next} = nextLesson(track, p);
   // One primary action bound to today's guided plan (ROADMAP 2.3, 7.2).
   const plan = buildGuidedDayPlan(p, track, today);
-  const gp = guidedDayProgress(plan, loadGuidedDay(learner.id, today));
+  const gp = guidedDayProgress(plan, toLegacyView(loadGuidedState(learner.id, today)));
   const ctaState = gp.nextStep === null ? 'done' : gp.completed === 0 ? 'start' : 'continue';
   const ctaLabel = {start: 'Bugungi darsni boshlash', continue: 'Davom ettirish', done: 'Bugungi dars bajarildi'}[ctaState];
   const ctaHref = ctaState === 'done' ? `${base}/report` : `${base}/today`;

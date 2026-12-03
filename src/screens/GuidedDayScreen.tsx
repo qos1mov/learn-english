@@ -7,12 +7,10 @@ import {formatDayLong} from '../lib/dates';
 import {
   buildGuidedDayPlan,
   guidedDayProgress,
-  loadGuidedDay,
-  markGuidedStepDone,
-  type GuidedDayState,
   type GuidedStep,
   type GuidedStepKind,
 } from '../lib/guidedDay';
+import {completeGuidedStep, loadGuidedState, subscribeGuidedDay, toLegacyView, type GuidedDayStateV2} from '../lib/guidedState';
 import {useProgress} from '../state/ProgressContext';
 import {useLearner} from './learnerContext';
 
@@ -82,18 +80,21 @@ export function GuidedDayScreen() {
   const base = `/learn/${learner.id}`;
 
   const plan = useMemo(() => buildGuidedDayPlan(progress, track, today), [progress, track, today]);
-  const [dayState, setDayState] = useState<GuidedDayState>(() => loadGuidedDay(learner.id, today));
+  const [dayState, setDayState] = useState<GuidedDayStateV2>(() => loadGuidedState(learner.id, today));
 
+  // Exact resume after reload, and changes from another tab merged in (ROADMAP 7.3).
   useEffect(() => {
-    setDayState(loadGuidedDay(learner.id, today));
+    setDayState(loadGuidedState(learner.id, today));
+    return subscribeGuidedDay(learner.id, today, setDayState);
   }, [learner.id, today]);
 
-  const summary = useMemo(() => guidedDayProgress(plan, dayState), [plan, dayState]);
+  const view = useMemo(() => toLegacyView(dayState), [dayState]);
+  const summary = useMemo(() => guidedDayProgress(plan, view), [plan, view]);
 
-  const handleToggleDone = (step: GuidedStep) => {
-    const nextDone = !dayState.done[step.kind];
-    const updated = markGuidedStepDone(learner.id, today, step.kind, nextDone);
-    setDayState(updated);
+  // Idempotent: a double tap or a second tab marks the step once; a done step stays done.
+  const handleComplete = (step: GuidedStep) => {
+    if (view.done[step.kind]) return;
+    setDayState(completeGuidedStep(learner.id, today, step.kind).state);
   };
 
   return (
@@ -147,7 +148,7 @@ export function GuidedDayScreen() {
         aria-label="5 bosqichli kunlik reja"
       >
         {plan.steps.map(step => {
-          const isDone = dayState.done[step.kind];
+          const isDone = view.done[step.kind];
           const isCurrent = summary.nextStep?.kind === step.kind;
 
           return (
@@ -193,7 +194,7 @@ export function GuidedDayScreen() {
                   label={isDone ? 'Bajarildi' : 'Tugatdim'}
                   variant={isDone ? 'secondary' : 'ghost'}
                   size="md"
-                  onClick={() => handleToggleDone(step)}
+                  onClick={() => handleComplete(step)}
                 />
               </div>
             </li>

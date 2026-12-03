@@ -3,7 +3,7 @@
  * Version 2 adds timezone, planVersion, the step list, currentStep for exact resume and
  * idempotency keys `${day}:${stepId}`. Version 1 records under the same key are migrated on read.
  */
-import {GUIDED_STEP_ORDER, guidedDayStorageKey, type GuidedStepKind} from './guidedDay';
+import {GUIDED_STEP_ORDER, guidedDayStorageKey, type GuidedDayState, type GuidedStepKind} from './guidedDay';
 import type {DayKey} from './dates';
 import {readJSON, writeJSON} from '../state/storage';
 
@@ -158,4 +158,12 @@ export function subscribeGuidedDay(learnerId: string, day: DayKey, onChange: (s:
   };
   window.addEventListener('storage', handler);
   return () => window.removeEventListener('storage', handler);
+}
+
+/** The done-map view used by guidedDayProgress, derived from the v2 state (read-only). */
+export function toLegacyView(s: GuidedDayStateV2): GuidedDayState {
+  const done = new Set(s.doneSteps);
+  const map = {review: false, grammar: false, listening: false, reading: false, production: false} as Record<GuidedStepKind, boolean>;
+  for (const k of GUIDED_STEP_ORDER) map[k] = done.has(stepKey(s.day, k));
+  return {version: 1, learnerId: s.learnerId, day: s.day, done: map, updatedAt: s.updatedAt};
 }
