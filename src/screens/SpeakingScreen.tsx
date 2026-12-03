@@ -169,7 +169,7 @@ function PromptCard({prompt}: {prompt: SpeakingPrompt}) {
   );
 }
 
-function Recorder({onHeard}: {onHeard: (text: string) => void}) {
+function Recorder({target, onHeard}: {target: string; onHeard: (text: string) => void}) {
   const rec = useLocalRecorder();
   const [consent, setConsent] = useState<Consent>(readConsent);
   const [pending, setPending] = useState(false);
@@ -197,7 +197,10 @@ function Recorder({onHeard}: {onHeard: (text: string) => void}) {
       return;
     }
     setRemaining(r.remainingToday);
-    setSummary(summarize(r.asr.text, r.asr));
+    // Compare with what the learner meant to say; without it only Whisper's confidence can be shown.
+    const typed = target.trim();
+    const s = summarize(typed || r.asr.text, r.asr);
+    setSummary(typed ? s : {...s, tips: s.tips, note: 'Javobingiz yozilmagani uchun faqat aniq eshitilgan va noaniq so‘zlar ko‘rsatildi. ' + s.note});
     onHeard(r.asr.text);
   };
   const discard = () => {
@@ -377,7 +380,7 @@ function SpeakingWorkspace({prompt}: {prompt: SpeakingPrompt}) {
           </div>
         ) : null}
 
-        <Recorder onHeard={text => setTranscript(t => (t.trim() ? t : text.slice(0, SPEAKING_MAX_CHARS)))} />
+        <Recorder target={transcript} onHeard={text => setTranscript(t => (t.trim() ? t : text.slice(0, SPEAKING_MAX_CHARS)))} />
 
         <fieldset className="writing-note">
           <legend className="writing-note-title">O‘zingizni tekshiring</legend>
