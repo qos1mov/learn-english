@@ -436,3 +436,12 @@ CI (ci.yml) runs tsc, npm test, build, bundle secret grep and DB tests; it does 
 - Rollback tag pre-content-db at 1c5f79f.
 - Baseline: tsc 0; npm test 943/943; STRICT_CLIPS 943/943; validate:content 0 errors 0 warnings; build 0, largest chunk 311.05 kB; 1947 clips; 16192 source lines.
 - Inventory: docs/content-db/INVENTORY.md.
+
+## Content DB - production seed and parity (2026-12-03)
+
+- Applied to production via linked Supabase CLI (`supabase db push --linked`): 20261204000000_ai_tickets, 20261204000001_save_shape, 20261205000000_content_schema. Remote migration list now equals local (7/7). No learner rows changed.
+- Seeded content release 1 in one transaction (`supabase db query --linked -f`), content tables only (0 references to le_progress, le_profiles, le_ai_* or auth).
+- Production row counts: current release 1, levels 6, units 29, lessons 91, exercises 994, bank items 165. le_progress rows untouched (2).
+- RLS: anon le_content_manifest returns 200 (version 1, 6 levels, 13 banks); anon insert into le_content_release returns 401.
+- Parity: `scripts/content-parity.ts` now also runs through the public REST API with the anon key. Production 20/20 identical; local run-local.sh 20/20 identical, all RLS assertions passed.
+- The deployed app still reads the bundled JSON; learners see no change yet.

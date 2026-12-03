@@ -10,10 +10,18 @@ type Json = Record<string, unknown>;
 
 const LEVELS = ['a1', 'a2', 'b1', 'b2', 'c1', 'c2'] as const;
 const db = process.env.CONTENT_DB_URL;
-if (!db) throw new Error('set CONTENT_DB_URL to the database to check');
+const rest = process.env.CONTENT_REST_URL;
+const anon = process.env.CONTENT_ANON_KEY;
+if (!db && !(rest && anon)) throw new Error('set CONTENT_DB_URL, or CONTENT_REST_URL and CONTENT_ANON_KEY');
+const run = (cmd: string, args: string[]): unknown => JSON.parse(execFileSync(cmd, args, {encoding: 'utf8', maxBuffer: 1 << 28}));
 
-const query = (sql: string): unknown =>
-  JSON.parse(execFileSync('psql', ['-X', '-A', '-t', '-v', 'ON_ERROR_STOP=1', '-d', db, '-c', sql], {encoding: 'utf8', maxBuffer: 1 << 28}));
+/** Calls a read RPC through the public REST API (anon key, proves RLS read) or psql. */
+const rpc = (fn: string, args: Record<string, string> = {}): unknown =>
+  rest && anon
+    ? run('curl', ['-sf', '-X', 'POST', '-H', `apikey: ${anon}`, '-H', 'content-type: application/json', '--data', JSON.stringify(args), `${rest}/rest/v1/rpc/${fn}`])
+    : run('psql', ['-X', '-A', '-t', '-v', 'ON_ERROR_STOP=1', '-d', db!, '-c', `select ${fn}(${Object.values(args).map(v => `'${v}'`).join(', ')})`]);
+
+const manifest = rpc('le_content_manifest') as Json;
 
 const source = (name: string): unknown =>
   JSON.parse(readFileSync(new URL(`../src/content/levels/${name}.json`, import.meta.url), 'utf8'));
@@ -41,11 +49,11 @@ function firstDiff(a: unknown, b: unknown, path: string): string | null {
 }
 
 const checks: [string, unknown, unknown][] = [
-  ['track', query("select le_content_manifest() -> 'track'"), source('track')],
-  ...LEVELS.map((id): [string, unknown, unknown] => [id, query(`select le_level_content('${id}')`), source(id)]),
+  ['track', manifest.track, source('track')],
+  ...LEVELS.map((id): [string, unknown, unknown] => [id, rpc('le_level_content', {p_level: id}), source(id)]),
 ];
 
-const banks = (query("select le_content_manifest() -> 'banks'") ?? {}) as Record<string, Json[]>;
+const banks = (manifest.banks ?? {}) as Record<string, Json[]>;
 const plain = (v: unknown): unknown => JSON.parse(JSON.stringify(v));
 for (const [bank, items] of Object.entries(ID_BANKS)) checks.push([`bank ${bank}`, banks[bank], plain(items)]);
 checks.push(['bank constants', Object.fromEntries((banks.constants ?? []).map(c => [c.id, c.value])), plain(CONSTANTS)]);
