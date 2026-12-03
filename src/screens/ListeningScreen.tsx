@@ -7,6 +7,8 @@ import {
 } from '../content/listeningTests';
 import {gradeListeningAttempt, type ListeningGradeResult} from '../lib/listening';
 import {isSpeechAvailable, primeAudio, speak, stopSpeaking} from '../lib/speech';
+import {recordEvidence} from '../lib/evidence';
+import {useLearner} from './learnerContext';
 import '../theme/ielts.css';
 
 type ListeningMode = 'exam' | 'practice';
@@ -26,6 +28,7 @@ function questionTypeLabel(type: ListeningQuestion['type']): string {
 }
 
 function ListeningWorkspace({section}: {section: ListeningSection}) {
+  const ctx = useLearner() as ReturnType<typeof useLearner> | undefined;
   const [mode, setMode] = useState<ListeningMode>('exam');
   const [speed, setSpeed] = useState<PlaybackSpeed>(1.0);
   const [isPlaying, setIsPlaying] = useState(false);
@@ -113,6 +116,10 @@ function ListeningWorkspace({section}: {section: ListeningSection}) {
     pausePlayback();
     const result = gradeListeningAttempt(section, answers);
     setGrade(result);
+    // Guided Day proof: every question answered, then checked.
+    if (ctx && section.questions.every(q => (answers[q.id] ?? '').trim() !== '')) {
+      recordEvidence(ctx.learner.id, ctx.today, 'listening', section.id, 1);
+    }
     const firstWrong = section.questions.find(q => !result.byQuestion[q.id]?.isCorrect);
     const focusQ = firstWrong ?? section.questions[0];
     if (focusQ) setSelectedQuestionId(focusQ.id);

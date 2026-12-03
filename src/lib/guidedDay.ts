@@ -1,18 +1,19 @@
 import {allLessons, readyUnits, unitOfLesson} from '../content/index';
 import {LEVEL_IDS, type LevelId} from '../content/levelSchema';
 import type {Track} from '../content/types';
-import {diffDays, type DayKey} from './dates';
+import type {DayKey} from './dates';
 import {dueItems} from './srs';
 import {ieltsUnlocked} from './ieltsGate';
 import type {LearnerProgress} from '../state/model';
 import {readJSON, writeJSON} from '../state/storage';
 
-export type GuidedStepKind = 'review' | 'grammar' | 'listening' | 'reading' | 'production';
+export type GuidedStepKind = 'review' | 'grammar' | 'listening' | 'speaking' | 'reading' | 'production';
 
 export const GUIDED_STEP_ORDER: readonly GuidedStepKind[] = [
   'review',
   'grammar',
   'listening',
+  'speaking',
   'reading',
   'production',
 ];
@@ -24,7 +25,7 @@ export const DAILY_REVIEW_CAP = 15;
 
 export interface GuidedStep {
   kind: GuidedStepKind;
-  order: 1 | 2 | 3 | 4 | 5;
+  order: 1 | 2 | 3 | 4 | 5 | 6;
   titleUz: string;
   subtitleUz: string;
   minutes: number;
@@ -35,7 +36,7 @@ export interface GuidedStep {
     lessonId?: string;
     allLessonsDone?: boolean;
     level?: LevelId;
-    productionKind?: 'writing' | 'speaking';
+    productionKind?: 'writing';
   };
 }
 
@@ -64,6 +65,7 @@ function emptyDoneMap(): Record<GuidedStepKind, boolean> {
     review: false,
     grammar: false,
     listening: false,
+    speaking: false,
     reading: false,
     production: false,
   };
@@ -141,12 +143,13 @@ export function inferLearnerLevel(progress: LearnerProgress, track: Track): Leve
 }
 
 /**
- * Builds an ordered 5-step Guided Day plan:
+ * Builds an ordered 6-step Guided Day plan:
  * 1. Review (capped spaced repetition so missed days never pile up as debt)
  * 2. Grammar (next uncompleted lesson in track)
  * 3. Listening (level-appropriate listening practice)
- * 4. Reading (level-appropriate reading practice)
- * 5. Production (alternating writing / speaking practice)
+ * 4. Speaking (daily, level-appropriate speaking practice)
+ * 5. Reading (level-appropriate reading practice)
+ * 6. Production (writing practice)
  */
 export function buildGuidedDayPlan(progress: LearnerProgress, track: Track, today: DayKey): GuidedDayPlan {
   const reviewCap = Math.min(DAILY_REVIEW_CAP, track.reviewSessionCap > 0 ? track.reviewSessionCap : DAILY_REVIEW_CAP);
@@ -162,10 +165,6 @@ export function buildGuidedDayPlan(progress: LearnerProgress, track: Track, toda
   const levelLabel = level.toUpperCase();
   // Below B2 the IELTS screens are locked: send skill steps to the level exercises instead.
   const ielts = ieltsUnlocked(level);
-
-  // Alternate production between writing and speaking by calendar day parity.
-  const dayParity = Math.abs(diffDays('2026-01-01', today)) % 2;
-  const productionKind: 'writing' | 'speaking' = dayParity === 0 ? 'writing' : 'speaking';
 
   const reviewSubtitle =
     rawDue === 0
@@ -212,8 +211,17 @@ export function buildGuidedDayPlan(progress: LearnerProgress, track: Track, toda
       meta: {level},
     },
     {
-      kind: 'reading',
+      kind: 'speaking',
       order: 4,
+      titleUz: `Gapirish amaliyoti (${levelLabel})`,
+      subtitleUz: 'Ovoz chiqarib javob berish',
+      minutes: 8,
+      route: ielts ? '/speaking' : '/exam',
+      meta: {level},
+    },
+    {
+      kind: 'reading',
+      order: 5,
       titleUz: `O'qib tushunish (${levelLabel})`,
       subtitleUz: `${levelLabel} darajasiga mos matn va dalil topish mashqi`,
       minutes: 7,
@@ -222,15 +230,12 @@ export function buildGuidedDayPlan(progress: LearnerProgress, track: Track, toda
     },
     {
       kind: 'production',
-      order: 5,
-      titleUz: productionKind === 'writing' ? `Yozish amaliyoti (${levelLabel})` : `Gapirish amaliyoti (${levelLabel})`,
-      subtitleUz:
-        productionKind === 'writing'
-          ? 'Bugungi faol ishlab chiqarish: qisqa insho yoki xat yozish'
-          : 'Bugungi faol ishlab chiqarish: ovoz chiqarib javob berish',
+      order: 6,
+      titleUz: `Yozish amaliyoti (${levelLabel})`,
+      subtitleUz: "Bugungi faol ishlab chiqarish: qisqa insho yoki xat yozish",
       minutes: 8,
-      route: productionKind === 'writing' ? '/writing' : ielts ? '/speaking' : '/exam',
-      meta: {level, productionKind},
+      route: '/writing',
+      meta: {level, productionKind: 'writing'},
     },
   ];
 

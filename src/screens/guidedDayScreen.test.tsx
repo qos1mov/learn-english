@@ -63,7 +63,7 @@ describe('guided-day screen (ROADMAP 7.3)', () => {
     saveOnboarding(uid, 'zero');
     show(`/learn/${uid}/today`);
     const buttons = await screen.findAllByRole('button', {name: 'Tugatdim'}, {timeout: 10000});
-    expect(buttons).toHaveLength(5);
+    expect(buttons).toHaveLength(6);
     const user = userEvent.setup();
     await user.click(buttons[0]);
     await user.click(buttons[0]);
@@ -74,7 +74,7 @@ describe('guided-day screen (ROADMAP 7.3)', () => {
     cleanup();
     show(`/learn/${uid}/today`);
     await screen.findByText(/Navbatdagi qadam: 2-qadam/, undefined, {timeout: 10000});
-    expect(screen.getAllByRole('button', {name: 'Tugatdim'})).toHaveLength(4);
+    expect(screen.getAllByRole('button', {name: 'Tugatdim'})).toHaveLength(5);
     expect(screen.getAllByRole('button', {name: 'Bajarildi'})).toHaveLength(1);
   }, 30000);
 });

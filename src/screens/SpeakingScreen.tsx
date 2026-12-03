@@ -14,6 +14,9 @@ import {
   type SpeakingPart,
 } from '../lib/speaking';
 import {isSpeechAvailable, primeAudio, speak, stopSpeaking} from '../lib/speech';
+import {recordEvidence} from '../lib/evidence';
+import {useLearner} from './learnerContext';
+import {SPEAKING_MIN_WORDS} from '../lib/speaking';
 import {checkWriting, type CheckResult} from '../lib/writingEngine';
 import {WritingCheckPanel} from '../components/WritingCheckPanel';
 import '../theme/writing.css';
@@ -145,6 +148,7 @@ function Recorder() {
 }
 
 function SpeakingWorkspace({prompt}: {prompt: SpeakingPrompt}) {
+  const ctx = useLearner() as ReturnType<typeof useLearner> | undefined;
   const [transcript, setTranscript] = useState('');
   const [notes, setNotes] = useState('');
   const [elapsedSec, setElapsedSec] = useState(0);
@@ -193,6 +197,12 @@ function SpeakingWorkspace({prompt}: {prompt: SpeakingPrompt}) {
   }, [prompt.part, part2Phase]);
 
   const words = countWords(transcript);
+  // Record evidence for Guided Day when enough words are entered
+  useEffect(() => {
+    if (ctx && words >= SPEAKING_MIN_WORDS) {
+      recordEvidence(ctx.learner.id, ctx.today, 'speaking', prompt.id, words);
+    }
+  }, [words, ctx, prompt.id]);
   const wpm = wordsPerMinute(words, elapsedSec);
   const wordHint = wpm > 0 ? `${wpm} wpm · ${paceLabel(wpm)}` : 'aytganingizni yozing';
   const runCheck = () => {

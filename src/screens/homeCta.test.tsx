@@ -83,7 +83,7 @@ describe('Home has exactly one primary button (ROADMAP 2.3, 7.2)', () => {
     expect(primaryCtas()).toHaveLength(1);
   }, 20000);
 
-  it('done state: all five guided steps done, links to the daily report', async () => {
+  it('done state: all six guided steps done, links to the daily report', async () => {
     await homeFor('home-done@example.com', GUIDED_STEP_ORDER.length);
     const cta = await screen.findByRole('link', {name: 'Bugungi dars bajarildi'}, {timeout: 10000});
     expect(cta.getAttribute('href') ?? '').toMatch(/report/);

@@ -7,7 +7,7 @@ import {GUIDED_STEP_ORDER, guidedDayStorageKey, type GuidedDayState, type Guided
 import type {DayKey} from './dates';
 import {readJSON, writeJSON} from '../state/storage';
 
-export const GUIDED_PLAN_VERSION = 1;
+export const GUIDED_PLAN_VERSION = 2;
 
 export interface GuidedDayStateV2 {
   version: 2;
@@ -68,11 +68,13 @@ export function localTimezone(): string {
 
 /** Recomputes currentStep from doneSteps and drops duplicate keys or keys of another day. */
 function normalize(s: GuidedDayStateV2): GuidedDayStateV2 {
-  const valid = new Set(s.steps.map(k => stepKey(s.day, k)));
+  // A record saved under an older plan takes the current step list, so new steps are required too.
+  const steps = [...GUIDED_STEP_ORDER];
+  const valid = new Set(steps.map(k => stepKey(s.day, k)));
   const doneSteps = [...new Set(s.doneSteps)].filter(k => valid.has(k));
   const done = new Set(doneSteps);
-  const idx = s.steps.findIndex(k => !done.has(stepKey(s.day, k)));
-  return {...s, doneSteps, currentStep: idx === -1 ? s.steps.length : idx};
+  const idx = steps.findIndex(k => !done.has(stepKey(s.day, k)));
+  return {...s, planVersion: GUIDED_PLAN_VERSION, steps, doneSteps, currentStep: idx === -1 ? steps.length : idx};
 }
 
 export function emptyGuidedState(learnerId: string, day: DayKey, timezone = localTimezone()): GuidedDayStateV2 {
@@ -163,7 +165,7 @@ export function subscribeGuidedDay(learnerId: string, day: DayKey, onChange: (s:
 /** The done-map view used by guidedDayProgress, derived from the v2 state (read-only). */
 export function toLegacyView(s: GuidedDayStateV2): GuidedDayState {
   const done = new Set(s.doneSteps);
-  const map = {review: false, grammar: false, listening: false, reading: false, production: false} as Record<GuidedStepKind, boolean>;
+  const map = {review: false, grammar: false, listening: false, speaking: false, reading: false, production: false} as Record<GuidedStepKind, boolean>;
   for (const k of GUIDED_STEP_ORDER) map[k] = done.has(stepKey(s.day, k));
   return {version: 1, learnerId: s.learnerId, day: s.day, done: map, updatedAt: s.updatedAt};
 }

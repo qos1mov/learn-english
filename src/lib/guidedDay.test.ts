@@ -17,19 +17,20 @@ describe('guidedDay', () => {
     window.localStorage.clear();
   });
 
-  it('builds an ordered 5-step daily plan with correct routes', () => {
+  it('builds an ordered 6-step daily plan with correct routes', () => {
     const p = emptyProgress('u1', 'g1');
     const plan = buildGuidedDayPlan(p, g1, '2026-12-02');
 
-    expect(plan.steps).toHaveLength(5);
-    expect(plan.steps.map(s => s.kind)).toEqual(['review', 'grammar', 'listening', 'reading', 'production']);
-    expect(plan.steps.map(s => s.order)).toEqual([1, 2, 3, 4, 5]);
+    expect(plan.steps).toHaveLength(6);
+    expect(plan.steps.map(s => s.kind)).toEqual(['review', 'grammar', 'listening', 'speaking', 'reading', 'production']);
+    expect(plan.steps.map(s => s.order)).toEqual([1, 2, 3, 4, 5, 6]);
     expect(plan.steps[0].route).toBe('/review');
     expect(plan.steps[1].route).toMatch(/^\/lesson\//);
     // A1 learner: IELTS screens are locked below B2, so skill steps go to the level exercises.
     expect(plan.steps[2].route).toBe('/exam');
     expect(plan.steps[3].route).toBe('/exam');
-    expect(['/writing', '/exam']).toContain(plan.steps[4].route);
+    expect(plan.steps[4].route).toBe('/exam');
+    expect(plan.steps[5].route).toBe('/writing');
   });
 
   it('opens the IELTS listening and reading screens once the next lesson is B2', () => {
@@ -41,8 +42,9 @@ describe('guidedDay', () => {
     const plan = buildGuidedDayPlan(p, g1, '2026-12-02');
     expect(plan.level).toBe('b2');
     expect(plan.steps[2].route).toBe('/listening');
-    expect(plan.steps[3].route).toBe('/reading');
-    expect(['/writing', '/speaking']).toContain(plan.steps[4].route);
+    expect(plan.steps[3].route).toBe('/speaking');
+    expect(plan.steps[4].route).toBe('/reading');
+    expect(plan.steps[5].route).toBe('/writing');
   });
 
   it('caps due spaced-repetition reviews so missed days do not pile up as debt', () => {
@@ -89,11 +91,11 @@ describe('guidedDay', () => {
     expect(donePlan.steps[1].meta.lessonId).toBe(lessons[lessons.length - 1].id);
   });
 
-  it('alternates production between writing and speaking across consecutive days', () => {
+  it('requires speaking every day, not only on alternate days', () => {
     const p = emptyProgress('u1', 'g1');
-    const dayA = buildGuidedDayPlan(p, g1, '2026-12-02');
-    const dayB = buildGuidedDayPlan(p, g1, '2026-12-03');
-    expect(dayA.steps[4].route).not.toBe(dayB.steps[4].route);
+    for (const day of ['2026-12-02', '2026-12-03']) {
+      expect(buildGuidedDayPlan(p, g1, day).steps.map(s => s.kind)).toContain('speaking');
+    }
   });
 
   it('persists step completion under le:v1:guided:<learnerId>:<day> across reloads', () => {
@@ -105,6 +107,7 @@ describe('guidedDay', () => {
       review: false,
       grammar: false,
       listening: false,
+      speaking: false,
       reading: false,
       production: false,
     });
@@ -123,8 +126,8 @@ describe('guidedDay', () => {
     const plan = buildGuidedDayPlan(emptyProgress(learnerId, 'g1'), g1, day);
     const prog = guidedDayProgress(plan, reloaded);
     expect(prog.completed).toBe(2);
-    expect(prog.total).toBe(5);
-    expect(prog.percent).toBe(40);
+    expect(prog.total).toBe(6);
+    expect(prog.percent).toBe(33);
     expect(prog.nextStep?.kind).toBe('listening');
   });
 });

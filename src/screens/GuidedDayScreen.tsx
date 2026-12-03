@@ -13,6 +13,7 @@ import {
 import {completeGuidedStep, loadGuidedState, subscribeGuidedDay, toLegacyView, type GuidedDayStateV2} from '../lib/guidedState';
 import {useProgress} from '../state/ProgressContext';
 import {useLearner} from './learnerContext';
+import {isEvidenceMet} from '../lib/evidence';
 
 const cardStyle: CSSProperties = {
   background: 'var(--paper, #ffffff)',
@@ -66,12 +67,13 @@ const STEP_LABELS: Record<GuidedStepKind, string> = {
   review: 'Takrorlash',
   grammar: 'Grammatika',
   listening: 'Listening',
+  speaking: 'Speaking',
   reading: 'Reading',
   production: 'Amaliyot',
 };
 
 /**
- * #/learn/:learnerId/guided — 5-step Guided Day stepper persisted per learner & day.
+ * #/learn/:learnerId/guided — 6-step Guided Day stepper persisted per learner & day.
  */
 export function GuidedDayScreen() {
   const {learner, track, today} = useLearner();
@@ -126,7 +128,7 @@ export function GuidedDayScreen() {
           <div style={{display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', gap: 8, fontSize: '0.92rem'}}>
             <span className="muted">
               {summary.completed === summary.total
-                ? 'Barakalla! Bugungi 5 ta qadamning barchasi bajarildi.'
+                ? `Barakalla! Bugungi ${summary.total} ta qadamning barchasi bajarildi.`
                 : `Navbatdagi qadam: ${summary.nextStep?.order}-qadam (${STEP_LABELS[summary.nextStep?.kind ?? 'review']})`}
             </span>
             <span style={{display: 'inline-flex', alignItems: 'center', gap: 4, fontWeight: 600}}>
@@ -145,7 +147,7 @@ export function GuidedDayScreen() {
           display: 'grid',
           gap: 'var(--space-3, 12px)',
         }}
-        aria-label="5 bosqichli kunlik reja"
+        aria-label="6 bosqichli kunlik reja"
       >
         {plan.steps.map(step => {
           const isDone = view.done[step.kind];
@@ -195,6 +197,13 @@ export function GuidedDayScreen() {
                   variant={isDone ? 'secondary' : 'ghost'}
                   size="md"
                   onClick={() => handleComplete(step)}
+                  isDisabled={(() => {
+                    if (isDone) return true;
+                    if (step.kind === 'listening' || step.kind === 'speaking') {
+                      return !isEvidenceMet(learner.id, today, step.kind);
+                    }
+                    return false;
+                  })()}
                 />
               </div>
             </li>

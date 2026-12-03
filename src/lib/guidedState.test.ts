@@ -45,8 +45,20 @@ describe('guidedState v2', () => {
     expect(loadGuidedState(L, D).doneSteps).toEqual([stepKey(D, 'review')]);
   });
 
-  it('the day is complete after all five steps', () => {
-    for (const k of ['review', 'grammar', 'listening', 'reading', 'production'] as const) completeGuidedStep(L, D, k);
+  it('a record saved before speaking existed is not complete until speaking is done', () => {
+    const old = ['review', 'grammar', 'listening', 'reading', 'production'] as const;
+    window.localStorage.setItem(
+      guidedDayStorageKey(L, D),
+      JSON.stringify({...emptyGuidedState(L, D), planVersion: 1, steps: old, doneSteps: old.map(k => stepKey(D, k)), currentStep: 5}),
+    );
+    const s = loadGuidedState(L, D);
+    expect(isDayComplete(s)).toBe(false);
+    expect(s.steps[s.currentStep]).toBe('speaking');
+    expect(s.doneSteps).toHaveLength(5);
+  });
+
+  it('the day is complete after all six steps', () => {
+    for (const k of ['review', 'grammar', 'listening', 'speaking', 'reading', 'production'] as const) completeGuidedStep(L, D, k);
     expect(isDayComplete(loadGuidedState(L, D))).toBe(true);
   });
 

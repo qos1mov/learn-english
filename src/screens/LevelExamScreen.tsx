@@ -9,12 +9,17 @@ import {
   type LevelId,
   type LevelListeningTask,
   type LevelReadingTask,
+  type LevelSpeakingTask,
 } from '../content/levelSchema';
 import {gradeLevelExam, type LevelExamResult} from '../lib/mastery';
 import type {LevelPronunciationDrill} from '../content/levelSchema';
 import {useLearner} from './learnerContext';
 import {PlayButton} from '../components/PlayButton';
 import {isAudioAvailable} from '../lib/speech';
+import {recordEvidence} from '../lib/evidence';
+import {countWords} from '../lib/speaking';
+import {useMic} from '../lib/useMic';
+import {SPEAKING_MIN_WORDS} from '../lib/speaking';
 import {CheckpointPanel} from '../components/CheckpointPanel';
 import '../theme/ielts.css';
 
@@ -170,6 +175,14 @@ function ListeningPracticeCard({task}: {task: LevelListeningTask}) {
   const audioOk = isAudioAvailable();
   const [answers, setAnswers] = useState<Record<string, string>>({});
   const [checked, setChecked] = useState(false);
+  const ctx = useLearner() as ReturnType<typeof useLearner> | undefined;
+  const checkAnswers = () => {
+    setChecked(true);
+    // Guided Day proof: every question answered, then checked.
+    if (ctx && task.questions.every(q => (answers[q.id] ?? '').trim() !== '')) {
+      recordEvidence(ctx.learner.id, ctx.today, 'listening', task.id, 1);
+    }
+  };
 
   return (
     <article style={cardStyle}>
@@ -255,9 +268,86 @@ function ListeningPracticeCard({task}: {task: LevelListeningTask}) {
           label={checked ? 'Qayta tekshirish' : 'Javoblarni tekshirish'}
           variant="secondary"
           size="md"
-          onClick={() => setChecked(true)}
+          onClick={checkAnswers}
         />
       </div>
+    </article>
+  );
+}
+
+
+function SpeakingPracticeCard({task}: {task: LevelSpeakingTask}) {
+  const ctx = useLearner() as ReturnType<typeof useLearner> | undefined;
+  const [text, setText] = useState('');
+  const words = countWords(text);
+  const mic = useMic(chunk => {
+    setText(prev => (prev ? prev + ' ' + chunk : chunk).slice(0, 2000));
+  });
+
+  const handleRecordEvidence = () => {
+    if (ctx && words >= SPEAKING_MIN_WORDS) {
+      recordEvidence(ctx.learner.id, ctx.today, 'speaking', task.id, words);
+    }
+  };
+
+  return (
+    <article style={cardStyle}>
+      <div style={{display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8}}>
+        <span className="ielts-badge">Part {task.part}</span>
+        <span className="muted" style={{fontSize: '0.85rem'}}>{words} so'z</span>
+      </div>
+      <h3 style={{margin: 0, fontSize: '1.05rem'}}>{task.prompt}</h3>
+      {task.bullets && task.bullets.length > 0 ? (
+        <ul style={{margin: 0, paddingLeft: 18}}>
+          {task.bullets.map((b, i) => (
+            <li key={i}>{b}</li>
+          ))}
+        </ul>
+      ) : null}
+      <p className="muted" style={{margin: 0, fontSize: '0.9rem'}}>
+        <strong>Maslahat:</strong> {task.tipUz}
+      </p>
+      <div style={{display: 'flex', gap: 8, flexWrap: 'wrap'}}>
+        {mic.supported ? (
+          <Button
+            label={mic.listening ? "To‘xtatish" : "Mikrofon bilan gapirish"}
+            variant={mic.listening ? 'primary' : 'secondary'}
+            size="md"
+            onClick={() => (mic.listening ? mic.stop() : mic.start())}
+          />
+        ) : (
+          <p className="muted" style={{margin: 0, fontSize: '0.85rem'}}>Mikrofon bu brauzerda ishlamaydi — javobni yozing.</p>
+        )}
+      </div>
+      <textarea
+        rows={4}
+        value={text}
+        placeholder="Javobingizni yozing yoki mikrofon orqali aytib yozing... (kamida 15 so'z)"
+        onChange={e => setText(e.target.value)}
+        style={{
+          width: '100%',
+          padding: 12,
+          borderRadius: 12,
+          border: '1px solid var(--line, #c9d3e6)',
+          fontSize: '0.95rem',
+          fontFamily: 'inherit',
+        }}
+      />
+      <div>
+        <Button
+          label={words >= SPEAKING_MIN_WORDS ? 'Bajarildi deb belgilash' : `Yana ${SPEAKING_MIN_WORDS - words} so'z kerak`}
+          variant={words >= SPEAKING_MIN_WORDS ? 'primary' : 'ghost'}
+          size="md"
+          isDisabled={words < SPEAKING_MIN_WORDS}
+          onClick={handleRecordEvidence}
+        />
+      </div>
+      <details>
+        <summary style={{cursor: 'pointer', fontWeight: 600}}>Namuna javob</summary>
+        <div style={subCardStyle}>
+          <p style={{margin: 0, lineHeight: 1.55}}>{task.sampleAnswer}</p>
+        </div>
+      </details>
     </article>
   );
 }
@@ -278,8 +368,7 @@ export function LevelExamScreen() {
   const [examAnswers, setExamAnswers] = useState<Record<string, number>>({});
   const [examResult, setExamResult] = useState<LevelExamResult | null>(null);
   const [writingDrafts, setWritingDrafts] = useState<Record<string, string>>({});
-  const [openSpeakingSamples, setOpenSpeakingSamples] = useState<Record<string, boolean>>({});
-
+  
   useEffect(() => {
     let cancelled = false;
     setLoading(true);
@@ -426,40 +515,9 @@ export function LevelExamScreen() {
 
           {tab === 'speaking' ? (
             <section style={{display: 'grid', gap: 16}} aria-label="Speaking mashqlari">
-              {content.speaking.map(task => {
-                const isOpen = Boolean(openSpeakingSamples[task.id]);
-                return (
-                  <article key={task.id} style={cardStyle}>
-                    <div style={{display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8}}>
-                      <span className="ielts-badge">Part {task.part}</span>
-                    </div>
-                    <h3 style={{margin: 0, fontSize: '1.05rem'}}>{task.prompt}</h3>
-                    {task.bullets && task.bullets.length > 0 ? (
-                      <ul style={{margin: 0, paddingLeft: 18}}>
-                        {task.bullets.map((b, i) => (
-                          <li key={i}>{b}</li>
-                        ))}
-                      </ul>
-                    ) : null}
-                    <p className="muted" style={{margin: 0, fontSize: '0.9rem'}}>
-                      <strong>Maslahat:</strong> {task.tipUz}
-                    </p>
-                    <div>
-                      <Button
-                        label={isOpen ? 'Namuna javobni yopish' : "Namuna javobni ko'rish"}
-                        variant="secondary"
-                        size="sm"
-                        onClick={() => setOpenSpeakingSamples(prev => ({...prev, [task.id]: !isOpen}))}
-                      />
-                    </div>
-                    {isOpen ? (
-                      <div style={subCardStyle}>
-                        <p style={{margin: 0, lineHeight: 1.55}}>{task.sampleAnswer}</p>
-                      </div>
-                    ) : null}
-                  </article>
-                );
-              })}
+              {content.speaking.map(task => (
+                <SpeakingPracticeCard key={task.id} task={task} />
+              ))}
             </section>
           ) : null}
 
