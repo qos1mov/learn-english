@@ -100,7 +100,7 @@ export async function loadRelease(deps: RepoDeps = {}): Promise<ContentRelease> 
     if (cached && isRelease(cached)) return use(cached);
     throw new Error(OFFLINE_MESSAGE);
   }
-  const remote = {url, key, fetchImpl: deps.fetchImpl ?? fetch};
+  const remote = {url, key, fetchImpl: deps.fetchImpl ?? ((input, init) => fetch(input, init))};
   if (cached && isRelease(cached)) {
     void refresh(remote, cache, cached.version);
     return use(cached);
@@ -110,6 +110,7 @@ export async function loadRelease(deps: RepoDeps = {}): Promise<ContentRelease> 
     await cache.put(release).catch(() => {});
     return use(release);
   } catch (e) {
+    console.error('[content] load failed', e);
     throw new Error(e instanceof ContentInvalidError ? CONTENT_INVALID_MESSAGE : OFFLINE_MESSAGE);
   }
 }
@@ -121,7 +122,8 @@ export async function refresh(remote: Required<Omit<RepoDeps, 'cache'>>, cache: 
     if (latest === version) return false;
     await cache.put(await fetchRelease(remote));
     return true;
-  } catch {
+  } catch (e) {
+    console.warn('[content] refresh failed', e);
     return false;
   }
 }

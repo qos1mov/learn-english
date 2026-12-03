@@ -1,4 +1,4 @@
-import {describe, expect, it, vi} from 'vitest';
+import {describe, expect, it, vi, afterEach} from 'vitest';
 import {loadRelease, refresh, CONTENT_INVALID_MESSAGE, OFFLINE_MESSAGE, type ReleaseCache} from './repo';
 import {content} from './store';
 import type {ContentRelease} from './store';
@@ -74,5 +74,36 @@ describe('content repo', () => {
 
   it('no server configured and no cache gives the same honest error', async () => {
     await expect(loadRelease({url: '', key: '', cache: memoryCache()})).rejects.toThrow(OFFLINE_MESSAGE);
+  });
+});
+
+describe('browser fetch binding and error reporting', () => {
+  afterEach(() => vi.restoreAllMocks());
+
+  it('uses the global fetch unbound, as browsers require', async () => {
+    const backend = api(4);
+    vi.stubGlobal('fetch', function (this: unknown, input: string, init?: RequestInit) {
+      if (this !== undefined && this !== globalThis) throw new TypeError('Illegal invocation');
+      return backend(input, init);
+    });
+    try {
+      const r = await loadRelease({url: remote.url, key: remote.key, cache: memoryCache()});
+      expect(r.version).toBe(4);
+    } finally {
+      vi.unstubAllGlobals();
+    }
+  });
+
+  it('a failing IndexedDB cache falls back to the network', async () => {
+    const broken = {get: () => Promise.reject(new Error('idb open failed')), put: () => Promise.reject(new Error('idb put failed'))};
+    const r = await loadRelease({...remote, fetchImpl: api(3), cache: broken as never});
+    expect(r.version).toBe(3);
+  });
+
+  it('a failed load logs the original error once', async () => {
+    const spy = vi.spyOn(console, 'error').mockImplementation(() => {});
+    await expect(loadRelease({...remote, fetchImpl: api(1, {down: true}), cache: memoryCache()})).rejects.toThrow(OFFLINE_MESSAGE);
+    expect(spy).toHaveBeenCalledTimes(1);
+    expect(spy).toHaveBeenCalledWith('[content] load failed', expect.any(Error));
   });
 });
