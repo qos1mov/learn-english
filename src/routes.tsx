@@ -17,6 +17,7 @@ const PlacementScreen = lazy(() => import('./screens/PlacementScreen').then(m =>
 const ReadingScreen = lazy(() => import('./screens/ReadingScreen').then(m => ({default: m.ReadingScreen})));
 const ListeningScreen = lazy(() => import('./screens/ListeningScreen').then(m => ({default: m.ListeningScreen})));
 const SpeakingScreen = lazy(() => import('./screens/SpeakingScreen').then(m => ({default: m.SpeakingScreen})));
+const IeltsGate = lazy(() => import('./components/IeltsGate').then(m => ({default: m.IeltsGate})));
 const DailyReportScreen = lazy(() => import('./screens/DailyReportScreen').then(m => ({default: m.DailyReportScreen})));
 const LevelExamScreen = lazy(() => import('./screens/LevelExamScreen').then(m => ({default: m.LevelExamScreen})));
 
@@ -46,9 +47,9 @@ export const routes: RouteObject[] = [
       {path: 'words', element: load(<Words />)},
       {path: 'writing', element: load(<WritingScreen />)},
       {path: 'placement', element: load(<PlacementScreen />)},
-      {path: 'reading', element: load(<ReadingScreen />)},
-      {path: 'listening', element: load(<ListeningScreen />)},
-      {path: 'speaking', element: load(<SpeakingScreen />)},
+      {path: 'reading', element: load(<IeltsGate><ReadingScreen /></IeltsGate>)},
+      {path: 'listening', element: load(<IeltsGate><ListeningScreen /></IeltsGate>)},
+      {path: 'speaking', element: load(<IeltsGate><SpeakingScreen /></IeltsGate>)},
       {path: 'report', element: load(<DailyReportScreen />)},
       {path: 'exam', element: load(<LevelExamScreen />)},
       {path: 'me', element: load(<Me />)},

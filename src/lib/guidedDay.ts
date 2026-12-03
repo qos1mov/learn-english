@@ -121,8 +121,10 @@ export function markGuidedStepDone(
 }
 
 function normalizeLevel(raw?: string): LevelId {
-  const lower = (raw ?? 'a1').toLowerCase();
-  return (LEVEL_IDS as readonly string[]).includes(lower) ? (lower as LevelId) : 'a1';
+  // Unit levels are stored as e.g. 'A1 · IELTS 3.5': read the leading CEFR code.
+  const m = (raw ?? '').trim().toLowerCase().match(/^(a1|a2|b1|b2|c1|c2)\b/);
+  const code = m ? m[1] : 'a1';
+  return (LEVEL_IDS as readonly string[]).includes(code) ? (code as LevelId) : 'a1';
 }
 
 /** Infers the learner's current CEFR level from their next uncompleted lesson's unit. */
