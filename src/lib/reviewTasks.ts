@@ -1,6 +1,7 @@
+import {prioritizedReviews} from './reviewPlan';
 import type {Exercise, Track} from '../content/types';
 import {getItem, type Item} from '../content/index';
-import {dueItems, type ItemState} from './srs';
+import type {ItemState} from './srs';
 import type {DayKey} from './dates';
 
 /** Small deterministic PRNG so tests (and a re-render) give the same order. */
@@ -63,14 +64,14 @@ export function reviewTypeFor(_track: Track, item: Item, box: number, seen: numb
   return {type: 'listen-type', itemId: item.id};
 }
 
-/** Turns due items into review exercises (capped), oldest due first. */
+/** Turns due items into review exercises: most useful first (overdue + error weight), capped. */
 export function reviewExercisesFor(
   track: Track,
   itemStates: Record<string, ItemState>,
   today: DayKey,
   cap: number,
 ): Exercise[] {
-  return dueItems(Object.values(itemStates), today, cap)
+  return prioritizedReviews(Object.values(itemStates), today, cap)
     .map(s => {
       const item = getItem(s.id);
       return item ? reviewTypeFor(track, item, s.box, s.seen) : null;

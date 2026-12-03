@@ -423,3 +423,10 @@ CI (ci.yml) runs tsc, npm test, build, bundle secret grep and DB tests; it does 
 - Gates at 9d6aa1f: tsc -b 0; npm test 927/927 (51 files); STRICT_CLIPS=1 927/927; validate:content 0 errors 0 warnings; build 0; dist secret pattern hits 0.
 - A1 measured: 59 lessons, 450 taught headwords, reading 20, listening 25, speaking 25, writing 20, pronunciation drills 12, checkpoints 5. A1 section 6 targets enforced.
 - Phase 4 status: PASS (technical). Human linguistic review: PENDING.
+
+## Phase 5 - review planning (2026-12-03)
+
+- f3bf2c3: src/lib/reviewPlan.ts (Bilmayman without penalty, overdue and error-weighted cap of 15, return plan with top-up, 7+ day diagnostic, two-day 80% mastery, local time-zone day key), 8 tests.
+- reviewExercisesFor now orders reviews with prioritizedReviews.
+- Gates: Tests 935 passed (935); STRICT_CLIPS Tests 935 passed (935); validate:content 0 errors; build 0; dist secret hits 0.
+- Still open in Phase 5: Bilmayman button in ReviewSession, return plan on Home, report-from-records test. Phases 6-11 and sections 22-24 not started.
