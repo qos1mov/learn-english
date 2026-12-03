@@ -1,0 +1,1167 @@
+{
+  "U+1F300": {
+    "words": {
+      "affect": null
+    }
+  },
+  "U+1F303": {
+    "words": {
+      "last night": "moon"
+    }
+  },
+  "U+1F305": {
+    "words": {
+      "in the morning": "sunrise",
+      "rise": "sunrise"
+    }
+  },
+  "U+1F309": {
+    "words": {
+      "infrastructure": "building-bridge"
+    }
+  },
+  "U+1F30A": {
+    "words": {
+      "influence": null,
+      "ramification": null
+    }
+  },
+  "U+1F30C": {
+    "words": {
+      "phenomenon": null
+    }
+  },
+  "U+1F30D": {
+    "words": {
+      "experience": null,
+      "climate": "world"
+    }
+  },
+  "U+1F310": {
+    "words": {
+      "ubiquitous": null
+    }
+  },
+  "U+1F313": {
+    "words": {
+      "dichotomy": null
+    }
+  },
+  "U+1F319": {
+    "words": {
+      "at night": "moon"
+    }
+  },
+  "U+1F324 U+FE0F": {
+    "words": {
+      "weather": "cloud",
+      "warm": "temperature"
+    }
+  },
+  "U+1F327 U+FE0F": {
+    "words": {
+      "rainy": "cloud-rain"
+    }
+  },
+  "U+1F32B U+FE0F": {
+    "words": {
+      "ambiguity": null,
+      "obfuscate": null
+    }
+  },
+  "U+1F331": {
+    "words": {
+      "develop": "plant"
+    }
+  },
+  "U+1F33F": {
+    "words": {
+      "environment": "leaf",
+      "mitigate": null
+    }
+  },
+  "U+1F34C": {
+    "words": {
+      "banana": null
+    }
+  },
+  "U+1F34E": {
+    "words": {
+      "apple": "apple"
+    }
+  },
+  "U+1F35E": {
+    "words": {
+      "bread": "bread"
+    }
+  },
+  "U+1F375": {
+    "words": {
+      "tea": "mug"
+    }
+  },
+  "U+1F37D U+FE0F": {
+    "words": {
+      "dishes": "tools-kitchen-2",
+      "eat": "tools-kitchen-2"
+    }
+  },
+  "U+1F381": {
+    "words": {
+      "present": "gift",
+      "give": "gift"
+    }
+  },
+  "U+1F392": {
+    "words": {
+      "bag": "backpack",
+      "after school": "backpack",
+      "pack": "backpack"
+    }
+  },
+  "U+1F393": {
+    "words": {
+      "degree": "school"
+    }
+  },
+  "U+1F399 U+FE0F": {
+    "words": {
+      "rhetoric": null
+    }
+  },
+  "U+1F3A4": {
+    "words": {
+      "interview": "microphone",
+      "report": "microphone"
+    }
+  },
+  "U+1F3AB": {
+    "words": {
+      "ticket": "ticket"
+    }
+  },
+  "U+1F3AD": {
+    "words": {
+      "audience": null,
+      "nuance": null
+    }
+  },
+  "U+1F3AF": {
+    "words": {
+      "goal": "target",
+      "achieve": "target",
+      "incentive": null
+    }
+  },
+  "U+1F3C0": {
+    "words": {
+      "basketball": "ball-basketball"
+    }
+  },
+  "U+1F3C1": {
+    "words": {
+      "start": "flag"
+    }
+  },
+  "U+1F3C3 U+200D U+2642 U+FE0F": {
+    "words": {
+      "come": "run"
+    }
+  },
+  "U+1F3C5": {
+    "words": {
+      "vindicate": null
+    }
+  },
+  "U+1F3C6": {
+    "words": {
+      "successful": "trophy",
+      "unprecedented": null
+    }
+  },
+  "U+1F3CB U+FE0F": {
+    "words": {
+      "exercises": "barbell"
+    }
+  },
+  "U+1F3D0": {
+    "words": {
+      "ball": "ball-volleyball"
+    }
+  },
+  "U+1F3D8 U+FE0F": {
+    "words": {
+      "community": "users-group"
+    }
+  },
+  "U+1F3D9 U+FE0F": {
+    "words": {
+      "society": "users-group"
+    }
+  },
+  "U+1F3DA U+FE0F": {
+    "words": {
+      "poverty": null
+    }
+  },
+  "U+1F3DB U+FE0F": {
+    "words": {
+      "museum": "building-bank",
+      "subsidy": null
+    }
+  },
+  "U+1F3DE U+FE0F": {
+    "words": {
+      "park": "trees"
+    }
+  },
+  "U+1F3E0": {
+    "words": {
+      "house": "home"
+    }
+  },
+  "U+1F3E1": {
+    "words": {
+      "home": "home"
+    }
+  },
+  "U+1F3E5": {
+    "words": {
+      "healthcare": "building-hospital"
+    }
+  },
+  "U+1F3E8": {
+    "words": {
+      "hotel": "bed"
+    }
+  },
+  "U+1F3EA": {
+    "words": {
+      "shop": "building-store"
+    }
+  },
+  "U+1F3EB": {
+    "words": {
+      "school": "school"
+    }
+  },
+  "U+1F3ED": {
+    "words": {
+      "pollution": "building-factory"
+    }
+  },
+  "U+1F3F7 U+FE0F": {
+    "words": {
+      "price": "tag"
+    }
+  },
+  "U+1F40E": {
+    "words": {
+      "horse": "horse-toy"
+    }
+  },
+  "U+1F418": {
+    "words": {
+      "big": null
+    }
+  },
+  "U+1F42D": {
+    "words": {
+      "small": null
+    }
+  },
+  "U+1F431": {
+    "words": {
+      "cat": "cat"
+    }
+  },
+  "U+1F436": {
+    "words": {
+      "dog": "dog"
+    }
+  },
+  "U+1F440": {
+    "words": {
+      "watch": "eye",
+      "look": "eye"
+    }
+  },
+  "U+1F441 U+FE0F": {
+    "words": {
+      "see": "eye"
+    }
+  },
+  "U+1F442": {
+    "words": {
+      "listen": "ear"
+    }
+  },
+  "U+1F447": {
+    "words": {
+      "this": null
+    }
+  },
+  "U+1F449": {
+    "words": {
+      "you": null,
+      "that": null
+    }
+  },
+  "U+1F44D": {
+    "words": {
+      "good": "thumb-up",
+      "like": "thumb-up"
+    }
+  },
+  "U+1F452": {
+    "words": {
+      "hat": null
+    }
+  },
+  "U+1F455": {
+    "words": {
+      "shirt": "shirt"
+    }
+  },
+  "U+1F45F": {
+    "words": {
+      "shoes": "shoe"
+    }
+  },
+  "U+1F465": {
+    "words": {
+      "they": "users"
+    }
+  },
+  "U+1F466": {
+    "words": {
+      "he": "man"
+    }
+  },
+  "U+1F467": {
+    "words": {
+      "she": "woman",
+      "girl": "woman"
+    }
+  },
+  "U+1F468": {
+    "words": {
+      "father": "man",
+      "dad": "man"
+    }
+  },
+  "U+1F468 U+200D U+1F469 U+200D U+1F467": {
+    "words": {
+      "parents": "users"
+    }
+  },
+  "U+1F469": {
+    "words": {
+      "mother": "woman",
+      "mum": "woman"
+    }
+  },
+  "U+1F46A": {
+    "words": {
+      "family": "users-group"
+    }
+  },
+  "U+1F46B": {
+    "words": {
+      "we": "users"
+    }
+  },
+  "U+1F471 U+200D U+2640 U+FE0F": {
+    "words": {
+      "sister": "woman"
+    }
+  },
+  "U+1F474": {
+    "words": {
+      "grandpa": "old"
+    }
+  },
+  "U+1F475": {
+    "words": {
+      "grandma": "old"
+    }
+  },
+  "U+1F476": {
+    "words": {
+      "baby": "baby-carriage"
+    }
+  },
+  "U+1F487": {
+    "words": {
+      "hair": null
+    }
+  },
+  "U+1F48A": {
+    "words": {
+      "medicine": "pill",
+      "panacea": null
+    }
+  },
+  "U+1F48E": {
+    "words": {
+      "expensive": "diamond",
+      "quintessential": null
+    }
+  },
+  "U+1F4A1": {
+    "words": {
+      "know": "bulb",
+      "advice": "bulb",
+      "innovation": "bulb",
+      "implication": null,
+      "cogent": null
+    }
+  },
+  "U+1F4A8": {
+    "words": {
+      "windy": "wind"
+    }
+  },
+  "U+1F4AA": {
+    "words": {
+      "confident": null
+    }
+  },
+  "U+1F4AC": {
+    "words": {
+      "say": "message",
+      "opinion": "message"
+    }
+  },
+  "U+1F4AD": {
+    "words": {
+      "suggest": "message-circle"
+    }
+  },
+  "U+1F4B0": {
+    "words": {
+      "allocation": null
+    }
+  },
+  "U+1F4B3": {
+    "words": {
+      "pay": "credit-card"
+    }
+  },
+  "U+1F4B5": {
+    "words": {
+      "money": "cash",
+      "salary": "cash"
+    }
+  },
+  "U+1F4BB": {
+    "words": {
+      "technology": "device-laptop"
+    }
+  },
+  "U+1F4BC": {
+    "words": {
+      "career": "briefcase"
+    }
+  },
+  "U+1F4C5": {
+    "words": {
+      "today": "calendar-event",
+      "schedule": "calendar"
+    }
+  },
+  "U+1F4C8": {
+    "words": {
+      "benefit": null,
+      "improve": "trending-up",
+      "correlation": null,
+      "trajectory": null
+    }
+  },
+  "U+1F4C9": {
+    "words": {
+      "reduce": "trending-down"
+    }
+  },
+  "U+1F4CA": {
+    "words": {
+      "increase": "trending-up",
+      "significant": null,
+      "demonstrate": null
+    }
+  },
+  "U+1F4CB": {
+    "words": {
+      "accountability": null
+    }
+  },
+  "U+1F4CC": {
+    "words": {
+      "consequence": null
+    }
+  },
+  "U+1F4D1": {
+    "words": {
+      "substantiate": null
+    }
+  },
+  "U+1F4D6": {
+    "words": {
+      "book": "book",
+      "open": "book"
+    }
+  },
+  "U+1F4D8": {
+    "words": {
+      "comprehensive": null
+    }
+  },
+  "U+1F4DA": {
+    "words": {
+      "story": "book-2",
+      "study": "books",
+      "prepare": "books"
+    }
+  },
+  "U+1F4DC": {
+    "words": {
+      "certificate": "certificate",
+      "legislation": null
+    }
+  },
+  "U+1F4DD": {
+    "words": {
+      "homework": "notes",
+      "apply": "notes",
+      "tentative": null
+    }
+  },
+  "U+1F4DE": {
+    "words": {
+      "call": "phone"
+    }
+  },
+  "U+1F4E2": {
+    "words": {
+      "announce": "speakerphone"
+    }
+  },
+  "U+1F4E3": {
+    "words": {
+      "advocate": null
+    }
+  },
+  "U+1F4E5": {
+    "words": {
+      "get": "inbox"
+    }
+  },
+  "U+1F4E6": {
+    "words": {
+      "it": null,
+      "box": "package",
+      "bring": "package"
+    }
+  },
+  "U+1F4F0": {
+    "words": {
+      "media": "news"
+    }
+  },
+  "U+1F4F1": {
+    "words": {
+      "phone": "device-mobile"
+    }
+  },
+  "U+1F4F7": {
+    "words": {
+      "photo": "camera"
+    }
+  },
+  "U+1F4FA": {
+    "words": {
+      "cartoons": "device-tv",
+      "TV": "device-tv",
+      "show": "device-tv"
+    }
+  },
+  "U+1F500": {
+    "words": {
+      "however": null,
+      "nevertheless": null,
+      "notwithstanding": null
+    }
+  },
+  "U+1F501": {
+    "words": {
+      "every day": "repeat"
+    }
+  },
+  "U+1F504": {
+    "words": {
+      "habit": "repeat"
+    }
+  },
+  "U+1F50B": {
+    "words": {
+      "renewable": "battery-charging"
+    }
+  },
+  "U+1F50D": {
+    "words": {
+      "find": "search",
+      "proof": "search",
+      "evidence": "search",
+      "scrutinize": "search",
+      "scrutiny": "search"
+    }
+  },
+  "U+1F50E": {
+    "words": {
+      "transparency": null
+    }
+  },
+  "U+1F512": {
+    "words": {
+      "privacy": "lock"
+    }
+  },
+  "U+1F517": {
+    "words": {
+      "although": null,
+      "attribute": null,
+      "reconcile": null
+    }
+  },
+  "U+1F51F": {
+    "words": {
+      "ten": "number-10"
+    }
+  },
+  "U+1F522": {
+    "words": {
+      "count": "numbers"
+    }
+  },
+  "U+1F525": {
+    "words": {
+      "catalyst": null
+    }
+  },
+  "U+1F526": {
+    "words": {
+      "elucidate": null
+    }
+  },
+  "U+1F52C": {
+    "words": {
+      "analyze": "microscope"
+    }
+  },
+  "U+1F52D": {
+    "words": {
+      "perspective": null,
+      "extrapolate": null
+    }
+  },
+  "U+1F551": {
+    "words": {
+      "two hours ago": "clock"
+    }
+  },
+  "U+1F570 U+FE0F": {
+    "words": {
+      "old": null
+    }
+  },
+  "U+1F58A U+FE0F": {
+    "words": {
+      "pen": "pencil"
+    }
+  },
+  "U+1F5D3 U+FE0F": {
+    "words": {
+      "last week": "calendar",
+      "plan": "calendar"
+    }
+  },
+  "U+1F5DE U+FE0F": {
+    "words": {
+      "headline": "news"
+    }
+  },
+  "U+1F5E3 U+FE0F": {
+    "words": {
+      "speak": "speakerphone",
+      "explain": "message"
+    }
+  },
+  "U+1F5FA U+FE0F": {
+    "words": {
+      "map": "map"
+    }
+  },
+  "U+1F600": {
+    "words": {
+      "happy": "mood-happy"
+    }
+  },
+  "U+1F60A": {
+    "words": {
+      "face": "mood-smile",
+      "smile": "mood-smile"
+    }
+  },
+  "U+1F60B": {
+    "words": {
+      "hungry": null
+    }
+  },
+  "U+1F62E U+200D U+1F4A8": {
+    "words": {
+      "stress": null
+    }
+  },
+  "U+1F64B": {
+    "words": {
+      "I": "user"
+    }
+  },
+  "U+1F64F": {
+    "words": {
+      "want": null
+    }
+  },
+  "U+1F680": {
+    "words": {
+      "future": "rocket"
+    }
+  },
+  "U+1F686": {
+    "words": {
+      "train": "train"
+    }
+  },
+  "U+1F689": {
+    "words": {
+      "station": "train",
+      "arrive": "train"
+    }
+  },
+  "U+1F68C": {
+    "words": {
+      "go": "bus",
+      "bus": "bus"
+    }
+  },
+  "U+1F697": {
+    "words": {
+      "car": "car"
+    }
+  },
+  "U+1F6A6": {
+    "words": {
+      "begin": "flag"
+    }
+  },
+  "U+1F6A7": {
+    "words": {
+      "prevent": "barrier-block",
+      "constrain": null
+    }
+  },
+  "U+1F6AA": {
+    "words": {
+      "close": "door",
+      "visit": "door",
+      "opportunity": null
+    }
+  },
+  "U+1F6B2": {
+    "words": {
+      "bike": "bike"
+    }
+  },
+  "U+1F6B6": {
+    "words": {
+      "walk": "walk"
+    }
+  },
+  "U+1F6BF": {
+    "words": {
+      "shower": "bath"
+    }
+  },
+  "U+1F6CB U+FE0F": {
+    "words": {
+      "room": "armchair"
+    }
+  },
+  "U+1F6CD U+FE0F": {
+    "words": {
+      "try": null
+    }
+  },
+  "U+1F6CF U+FE0F": {
+    "words": {
+      "bed": "bed"
+    }
+  },
+  "U+1F6D1": {
+    "words": {
+      "stop": "hand-stop"
+    }
+  },
+  "U+1F6D2": {
+    "words": {
+      "market": "shopping-cart",
+      "buy": "shopping-cart"
+    }
+  },
+  "U+1F6E0 U+FE0F": {
+    "words": {
+      "do": "tool"
+    }
+  },
+  "U+1F6E1 U+FE0F": {
+    "words": {
+      "responsibility": "shield",
+      "protect": "shield"
+    }
+  },
+  "U+1F7E7": {
+    "words": {
+      "orange": null
+    }
+  },
+  "U+1F914": {
+    "words": {
+      "think": null,
+      "forget": null,
+      "plausible": null
+    }
+  },
+  "U+1F91D": {
+    "words": {
+      "friend": "friends",
+      "colleague": "friends",
+      "reliable": null,
+      "consensus": null,
+      "facilitate": null
+    }
+  },
+  "U+1F932": {
+    "words": {
+      "support": null
+    }
+  },
+  "U+1F93E": {
+    "words": {
+      "play": "player-play"
+    }
+  },
+  "U+1F957": {
+    "words": {
+      "healthy": "salad"
+    }
+  },
+  "U+1F958": {
+    "words": {
+      "cook": "chef-hat"
+    }
+  },
+  "U+1F96A": {
+    "words": {
+      "lunch": "tools-kitchen-2"
+    }
+  },
+  "U+1F971": {
+    "words": {
+      "tired": "zzz"
+    }
+  },
+  "U+1F9B7": {
+    "words": {
+      "teeth": "dental"
+    }
+  },
+  "U+1F9C3": {
+    "words": {
+      "juice": "glass-full"
+    }
+  },
+  "U+1F9D1": {
+    "words": {
+      "brother": "man"
+    }
+  },
+  "U+1F9D2": {
+    "words": {
+      "boy": "man"
+    }
+  },
+  "U+1F9E0": {
+    "words": {
+      "memory": "brain",
+      "paradigm": null
+    }
+  },
+  "U+1F9E5": {
+    "words": {
+      "coat": "jacket",
+      "wear": "jacket"
+    }
+  },
+  "U+1F9E9": {
+    "words": {
+      "solution": "puzzle"
+    }
+  },
+  "U+1F9EA": {
+    "words": {
+      "methodology": null,
+      "empirical": "flask"
+    }
+  },
+  "U+1F9EC": {
+    "words": {
+      "intrinsic": null
+    }
+  },
+  "U+1F9ED": {
+    "words": {
+      "journey": "compass",
+      "lead": "compass",
+      "ethical": null,
+      "pragmatic": null
+    }
+  },
+  "U+1F9F1": {
+    "words": {
+      "make": "hammer",
+      "despite": null
+    }
+  },
+  "U+1F9F3": {
+    "words": {
+      "suitcase": "luggage",
+      "travel": "luggage"
+    }
+  },
+  "U+1F9F9": {
+    "words": {
+      "clean": "wash"
+    }
+  },
+  "U+1FA7A": {
+    "words": {
+      "appointment": "stethoscope",
+      "alleviate": null
+    }
+  },
+  "U+1FA91": {
+    "words": {
+      "desk": "desk",
+      "sit": "armchair"
+    }
+  },
+  "U+1FA99": {
+    "words": {
+      "cheap": "coin"
+    }
+  },
+  "U+1FAA5": {
+    "words": {
+      "brush": "brush"
+    }
+  },
+  "U+1FAF4": {
+    "words": {
+      "take": null
+    }
+  },
+  "U+1FAF6": {
+    "words": {
+      "help": "heart-handshake"
+    }
+  },
+  "U+21AA U+FE0F": {
+    "words": {
+      "circumvent": null
+    }
+  },
+  "U+23E9": {
+    "words": {
+      "tomorrow": "calendar-plus"
+    }
+  },
+  "U+23EA": {
+    "words": {
+      "yesterday": "calendar-minus"
+    }
+  },
+  "U+23F0": {
+    "words": {
+      "early": "alarm",
+      "deadline": "alarm"
+    }
+  },
+  "U+23F1 U+FE0F": {
+    "words": {
+      "now": "clock",
+      "already": null
+    }
+  },
+  "U+23F3": {
+    "words": {
+      "spend": "hourglass",
+      "scarce": null,
+      "ephemeral": null
+    }
+  },
+  "U+2600 U+FE0F": {
+    "words": {
+      "sunny": "sun"
+    }
+  },
+  "U+2602 U+FE0F": {
+    "words": {
+      "umbrella": "umbrella"
+    }
+  },
+  "U+2615": {
+    "words": {
+      "cup": "cup"
+    }
+  },
+  "U+267B U+FE0F": {
+    "words": {
+      "sustainable": "recycle"
+    }
+  },
+  "U+2696 U+FE0F": {
+    "words": {
+      "decision": "scale",
+      "decide": "scale",
+      "inequality": "scale",
+      "compare": "scale",
+      "albeit": null,
+      "disparity": null,
+      "juxtaposition": null
+    }
+  },
+  "U+2699 U+FE0F": {
+    "words": {
+      "implement": "settings"
+    }
+  },
+  "U+26A0 U+FE0F": {
+    "words": {
+      "undermine": null,
+      "exacerbate": null
+    }
+  },
+  "U+26A1": {
+    "words": {
+      "efficient": "bolt"
+    }
+  },
+  "U+26BD": {
+    "words": {
+      "football": "ball-football"
+    }
+  },
+  "U+26F0 U+FE0F": {
+    "words": {
+      "challenge": "mountain"
+    }
+  },
+  "U+2705": {
+    "words": {
+      "finish": "circle-check",
+      "feasible": null,
+      "corroborate": null
+    }
+  },
+  "U+2708 U+FE0F": {
+    "words": {
+      "abroad": "plane"
+    }
+  },
+  "U+2709 U+FE0F": {
+    "words": {
+      "letter": "mail"
+    }
+  },
+  "U+2728": {
+    "words": {
+      "new": "sparkles"
+    }
+  },
+  "U+2744 U+FE0F": {
+    "words": {
+      "cold": "snowflake"
+    }
+  },
+  "U+2764 U+FE0F": {
+    "words": {
+      "love": "heart"
+    }
+  },
+  "U+27A1 U+FE0F": {
+    "words": {
+      "therefore": null,
+      "consequently": null
+    }
+  },
+  "U+2B50": {
+    "words": {
+      "important": "star"
+    }
+  },
+  "U+31 U+FE0F U+20E3": {
+    "words": {
+      "one": "number-1"
+    }
+  },
+  "U+32 U+FE0F U+20E3": {
+    "words": {
+      "two": "number-2"
+    }
+  },
+  "U+33 U+FE0F U+20E3": {
+    "words": {
+      "three": "number-3"
+    }
+  },
+  "U+34 U+FE0F U+20E3": {
+    "words": {
+      "four": "number-4"
+    }
+  },
+  "U+35 U+FE0F U+20E3": {
+    "words": {
+      "five": "number-5"
+    }
+  },
+  "U+36 U+FE0F U+20E3": {
+    "words": {
+      "six": "number-6"
+    }
+  },
+  "U+37 U+FE0F U+20E3": {
+    "words": {
+      "seven": "number-7"
+    }
+  },
+  "U+38 U+FE0F U+20E3": {
+    "words": {
+      "eight": "number-8"
+    }
+  },
+  "U+39 U+FE0F U+20E3": {
+    "words": {
+      "nine": "number-9"
+    }
+  }
+}
