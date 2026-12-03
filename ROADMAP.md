@@ -1139,3 +1139,402 @@ Niyat yoki kodni ko‘zdan kechirishga asoslanib `PASS` qo‘yma. Faqat phase ex
 8. Butun loyiha bo‘yicha TTS audit va strict clip gate’ni bajar.
 
 **Birinchi release maqsadi “barcha CEFR badge’lari bor” emas. Maqsad: ingliz tilini deyarli bilmaydigan odam LearnEnglish’ni ochadi, interfeysni tushunadi, foydali birinchi darsni tugatadi, ertasi kuni aybdorliksiz qaytadi va yaxshi tuzilgan birinchi oy orqali barqaror rivojlanadi.**
+
+---
+
+# 22. MANDATORY — TO‘LIQ SPEAKING STUDIO (WHISPER + SPEECH FEEDBACK)
+
+**Status: REQUIRED PRODUCT SCOPE. Bu bo‘lim optional idea yoki keyingi noaniq enhancement emas.** Speaking barcha CEFR bosqichlarida ishlaydigan, A1 beginner uchun ham qulay, B2–C2 uchun esa murakkab va chuqur bo‘ladigan to‘liq o‘quv tizimi sifatida qurilishi shart. Faqat mikrofon tugmasi, audio-to-text yoki AI chat qo‘shish bu talabni bajarmaydi. Har bir feature real learner muammosini hal qilishi, test va dalil bilan tasdiqlanishi kerak.
+
+## 22.1. Asosiy arxitektura va Whisper integratsiyasi
+
+- [ ] Speaking audio capture uchun aniq, provider-agnostic `SpeechToText` interface yarat: Whisper birinchi qo‘llab-quvvatlanadigan ASR provider bo‘lsin; provider almashtirish UI va lesson logic’ni buzmasin.
+- [ ] Whisper integratsiyasini server-side bajar; API key, model credential yoki maxfiy endpoint hech qachon browser bundle, client log, analytics yoki repositoryga chiqmasin.
+- [ ] Model/provider tanlovi config orqali boshqarilsin; provider mavjud emas, timeout, rate limit, network uzilishi yoki quota tugashi holatlari aniq handle qilinsin.
+- [ ] Audio format, sample rate, duration, file size va request payload uchun server-side limitlar bo‘lsin; MIME type va haqiqiy audio decode tekshirilsin.
+- [ ] Audio upload xavfsiz, authenticated va abuse/rate-limit himoyali bo‘lsin. Boshqa user audio/transcriptiga kirishning iloji bo‘lmasin.
+- [ ] Transcription natijasi `text`, `language`, `segments`/timestamps (provider qaytarsa), `confidence` yoki ishonchlilik holati, `provider`, `model`, `processing metadata` kabi typed schema bilan validatsiya qilinsin. Provider bermaydigan confidence yoki word timingni soxta yasama.
+- [ ] Uzbek va English UI/feedbackni qo‘llab-quvvatla, lekin learner English gapirayotgan topshiriqda ASR language hint English bo‘lsin. Mixed-language code-switch holatida transkript xatosi ehtimolini hisobga ol.
+- [ ] Whisper transkripsiyasi talaffuz bahosi deb ko‘rsatilmasin. ASR — aytilgan nutqni matnga aylantiradi; phoneme/pronunciation/prosody bahosi alohida tekshirilgan modul va dalil talab qiladi.
+- [ ] ASR ishlamasa learnerni bloklama: qayta yozish, audio qayta tinglash, transcriptni qo‘lda tuzatish yoki matnli muqobil topshirish yo‘li bo‘lsin. Muqobil yo‘l speaking natijasini avtomatik “passed” qilmasin.
+- [ ] AI/Whisper key yo‘q holatda butun kurs ishlashda davom etsin. Speaking uchun aniq cheklangan fallback: model audio/transcription feedback yo‘qligini ochiq aytish, prompt + self-check + model answer + text response mashqi.
+
+## 22.2. Learner UX — yozishdan feedbackgacha
+
+- [ ] Har bir speaking taskda maqsad, daraja, taxminiy vaqt, prompt, kerakli vocabulary/grammar va topshirish sharti aniq ko‘rsatilsin.
+- [ ] Mikrofon permission so‘rashdan oldin nima uchun kerakligi tushuntirilsin. Permission denied, mic topilmagan, boshqa app micni band qilgan, recording interrupted va browser unsupported holatlari uchun foydali Uzbek xabarlar bo‘lsin.
+- [ ] Record, pause (faqat task ruxsat etsa), resume, stop, discard, retry va playback boshqaruvlari bo‘lsin. Tasodifiy tap bilan yozuv yo‘qolmasin.
+- [ ] Recording davomiyligi va limit ko‘rinib tursin; majburiy countdown yoki bosim beruvchi timer bo‘lmasin, faqat imtihon simulyatsiyasida task qoidasi sifatida ishlatilsin.
+- [ ] Learner yuborishdan oldin o‘z audio yozuvini tinglay olsin. Yozuv sifati past bo‘lsa qayta yozish tavsiya qilinsin.
+- [ ] Transkript audio bilan bog‘liq holda ko‘rsatilsin. Learner ASR xatosini belgilashi/tuzatishi mumkin bo‘lsin; tuzatilgan transcript original ASR natijasidan alohida saqlansin.
+- [ ] Feedback kelayotganda loading/progress, cancel/retry, timeout va offline state ko‘rsatilsin. UI qotib qolmasin.
+- [ ] Har bir taskdan keyin learnerga 1) nima yaxshi bo‘ldi, 2) eng muhim 1–3 tuzatish, 3) yaxshilangan namuna, 4) keyingi aniq mashq ko‘rsatilsin. Beginnerga bir urinishda o‘nlab xato tashlama.
+- [ ] Learner keyingi darsga o‘tish uchun AI bahosiga majburiy bog‘lanmasin; deterministic lesson progress qoidalari saqlansin.
+- [ ] Mobile-first responsive UI, keyboard navigation, screen reader label, visible focus, katta touch target, recording holatini rangdan tashqari matn/icon bilan ham bildirish talab qilinadi.
+
+## 22.3. Speaking curriculum — A1 dan C2 gacha
+
+- [ ] Har bir CEFR darajasi uchun alohida speaking progression, learning outcomes, task bank, rubrics va prerequisites bo‘lsin. Bir xil promptni faqat qiyinroq label bilan qayta ishlatma.
+- [ ] A1: ism, tanishuv, oila, kundalik buyumlar, vaqt, sonlar, oddiy ehtiyojlar, qisqa savol-javob, 1–3 sodda gap; tayanch so‘zlar, sentence frames, Uzbek ko‘rsatma va namuna bilan.
+- [ ] A2: kundalik vaziyatlar, yo‘l so‘rash, xarid, reja, o‘tgan voqea, qisqa tavsif, 4–8 bog‘langan gap va oddiy follow-up savollar.
+- [ ] B1: tajriba va voqeani izchil hikoya qilish, sabab/oqibat, fikr bildirish, taqqoslash, reja va muammo yechimini tushuntirish, follow-up savolga mustaqil javob.
+- [ ] B2: abstrakt mavzu, argument, afzallik/kamchilik, dalil va misol, nuqtai nazarni himoya qilish, spontan follow-up va uzunroq monolog.
+- [ ] C1: murakkab mavzuda ravon va aniq nutq, nuance, register, idiomatic language, qarama-qarshi pozitsiyalar, strukturali taqdimot va spontan muhokama.
+- [ ] C2: murakkab va nozik ma’nolarni aniq yetkazish, uslub/registerni vaziyatga mos o‘zgartirish, implicit meaning, yuqori darajadagi spontan munozara va professional/akademik nutq.
+- [ ] Har darajada kamida: guided response, repeat-and-improve, picture/scene description (rasm ishlatilsa accessibility tavsifi bilan), question-answer, short monologue, dialogue/simulation, pronunciation/listening-linked speaking, review va cumulative checkpoint.
+- [ ] Tasklar yoshga mos, xavfsiz va madaniy jihatdan hurmatli bo‘lsin. Shaxsiy sir, aniq manzil, telefon, parol yoki boshqa maxfiy ma’lumotni gapirishni so‘rama.
+- [ ] Har prompt uchun level, objective, expected response range, acceptable alternatives, key vocabulary, grammar focus, rubric va reference answer saqlansin. Bitta “exact answer”ga qattiq bog‘lab qo‘yma.
+- [ ] Model answer tabiiy, darajaga mos va original bo‘lsin; foydalanuvchiga mualliflik huquqi bilan himoyalangan dialog yoki uzun matnni ko‘chirib bermasin.
+- [ ] Speaking tasklar reading/listening/writing bilan integratsiya qilinsin, ammo har bir skill mustaqil bajariladigan va progressi alohida o‘lchanadigan bo‘lsin.
+
+## 22.4. Feedback va baholash — halol, izohli, CEFRga mos
+
+- [ ] Feedback kamida quyidagi alohida o‘lchovlarni ajratsin: task completion/relevance, grammar, vocabulary, coherence/organization, intelligibility/pronunciation (faqat ishonchli signal mavjud bo‘lsa), fluency/pace (faqat o‘lchash asosli bo‘lsa).
+- [ ] Whisper transcriptidan pronunciation score, accent score, fluency score yoki CEFR levelni avtomatik chiqarma. Har bir score uchun mos signal, validatsiya va known limitations bo‘lishi shart.
+- [ ] Accentni “native”ga o‘xshashligi uchun jazolama. Maqsad — tushunarlilik, mazmun va vazifaga mos nutq; turli inglizcha aksentlar hurmat qilinsin.
+- [ ] ASR confidence past, audio shovqinli, kesilgan yoki transcript taskga mos kelmasa, numeric score bermasdan “ishonchli baholash uchun audio yetarli emas” deb ayt va retry taklif qil.
+- [ ] Grammar correction transcriptga bog‘liq ekanini ochiq ko‘rsat: ASR noto‘g‘ri eshitgan bo‘lishi mumkin. Learner tasdiqlamagan transcript asosida qat’iy xulosa qilma.
+- [ ] Har correction uchun learner aytgan variant, yaxshilangan variant, Uzbek tilida qisqa sabab va yangi misol bo‘lsin. To‘g‘ri alternativ ifodalarni xato deb belgilama.
+- [ ] Feedback CEFR descriptorlariga tayanishi, task rubrics versiyalangan bo‘lishi va bir xil javob bir xil sharoitda barqaror natija berishi tekshirilishi kerak.
+- [ ] AI bahosi taxminiy formative feedback ekanini ko‘rsat; rasmiy CEFR sertifikati, IELTS band yoki professional examiner natijasi sifatida taqdim etma.
+- [ ] IELTS Speaking simulyatsiyasi B2 progression gate’dan keyin ochilsin. Part 1/2/3, prep time, speaking time, follow-up va alohida rubric bo‘lsin; rasmiy IELTS scoringga teng deb da’vo qilinmasin.
+- [ ] Har urinishda to‘liq javobni qayta yozib berish o‘rniga learnerning o‘z gapini yaxshilashiga yordam ber; xatoni yashirma, lekin uyaltirma.
+
+## 22.5. Pronunciation va listening bilan bog‘lanish
+
+- [ ] Pronunciation alohida capability sifatida ishlab chiqilsin: minimal pairs, stress, syllable, connected speech, intonation va darajaga mos sound practice.
+- [ ] Agar phoneme-level scoring ishlatilsa, u haqiqiy fonetik alignment/model bilan asoslanishi, til/aksent bo‘yicha validatsiya qilinishi va confidence bilan berilishi shart. Bunday modul bo‘lmasa, pronunciation uchun ball ko‘rsatma.
+- [ ] Learner reference audio va o‘z yozuvini ketma-ket tinglay olsin; tezlikni pasaytirish audio pitchni buzmasdan yoki buzilishini aniq bildirgan holda amalga oshirilsin.
+- [ ] Segment/timestamp mavjud bo‘lsa, transcript bo‘ylab tegishli audio qismga o‘tish mumkin bo‘lsin; timestamp bo‘lmasa soxta word highlighting yaratma.
+- [ ] Replay, slow playback, transcript reveal va Uzbek explanation bosqichma-bosqich ishlasin; listening javobini oldindan oshkor qilma.
+
+## 22.6. Progress, review va shaxsiylashtirish
+
+- [ ] Har speaking task natijasi task ID, level, rubric version, attempt, transcript provenance, feedback status va timestamp bilan saqlansin; audio saqlash alohida consent va retention policy talab qiladi.
+- [ ] Speaking progress faqat “necha marta gapirdi” bilan o‘lchanmasin. Task completion, mustaqillik, takroriy xato, qayta urinishdagi yaxshilanish va turli mavzudagi transfer hisobga olinsin.
+- [ ] Weakness bo‘yicha targeted practice yaratilishi mumkin, lekin bitta ASR xatosi doimiy learner weakness sifatida yozilmasin.
+- [ ] Spaced review speaking uchun ham ishlasin: avvalgi grammar/vocabulary maqsadlarini yangi promptda qayta ishlat; missed-day backlog yoki jazolovchi streak yaratma.
+- [ ] Progress summary learnerga sodda Uzbek tilida “nima yaxshilandi / nimani mashq qilamiz / keyingi qadam” ko‘rinishida berilsin.
+- [ ] AI tavsiyasi mavjud bo‘lmasa ham core progress deterministic va tushunarli bo‘lsin; AI noto‘g‘ri natijasi mastery yoki level unlockni yakka o‘zi o‘zgartirmasin.
+
+## 22.7. Privacy, safety va data lifecycle
+
+- [ ] Mikrofon yozuvi boshlanishidan oldin aniq consent; recording indicator doim ko‘rinib tursin.
+- [ ] Default holatda raw audio doimiy saqlanmasin. Transcription/feedback uchun zarur vaqtinchalik processingdan keyin o‘chirish siyosati aniq bo‘lsin. Audio saqlash yoki keyinchalik model training uchun ishlatish alohida, ixtiyoriy va aniq consent talab qiladi; default — training uchun ishlatilmaydi.
+- [ ] Learner audio/transcriptini reklama, unrelated analytics yoki boshqa foydalanuvchilar bilan ulashma. Loglarda raw audio, to‘liq transcript, token yoki shaxsiy ma’lumot bo‘lmasin.
+- [ ] User o‘z audio/transcript tarixini ko‘rish va o‘chirish imkoniga ega bo‘lsin; o‘chirish retention/backups siyosatida aniq aks etsin.
+- [ ] Minorlar uchun xavfsiz defaultlar: begona odam bilan real-time public voice chat yo‘q; AI promptlar xavfsiz; shaxsiy ma’lumot so‘ralmaydi; inappropriate content filter va report path mavjud.
+- [ ] Provider data retention, region, training policy va terms tekshirilmasdan productionga ulama. Privacy policy va UI bayonotlari amaldagi texnik xatti-harakatga mos bo‘lsin.
+
+## 22.8. Quality, performance va observability
+
+- [ ] Real device/browser matrix: Android Chrome, iOS Safari, desktop Chrome/Firefox/Safari (qo‘llab-quvvatlash doirasiga qarab); permission, recording, upload, playback va retry tekshirilsin.
+- [ ] Audio capture sample rate/browser codec farqlari normalizatsiya qilinsin; buzilgan, silent, clipped, juda past volume va background-noise audio holatlari test qilinsin.
+- [ ] Maksimal recording duration, upload size, concurrency, request timeout va retry policy belgilanib, server-side enforce qilinsin.
+- [ ] P50/P95 transcription latency, success/failure rate, provider error class va cost kabi aggregate metrics privacy-safe tarzda o‘lchansin; audio yoki transcript telemetryga qo‘shilmasin.
+- [ ] Duplicate submission/idempotency, cancel, retry, network reconnect va tab refresh holatlari progressni ikki marta yozmasin.
+- [ ] Accessibility: mic permission keyboarddan boshqarilsin, screen reader recording/transcription state’ni e’lon qilsin, waveform yagona status indikatori bo‘lmasin.
+- [ ] Performance/cost limitlar real traffic estimate bilan belgilanib, provider limitiga yetganda foydalanuvchiga tushunarli fallback ko‘rsatilsin.
+
+## 22.9. Mandatory test matrix va acceptance gate
+
+- [ ] Unit tests: audio validation, schema validation, provider adapter, timeout/retry, confidence handling, transcript correction provenance, rubric calculation, CEFR task gating.
+- [ ] Integration tests: browser recording → secure upload → Whisper adapter/mock → validated transcript → feedback → persisted attempt → progress summary.
+- [ ] End-to-end tests: permission allow/deny, no microphone, record/replay/retry, silence, noisy/unclear audio, long recording, upload failure, provider outage, AI key missing, refresh/resume, mobile viewport.
+- [ ] Security tests: unauthorized upload/read/delete, cross-user access, payload abuse, rate limit, secret exposure, raw audio in logs, consent enforcement.
+- [ ] Linguistic QA: A1–C2 har darajadan turli gender/age shartlarini taxmin qilmaydigan, turli aksent va speech rate bilan yozilgan rozilikli test audio; transkript xatolari va bias tahlili. Real odam audio ishlatilsa aniq rozilik va minimal data talab qilinadi.
+- [ ] ASR quality uchun test corpus va language-specific metric (masalan WER) ishlat; lekin WERning o‘zi pedagogik sifatni isbotlamasligini qayd et.
+- [ ] Har CEFR darajasida beginner/normal/advanced task namunalari, reference response va rubric human reviewdan o‘tsin. C1/C2 tasklarini faqat AI o‘zi tasdiqlamasin.
+- [ ] Pronunciation scoring yoqilishidan oldin alohida validation set, inter-rater comparison, confidence calibration va accent fairness review talab qilinadi. Gate o‘tmasa pronunciation scoring disabled qoladi.
+- [ ] Barcha provider xatolari va fallback yo‘llari test qilinsin; mock test real provider integratsiyasi ishlashini isbotlamaydi. Real staging smoke test alohida qayd etilsin.
+- [ ] Speaking Studio `PASS` bo‘lishi uchun barcha yuqoridagi critical UX, privacy, security, CEFR, fallback va test gate’lari dalil bilan bajarilsin. Qisman ishlaydigan mikrofon yoki transcriptni `DONE` deb belgilama.
+
+## 22.10. Implementation order va release rule
+
+1. [ ] Avval task schema, CEFR curriculum map, rubric versioning va deterministic text-only fallback.
+2. [ ] Keyin secure audio capture/upload, provider interface va Whisper adapter.
+3. [ ] Keyin transcript review, correction provenance va reliable feedback pipeline.
+4. [ ] Keyin A1–A2 guided speaking UX va content QA; real beginner usability test.
+5. [ ] Keyin B1–B2 spontaneous tasks, integrated speaking/listening va IELTS gate.
+6. [ ] Keyin C1–C2 advanced discourse tasks va expert/human curriculum review.
+7. [ ] Pronunciation scoring faqat mustaqil ilmiy/linguistic validationdan keyin; Whisper borligi uchun avtomatik qo‘shilmaydi.
+8. [ ] Finalda privacy/security/accessibility/performance audit, full test matrix va production smoke test.
+
+**Release sharti:** Speaking Studio butun CEFR progression bo‘yicha ishlashi, Whisper xatosida ham learnerni tashlab qo‘ymasligi, audio maxfiyligini saqlashi va aytib bo‘lmaydigan narsaga ball qo‘ymasligi shart. Bu bo‘limning har bir checkboxi implementatsiya va test dalili bilan `PROGRESS.md`da kuzatilsin. Human review talab qiladigan bandlar soxta PASS emas, `BLOCKED` yoki `PARTIAL` bo‘lib qolsin.
+
+---
+
+# 23. MANDATORY — FULL LEARNING PLATFORM EXPANSION & PRODUCT GAP AUDIT
+
+**Maqsad:** LearnEnglish faqat darslar ro‘yxati yoki AI chat emas, balki learnerni boshlang‘ich nuqtadan mustaqil va ishonchli ingliz tilidan foydalanishgacha olib boradigan yaxlit ta’lim platformasi bo‘lishi kerak. Ushbu bo‘lim mavjud 0–22-bo‘limlarni almashtirmaydi. Takroriy funksiyalar qayta qurilmasin: avval mavjud holat audit qilinsin, keyin faqat yetishmayotgan yoki sifatsiz qismlar bajarilsin.
+
+## 23.1. Barcha skilllarni yagona o‘quv tizimiga birlashtirish
+
+- [ ] Reading, Listening, Speaking, Writing, Grammar, Vocabulary va Pronunciation uchun yagona curriculum map tuzilsin; har bir skillning alohida maqsadi va progressi saqlansin.
+- [ ] Bir mavzu turli skilllarda mazmunan bog‘lansin: masalan, yangi vocabulary avval kontekstda ko‘rilsin, keyin tinglansin, gapda ishlatilsin va yozuvda qo‘llansin.
+- [ ] Har bir lesson aniq learning objective, prerequisite, teaching content, guided practice, independent practice, feedback va mastery checkga ega bo‘lsin.
+- [ ] Learner bir skillda kuchli, boshqasida sust bo‘lishi mumkin; umumiy CEFR taxmini skill natijalarini yashirmasin.
+- [ ] Kurs ichida oldingi mavzular qayta uchrasin (spiral curriculum); faqat yangi mavzularni ketma-ket berish bilan cheklanma.
+- [ ] Har bir daraja yakunida cumulative review va real-life integrated task bo‘lsin.
+
+## 23.2. Grammar Studio — qoidani tushunish va qo‘llash
+
+- [ ] A1–C2 uchun grammar syllabus prerequisite va murakkablik bo‘yicha tartiblansin; mavzular orasida bo‘shliq yoki asossiz sakrash bo‘lmasin.
+- [ ] Har mavzuda sodda Uzbek explanation, tabiiy English misollar, form/meaning/use, affirmative/negative/question shakllari va keng tarqalgan xatolar ko‘rsatilsin.
+- [ ] Learner qoidani faqat yodlamasin: controlled exercise → gap tuzish → kontekstda qo‘llash → erkin foydalanish bosqichlaridan o‘tsin.
+- [ ] V1/V2/V3, irregular verbs, tense/aspect, modal verbs, articles, prepositions, conditionals, passive, reported speech, clauses, collocations va advanced grammar uchun to‘liq reference bo‘lsin.
+- [ ] Mashqlar javobi, izohi va noto‘g‘ri variant nima sababdan noto‘g‘ri ekanini ko‘rsatsin; bir nechta grammatik jihatdan to‘g‘ri javoblar qabul qilinsin.
+- [ ] Xatolar takrorlansa, aynan shu grammar point uchun qisqa targeted revision tavsiya qilinsin.
+- [ ] Grammar progress faqat test balli bilan emas, yangi kontekstda to‘g‘ri qo‘llay olish bilan tekshirilsin.
+
+## 23.3. Vocabulary & Phrase Studio
+
+- [ ] So‘zlar CEFR, topic, frequency, part of speech, pronunciation, meaning, example, collocation va word family metadata bilan boshqarilsin.
+- [ ] Har bir so‘z uchun kontekstli Uzbek ma’no, tabiiy English misol, talaffuz audio (mavjud va tekshirilgan bo‘lsa), word forms va keng tarqalgan collocation berilsin.
+- [ ] Vocabulary faqat alohida so‘zlardan iborat bo‘lmasin: phrases, phrasal verbs, collocations, chunks, functional language va kundalik iboralar ham o‘rgatilsin.
+- [ ] Learnerning shaxsiy vocabulary notebook’i bo‘lsin: saqlash, belgilash, qidirish, takrorlash va o‘rganganini kontekstda ishlatish.
+- [ ] Spaced repetition intervali learner javobiga moslashsin; “known / learning / difficult” holatlari qayta ko‘rib chiqilsin.
+- [ ] So‘z tarjimasi kontekstga bog‘liqligi ko‘rsatilsin; bitta Uzbek tarjima barcha holatlarda yagona ma’no deb berilmasin.
+- [ ] Word search, topic packs, synonyms/antonyms va word-family practice darajaga mos ishlasin.
+- [ ] Takrorlash tizimi haddan tashqari katta backlog, jazolovchi streak yoki kunlik bosim yaratmasin.
+
+## 23.4. Reading Lab — chuqur o‘qib tushunish
+
+- [ ] A1–C2 uchun darajaga mos original matnlar, dialoglar, qisqa hikoyalar, maqolalar va amaliy matnlar bo‘lsin.
+- [ ] Har bir matn uchun reading objective, estimated difficulty, vocabulary support va comprehension tasklar belgilansin.
+- [ ] Skimming, scanning, main idea, detail, inference, reference words, tone, author purpose, argument va evidence topish bosqichma-bosqich o‘rgatilsin.
+- [ ] Learner matndan dalilni belgilab javobini asoslay olsin; noto‘g‘ri javobda tegishli paragraph/sentencega qaytarilsin.
+- [ ] Unknown word lookup matnni butunlay tark etmasdan ishlasin; learner kontekstdan taxmin qilishni ham mashq qilsin.
+- [ ] Matn uzunligi, vocabulary density va sintaksis darajaga mos QA’dan o‘tsin.
+- [ ] Accessibility uchun matn semantik HTML, yaxshi spacing, keyboard navigation va kerakli joyda audio alternative bilan berilsin.
+
+## 23.5. Listening Lab — real nutqni tushunish
+
+- [ ] A1–C2 audio progression tezlik, accent variety, speaker count, noise va vocabulary murakkabligi bo‘yicha bosqichlansin.
+- [ ] Gist, specific information, detail, inference, speaker attitude, intention, signposting va note-taking alohida mashq qilinsin.
+- [ ] Birinchi tinglashda transcript avtomatik ko‘rsatilmasin; learner avval mustaqil tinglab javob berishi, keyin transcript va izohni ochishi mumkin bo‘lsin.
+- [ ] Audio replay, segment replay va playback speed boshqaruvi bo‘lsin; audio mazmunini buzadigan manipulyatsiya qilinmasin.
+- [ ] Turli tushunarli English accents bilan exposure berilsin; bitta aksentni yagona to‘g‘ri model sifatida ko‘rsatma.
+- [ ] Har audio uchun transcript, speaker labels, audio source/licence, CEFR metadata va human QA holati yuritilsin.
+- [ ] Audio yo‘q yoki buzilgan bo‘lsa, learnerni bo‘sh player bilan qoldirma; fallback va aniq xabar bo‘lsin.
+
+## 23.6. Writing Studio — yozish ko‘nikmasini haqiqiy rivojlantirish
+
+- [ ] Writing progression A1–C2 bo‘yicha sentence → paragraph → connected text → essay/report/review/email/proposal kabi janrlarga bosqichlansin.
+- [ ] Planning, outlining, drafting, revising, proofreading va final submission alohida o‘rgatilsin.
+- [ ] Feedback task achievement, organization, coherence, grammar, vocabulary va registerni ajratsin; bitta umumiy ball bilan cheklanmasin.
+- [ ] AI correction original learner textni saqlasin; har o‘zgarish sababi va alternativ variant tushuntirilsin.
+- [ ] Learnerning yozuvini to‘liq AI yozib berib, uni learner ishi sifatida ko‘rsatma; avval yo‘l-yo‘riq, keyin learner revision.
+- [ ] Draft history va qayta yozilgan versiyalarni solishtirish imkoniyati bo‘lsin; private writing default holatda ommaga ko‘rinmasin.
+- [ ] IELTS Writing tasklari umumiy writing foundationdan ajratilgan exam mode’da, B2 progression gate’dan keyin taqdim etilsin; score rasmiy baho deb ko‘rsatilmasin.
+
+## 23.7. Pronunciation & Phonetics Foundation
+
+- [ ] English sound inventory, vowel/consonant contrasts, syllables, word stress, sentence stress, rhythm, linking va intonation A1 dan boshlab bosqichma-bosqich o‘rgatilsin.
+- [ ] Minimal pair mashqlari va audio contrastlar inson tomonidan tekshirilsin.
+- [ ] IPA ixtiyoriy ko‘rinishda, sodda izoh bilan berilsin; beginnerga fonetik belgilarni majburiy yodlatma.
+- [ ] Audio feedback mavjud bo‘lmagan paytda pronunciation score uydirma; transcriptning o‘zi talaffuz dalili emas.
+- [ ] Learnerga tushunarli talaffuz va kommunikativ aniqlik maqsad qilinsin; native accentga o‘xshashlik shart qilinmasin.
+
+## 23.8. Practical English — real-life communication
+
+- [ ] Everyday English bo‘limi salomlashish, tanishish, savol berish, yordam so‘rash, tushunmaganini bildirish, fikr bildirish va muloyim javob berishni qamrasin.
+- [ ] Telefon, sayohat, transport, ta’lim, do‘kon, xizmat ko‘rsatish, uchrashuv va kundalik vaziyatlar uchun xavfsiz dialog simulyatsiyalari bo‘lsin.
+- [ ] Formal/informal register, politeness, tone va vaziyatga mos iboralar tushuntirilsin.
+- [ ] Role-play AI mavjud bo‘lmasa ham model dialog, choice-based scenario yoki self-practice orqali ishlasin.
+- [ ] Dialoglar real hayotga mos, yoshga mos va shaxsiy ma’lumot talab qilmaydigan bo‘lsin.
+
+## 23.9. Learner Toolkit — doimiy yordamchi vositalar
+
+- [ ] Darajaga mos English–Uzbek va Uzbek–English dictionary/reference experience; so‘zning kontekst, word form va misollarini ko‘rsatish.
+- [ ] Grammar reference, irregular verbs reference, common phrases va pronunciation guide bir joydan topilsin.
+- [ ] Qidiruv dars, so‘z, grammar topic va skill bo‘yicha ishlasin; natijalar daraja bilan filtrlanishi mumkin bo‘lsin.
+- [ ] Bookmark/favorites, recently studied va personal notes learnerga foydali bo‘lsin.
+- [ ] Har bir tool mobil ekranda qulay, tez va keyboard/screen reader bilan foydalaniladigan bo‘lsin.
+- [ ] Dictionary/reference kontenti tekshirilgan manba va litsenziya talablariga rioya qilsin; noma’lum manbadan avtomatik ko‘chirma qilinmasin.
+
+## 23.10. Adaptive Learning & Personal Study Plan
+
+- [ ] Placement natijasi bitta umumiy leveldan tashqari skill-level diagnostic profile bersin; yetarli dalil bo‘lmagan skill “not assessed” deb ko‘rsatilsin.
+- [ ] Learner maqsadi, mavjud vaqti va diagnostic natijaga ko‘ra realistik study plan taklif qilinsin; foydalanuvchi uni o‘zgartira olsin.
+- [ ] Adaptive engine keyingi mashqni mastery, recency, error pattern va prerequisite asosida tanlasin; faqat AI taxminiga tayanmasin.
+- [ ] Qayta o‘rganish, aralash review va oldingi bilimni yangi vaziyatda qo‘llash rejalashtirilsin.
+- [ ] Learnerga “nega aynan shu dars tavsiya qilindi?” degan savolga tushunarli sabab ko‘rsatilsin.
+- [ ] Kunlik maqsad moslashuvchan bo‘lsin; o‘tkazib yuborilgan kunlar uchun qarzdorlik yoki uyaltirish bo‘lmasin.
+- [ ] Learner o‘z maqsadi, reja va progress ma’lumotlarini ko‘rishi va tuzatishi mumkin bo‘lsin.
+
+## 23.11. Assessment, Exams & Honest Progress
+
+- [ ] Placement, lesson quiz, unit review, level checkpoint va cumulative assessment bir-biridan aniq farqlansin.
+- [ ] Assessment blueprint har bir skill va CEFR descriptorini qamrasin; savollar bir xil ko‘nikmani takror-takror o‘lchab qolmasin.
+- [ ] Savollar banki, answer key, distractor rationale va scoring rule versiyalansin; test tasodifiy tartibda ishlashi mumkin bo‘lsin.
+- [ ] Level unlock faqat badge yoki bitta testga emas, zarur skill evidence va mastery thresholdga asos­lansin.
+- [ ] IELTS/TOEFL/Cambridge kabi exam preparation bo‘lsa, rasmiy imtihon formatiga oid materiallar faqat tekshirilgan va ruxsat etilgan manbalardan olinsin; rasmiy test bilan tenglashtirilmasin.
+- [ ] Progress dashboard “o‘tilgan darslar” bilan cheklanmasin: skill progress, mastered topics, review due, recent improvement va next step ko‘rsatsin.
+- [ ] Noaniq yoki yetarli bo‘lmagan ma’lumotdan CEFR level, IELTS band yoki boshqa sertifikatga o‘xshash xulosa chiqarilmasin.
+
+## 23.12. Content Operations & Linguistic Quality System
+
+- [ ] Dars va mashqlar uchun yagona typed content schema, stable ID, CEFR metadata, skill tag, objective, answer key va version bo‘lsin.
+- [ ] Content authoring va review pipeline: draft → linguistic review → pedagogical review → audio/media QA → automated validation → release.
+- [ ] Duplicate lesson, broken reference, missing translation, invalid answer, wrong level, orphan audio va stale content avtomatik aniqlansin.
+- [ ] Har bir English sentence tabiiylik, grammar, spelling, punctuation va context bo‘yicha tekshirilsin; Uzbek tarjima mazmunni buzmasin.
+- [ ] AI-generated content hech qachon review qilinmasdan avtomatik production curriculumga kiritilmasin.
+- [ ] Audio/video/image uchun source, licence, attribution, transcript/caption va expiry/availability holati yuritilsin.
+- [ ] Content regression test eski lesson ID, progress va saved state’ni buzmasligini tekshirsin.
+- [ ] C1/C2 va exam preparation materiallari tajribali English educator/human reviewer tekshiruvisiz `PASS` olmasin.
+
+## 23.13. Accessibility, Localization & Inclusive UX
+
+- [ ] Uzbek interfeys tili aniq, izchil va tabiiy bo‘lsin; English learning content esa original English shaklida saqlansin.
+- [ ] Matn o‘lchamini kattalashtirish, kontrast, reduced motion, keyboard navigation, visible focus va screen reader semantics tekshirilsin.
+- [ ] Audio/video uchun transcript/caption; rasmli tasklar uchun meaningful alt text; rangning o‘zi bilan ma’no berish taqiqlansin.
+- [ ] Responsive layout kichik telefon, katta telefon, tablet va desktopda sinovdan o‘tsin.
+- [ ] Form errorlar input yonida tushunarli ko‘rsatilsin; faqat rang yoki toast bilan cheklanmasin.
+- [ ] UI tarjimalari va lesson content tarjimalari alohida boshqarilsin; tarjima o‘zgarishi stable content ID’ni buzmasin.
+
+## 23.14. Reliability, Offline Resilience & Account Data
+
+- [ ] Internet uzilishi, refresh, tab yopilishi yoki session expiry holatida learner progress yo‘qolmasligi uchun save/resume qoidalari aniq bo‘lsin.
+- [ ] Offline support faqat real tekshirilgan content/cache uchun va foydalanuvchiga aniq status bilan berilsin; server talab qiladigan AI/audio feature offline ishlaydi deb ko‘rsatma.
+- [ ] Sync conflict, duplicate request, retry va stale data holatlari deterministik hal qilinsin.
+- [ ] Account data export/delete, session management va minimal data collection talablari privacy siyosatiga mos bo‘lsin.
+- [ ] Empty, loading, error, success va offline state har bir muhim screen’da to‘liq bo‘lsin.
+- [ ] Backup/recovery va database migration testlari production release jarayonining bir qismi bo‘lsin.
+
+## 23.15. Product Analytics — privacy-safe learning insights
+
+- [ ] Analytics learnerga yordam beradigan aggregate learning metrics bilan cheklansin: lesson completion, skill practice, mastery va feature reliability.
+- [ ] Raw microphone audio, to‘liq transcript, private writing, parol, token yoki boshqa maxfiy ma’lumot analytics eventga hech qachon qo‘shilmasin.
+- [ ] Event schema versiyalansin; duplicate event va noto‘g‘ri hisoblangan streak/progress test qilinsin.
+- [ ] Dashboard product teamga qaysi darsda learnerlar qiynalayotgani va qaysi feature ishlamayotganini aniqlashga yordam bersin.
+- [ ] Analytics asosida learnerni jazolash, manipulyativ notification yoki haddan tashqari foydalanishga undash mumkin emas.
+
+## 23.16. Release gate — yangi funksiyalarni tartib bilan chiqarish
+
+- [ ] Avval 0–22-bo‘limlar va amaldagi source code bo‘yicha gap analysis tuzilsin; har bir band `EXISTS / PARTIAL / MISSING / NOT APPLICABLE` deb dalil bilan belgilansin.
+- [ ] Mavjud va sifatli feature qayta yozilmasin; faqat real gap yoki defect uchun o‘zgarish qilinsin.
+- [ ] Har yangi feature uchun user problem, acceptance criteria, data/privacy impact, accessibility impact, test plan va rollback plan yozilsin.
+- [ ] Prioritet: core learning correctness → A1 learner journey → skill completeness → adaptive mastery → toolkit → advanced/exam features → optional enhancements.
+- [ ] Bir vaqtning o‘zida hamma modulni yuzaki qurish taqiqlanadi. Kichik, tugallangan va dalil bilan tekshirilgan vertical slice’lar bilan ishlansin.
+- [ ] Feature flag yoki xavfsiz rollout kerak bo‘lgan joyda qo‘llansin; ishlamaydigan feature learnerga tayyor deb ko‘rsatilmasin.
+- [ ] Har band `PROGRESS.md`da status, commit/reference (agar commit qilingan bo‘lsa), test command, exit code va reviewer evidence bilan kuzatilsin.
+- [ ] `PASS` faqat real acceptance test va QA dalili bilan berilsin; `PARTIAL`, `BLOCKED` va `NOT STARTED` halol saqlansin.
+
+**Yakuniy mahsulot talabi:** LearnEnglish learnerga faqat inglizcha so‘zlarni ko‘rsatmasin. Unga tilni tushunish, o‘qish, tinglash, gapirish, yozish, grammatikani qo‘llash, lug‘atni eslab qolish, talaffuzni yaxshilash va real vaziyatlarda muloqot qilishni bosqichma-bosqich o‘rgatsin. Har bir imkoniyat pedagogik jihatdan asoslangan, texnik jihatdan ishonchli, privacy-safe, accessibility talablariga mos va real testlar bilan tasdiqlangan bo‘lishi shart.
+
+---
+
+# 24. MANDATORY — IELTS 9.0 + CEFR C2 ELITE MASTERY PROGRAM
+
+**Strategic product target:** LearnEnglish IELTS Academic 9.0 va CEFR C2 darajalariga tayyorlanish uchun juda yuqori sifatli, evidence-based, to‘liq va individual platforma bo‘lishi kerak. Bu oddiy IELTS bo‘limi yoki bir nechta AI prompt emas — alohida curriculum, diagnostic, expert-reviewed content, calibrated assessment, exam simulation va mastery trackingga ega premium program.
+
+**Halollik sharti:** IELTS 9.0 yoki C2 natijasini barcha foydalanuvchiga 100% kafolatlash mumkin emas. Platforma rasmiy imtihon tashkiloti emas va rasmiy examiner o‘rnini bosmaydi. Hech qachon “100% IELTS 9.0 kafolat” yoki “C2 sertifikat beradi” deb marketing qilinmasin. Kafolatlanadigan narsa — roadmapdagi o‘quv materiallari, feedback, diagnostika, mashq, progress dalillari va platforma reliability talablari bajarilishi.
+
+## 24.1. IELTS va CEFR — alohida, lekin bog‘langan yo‘nalishlar
+
+- [ ] IELTS Academic exam preparation va umumiy CEFR C2 language mastery alohida learning track sifatida qurilsin; birini ikkinchisining sinonimi deb ko‘rsatma.
+- [ ] IELTS Academic va kerak bo‘lsa General Training farqlari, qaysi test turi kimga kerakligi va test formati aniq tushuntirilsin.
+- [ ] CEFR C1/C2 descriptorlari va IELTS band descriptors curriculum mapping uchun ishlatilsin; ular orasida avtomatik 1:1 conversion mavjud deb da’vo qilinmasin.
+- [ ] IELTS 9.0 maqsadi to‘rt skillning har birida alohida yuqori darajadagi natijani talab qilishi tushuntirilsin; overall score subscore kamchiliklarini yashirmasin.
+- [ ] Learner IELTS maqsadi, imtihon sanasi va kerakli test turini tanlashi mumkin; sana noma’lum bo‘lsa moslashuvchan study plan berilsin.
+- [ ] C2 track exam strategiyasidan tashqari murakkab real-world language competence: nuance, precision, register, idiom, inference, synthesis va spontaneous interactionni ham rivojlantirsin.
+
+## 24.2. IELTS Listening — full exam mastery
+
+- [ ] To‘liq IELTS Listening formatiga mos Part 1–4 practice bank, turli savol turlari va vaqt cheklovlari bo‘lsin.
+- [ ] Form completion, note/table/flow-chart completion, multiple choice, matching, map/plan/diagram labelling va sentence completion alohida o‘rgatilsin.
+- [ ] Distractor, paraphrase, signposting, prediction, spelling, plural, number/date va word-limit xatolari alohida diagnostika qilinsin.
+- [ ] Learner javobdan keyin transcript, audio segment, evidence, distractor izohi va xato turi bilan ishlasin.
+- [ ] Audio bir marta tinglash sharti bo‘lgan exam simulation va unlimited replay bo‘lgan learning practice rejimlari aniq ajratilsin.
+- [ ] Section progress va raw correct answersdan band estimate chiqarish faqat tegishli test formatiga mos, tekshirilgan conversion jadvali bilan va “taxminiy” deb ko‘rsatilgan holda bajarilsin.
+- [ ] Original audio/scripts va savollar ruxsatli manbadan bo‘lsin; real test materiallari noqonuniy nusxalanmasin.
+
+## 24.3. IELTS Reading — full exam mastery
+
+- [ ] Academic Reading uchun uch passage, timing va real task formatlariga mos to‘liq practice hamda mocklar bo‘lsin.
+- [ ] General Training Reading kerak bo‘lsa alohida track sifatida qo‘shilsin; Academic bilan aralashtirilmasin.
+- [ ] True/False/Not Given va Yes/No/Not Given farqi, matching headings, information/features, sentence/summary completion, multiple choice, classification va short answer chuqur o‘rgatilsin.
+- [ ] Evidence locator har bir javobni aniq passage evidence bilan bog‘lasin; “Not Given” uchun matnda tasdiq yoki inkor yo‘qligi ko‘rsatilsin.
+- [ ] Paraphrase recognition, reference, inference, writer’s view, argument structure va vocabulary-in-context uchun targeted drills bo‘lsin.
+- [ ] Vaqtni boshqarish strategiyalari real performance data asosida o‘rgatilsin; universal “har passagega aynan X minut” qoidasi majburiylashtirilmasin.
+- [ ] Javob izohlari nima uchun boshqa variantlar noto‘g‘ri ekanini ham ko‘rsatsin.
+
+## 24.4. IELTS Writing — Band 9 darajasiga yo‘naltirilgan training
+
+- [ ] Academic Task 1: line/bar/pie/table/mixed charts, maps, process diagram va boshqa tegishli formatlar bo‘yicha alohida skill progression bo‘lsin.
+- [ ] Task 1’da overview, key features, comparison, selection of data, trend language, accuracy va organization o‘rgatilsin; har bir raqamni sanab chiqish rag‘batlantirilmasin.
+- [ ] Academic Task 2: opinion, discussion, advantages/disadvantages, problem/solution, two-part question va tegishli essay promptlar bo‘yicha chuqur progression bo‘lsin.
+- [ ] Task Response, Coherence & Cohesion, Lexical Resource, Grammatical Range & Accuracy mezonlari alohida feedback va rubric bilan baholansin.
+- [ ] Band 9 sample javoblar “yodlab qo‘llash” uchun emas, sifat mezonlarini tahlil qilish uchun berilsin; template memorization va sun’iy murakkab vocabulary rag‘batlantirilmasin.
+- [ ] AI feedback claim, reasoning, evidence, paragraph logic, cohesion, lexical precision, grammar va task relevance’ni ajratsin.
+- [ ] Learner draft → feedback → revision → second feedback siklidan o‘tsin; improvement oldingi versiya bilan dalil asosida solishtirilsin.
+- [ ] AI band estimate calibrated bo‘lmasa aniq band bermasin; criterion-level confidence va “human examiner review required” holati ko‘rsatilsin.
+- [ ] Band 8/9 darajasidagi writing uchun tajribali IELTS examiner yoki malakali educator tomonidan blind review va rubric calibration talab qilinsin.
+
+## 24.5. IELTS Speaking — examiner-style preparation
+
+- [ ] Part 1, Part 2 cue card, preparation interval, long turn va Part 3 abstract discussion to‘liq simulyatsiya qilinsin.
+- [ ] Savollar yodlangan javobni takrorlashga emas, spontan, mos va rivojlangan javobga undasin.
+- [ ] Fluency & Coherence, Lexical Resource, Grammatical Range & Accuracy va Pronunciation mezonlari alohida ko‘rib chiqilsin.
+- [ ] AI follow-up savollarni learner javobiga qarab bersin; lekin examiner rolidagi AI real examiner ekanini da’vo qilmasin.
+- [ ] Audio/transcript asosida baholash chegaralari ochiq ko‘rsatilsin; pronunciation va fluency uchun faqat transcriptdan score chiqarilmasin.
+- [ ] Accent bias bo‘lmasin; maqsad tushunarli, samarali kommunikatsiya va mezonlarga mos performance bo‘lsin.
+- [ ] Learner o‘z audio javobini qayta tinglab, feedbackdan keyin yangi urinish yozishi mumkin bo‘lsin.
+- [ ] Yuqori band estimate’lar inson ekspertining sample review va calibrated benchmarklari bilan tekshirilsin.
+
+## 24.6. Band 9 / C2 content standard
+
+- [ ] C1 va C2 materiallari faqat uzunroq matn yoki murakkabroq so‘zlardan iborat bo‘lmasin; nuance, inference, rhetorical purpose, style, register, synthesis va precision o‘lchansin.
+- [ ] Har bir advanced unitda authentic-style reading, challenging listening, spontaneous speaking, extended writing va integrated task bo‘lsin.
+- [ ] Academic vocabulary mavzu bo‘yicha collocation, connotation, register va natural usage bilan o‘rgatilsin; “rare word” ishlatish o‘z-o‘zidan yuqori baho deb ko‘rsatilmasin.
+- [ ] Advanced grammar va vocabulary learnerning real productionida qo‘llanmasa mastery deb belgilanmasin.
+- [ ] C2 uchun ambiguity, implied meaning, irony, stance, hedging, stylistic variation va nuanced disagreement kabi ko‘nikmalar baholansin.
+- [ ] Advanced contentda factual accuracy, source credibility, argument quality va cultural context tekshirilsin.
+- [ ] Har bir C1/C2 unit subject-matter va language expert reviewdan o‘tsin; AI-generated answer key yagona source of truth bo‘lmasin.
+
+## 24.7. Exam Simulator — real sharoitga yaqin, ammo halol
+
+- [ ] Full-length IELTS mock test to‘rt skillni exam order, timing, navigation va instructionlar bilan simulyatsiya qilsin.
+- [ ] Exam mode’da timer, autosave, answer review, section transition va submit flow barqaror ishlasin.
+- [ ] Practice mode’da hint, transcript, dictionary va feedback ochiq bo‘lishi mumkin; exam mode’da ular test qoidalariga muvofiq cheklansin.
+- [ ] Mock yakunida raw score, section-level result, estimated band (faqat valid scoring mavjud bo‘lsa), confidence/limitations va xatolar xaritasi berilsin.
+- [ ] Mocklar bir xil savollarni yodlab olish orqali natijani sun’iy oshirmasligi uchun parallel forms va item exposure nazorati bo‘lsin.
+- [ ] Har bir mockdan keyin individual remediation plan: qaysi skill, qaysi subskill, qaysi xato va qaysi darsga qaytish kerakligi ko‘rsatilsin.
+- [ ] Exam simulation accessibility va legitimate accommodationsni hisobga olsin; foydalanuvchining ehtiyojiga zid bo‘lgan universal vaqt cheklovi qo‘yilmasin.
+- [ ] Rasmiy IELTS imtihoni bilan bir xil yoki rasmiy natija deb noto‘g‘ri ko‘rsatma.
+
+## 24.8. Diagnostic → Study Plan → Mastery → Readiness
+
+- [ ] Boshlang‘ich diagnostic har bir skill va subskill bo‘yicha kuchli/sust tomonlarni aniqlasin; yetarli dalil bo‘lmasa “not enough evidence” deb ko‘rsatsin.
+- [ ] Learner maqsadiga yetish uchun zarur bo‘lgan skill gaplari va prerequisite’lar xaritasi tuzilsin.
+- [ ] Study plan haftalik va kunlik darajada realistik bo‘lsin; vaqt, maqsad sanasi, progress va learner feedbackga mos yangilansin.
+- [ ] Har hafta cumulative retrieval, mixed practice va oldingi xatolarni yangi kontekstda tekshirish bo‘lsin.
+- [ ] Readiness qarori bitta mock yoki AI score’ga emas, bir necha mustaqil, vaqt oralig‘ida o‘tkazilgan, parallel assessment natijalariga asos­lansin.
+- [ ] Readiness report skill-level evidence, trend, confidence, unresolved gaps va keyingi tavsiyani ko‘rsatsin.
+- [ ] “Exam-ready” labeli aniq mezon va evidence bilan ishlasin; “Band 9 guaranteed” yoki “C2 guaranteed” degan label bo‘lmasin.
+- [ ] Learnerning rivojlanish tezligi boshqalarga nisbatan baholanmasin; shaxsiy baseline bilan solishtirilsin.
+
+## 24.9. Premium learning experience — haqiqiy qiymat
+
+- [ ] Learner uchun shaxsiy AI tutor, writing reviewer, speaking practice partner va study planner rollari yagona progress context bilan ishlasin; bir-biriga zid maslahat bermasin.
+- [ ] AI har bir tavsiyada sabab va ishonch chegarasini ko‘rsatsin; ishonchsiz javobda uydirmasdan human/curated fallback bersin.
+- [ ] Xatolar uchun “error notebook” bo‘lsin: xato turi, misol, to‘g‘ri shakl, learner izohi va qayta tekshirish sanasi.
+- [ ] Learnerning barcha skilllari uchun progress timeline, evidence portfolio va oldingi ishlar bilan taqqoslash bo‘lsin.
+- [ ] Yuqori sifatli original video/audio, transcript, diagram, interactive exercise va downloadable study materiallar faqat tegishli licence bilan ishlatilsin.
+- [ ] Human educator feedback qo‘shilsa, qaysi ishni kim va qaysi mezon bilan tekshirishi aniq bo‘lsin; mavjud bo‘lmagan inson nazoratini marketing qilma.
+- [ ] Notification, streak va gamification ta’limga xizmat qilsin; manipulyatsiya, uyaltirish va haddan tashqari foydalanishga undash bo‘lmasin.
+- [ ] Free/basic va premium feature chegaralari shaffof bo‘lsin; asosiy ta’lim yo‘li sun’iy ravishda buzib qo‘yilmasin.
+
+## 24.10. External validation & release acceptance
+
+- [ ] IELTS format va scoring bo‘yicha amaldagi rasmiy public descriptors/information tekshirilsin; format yangilansa curriculum va mocklar versiyalansin.
+- [ ] CEFR C2 uchun Council of Europe CEFR Companion Volume descriptorlari curriculum mappingda ishlatilsin.
+- [ ] Writing va Speaking scoring kamida ikki malakali reviewer o‘rtasida calibration sample orqali tekshirilsin; disagreement holatlari hujjatlashtirilsin.
+- [ ] Reading/Listening answer keys va scoring conversion mustaqil reviewer tomonidan tekshirilsin.
+- [ ] Pilot cohortda turli boshlang‘ich darajadagi learnerlar bilan usability, content difficulty, scoring reliability va learning gain o‘lchansin; faqat kichik tanlangan muvaffaqiyatli holatlar reklama dalili bo‘lmasin.
+- [ ] Outcome claim faqat oldindan belgilangan metodologiya, yetarli sample, consent va tekshiriladigan natija bilan ishlatilsin; correlationni causation deb ko‘rsatma.
+- [ ] Release oldidan security, privacy, accessibility, performance, content accuracy va end-to-end exam simulation gate’lari PASS bo‘lsin.
+- [ ] IELTS/C2 premium track `PASS` bo‘lishi uchun barcha four-skill curricula, complete mocks, calibrated feedback, expert-reviewed advanced content va readiness reporting dalil bilan ishlashi shart.
+
+**Strategik yakun:** LearnEnglish’ning maqsadi “foydalanuvchiga 9.0 va’da qilish” emas. Maqsad — foydalanuvchiga 9.0/C2 sari eng puxta, individual, chuqur va ishonchli tayyorgarlikni berish; nimani bilishini, nimani hali bilmasligini va keyingi aniq qadamini dalil bilan ko‘rsatish. Hech qanday natija uydirilmasin, hech qanday muhim skill e’tiborsiz qolmasin.
