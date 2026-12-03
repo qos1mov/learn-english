@@ -877,7 +877,7 @@ Har doim eng oldingi tugallanmagan bosqichdan yur. Oldingi bosqichda critical se
 - [ ] Har batchda content/audio QA.
 **Exit:** A1 hajmi, skill balansi, audio va beginner usability isbotlangan.
 
-**Status: PARTIAL** (feat/complete, f73c9b6). A1: 9/10-14 unit, 50/45-60 dars [OK], 292/450-600 so'z, reading 10/20-25, listening 11/25-35, speaking 12/25-35, writing 10/20-25, retrieval 597/500+ [OK]. Dalil: PROGRESS.md > Phase 4 batch 5.
+**Status: PASS (texnik)** (feat/complete, 9d6aa1f). A1: 11 unit, 59 dars, 450 o'rgatilgan so'z (validatorda majburiy), reading 20, listening 25, speaking 25, writing 20, talaffuz mashqlari 12, 4 unit tekshiruvi + yakuniy A1 (32 savol). Dalil: validate:content 0 xato 0 ogohlantirish, test 935/935, STRICT_CLIPS 935/935. Inson lingvistik tekshiruvi: PENDING.
 
 ## PHASE 5 — GUIDED DAY & MASTERY INTEGRATION
 **Maqsad:** bitta tugma end-to-end ishlasin.
@@ -890,6 +890,8 @@ Har doim eng oldingi tugallanmagan bosqichdan yur. Oldingi bosqichda critical se
 - [ ] Daily report konkret natija.
 - [ ] Timezone/day boundary test.
 **Exit:** guided-day acceptance tests yashil, home’da bitta keyingi qadam.
+
+**Status: PARTIAL** (feat/complete, bdf53a9). Bor: src/lib/reviewPlan.ts (Bilmayman jarimasiz, 15 ta ustuvor takror, qaytish rejasi, 7+ kun diagnostika, 2 xil kunda 80% mastery, mahalliy kun), kunlik takrorlar ustuvor tartibda. Qolgan: ReviewSession dagi Bilmayman tugmasi, Home dagi qaytish rejasi, hisobot = saqlangan yozuvlar testi.
 
 ## PHASE 6 — FULL PROJECT TTS/AUDIO
 **Maqsad:** barcha audio mavjud, to‘g‘ri, reproducible va playable.

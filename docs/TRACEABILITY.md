@@ -32,11 +32,11 @@ Measured content (validate:content):
 |---|---|---|---|---|
 | Days 8-14, 15-21, 22-30 | a1.json | a1.test.ts (days 1-30 path) | - | PASS |
 | 45-60 lessons in 10-14 units | a1.json | 59 lessons, 11 units | - | PASS |
-| 450-600 unique headwords | a1.json, content-inventory.ts | 370 measured | +80 practised words in existing lessons | PARTIAL |
+| 450-600 unique headwords | a1.json, content-inventory.ts | 450 taught headwords (taughtHeadwords metric, A1 enforced), b419625 | - | PASS |
 | Reading 20-25, listening 25-35 | a1.json | 20 / 25 | - | PASS |
 | Speaking 25-35, writing 20-25 | a1.json | 25 / 20 | - | PASS |
 | Pronunciation drills 10-15 | a1.json, a1Pronunciation.test.ts, LevelExamScreen.tsx | 12 drills, commit 45d484c | - | PASS |
-| Unit checks (4-6) + final A1 assessment | a1.json exam, LevelExamScreen.tsx | 8 exam questions only | unit checks and integrated final | NOT STARTED |
+| Unit checks (4-6) + final A1 assessment | a1.json checkpoints, CheckpointPanel.tsx, LevelExamScreen.tsx | 4 unit checks + final A1 (32 questions), a1Checkpoints.test.ts, CheckpointPanel.test.tsx, 9d6aa1f | human review | PASS |
 | Per-batch content/audio QA | validate:content, STRICT_CLIPS | 0 errors, 0 missing | review packet docs/review/a1-linguistic-review.md | PARTIAL |
 
 ## Phase 5 - guided day and mastery (7.2-7.7)
@@ -45,10 +45,10 @@ Measured content (validate:content):
 |---|---|---|---|---|
 | Home CTA bound to guided day, 3 states | LearnerHome.tsx, guidedDay.ts | homeCta.test.tsx | verify against 7.2 | PARTIAL |
 | Exact resume, versioned state, cross-tab | guidedState.ts | guidedState.test.ts | double tap, cross-tab cases | PARTIAL |
-| Formative vs unit mastery (2 attempts, different days) | mastery.ts (MASTERY_THRESHOLD 0.8) | mastery.test.ts | split formative/mastery | PARTIAL |
-| SRS ladder 1/2/4/7/14/30, error category, mode rotation, guess flag | srs.ts (INTERVALS 0,1,2,4,7,14,30), reviewTasks.ts | srs.test.ts | error category, rotation, Bilmayman | PARTIAL |
-| Review cap 15, priority order | guidedDay.ts DAILY_REVIEW_CAP | guidedDay.test.ts | priority by overdue + error weight | PARTIAL |
-| Missed day no debt, 3-5 reviews, long-break diagnostic | - | - | implement + tests | NOT STARTED |
+| Formative vs unit mastery (2 attempts, different days) | mastery.ts, reviewPlan.ts (two-day mastery) | mastery.test.ts, reviewPlan.test.ts | wire two-day rule into unit unlock | PARTIAL |
+| SRS ladder 1/2/4/7/14/30, error category, mode rotation, guess flag | srs.ts, reviewTasks.ts, reviewPlan.ts (not-recalled grading) | srs.test.ts, reviewPlan.test.ts | Bilmayman button in ReviewSession, error category | PARTIAL |
+| Review cap 15, priority order | guidedDay.ts DAILY_REVIEW_CAP, reviewPlan.ts prioritizedReviews, reviewTasks.ts | reviewPlan.test.ts, guidedDay.test.ts, bdf53a9 | - | PASS |
+| Missed day no debt, 3-5 reviews, long-break diagnostic | reviewPlan.ts planForReturn | reviewPlan.test.ts (f3bf2c3) | wire into Home / guided day | PARTIAL |
 | Daily report from saved records only | DailyReportScreen.tsx, activity.ts | activity.test.ts | report-equals-records test | PARTIAL |
 | Timezone / DST day boundary | dates.ts, clock.ts | dates.test.ts | DST boundary tests | PARTIAL |
 
