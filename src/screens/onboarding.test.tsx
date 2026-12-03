@@ -82,7 +82,8 @@ describe('zero-level onboarding (ROADMAP 3)', () => {
     show(`/learn/${uid}`);
     expect(await screen.findByRole('heading', {level: 1, name: /Madina/}, {timeout: 5000})).toBeInTheDocument();
     expect(screen.queryByRole('button', {name: 'Darajamni aniqlash'})).toBeNull();
-    expect(screen.getAllByText(/Davom ettirish/).length).toBeGreaterThan(0);
+    // ROADMAP 7.2: no guided step done today, so Home shows the start state of its one primary button.
+    expect(await screen.findByRole('link', {name: 'Bugungi darsni boshlash'}, {timeout: 5000})).toBeInTheDocument();
   });
   it('the A1 Home and tab bar carry no English-only functional labels', async () => {
     const uid = await logIn('uzbek@example.com', 'Sardor');

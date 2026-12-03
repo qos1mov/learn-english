@@ -6,7 +6,8 @@ import {CheckIcon, LockClosedIcon, PlayIcon} from '@heroicons/react/24/solid';
 import type {Lesson} from '../content/types';
 import {isAtRisk} from '../lib/streak';
 import {useProgress} from '../state/ProgressContext';
-import {dueCount, lessonStatuses, lessonsToday, nextLesson, streakNow, todayGoalDone, type LessonStatus} from '../state/selectors';
+import {lessonStatuses, lessonsToday, nextLesson, streakNow, todayGoalDone, type LessonStatus} from '../state/selectors';
+import {buildGuidedDayPlan, guidedDayProgress, loadGuidedDay} from '../lib/guidedDay';
 import {StreakChip} from '../components/StreakChip';
 import {useLearner} from './learnerContext';
 import {WelcomeChoice} from './WelcomeChoice';
@@ -49,8 +50,13 @@ export function LearnerHome() {
   const base = `/learn/${learner.id}`;
   const streak = streakNow(p, today);
   const atRisk = isAtRisk(p.streak, today);
-  const due = dueCount(p, today);
-  const {lesson: next, allDone} = nextLesson(track, p);
+  const {lesson: next} = nextLesson(track, p);
+  // One primary action bound to today's guided plan (ROADMAP 2.3, 7.2).
+  const plan = buildGuidedDayPlan(p, track, today);
+  const gp = guidedDayProgress(plan, loadGuidedDay(learner.id, today));
+  const ctaState = gp.nextStep === null ? 'done' : gp.completed === 0 ? 'start' : 'continue';
+  const ctaLabel = {start: 'Bugungi darsni boshlash', continue: 'Davom ettirish', done: 'Bugungi dars bajarildi'}[ctaState];
+  const ctaHref = ctaState === 'done' ? `${base}/report` : `${base}/today`;
   const statuses = lessonStatuses(track, p);
   const doneToday = Math.min(lessonsToday(p, today), track.dailyGoal.lessons);
   const goalDone = todayGoalDone(track, p, today);
@@ -90,52 +96,38 @@ export function LearnerHome() {
         </div>
       </header>
 
-      <div className="home-actions">
-        <Button
-          label={allDone ? `Qayta mashq: ${next.title}` : `Davom ettirish: ${next.title}`}
-          variant="primary"
-          size="lg"
-          width="100%"
-          href={`${base}/lesson/${next.id}`}
-        />
-        {due > 0 ? <Button label={`Takrorlash · ${due} ta`} variant="secondary" size="lg" width="100%" href={`${base}/review`} /> : null}
+      <div className="home-actions" data-cta-state={ctaState}>
+        <Button label={ctaLabel} variant="primary" size="lg" width="100%" href={ctaHref} />
+        <p className="home-progress-line muted">
+          <span className="tabular">{gp.completed} / {gp.total}</span> qadam bajarildi · navbatdagi dars: {next.title}
+        </p>
       </div>
 
-      <section className="ielts-hub" aria-labelledby="ielts-hub-title">
-        <div className="ielts-hub-head">
-          <h2 className="section-title" id="ielts-hub-title">
-            IELTS 9.0 Studio
-          </h2>
-          <Link className="ielts-hub-placement" to={`${base}/placement`} viewTransition>
-            Darajamni aniqlash
-          </Link>
-          <Link className="ielts-hub-placement" to={`${base}/exam`} viewTransition>
-            Daraja mashqlari
-          </Link>
-        </div>
-        <div className="ielts-hub-grid">
-          <Link className="ielts-hub-card" to={`${base}/reading`} viewTransition>
-            <span className="ielts-hub-tag">Reading Lab</span>
-            <strong>Matn va tuzoq tahlili</strong>
-            <span className="muted">TFNG, Matching, Evidence Locator</span>
-          </Link>
-          <Link className="ielts-hub-card" to={`${base}/listening`} viewTransition>
-            <span className="ielts-hub-tag">Listening Studio</span>
-            <strong>Part 1–4 Audio &amp; Transcript</strong>
-            <span className="muted">Tezlik nazorati va Trap Radar</span>
-          </Link>
-          <Link className="ielts-hub-card" to={`${base}/speaking`} viewTransition>
-            <span className="ielts-hub-tag">Speaking Simulator</span>
-            <strong>Part 1–3 &amp; Band 9 namuna</strong>
-            <span className="muted">1 daqiqa tayyorgarlik, jonli tahlil</span>
-          </Link>
-          <Link className="ielts-hub-card" to={`${base}/writing`} viewTransition>
-            <span className="ielts-hub-tag">Writing Coach</span>
-            <strong>Task 1 &amp; Task 2 · Band 9</strong>
-            <span className="muted">4 mezon va Band 9 qayta yozish</span>
-          </Link>
-        </div>
-      </section>
+      <details className="home-extras">
+        <summary>Qo‘shimcha mashqlar</summary>
+        <ul className="home-extras-list">
+          <li>
+            <Link className="ielts-hub-placement" to={`${base}/placement`} viewTransition>
+              Darajamni aniqlash
+            </Link>
+          </li>
+          <li>
+            <Link className="ielts-hub-placement" to={`${base}/exam`} viewTransition>
+              Daraja mashqlari
+            </Link>
+          </li>
+          <li>
+            <Link className="ielts-hub-placement" to={`${base}/review`} viewTransition>
+              So‘zlarni takrorlash
+            </Link>
+          </li>
+          <li>
+            <Link className="ielts-hub-placement" to={`${base}/writing`} viewTransition>
+              Yozish yo‘li
+            </Link>
+          </li>
+        </ul>
+      </details>
 
       <section className="path" aria-labelledby="path-title">
         <h2 className="section-title" id="path-title">

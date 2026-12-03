@@ -2738,4 +2738,28 @@
     justify-content: center;
     padding-block: var(--space-2);
   }
+  .home-progress-line {
+    margin: var(--space-2) 0 0;
+    font-size: 0.875rem;
+  }
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+  .home-extras {
+    margin-block: var(--space-4);
+  }
+  .home-extras > summary {
+    min-height: 2.75rem;
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    font-weight: 600;
+  }
+  .home-extras-list {
+    list-style: none;
+    margin: var(--space-2) 0 0;
+    padding: 0;
+    display: grid;
+    gap: var(--space-2);
+  }
 }
