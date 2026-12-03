@@ -1,4 +1,4 @@
-import {act, fireEvent, render, screen, waitFor} from '@testing-library/react';
+import {fireEvent, render, screen} from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import {RouterProvider, createMemoryRouter} from 'react-router';
 import {Theme} from '@curialy/ui/theme';
@@ -11,8 +11,7 @@ import {RouterLink} from '../components/RouterLink';
 import {_resetSessionsForTests, setLearnerSession} from '../state/session';
 import {_setBackendForTests} from '../server/index';
 import {createFakeBackend} from '../server/fakeBackend';
-import type {FeedbackResult} from '../lib/aiClient';
-import type {WritingFeedback} from '../lib/writing';
+import {normalizeWriting} from '../lib/writing';
 
 // Lazy route screens (src/routes.tsx) are loaded once before the tests, so the first
 // findBy/waitFor never races a cold module transform on a busy machine.
@@ -27,16 +26,6 @@ beforeAll(async () => {
     import('./WritingScreen'),
   ]);
 }, 30_000);
-
-const mockRequest = vi.fn<(...args: unknown[]) => Promise<FeedbackResult>>();
-vi.mock('../lib/aiClient', async orig => ({
-  ...(await orig<typeof import('../lib/aiClient')>()),
-  requestWritingFeedback: (...args: unknown[]) => mockRequest(...args),
-}));
-
-const crit = {band: 6.5, summary: 'Clear position, some underdeveloped ideas.', issues: [{quote: 'people agree', problem: 'Vague subject', fix: 'Name who agrees', band9Rewrite: 'Many urban planners contend that...'}]};
-const feedback: WritingFeedback = {criteria: {taskResponse: crit, coherence: crit, lexical: crit, grammar: crit}, overall: 6.5, nextSteps: ['Add one example per paragraph'], model: 'gpt-oss:120b', estimate: true};
-const words = (n: number) => Array.from({length: n}, (_, i) => `word${i}`).join(' ');
 
 let backend = createFakeBackend();
 let userId = '';
@@ -55,7 +44,8 @@ function show() {
 }
 
 const editor = () => screen.getByLabelText(/Your essay/) as HTMLTextAreaElement;
-const submitBtn = () => screen.getByRole('button', {name: 'Get feedback'});
+const checkBtn = () => screen.getByRole('button', {name: 'Tekshirish'});
+const SCREENSHOT = 'I am Rahmatullo, and I am a software engineer.';
 
 beforeEach(async () => {
   localStorage.clear();
@@ -63,11 +53,14 @@ beforeEach(async () => {
   _resetSessionsForTests();
   backend = createFakeBackend();
   _setBackendForTests(backend);
-  mockRequest.mockReset();
   const r = await backend.signUp('writer@example.com', 'password123', 'Writer', 'g1');
   if (!r.ok) throw new Error('signup failed');
   userId = r.userId;
   setLearnerSession({token: r.token, userId: r.userId, email: r.email, displayName: r.displayName, trackId: r.trackId, expiresAt: r.expiresAt});
+});
+
+afterEach(() => {
+  vi.restoreAllMocks();
 });
 
 describe('IELTS Writing screen', () => {
@@ -89,85 +82,81 @@ describe('IELTS Writing screen', () => {
     expect(editor().value).toBe('My saved opening paragraph');
   });
 
-  it('disables submit under the minimum word count', async () => {
+  it('disables the check on an empty draft and enables it once there is text', async () => {
     show();
     await screen.findByRole('heading', {level: 1, name: 'IELTS Writing'});
-    fireEvent.change(editor(), {target: {value: words(49)}});
-    expect(submitBtn()).toHaveAttribute('aria-disabled', 'true');
-    fireEvent.change(editor(), {target: {value: words(50)}});
-    expect(submitBtn()).not.toHaveAttribute('aria-disabled', 'true');
+    expect(checkBtn()).toHaveAttribute('aria-disabled', 'true');
+    fireEvent.change(editor(), {target: {value: 'I am Ali.'}});
+    expect(checkBtn()).not.toHaveAttribute('aria-disabled', 'true');
+    expect(screen.queryByRole('button', {name: 'Get feedback'})).not.toBeInTheDocument();
   });
 
-  it('shows feedback with the estimate label', async () => {
-    mockRequest.mockResolvedValue({ok: true, feedback});
+  it('accepts the A1 screenshot sentence with no errors and makes no network request', async () => {
+    const fetchSpy = vi.spyOn(globalThis, 'fetch');
     show();
     await screen.findByRole('heading', {level: 1, name: 'IELTS Writing'});
-    fireEvent.change(editor(), {target: {value: words(60)}});
-    await act(async () => {
-      fireEvent.click(submitBtn());
-    });
-    expect(await screen.findByText(/Taxminiy baho — rasmiy IELTS bali emas/)).toBeInTheDocument();
-    expect(screen.getByText(/Estimate, not an official IELTS score/)).toBeInTheDocument();
-    expect(screen.getByRole('heading', {level: 3, name: 'Task Response'})).toBeInTheDocument();
-    expect(screen.getAllByText(/Band 9\.0 versiyasi:/).length).toBeGreaterThan(0);
-    expect(mockRequest).toHaveBeenCalledTimes(1);
+    fireEvent.change(editor(), {target: {value: SCREENSHOT}});
+    const before = fetchSpy.mock.calls.length;
+    fireEvent.click(checkBtn());
+    const panel = screen.getByTestId('check-feedback');
+    expect(panel).toHaveTextContent('Xato topilmadi');
+    expect(panel).toHaveTextContent('Yaxshi');
+    expect(panel.querySelector('[data-rule]')).toBeNull();
+    expect(panel).not.toHaveTextContent(/band|ball/i);
+    expect(fetchSpy.mock.calls.length).toBe(before);
   });
 
-  it('explains the daily limit (429) with the reset time', async () => {
-    mockRequest.mockResolvedValue({ok: false, error: 'rate_limited', limit: 10, resetsAt: '2026-12-04T00:00:00Z'});
+  it('flags the missing final period in Uzbek', async () => {
     show();
     await screen.findByRole('heading', {level: 1, name: 'IELTS Writing'});
-    fireEvent.change(editor(), {target: {value: words(60)}});
-    await act(async () => {
-      fireEvent.click(submitBtn());
-    });
-    const alert = await screen.findByRole('alert');
-    expect(alert).toHaveTextContent('Bugungi limit tugadi');
-    expect(alert).toHaveTextContent('Bugun 10 ta so‘rovdan foydalandingiz');
-    expect(screen.queryByText(/Taxminiy baho/)).not.toBeInTheDocument();
+    fireEvent.change(editor(), {target: {value: SCREENSHOT.slice(0, -1)}});
+    fireEvent.click(checkBtn());
+    const panel = screen.getByTestId('check-feedback');
+    const fix = panel.querySelector('[data-rule="end_punct"]');
+    expect(fix).not.toBeNull();
+    expect(fix!.textContent!.trim().length).toBeGreaterThan(10);
+    expect(panel).toHaveTextContent('Tuzatilgan variant');
   });
 
-  it('says when AI feedback is not configured (503) and shows no feedback', async () => {
-    mockRequest.mockResolvedValue({ok: false, error: 'not_configured'});
-    show();
-    await screen.findByRole('heading', {level: 1, name: 'IELTS Writing'});
-    fireEvent.change(editor(), {target: {value: words(60)}});
-    await act(async () => {
-      fireEvent.click(submitBtn());
-    });
-    await waitFor(() => expect(screen.getByRole('alert')).toHaveTextContent('AI baholash hali sozlanmagan'));
-    expect(screen.queryByText(/Taxminiy baho/)).not.toBeInTheDocument();
+  it('loads an old saved state that still carries AI feedback fields', () => {
+    const old = {
+      drafts: {},
+      submissions: [{id: 's1', taskId: 'a1-intro', kind: 'task1', text: 'I am Ali.', words: 3, elapsedSec: 0, submittedAt: '2026-11-01T00:00:00Z',
+        feedback: {criteria: {}, overall: 6.5, nextSteps: [], model: 'gpt-oss:120b', estimate: true}}],
+      versions: [{id: 'v1', taskId: 'a1-intro', text: 'I am Ali.', words: 3, savedAt: '2026-11-01T00:00:00Z', source: 'ai', passed: true, overall: 6.5}],
+    };
+    expect(() => normalizeWriting(old)).not.toThrow();
+    const w = normalizeWriting(old);
+    expect(w.drafts).toEqual({});
+    expect(Array.isArray(w.submissions)).toBe(true);
   });
 
-  it('shows A1 without a timer, locks A2 until A1 is passed, and supports offline check + version comparison', async () => {
+  it('shows A1 without a timer, locks A2 until A1 is passed, and supports the check + version comparison', async () => {
     show();
     await screen.findByRole('heading', {level: 1, name: 'IELTS Writing'});
 
-    // A1 has no timer
     expect(screen.queryByRole('timer')).not.toBeInTheDocument();
 
-    // A2 is locked initially
     fireEvent.click(screen.getByRole('button', {name: /A2/}));
     expect(screen.getByText(/A2 bosqichini ochish uchun avval A1/)).toBeInTheDocument();
 
-    // Lesson tabs work (Namuna & Mashq)
     fireEvent.click(screen.getByRole('tab', {name: '2. Namuna'}));
     expect(screen.getByText(/I am Sardor, and I am from Samarkand\./)).toBeInTheDocument();
     fireEvent.click(screen.getByRole('tab', {name: '3. Mashq'}));
     expect(screen.getByTestId('guided-practice')).toBeInTheDocument();
 
-    // First offline check with mistakes saves a version & surfaces recurring mistake
+    // First check with mistakes saves a version and surfaces the recurring mistake.
     fireEvent.change(editor(), {target: {value: 'i am Ali in Tashkent'}});
-    fireEvent.click(screen.getByRole('button', {name: 'Oflayn tekshirish'}));
-    const offlineBox = screen.getByTestId('offline-feedback');
-    expect(offlineBox).toHaveTextContent('Yana biroz tuzatish kerak');
-    expect(offlineBox).toHaveTextContent('Oflayn tekshiruv ma’no');
+    fireEvent.click(checkBtn());
+    expect(screen.getByTestId('offline-feedback')).toHaveTextContent('Yana biroz tuzatish kerak');
+    expect(screen.getByTestId('check-feedback').querySelector('[data-rule="capital_i"]')).not.toBeNull();
     expect(screen.getByTestId('mistake-reminder')).toBeInTheDocument();
 
-    // Second offline check passes & enables side-by-side version comparison
+    // Second check passes and enables side-by-side version comparison.
     fireEvent.change(editor(), {target: {value: 'I am Ali, and I live in Tashkent.'}});
-    fireEvent.click(screen.getByRole('button', {name: 'Oflayn tekshirish'}));
+    fireEvent.click(checkBtn());
     expect(screen.getByTestId('offline-feedback')).toHaveTextContent("Oflayn tekshiruvdan o'tdi!");
+    expect(screen.getByTestId('check-feedback')).toHaveTextContent('Xato topilmadi');
 
     fireEvent.click(screen.getByRole('button', {name: /Versiyalarni solishtirish/}));
     const compareGrid = screen.getByTestId('version-compare-grid');

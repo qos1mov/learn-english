@@ -1,17 +1,14 @@
 import {useCallback, useEffect, useRef, useState} from 'react';
+import {checkWriting, type CheckResult} from '../lib/writingEngine';
+import {WritingCheckPanel} from '../components/WritingCheckPanel';
 import {CheckIcon, LockClosedIcon} from '@heroicons/react/24/outline';
 import {Button} from '@curialy/ui/Button';
-import {Skeleton} from '@curialy/ui/Skeleton';
 import {TextArea} from '@curialy/ui/TextArea';
 import {WRITING_TASKS, tasksForStage, type GuidedPractice, type WritingTask} from '../content/writingTasks';
-import {requestWritingFeedback, type FeedbackResult} from '../lib/aiClient';
 import {
-  MAX_SUBMIT_WORDS,
-  MIN_SUBMIT_WORDS,
   WRITING_STAGES,
   addWritingVersion,
   applyTaskOutcome,
-  canSubmit,
   compareToPrevious,
   countWords,
   emptyWriting,
@@ -42,7 +39,6 @@ import {useProgress} from '../state/ProgressContext';
 import {useLearner} from './learnerContext';
 import '../theme/writing.css';
 
-type FeedbackError = Exclude<FeedbackResult, {ok: true}>;
 type CriterionKey = keyof WritingFeedback['criteria'];
 
 const CRITERIA: CriterionKey[] = ['taskResponse', 'coherence', 'lexical', 'grammar'];
@@ -63,78 +59,12 @@ function criterionName(key: CriterionKey, kind: WritingKind): string {
 const band = (n: number) => n.toFixed(1);
 const signed = (n: number) => (n > 0 ? `+${band(n)}` : n < 0 ? `−${band(-n)}` : 'no change');
 
-/** The text the server receives: the prompt, plus the table for Task 1 (the model cannot see the screen). */
-function promptForServer(task: WritingTask): string {
-  if (!task.table) return task.prompt;
-  const rows = task.table.rows.map(r => r.join(' | ')).join('\n');
-  return `${task.prompt}\n\n${task.table.caption}\n${task.table.columns.join(' | ')}\n${rows}`;
-}
-
-function resetTime(iso: string): string {
-  const d = new Date(iso);
-  return Number.isNaN(d.getTime()) ? 'ertaga' : new Intl.DateTimeFormat('uz-Latn-UZ', {weekday: 'short', hour: '2-digit', minute: '2-digit', hour12: false}).format(d);
-}
-
 function normalizeAnswer(s: string): string {
   return s
     .trim()
     .toLowerCase()
     .replace(/[’']/g, "'")
     .replace(/\s+/g, ' ');
-}
-
-function ErrorNote({error, onRetry}: {error: FeedbackError; onRetry: () => void}) {
-  let title: string;
-  let body: string;
-  let retry = false;
-  switch (error.error) {
-    case 'demo':
-      title = 'Demo rejimida AI baholash mavjud emas';
-      body = 'Qoralamangiz shu qurilmada saqlangan. Fikr-mulohaza olish uchun ilovaga kiring.';
-      break;
-    case 'unauthorized':
-      title = 'Qaytadan kirishingiz kerak';
-      body = 'Sessiya muddati tugagan. Qaytadan kiring. Qoralamangiz saqlangan.';
-      break;
-    case 'not_configured':
-      title = 'AI baholash hali sozlanmagan';
-      body = 'Hozircha oflayn tekshirishdan foydalaning. Qoralamangiz saqlangan.';
-      break;
-    case 'rate_limited':
-      title = 'Bugungi limit tugadi';
-      body = `${error.limit ? `Bugun ${error.limit} ta so‘rovdan foydalandingiz.` : 'Bugungi barcha so‘rovlardan foydalandingiz.'} ${resetTime(error.resetsAt)} dan keyin yana so‘rashingiz mumkin. Qoralamangiz saqlangan.`;
-      break;
-    case 'invalid_input':
-      title = 'Bu matnni tekshirib bo‘lmaydi';
-      body = `Matn ${MIN_SUBMIT_WORDS}–${MAX_SUBMIT_WORDS} so‘zdan iborat bo‘lishi kerak.`;
-      break;
-    case 'invalid_response':
-      title = 'Fikr-mulohazani tekshirib bo‘lmadi';
-      body = 'AI javobini tasdiqlab bo‘lmadi, shuning uchun hech narsa ko‘rsatilmadi. Qayta urinib ko‘ring.';
-      retry = true;
-      break;
-    case 'unavailable':
-      title = 'AI xizmati hozir ishlamayapti';
-      body = 'Oflayn tekshirishdan foydalanishingiz mumkin. Qoralamangiz saqlangan.';
-      retry = true;
-      break;
-    case 'timeout':
-      title = 'Javob juda uzoq kutildi';
-      body = 'Qayta urinib ko‘ring. Qoralamangiz saqlangan.';
-      retry = true;
-      break;
-    default:
-      title = 'Fikr-mulohaza xizmatiga ulanib bo‘lmadi';
-      body = 'Internet aloqasini tekshirib, qayta urinib ko‘ring. Qoralamangiz saqlangan.';
-      retry = true;
-  }
-  return (
-    <div className="writing-note" role="alert">
-      <p className="writing-note-title">{title}</p>
-      <p>{body}</p>
-      {retry ? <Button label="Qayta urinish" variant="secondary" size="lg" onClick={onRetry} /> : null}
-    </div>
-  );
 }
 
 function FeedbackPanel({sub, delta, onRevise}: {sub: WritingSubmission; delta: ReturnType<typeof compareToPrevious>; onRevise: () => void}) {
@@ -568,16 +498,14 @@ function TaskPrompt({task, writing}: {task: WritingTask; writing: WritingState})
 
 /** One task's editor. Keyed by task id, so switching task starts from that task's saved draft. */
 function Workspace({task, learnerId, writing}: {task: WritingTask; learnerId: string; writing: WritingState}) {
-  const {saveWritingDraft, addWritingSubmission, updateWriting} = useProgress();
+  const {saveWritingDraft, updateWriting} = useProgress();
   const stored = writing.drafts[task.id];
   const [text, setText] = useState(stored?.text ?? '');
   const [elapsed, setElapsed] = useState(stored?.elapsedSec ?? 0);
   const [revisionOf, setRevisionOf] = useState<string | undefined>(stored?.revisionOf);
   const [running, setRunning] = useState(false);
-  const [loading, setLoading] = useState(false);
-  const [slow, setSlow] = useState(false);
-  const [error, setError] = useState<FeedbackError | null>(null);
   const [offlineResult, setOfflineResult] = useState<OfflineCheckResult | null>(null);
+  const [checkResult, setCheckResult] = useState<CheckResult | null>(null);
 
   const dirty = useRef(false);
   const latest = useRef({text, elapsed, revisionOf});
@@ -615,7 +543,6 @@ function Workspace({task, learnerId, writing}: {task: WritingTask; learnerId: st
   }, [ticking]);
 
   const words = countWords(text);
-  const submittable = canSubmit(text) && !loading;
   const latestSub = latestFor(writing, task.id);
   const delta = latestSub ? compareToPrevious(writing, latestSub) : null;
   const taskVersions = versionsFor(writing, task.id);
@@ -632,10 +559,13 @@ function Workspace({task, learnerId, writing}: {task: WritingTask; learnerId: st
   const runOfflineCheck = () => {
     const res = checkWritingOffline(task, text);
     setOfflineResult(res);
+    const engine = checkWriting({text, stage: task.stage, minWords: task.minWords, maxWords: task.maxWords});
+    setCheckResult(engine);
     const now = new Date().toISOString();
     const errorMistakes = res.issues
       .filter(i => i.severity === 'error' && i.code !== 'empty')
-      .map(i => ({code: i.code, labelUz: i.labelUz, example: i.example}));
+      .map(i => ({code: i.code, labelUz: i.labelUz, example: i.example}))
+      .concat(engine.allFindings.filter(f => f.severity === 'error').map(f => ({code: f.rule, labelUz: f.messageUz.split('.')[0], example: text.slice(f.start, f.end)})));
 
     updateWriting(learnerId, prev => {
       let next = applyTaskOutcome(prev, task.id, res.passed, res.words, now);
@@ -653,54 +583,6 @@ function Workspace({task, learnerId, writing}: {task: WritingTask; learnerId: st
       }
       return next;
     });
-  };
-
-  const submit = async () => {
-    if (!canSubmit(text) || loading) return;
-    setLoading(true);
-    setError(null);
-    setRunning(false);
-    const slowTimer = setTimeout(() => setSlow(true), 200);
-    const r = await requestWritingFeedback({task: task.kind, stage: task.stage, prompt: promptForServer(task), essay: text});
-    clearTimeout(slowTimer);
-    setSlow(false);
-    setLoading(false);
-    if (!r.ok) {
-      setError(r);
-      return;
-    }
-    dirty.current = false;
-    const now = new Date().toISOString();
-    addWritingSubmission(learnerId, {
-      id: newId(),
-      taskId: task.id,
-      kind: task.kind,
-      text,
-      words,
-      elapsedSec: elapsed,
-      ...(revisionOf ? {revisionOf} : {}),
-      submittedAt: now,
-      feedback: r.feedback,
-    });
-    const passBand = STAGE_META[task.stage].aiPassBand ?? 5.5;
-    const passedByAi = r.feedback.overall >= passBand;
-    updateWriting(learnerId, prev => {
-      let next = applyTaskOutcome(prev, task.id, passedByAi, words, now);
-      next = addWritingVersion(next, {
-        id: newId(),
-        taskId: task.id,
-        text: text.trim(),
-        words,
-        savedAt: now,
-        source: 'ai',
-        passed: passedByAi,
-        overall: r.feedback.overall,
-      });
-      return next;
-    });
-    setText('');
-    setElapsed(0);
-    setRevisionOf(undefined);
   };
 
   const revise = (sub: WritingSubmission) => {
@@ -722,14 +604,7 @@ function Workspace({task, learnerId, writing}: {task: WritingTask; learnerId: st
       <div className="writing-side">
         <TaskPrompt task={task} writing={writing} />
         {offlineResult ? <OfflineFeedbackPanel result={offlineResult} /> : null}
-        {slow ? (
-          <div className="feedback" aria-busy="true" aria-label="Loading feedback">
-            <Skeleton height={28} width="60%" />
-            <Skeleton height={64} index={1} />
-            <Skeleton height={64} index={2} />
-            <Skeleton height={64} index={3} />
-          </div>
-        ) : latestSub ? (
+        {latestSub ? (
           <FeedbackPanel sub={latestSub} delta={delta} onRevise={() => revise(latestSub)} />
         ) : null}
       </div>
@@ -755,7 +630,7 @@ function Workspace({task, learnerId, writing}: {task: WritingTask; learnerId: st
           autoCapitalize="sentences"
           containerClassName="writing-editor"
         />
-        {error ? <ErrorNote error={error} onRetry={() => void submit()} /> : null}
+        {checkResult ? <WritingCheckPanel result={checkResult} text={text} /> : null}
         <VersionComparePanel versions={taskVersions} />
         <div className="writing-bar">
           <p className="writing-stat" aria-live="polite">
@@ -771,9 +646,8 @@ function Workspace({task, learnerId, writing}: {task: WritingTask; learnerId: st
             </>
           ) : null}
           <div className="writing-actions">
-            <Button label="Oflayn tekshirish" variant="secondary" size="lg" isDisabled={words === 0} onClick={runOfflineCheck} />
             <span className="writing-submit">
-              <Button label="Get feedback" variant="primary" size="lg" isLoading={loading} isDisabled={!submittable} onClick={() => void submit()} />
+              <Button label="Tekshirish" variant="primary" size="lg" isDisabled={words === 0} onClick={runOfflineCheck} />
             </span>
           </div>
         </div>
