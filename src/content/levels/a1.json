@@ -2406,6 +2406,566 @@
       null,
       "object",
       "The teacher writes on the board."
+    ],
+    [
+      "good afternoon",
+      "xayrli kun",
+      null,
+      null,
+      "Good afternoon, Mr Karimov!"
+    ],
+    [
+      "good evening",
+      "xayrli kech",
+      null,
+      null,
+      "Good evening, everyone!"
+    ],
+    [
+      "see you",
+      "ko'rishguncha",
+      null,
+      null,
+      "See you tomorrow!"
+    ],
+    [
+      "welcome",
+      "xush kelibsiz",
+      null,
+      null,
+      "Welcome to our school!"
+    ],
+    [
+      "excuse me",
+      "kechirasiz (murojaat)",
+      null,
+      null,
+      "Excuse me, where is the bank?"
+    ],
+    [
+      "thanks",
+      "rahmat (norasmiy)",
+      null,
+      null,
+      "Thanks for the tea!"
+    ],
+    [
+      "okay",
+      "mayli, xo'p",
+      null,
+      null,
+      "Okay, see you at five."
+    ],
+    [
+      "first name",
+      "ism",
+      null,
+      "object",
+      "My first name is Dilnoza."
+    ],
+    [
+      "classmate",
+      "sinfdosh",
+      null,
+      "object",
+      "Bekzod is my classmate."
+    ],
+    [
+      "Mr",
+      "janob",
+      null,
+      null,
+      "Mr Aliyev is our teacher."
+    ],
+    [
+      "Mrs",
+      "xonim",
+      null,
+      null,
+      "Mrs Rahimova is a doctor."
+    ],
+    [
+      "pupil",
+      "o'quvchi",
+      null,
+      "object",
+      "Sardor is a pupil at School 5."
+    ],
+    [
+      "university",
+      "universitet",
+      null,
+      "object",
+      "My sister is at university."
+    ],
+    [
+      "best friend",
+      "eng yaqin do'st",
+      null,
+      "object",
+      "Lola is my best friend."
+    ],
+    [
+      "neighbour",
+      "qo'shni",
+      null,
+      "object",
+      "Our neighbour is very kind."
+    ],
+    [
+      "aunt",
+      "xola, amma",
+      null,
+      "object",
+      "My aunt lives in Bukhara."
+    ],
+    [
+      "wallet",
+      "hamyon",
+      null,
+      "object",
+      "That is my wallet."
+    ],
+    [
+      "glasses",
+      "ko'zoynak",
+      null,
+      "object",
+      "My grandpa has new glasses."
+    ],
+    [
+      "camera",
+      "fotoapparat",
+      null,
+      "object",
+      "That is a small camera."
+    ],
+    [
+      "word",
+      "so'z",
+      null,
+      "object",
+      "Spell this word, please."
+    ],
+    [
+      "question",
+      "savol",
+      null,
+      "object",
+      "I have a question."
+    ],
+    [
+      "capital letter",
+      "bosh harf",
+      null,
+      "object",
+      "Names start with a capital letter."
+    ],
+    [
+      "sentence",
+      "gap (jumla)",
+      null,
+      "object",
+      "Read the sentence aloud."
+    ],
+    [
+      "year",
+      "yil",
+      null,
+      "time",
+      "There are twelve months in a year."
+    ],
+    [
+      "rain",
+      "yomg'ir",
+      null,
+      "object",
+      "I like the rain."
+    ],
+    [
+      "stomach",
+      "qorin, oshqozon",
+      null,
+      "object",
+      "My stomach hurts."
+    ],
+    [
+      "dentist",
+      "tish shifokori",
+      null,
+      "object",
+      "The dentist looks at my teeth."
+    ],
+    [
+      "flag",
+      "bayroq",
+      null,
+      "object",
+      "Our flag is blue, white and green."
+    ],
+    [
+      "capital",
+      "poytaxt",
+      null,
+      "object",
+      "Tashkent is the capital of Uzbekistan."
+    ],
+    [
+      "metro",
+      "metro",
+      null,
+      "object",
+      "My mum goes to work by metro."
+    ],
+    [
+      "bus stop",
+      "avtobus bekati",
+      null,
+      "object",
+      "The bus stop is opposite the school."
+    ],
+    [
+      "socks",
+      "paypoq",
+      null,
+      "object",
+      "These socks are warm."
+    ],
+    [
+      "cap",
+      "kepka",
+      null,
+      "object",
+      "Ali has a red cap."
+    ],
+    [
+      "chess",
+      "shaxmat",
+      null,
+      "object",
+      "I can play chess."
+    ],
+    [
+      "pharmacy",
+      "dorixona",
+      null,
+      "object",
+      "The pharmacy is next to the bank."
+    ],
+    [
+      "post office",
+      "pochta",
+      null,
+      "object",
+      "Where is the post office?"
+    ],
+    [
+      "bakery",
+      "non do'koni",
+      null,
+      "object",
+      "I buy bread at the bakery."
+    ],
+    [
+      "phone number",
+      "telefon raqami",
+      null,
+      "object",
+      "My phone number is 90 123 45 67."
+    ],
+    [
+      "bowl",
+      "kosa",
+      null,
+      "object",
+      "I eat soup from a bowl."
+    ],
+    [
+      "next to",
+      "yonida",
+      null,
+      null,
+      "The cafe is next to the museum."
+    ],
+    [
+      "in front of",
+      "oldida",
+      null,
+      null,
+      "The car is in front of the house."
+    ],
+    [
+      "behind",
+      "orqasida",
+      null,
+      null,
+      "The ball is behind the sofa."
+    ],
+    [
+      "ice cream",
+      "muzqaymoq",
+      null,
+      "object",
+      "Children love ice cream."
+    ],
+    [
+      "traffic lights",
+      "svetofor",
+      null,
+      "object",
+      "Stop at the traffic lights."
+    ],
+    [
+      "straight on",
+      "to'g'riga",
+      null,
+      null,
+      "Go straight on, then turn left."
+    ],
+    [
+      "nickname",
+      "laqab",
+      null,
+      "object",
+      "My nickname is Doni."
+    ],
+    [
+      "classroom",
+      "sinfxona",
+      null,
+      "object",
+      "Our classroom is on the second floor."
+    ],
+    [
+      "vowel",
+      "unli tovush",
+      null,
+      "object",
+      "A, E, I, O and U are vowels."
+    ],
+    [
+      "pilot",
+      "uchuvchi",
+      null,
+      "object",
+      "My uncle is a pilot."
+    ],
+    [
+      "police officer",
+      "politsiyachi",
+      null,
+      "object",
+      "She is a police officer."
+    ],
+    [
+      "shop assistant",
+      "sotuvchi",
+      null,
+      "object",
+      "He is a shop assistant."
+    ],
+    [
+      "waiter",
+      "ofitsiant",
+      null,
+      "object",
+      "The waiter brings tea."
+    ],
+    [
+      "calendar",
+      "taqvim",
+      null,
+      "object",
+      "The calendar is on the door."
+    ],
+    [
+      "holiday",
+      "bayram, ta'til",
+      null,
+      "object",
+      "Navruz is a holiday in March."
+    ],
+    [
+      "foggy",
+      "tumanli",
+      null,
+      null,
+      "It is foggy this morning."
+    ],
+    [
+      "ice",
+      "muz",
+      null,
+      "object",
+      "There is ice on the road."
+    ],
+    [
+      "shoulder",
+      "yelka",
+      null,
+      "object",
+      "My shoulder hurts."
+    ],
+    [
+      "finger",
+      "barmoq",
+      null,
+      "object",
+      "I have ten fingers."
+    ],
+    [
+      "boat",
+      "qayiq",
+      null,
+      "object",
+      "We go across the lake by boat."
+    ],
+    [
+      "motorbike",
+      "mototsikl",
+      null,
+      "object",
+      "My brother has a motorbike."
+    ],
+    [
+      "road",
+      "yo'l",
+      null,
+      "object",
+      "This road is very long."
+    ],
+    [
+      "T-shirt",
+      "futbolka",
+      null,
+      "object",
+      "I have a blue T-shirt."
+    ],
+    [
+      "boots",
+      "etik",
+      null,
+      "object",
+      "Your boots are dirty."
+    ],
+    [
+      "volleyball",
+      "voleybol",
+      null,
+      "object",
+      "We can play volleyball."
+    ],
+    [
+      "fridge",
+      "muzlatkich",
+      null,
+      "object",
+      "The milk is in the fridge."
+    ],
+    [
+      "kettle",
+      "elektr choynak",
+      null,
+      "object",
+      "The kettle is hot."
+    ],
+    [
+      "goat",
+      "echki",
+      null,
+      "object",
+      "The goat eats grass."
+    ],
+    [
+      "wolf",
+      "bo'ri",
+      null,
+      "object",
+      "A wolf lives in the forest."
+    ],
+    [
+      "bear",
+      "ayiq",
+      null,
+      "object",
+      "The bear is very big."
+    ],
+    [
+      "heavy",
+      "og'ir",
+      null,
+      null,
+      "This box is heavy."
+    ],
+    [
+      "geography",
+      "geografiya",
+      null,
+      "object",
+      "We have geography on Monday."
+    ],
+    [
+      "PE",
+      "jismoniy tarbiya",
+      null,
+      "object",
+      "We have PE on Friday."
+    ],
+    [
+      "ant",
+      "chumoli",
+      null,
+      "object",
+      "An ant is very small."
+    ],
+    [
+      "peach",
+      "shaftoli",
+      null,
+      "object",
+      "I buy three peaches."
+    ],
+    [
+      "sandwich",
+      "buterbrod",
+      null,
+      "object",
+      "We have two sandwiches."
+    ],
+    [
+      "far",
+      "uzoq",
+      null,
+      null,
+      "The airport is far from here."
+    ],
+    [
+      "good night",
+      "xayrli tun",
+      null,
+      null,
+      "Good night, Grandpa!"
+    ],
+    [
+      "you're welcome",
+      "arzimaydi",
+      null,
+      null,
+      "Thank you! - You're welcome."
+    ],
+    [
+      "ambulance",
+      "tez yordam mashinasi",
+      null,
+      "object",
+      "Call an ambulance, please!"
+    ],
+    [
+      "zebra crossing",
+      "piyodalar o'tish joyi",
+      null,
+      "object",
+      "Cross the road at the zebra crossing."
     ]
   ],
   "verbs": [
@@ -2626,7 +3186,12 @@
             "w-hello",
             "w-hi",
             "w-goodbye",
-            "w-good-morning"
+            "w-good-morning",
+            "w-good-afternoon",
+            "w-good-evening",
+            "w-see-you",
+            "w-welcome",
+            "w-good-night"
           ],
           "formula": {
             "title": "Hello · Hi · Goodbye",
@@ -2641,7 +3206,7 @@
           "exercises": [
             [
               "card",
-              "w-hello"
+              "w-good-night"
             ],
             [
               "listen",
@@ -2677,6 +3242,22 @@
                 "kechqurun",
                 "tunda"
               ]
+            ],
+            [
+              "pick",
+              "w-good-afternoon"
+            ],
+            [
+              "listen",
+              "w-good-evening"
+            ],
+            [
+              "card",
+              "w-see-you"
+            ],
+            [
+              "pick",
+              "w-welcome"
             ]
           ]
         },
@@ -2689,7 +3270,11 @@
             "w-please",
             "w-sorry",
             "w-yes",
-            "w-no"
+            "w-no",
+            "w-excuse-me",
+            "w-thanks",
+            "w-okay",
+            "w-youre-welcome"
           ],
           "formula": {
             "title": "Thank you · Please · Sorry",
@@ -2703,8 +3288,8 @@
           },
           "exercises": [
             [
-              "card",
-              "w-thank-you"
+              "pick",
+              "w-youre-welcome"
             ],
             [
               "listen",
@@ -2737,6 +3322,18 @@
             [
               "listen",
               "w-no"
+            ],
+            [
+              "listen",
+              "w-excuse-me"
+            ],
+            [
+              "card",
+              "w-thanks"
+            ],
+            [
+              "pick",
+              "w-okay"
             ]
           ]
         },
@@ -2747,7 +3344,12 @@
           "newItems": [
             "w-name",
             "w-what",
-            "w-boy"
+            "w-boy",
+            "w-first-name",
+            "w-classmate",
+            "w-mr",
+            "w-mrs",
+            "w-nickname"
           ],
           "formula": {
             "title": "My name is ...",
@@ -2761,16 +3363,16 @@
           },
           "exercises": [
             [
-              "card",
-              "w-name"
+              "listen",
+              "w-mrs"
             ],
             [
               "listen",
               "w-name"
             ],
             [
-              "card",
-              "w-what"
+              "listen",
+              "w-nickname"
             ],
             [
               "pick",
@@ -2811,6 +3413,18 @@
             [
               "pick",
               "w-boy"
+            ],
+            [
+              "listen",
+              "w-first-name"
+            ],
+            [
+              "card",
+              "w-classmate"
+            ],
+            [
+              "pick",
+              "w-mr"
             ]
           ]
         },
@@ -2822,7 +3436,10 @@
             "w-student",
             "w-fine",
             "w-how",
-            "w-eight"
+            "w-eight",
+            "w-pupil",
+            "w-university",
+            "w-classroom"
           ],
           "formula": {
             "title": "I am · You are",
@@ -2840,15 +3457,15 @@
           "exercises": [
             [
               "card",
-              "w-student"
+              "w-pupil"
             ],
             [
               "pick",
               "w-student"
             ],
             [
-              "card",
-              "w-teacher"
+              "pick",
+              "w-university"
             ],
             [
               "pick",
@@ -2880,7 +3497,7 @@
             ],
             [
               "card",
-              "w-fine"
+              "w-classroom"
             ],
             [
               "listen",
@@ -2915,7 +3532,10 @@
             "w-man",
             "w-woman",
             "w-mum",
-            "w-dad"
+            "w-dad",
+            "w-best-friend",
+            "w-neighbour",
+            "w-aunt"
           ],
           "formula": {
             "title": "He is · She is",
@@ -2932,8 +3552,8 @@
           },
           "exercises": [
             [
-              "card",
-              "w-friend"
+              "listen",
+              "w-best-friend"
             ],
             [
               "pick",
@@ -2941,15 +3561,15 @@
             ],
             [
               "card",
-              "w-man"
+              "w-neighbour"
             ],
             [
               "pick",
               "w-man"
             ],
             [
-              "card",
-              "w-woman"
+              "pick",
+              "w-aunt"
             ],
             [
               "pick",
@@ -3076,7 +3696,10 @@
           "minutes": 8,
           "newItems": [
             "w-phone",
-            "w-bike"
+            "w-bike",
+            "w-wallet",
+            "w-glasses",
+            "w-camera"
           ],
           "formula": {
             "title": "This is a ... · That is an ...",
@@ -3094,11 +3717,11 @@
           "exercises": [
             [
               "card",
-              "w-this"
+              "w-glasses"
             ],
             [
-              "card",
-              "w-that"
+              "pick",
+              "w-camera"
             ],
             [
               "pick",
@@ -3152,6 +3775,10 @@
             [
               "pick",
               "w-bike"
+            ],
+            [
+              "listen",
+              "w-wallet"
             ]
           ]
         }
@@ -3351,7 +3978,12 @@
           "newItems": [
             "w-alphabet",
             "w-spell",
-            "w-surname"
+            "w-surname",
+            "w-word",
+            "w-question",
+            "w-capital-letter",
+            "w-sentence",
+            "w-vowel"
           ],
           "formula": {
             "title": "How do you spell it?",
@@ -3368,16 +4000,16 @@
               "w-alphabet"
             ],
             [
-              "card",
-              "w-spell"
+              "listen",
+              "w-sentence"
             ],
             [
               "listen",
               "w-spell"
             ],
             [
-              "card",
-              "w-surname"
+              "pick",
+              "w-vowel"
             ],
             [
               "pick",
@@ -3424,6 +4056,18 @@
                 "teacher",
                 "number"
               ]
+            ],
+            [
+              "listen",
+              "w-word"
+            ],
+            [
+              "card",
+              "w-question"
+            ],
+            [
+              "pick",
+              "w-capital-letter"
             ]
           ]
         },
@@ -3615,7 +4259,11 @@
             "w-nurse",
             "w-engineer",
             "w-farmer",
-            "w-job"
+            "w-job",
+            "w-pilot",
+            "w-police-officer",
+            "w-shop-assistant",
+            "w-waiter"
           ],
           "formula": {
             "title": "She is a doctor - He is an engineer",
@@ -3629,19 +4277,19 @@
           "exercises": [
             [
               "card",
-              "w-doctor"
+              "w-police-officer"
             ],
             [
               "pick",
               "w-doctor"
             ],
             [
-              "card",
-              "w-driver"
+              "pick",
+              "w-shop-assistant"
             ],
             [
-              "card",
-              "w-nurse"
+              "listen",
+              "w-waiter"
             ],
             [
               "listen",
@@ -3682,6 +4330,10 @@
             [
               "build",
               "She:s is:v a_doctor:o"
+            ],
+            [
+              "listen",
+              "w-pilot"
             ]
           ]
         },
@@ -4992,7 +5644,11 @@
             "w-near",
             "w-left",
             "w-right",
-            "w-park"
+            "w-park",
+            "w-traffic-lights",
+            "w-straight-on",
+            "w-far",
+            "w-zebra-crossing"
           ],
           "formula": {
             "title": "Where is the ...? - It is on the left.",
@@ -5005,16 +5661,16 @@
           },
           "exercises": [
             [
-              "card",
-              "w-street"
+              "listen",
+              "w-traffic-lights"
             ],
             [
               "card",
-              "w-near"
+              "w-straight-on"
             ],
             [
-              "card",
-              "w-left"
+              "listen",
+              "w-far"
             ],
             [
               "listen",
@@ -5022,7 +5678,7 @@
             ],
             [
               "card",
-              "w-right"
+              "w-zebra-crossing"
             ],
             [
               "pick",
@@ -5296,7 +5952,8 @@
             "w-april",
             "w-may",
             "w-june",
-            "w-birthday"
+            "w-birthday",
+            "w-year"
           ],
           "formula": {
             "title": "My birthday is in ...",
@@ -5310,7 +5967,7 @@
           "exercises": [
             [
               "card",
-              "w-january"
+              "w-year"
             ],
             [
               "card",
@@ -5388,7 +6045,9 @@
             "w-october",
             "w-november",
             "w-december",
-            "w-date"
+            "w-date",
+            "w-calendar",
+            "w-holiday"
           ],
           "formula": {
             "title": "in + oy",
@@ -5402,15 +6061,15 @@
           "exercises": [
             [
               "card",
-              "w-july"
+              "w-calendar"
             ],
             [
               "listen",
               "w-august"
             ],
             [
-              "card",
-              "w-september"
+              "pick",
+              "w-holiday"
             ],
             [
               "pick",
@@ -5488,7 +6147,10 @@
             "w-winter",
             "w-hot",
             "w-cloudy",
-            "w-snow"
+            "w-snow",
+            "w-rain",
+            "w-foggy",
+            "w-ice"
           ],
           "formula": {
             "title": "It is ... in ...",
@@ -5505,16 +6167,16 @@
               "w-spring"
             ],
             [
-              "card",
-              "w-summer"
+              "pick",
+              "w-rain"
             ],
             [
               "listen",
               "w-autumn"
             ],
             [
-              "card",
-              "w-winter"
+              "listen",
+              "w-foggy"
             ],
             [
               "pick",
@@ -5522,7 +6184,7 @@
             ],
             [
               "card",
-              "w-hot"
+              "w-ice"
             ],
             [
               "listen",
@@ -5583,7 +6245,9 @@
             "w-ear",
             "w-nose",
             "w-mouth",
-            "w-tooth"
+            "w-tooth",
+            "w-shoulder",
+            "w-finger"
           ],
           "formula": {
             "title": "I have two ...",
@@ -5596,12 +6260,12 @@
           },
           "exercises": [
             [
-              "card",
-              "w-head"
+              "pick",
+              "w-shoulder"
             ],
             [
-              "card",
-              "w-hand"
+              "listen",
+              "w-finger"
             ],
             [
               "listen",
@@ -5660,7 +6324,10 @@
           "title": "Men betobman: My head hurts",
           "minutes": 7,
           "newItems": [
-            "w-sick"
+            "w-sick",
+            "w-stomach",
+            "w-dentist",
+            "w-ambulance"
           ],
           "formula": {
             "title": "My ... hurts.",
@@ -5673,8 +6340,8 @@
           },
           "exercises": [
             [
-              "card",
-              "w-sick"
+              "listen",
+              "w-ambulance"
             ],
             [
               "gap",
@@ -5741,6 +6408,14 @@
                 "sick",
                 "happy"
               ]
+            ],
+            [
+              "listen",
+              "w-stomach"
+            ],
+            [
+              "card",
+              "w-dentist"
             ]
           ]
         },
@@ -5755,7 +6430,9 @@
             "w-english",
             "w-uzbek",
             "w-russian",
-            "w-uzbekistan"
+            "w-uzbekistan",
+            "w-flag",
+            "w-capital"
           ],
           "formula": {
             "title": "I am from ... I speak ...",
@@ -5780,8 +6457,8 @@
               "w-language"
             ],
             [
-              "card",
-              "w-english"
+              "listen",
+              "w-capital"
             ],
             [
               "card",
@@ -5829,6 +6506,10 @@
                 "ingliz va rus tillarida",
                 "faqat o'zbek tilida"
               ]
+            ],
+            [
+              "pick",
+              "w-flag"
             ]
           ]
         },
@@ -5840,7 +6521,12 @@
             "w-taxi",
             "w-plane",
             "w-airport",
-            "v-drive"
+            "v-drive",
+            "w-metro",
+            "w-bus-stop",
+            "w-boat",
+            "w-motorbike",
+            "w-road"
           ],
           "formula": {
             "title": "by + transport",
@@ -5854,15 +6540,15 @@
           "exercises": [
             [
               "card",
-              "w-taxi"
+              "w-boat"
             ],
             [
-              "card",
-              "w-plane"
+              "pick",
+              "w-motorbike"
             ],
             [
-              "card",
-              "w-airport"
+              "listen",
+              "w-road"
             ],
             [
               "listen",
@@ -5917,6 +6603,14 @@
                 "piyoda",
                 "taksida"
               ]
+            ],
+            [
+              "card",
+              "w-metro"
+            ],
+            [
+              "pick",
+              "w-bus-stop"
             ]
           ]
         },
@@ -5929,7 +6623,11 @@
             "w-jacket",
             "w-trousers",
             "w-skirt",
-            "w-size"
+            "w-size",
+            "w-socks",
+            "w-cap",
+            "w-t-shirt",
+            "w-boots"
           ],
           "formula": {
             "title": "This ... is / These ... are",
@@ -5943,19 +6641,19 @@
           "exercises": [
             [
               "card",
-              "w-dress"
+              "w-cap"
             ],
             [
               "card",
-              "w-jacket"
+              "w-t-shirt"
             ],
             [
               "listen",
               "w-trousers"
             ],
             [
-              "card",
-              "w-skirt"
+              "pick",
+              "w-boots"
             ],
             [
               "pick",
@@ -6008,6 +6706,10 @@
             [
               "pick",
               "w-dress"
+            ],
+            [
+              "listen",
+              "w-socks"
             ]
           ]
         },
@@ -6021,7 +6723,9 @@
             "v-dance",
             "v-swim",
             "v-run",
-            "v-ride"
+            "v-ride",
+            "w-chess",
+            "w-volleyball"
           ],
           "formula": {
             "title": "I can ... / I can't ...",
@@ -6034,8 +6738,8 @@
           },
           "exercises": [
             [
-              "card",
-              "w-can"
+              "listen",
+              "w-volleyball"
             ],
             [
               "listen",
@@ -6101,6 +6805,10 @@
                 "ha",
                 "yo'q"
               ]
+            ],
+            [
+              "pick",
+              "w-chess"
             ]
           ]
         },
@@ -6113,7 +6821,10 @@
             "w-cafe",
             "w-mosque",
             "w-library",
-            "w-shop"
+            "w-shop",
+            "w-pharmacy",
+            "w-post-office",
+            "w-bakery"
           ],
           "formula": {
             "title": "am / is / are + -ing (hozir)",
@@ -6126,20 +6837,20 @@
           },
           "exercises": [
             [
-              "card",
-              "w-bank"
+              "listen",
+              "w-pharmacy"
             ],
             [
               "card",
-              "w-cafe"
+              "w-post-office"
             ],
             [
               "listen",
               "w-mosque"
             ],
             [
-              "card",
-              "w-library"
+              "pick",
+              "w-bakery"
             ],
             [
               "pick",
@@ -6215,7 +6926,8 @@
             "w-message",
             "w-address",
             "w-email",
-            "w-form"
+            "w-form",
+            "w-phone-number"
           ],
           "formula": {
             "title": "Qisqa xabar: Hi ...! I am at ...",
@@ -6232,8 +6944,8 @@
               "w-message"
             ],
             [
-              "card",
-              "w-address"
+              "listen",
+              "w-phone-number"
             ],
             [
               "listen",
@@ -6325,7 +7037,10 @@
             "w-cheese",
             "w-butter",
             "w-dishes",
-            "w-juice"
+            "w-juice",
+            "w-bowl",
+            "w-fridge",
+            "w-kettle"
           ],
           "formula": {
             "title": "Can I have ..., please?",
@@ -6339,19 +7054,19 @@
           "exercises": [
             [
               "card",
-              "w-plate"
+              "w-bowl"
             ],
             [
               "card",
-              "w-glass"
+              "w-fridge"
             ],
             [
               "listen",
               "w-spoon"
             ],
             [
-              "card",
-              "w-fork"
+              "pick",
+              "w-kettle"
             ],
             [
               "pick",
@@ -6589,7 +7304,10 @@
             "w-outside",
             "w-opposite",
             "w-corner",
-            "w-bridge"
+            "w-bridge",
+            "w-next-to",
+            "w-in-front-of",
+            "w-behind"
           ],
           "formula": {
             "title": "It is between / above / opposite ...",
@@ -6603,7 +7321,7 @@
           "exercises": [
             [
               "card",
-              "w-between"
+              "w-behind"
             ],
             [
               "card",
@@ -6653,6 +7371,14 @@
                 "park ichida",
                 "park orqasida"
               ]
+            ],
+            [
+              "pick",
+              "w-next-to"
+            ],
+            [
+              "listen",
+              "w-in-front-of"
             ]
           ]
         },
@@ -6764,7 +7490,8 @@
             "w-farm",
             "w-village",
             "w-field",
-            "w-horse"
+            "w-horse",
+            "w-goat"
           ],
           "formula": {
             "title": "There is / There are ...",
@@ -6809,8 +7536,8 @@
               "w-village"
             ],
             [
-              "card",
-              "w-field"
+              "listen",
+              "w-goat"
             ],
             [
               "gap",
@@ -6853,7 +7580,9 @@
             "w-tree",
             "w-flower",
             "w-river",
-            "w-forest"
+            "w-forest",
+            "w-wolf",
+            "w-bear"
           ],
           "formula": {
             "title": "It is ... / They are ...",
@@ -6879,7 +7608,7 @@
             ],
             [
               "card",
-              "w-monkey"
+              "w-wolf"
             ],
             [
               "pick",
@@ -6898,8 +7627,8 @@
               "w-flower"
             ],
             [
-              "card",
-              "w-river"
+              "pick",
+              "w-bear"
             ],
             [
               "pick",
@@ -6942,7 +7671,8 @@
             "w-easy",
             "w-difficult",
             "w-beautiful",
-            "w-quiet"
+            "w-quiet",
+            "w-heavy"
           ],
           "formula": {
             "title": "He is tall. / It is easy.",
@@ -6955,8 +7685,8 @@
           },
           "exercises": [
             [
-              "card",
-              "w-long"
+              "listen",
+              "w-heavy"
             ],
             [
               "card",
@@ -7031,7 +7761,9 @@
             "w-class",
             "w-test",
             "w-exam",
-            "w-board"
+            "w-board",
+            "w-geography",
+            "w-pe"
           ],
           "formula": {
             "title": "My favourite subject is ...",
@@ -7045,11 +7777,11 @@
           "exercises": [
             [
               "card",
-              "w-subject"
+              "w-geography"
             ],
             [
-              "card",
-              "w-maths"
+              "pick",
+              "w-pe"
             ],
             [
               "listen",
@@ -7538,7 +8270,9 @@
             "w-book",
             "w-bag",
             "w-pen",
-            "w-box"
+            "w-box",
+            "w-ice-cream",
+            "w-ant"
           ],
           "formula": {
             "title": "a + consonant · an + vowel",
@@ -7618,6 +8352,14 @@
             [
               "type",
               "w-orange"
+            ],
+            [
+              "pick",
+              "w-ice-cream"
+            ],
+            [
+              "listen",
+              "w-ant"
             ]
           ]
         },
@@ -7731,7 +8473,9 @@
             "w-five",
             "v-count",
             "w-cat",
-            "w-dog"
+            "w-dog",
+            "w-peach",
+            "w-sandwich"
           ],
           "formula": {
             "title": "Singular → Plural (-s / -es)",
@@ -7811,6 +8555,14 @@
             [
               "type",
               "v-count"
+            ],
+            [
+              "card",
+              "w-peach"
+            ],
+            [
+              "pick",
+              "w-sandwich"
             ]
           ]
         }

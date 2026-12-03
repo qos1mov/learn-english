@@ -406,3 +406,12 @@ CI (ci.yml) runs tsc, npm test, build, bundle secret grep and DB tests; it does 
 - A1 measured: 11 units, 59 lessons, 370 unique headwords, reading 20, listening 25, speaking 25, writing 20, retrieval 767, pronunciation drills 12.
 - Created docs/TRACEABILITY.md: one row per roadmap checklist item, seeded from the tree, reconciled with the gap matrix above.
 - main unchanged at d5b5066. Remaining Phase 4 gaps: headwords 370/450, unit checks and final integrated A1 assessment.
+
+## Batch 1a - A1 vocabulary to 450 taught headwords (2026-12-03)
+
+- 80 new practised A1 headwords added to topic-matched existing lessons (no new lessons; no lesson over 12 exercises or 12 new items). Each has an Uzbek gloss, an original A1 example and one exercise; modes rotate pick/listen/card. Where a lesson had no exercise room, a flashcard of a word practised elsewhere was replaced. Existing headwords (any level) and reused examples were skipped by the script.
+- validate:content: A1 taught headwords 450/450-600 (taught = introduced in newItems and practised by id or in a sentence exercise). A1 targets are now enforced (ENFORCED_LEVELS = A1).
+- Audio: 160 new Kokoro clips (FFMPEG_BIN=/usr/bin/ffmpeg n9.0.2, because npm blocked the ffmpeg-static postinstall). 1947 spoken texts = 1947 manifest entries = 1947 mp3; missing 0, orphan 0, zero-byte 0.
+- Gates: tsc -b 0; npm test 920/920; STRICT_CLIPS=1 920/920; validate:content 0 errors 0 warnings; build 0; no secret patterns in dist.
+- Human linguistic review of the new words: PENDING.
+- Remaining Phase 4: 4-6 unit checks and the final integrated A1 assessment.

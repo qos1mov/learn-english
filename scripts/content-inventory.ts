@@ -328,7 +328,7 @@ function roadmapTargets(): Map<string, Record<TargetKey, Range>> {
   }
   return out;
 }
-const ENFORCED_LEVELS = new Set<string>([]);
+const ENFORCED_LEVELS = new Set<string>(['A1']);
 const enforceAll = process.env.ENFORCE_TARGETS === '1';
 const targets = roadmapTargets();
 if (targets.size !== 6) errors.push('ROADMAP section 6 target table: expected 6 level rows, parsed ' + targets.size);
