@@ -1,7 +1,7 @@
 import {CheckCircleIcon, CheckIcon, ExclamationTriangleIcon, InformationCircleIcon, XMarkIcon} from '@heroicons/react/24/outline';
 import type {CheckResult, Finding} from '../lib/writingEngine';
 
-const SEVERITY_LABEL: Record<Finding['severity'], string> = {error: 'Xato', warning: 'E\u2019tibor bering', tip: 'Maslahat'};
+const SEVERITY_LABEL: Record<Finding['severity'], string> = {error: 'Xato', warning: 'E’tibor bering', tip: 'Maslahat'};
 
 function FixCard({f, text}: {f: Finding; text: string}) {
   const Icon = f.severity === 'tip' ? InformationCircleIcon : ExclamationTriangleIcon;
@@ -12,7 +12,7 @@ function FixCard({f, text}: {f: Finding; text: string}) {
         <Icon aria-hidden="true" width={18} height={18} style={{verticalAlign: 'text-bottom'}} /> {SEVERITY_LABEL[f.severity]}:
       </strong>{' '}
       {fragment ? <span style={{textDecoration: 'underline', textUnderlineOffset: 3}}>{fragment}</span> : null} {f.messageUz}
-      {f.fix !== undefined && f.certain ? <span className="muted"> To\u2018g\u2018risi: {f.fix || '(o\u2018chiring)'}</span> : null}
+      {f.fix !== undefined && f.certain ? <span className="muted"> To‘g‘risi: {f.fix || '(o‘chiring)'}</span> : null}
     </li>
   );
 }

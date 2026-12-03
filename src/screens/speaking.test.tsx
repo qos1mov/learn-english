@@ -1,42 +1,16 @@
-import {act, fireEvent, render, screen} from '@testing-library/react';
+import {fireEvent, render, screen} from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import {Theme} from '@curialy/ui/theme';
 import {learnTheme} from '../theme/themes';
 import {SpeakingScreen} from './SpeakingScreen';
-import type {SpeakingFeedback, SpeakingFeedbackResult} from '../lib/speaking';
 
-const mockRequest = vi.fn<(...args: unknown[]) => Promise<SpeakingFeedbackResult>>();
-vi.mock('../lib/speaking', async orig => ({
-  ...(await orig<typeof import('../lib/speaking')>()),
-  requestSpeakingFeedback: (...args: unknown[]) => mockRequest(...args),
-}));
-
-const mockSpeak = vi.fn<(...args: unknown[]) => Promise<void>>(async () => {});
-const mockStopSpeaking = vi.fn();
 vi.mock('../lib/speech', async orig => ({
   ...(await orig<typeof import('../lib/speech')>()),
   isSpeechAvailable: () => true,
   primeAudio: vi.fn(),
-  speak: (...args: unknown[]) => mockSpeak(...args),
-  stopSpeaking: () => mockStopSpeaking(),
+  speak: vi.fn(async () => {}),
+  stopSpeaking: vi.fn(),
 }));
-
-const crit = {
-  band: 7,
-  summary: 'Clear ideas and natural phrasing.',
-  summaryUz: "Fikrlar aniq va tabiiy ifodalangan.",
-  tip: 'Keep expanding your examples.',
-};
-const feedback: SpeakingFeedback = {
-  criteria: {fluency: crit, lexical: crit, grammar: crit, pronunciation: crit},
-  overall: 7,
-  band9SampleAnswer: 'What really stands out to me about my hometown is its vibrant cultural life.',
-  nextSteps: ['Add one concrete example per answer.'],
-  model: 'gpt-oss:120b',
-  estimate: true,
-};
-
-const words = (n: number) => Array.from({length: n}, (_, i) => `word${i}`).join(' ');
 
 function show() {
   return render(
@@ -46,13 +20,12 @@ function show() {
   );
 }
 
-const transcriptBox = () => screen.getByLabelText(/Your spoken response/) as HTMLTextAreaElement;
-const submitBtn = () => screen.getByRole('button', {name: 'Get feedback'});
+const transcriptBox = () => screen.getByLabelText(/Aytganingizni yozing/) as HTMLTextAreaElement;
+const checkBtn = () => screen.getByRole('button', {name: 'Tekshirish'});
 
-beforeEach(() => {
-  mockRequest.mockReset();
-  mockSpeak.mockClear();
-  mockStopSpeaking.mockClear();
+afterEach(() => {
+  vi.unstubAllGlobals();
+  vi.restoreAllMocks();
 });
 
 describe('IELTS Speaking screen', () => {
@@ -71,52 +44,44 @@ describe('IELTS Speaking screen', () => {
     expect(screen.getByText(/Urbanisation & Society/)).toBeInTheDocument();
   });
 
-  it('updates word count live and disables submit below 15 words', async () => {
+  it('updates the word count live and enables the check once there is text', () => {
     show();
     expect(screen.getByTestId('speaking-word-count')).toHaveTextContent('0');
-    fireEvent.change(transcriptBox(), {target: {value: words(14)}});
-    expect(screen.getByTestId('speaking-word-count')).toHaveTextContent('14');
-    expect(submitBtn()).toHaveAttribute('aria-disabled', 'true');
-
-    fireEvent.change(transcriptBox(), {target: {value: words(15)}});
-    expect(screen.getByTestId('speaking-word-count')).toHaveTextContent('15');
-    expect(submitBtn()).not.toHaveAttribute('aria-disabled', 'true');
+    expect(checkBtn()).toHaveAttribute('aria-disabled', 'true');
+    fireEvent.change(transcriptBox(), {target: {value: 'I live in Tashkent.'}});
+    expect(screen.getByTestId('speaking-word-count')).toHaveTextContent('4');
+    expect(checkBtn()).not.toHaveAttribute('aria-disabled', 'true');
+    expect(screen.queryByRole('button', {name: 'Get feedback'})).not.toBeInTheDocument();
   });
 
-  it('shows honest error alerts in demo / rate-limited states without faking feedback', async () => {
-    mockRequest.mockResolvedValue({ok: false, error: 'demo'});
+  it('checks the typed answer locally with no network request and no score', () => {
+    const fetchSpy = vi.spyOn(globalThis, 'fetch');
     show();
-    fireEvent.change(transcriptBox(), {target: {value: words(20)}});
-    await act(async () => {
-      fireEvent.click(submitBtn());
-    });
-    expect(await screen.findByRole('alert')).toHaveTextContent('Demo rejimida AI baholash mavjud emas');
-    expect(screen.queryByText(/Taxminiy baho/)).not.toBeInTheDocument();
-
-    mockRequest.mockResolvedValue({ok: false, error: 'rate_limited', limit: 10, resetsAt: '2026-12-04T00:00:00Z'});
-    await act(async () => {
-      fireEvent.click(submitBtn());
-    });
-    expect(await screen.findByRole('alert')).toHaveTextContent('Bugun 10 ta so‘rovdan foydalandingiz');
+    fireEvent.change(transcriptBox(), {target: {value: 'i live in Tashkent and she like tea'}});
+    fireEvent.click(checkBtn());
+    const panel = screen.getByTestId('check-feedback');
+    expect(panel.querySelector('[data-rule="capital_i"]')).not.toBeNull();
+    expect(panel).not.toHaveTextContent(/band|ball/i);
+    expect(fetchSpy).not.toHaveBeenCalled();
   });
 
-  it('renders 4-criteria feedback and plays Band 9.0 sample answer via speech.ts', async () => {
-    mockRequest.mockResolvedValue({ok: true, feedback});
+  it('says in Uzbek that the browser cannot record when MediaRecorder is missing', () => {
+    vi.stubGlobal('MediaRecorder', undefined);
     show();
-    fireEvent.change(transcriptBox(), {target: {value: words(20)}});
-    await act(async () => {
-      fireEvent.click(submitBtn());
-    });
+    expect(screen.getByText(/Bu brauzer ovoz yozishni qo\u2018llamaydi/)).toBeInTheDocument();
+    expect(screen.getByText(/Ovozingiz faqat shu qurilmada qoladi/)).toBeInTheDocument();
+  });
 
-    expect(await screen.findByText(/Taxminiy baho — rasmiy IELTS bali emas/)).toBeInTheDocument();
-    expect(screen.getByRole('heading', {level: 3, name: 'Fluency and Coherence'})).toBeInTheDocument();
-    expect(screen.getByRole('heading', {level: 3, name: 'Pronunciation / Clarity'})).toBeInTheDocument();
-    expect(screen.getByText(feedback.band9SampleAnswer)).toBeInTheDocument();
-
-    const listenBtn = screen.getByRole('button', {name: 'Listen to Band 9.0 answer'});
-    await act(async () => {
-      fireEvent.click(listenBtn);
+  it('explains a denied microphone permission in Uzbek and sends nothing', async () => {
+    const fetchSpy = vi.spyOn(globalThis, 'fetch');
+    vi.stubGlobal('MediaRecorder', class {});
+    Object.defineProperty(navigator, 'mediaDevices', {
+      configurable: true,
+      value: {getUserMedia: vi.fn(() => Promise.reject(new DOMException('denied', 'NotAllowedError')))},
     });
-    expect(mockSpeak).toHaveBeenCalledWith(feedback.band9SampleAnswer);
+    show();
+    await userEvent.click(screen.getByRole('button', {name: 'Yozishni boshlash'}));
+    expect(await screen.findByRole('alert')).toHaveTextContent('Mikrofonga ruxsat berilmadi');
+    expect(fetchSpy).not.toHaveBeenCalled();
   });
 });
