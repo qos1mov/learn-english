@@ -27,10 +27,5 @@ export function Picture({value, label, size = 'md'}: {value?: string | null; lab
   if (value.startsWith('/')) {
     return <img className={`picture picture-${size} picture-img`} src={audioUrl(value)} alt={label} />;
   }
-  // Legacy: release-1 content still carries emoji pictures. Removed once release 2 (icons only) is current.
-  return (
-    <span className={`picture picture-${size}`} {...a11y}>
-      {value}
-    </span>
-  );
+  return null;
 }
