@@ -810,6 +810,258 @@
       "📦",
       "object",
       "That is a small box."
+    ],
+    [
+      "zero",
+      "nol",
+      null,
+      null,
+      "Zero, one, two, three."
+    ],
+    [
+      "eleven",
+      "o'n bir",
+      null,
+      null,
+      "My sister is eleven years old."
+    ],
+    [
+      "twelve",
+      "o'n ikki",
+      null,
+      null,
+      "I am twelve years old."
+    ],
+    [
+      "thirteen",
+      "o'n uch",
+      null,
+      null,
+      "He is thirteen years old."
+    ],
+    [
+      "fourteen",
+      "o'n to'rt",
+      null,
+      null,
+      "We have fourteen books."
+    ],
+    [
+      "fifteen",
+      "o'n besh",
+      null,
+      null,
+      "She is fifteen years old."
+    ],
+    [
+      "twenty",
+      "yigirma",
+      null,
+      null,
+      "There are twenty students in the class."
+    ],
+    [
+      "age",
+      "yosh (necha yoshda)",
+      null,
+      "object",
+      "What is your age?"
+    ],
+    [
+      "thirty",
+      "o'ttiz",
+      null,
+      null,
+      "My mother is thirty years old."
+    ],
+    [
+      "forty",
+      "qirq",
+      null,
+      null,
+      "My father is forty years old."
+    ],
+    [
+      "fifty",
+      "ellik",
+      null,
+      null,
+      "There are fifty chairs in the hall."
+    ],
+    [
+      "sixty",
+      "oltmish",
+      null,
+      null,
+      "My grandfather is sixty years old."
+    ],
+    [
+      "seventy",
+      "yetmish",
+      null,
+      null,
+      "My grandmother is seventy years old."
+    ],
+    [
+      "eighty",
+      "sakson",
+      null,
+      null,
+      "This book has eighty pages."
+    ],
+    [
+      "ninety",
+      "to'qson",
+      null,
+      null,
+      "My great-grandmother is ninety years old."
+    ],
+    [
+      "hundred",
+      "yuz (100)",
+      null,
+      null,
+      "There are one hundred students in our school."
+    ],
+    [
+      "number",
+      "raqam, son",
+      null,
+      "object",
+      "What is your phone number?"
+    ],
+    [
+      "alphabet",
+      "alifbo",
+      null,
+      "object",
+      "The English alphabet has 26 letters."
+    ],
+    [
+      "spell",
+      "harflab aytmoq",
+      null,
+      "verb",
+      "Please spell your name."
+    ],
+    [
+      "surname",
+      "familiya",
+      null,
+      "object",
+      "My surname is Karimov."
+    ],
+    [
+      "son",
+      "o'g'il",
+      null,
+      "object",
+      "This is my son, Sardor."
+    ],
+    [
+      "daughter",
+      "qiz (farzand)",
+      null,
+      "object",
+      "Their daughter is five years old."
+    ],
+    [
+      "grandmother",
+      "buvi",
+      null,
+      "subject",
+      "My grandmother is at home."
+    ],
+    [
+      "grandfather",
+      "bobo",
+      null,
+      "subject",
+      "My grandfather lives with us."
+    ],
+    [
+      "husband",
+      "er (turmush o'rtog'i)",
+      null,
+      "object",
+      "Her husband is a doctor."
+    ],
+    [
+      "wife",
+      "xotin (turmush o'rtog'i)",
+      null,
+      "object",
+      "His wife is a teacher."
+    ],
+    [
+      "his",
+      "uning (erkak haqida)",
+      null,
+      null,
+      "This is his bag."
+    ],
+    [
+      "her",
+      "uning (ayol haqida)",
+      null,
+      null,
+      "Her name is Madina."
+    ],
+    [
+      "our",
+      "bizning",
+      null,
+      null,
+      "Our school is big."
+    ],
+    [
+      "their",
+      "ularning",
+      null,
+      null,
+      "Their dog is brown."
+    ],
+    [
+      "doctor",
+      "shifokor",
+      null,
+      "object",
+      "My mother is a doctor."
+    ],
+    [
+      "driver",
+      "haydovchi",
+      null,
+      "object",
+      "He is a driver."
+    ],
+    [
+      "nurse",
+      "hamshira",
+      null,
+      "object",
+      "She is a nurse."
+    ],
+    [
+      "engineer",
+      "muhandis",
+      null,
+      "object",
+      "My father is an engineer."
+    ],
+    [
+      "farmer",
+      "dehqon, fermer",
+      null,
+      "object",
+      "Our neighbour is a farmer."
+    ],
+    [
+      "job",
+      "kasb, ish",
+      null,
+      "object",
+      "What is your job?"
     ]
   ],
   "verbs": [
@@ -1416,6 +1668,594 @@
         }
       ],
       "level": "A1 · IELTS 3.5"
+    },
+    {
+      "id": "g1-a1-u1",
+      "title": "Sonlar, oila va kasblar (2-hafta)",
+      "role": "subject",
+      "level": "A1 · IELTS 3.5",
+      "description": "Numbers 0-100, age and phone numbers, spelling a name, family members, my/his/her/our/their and jobs.",
+      "explanationUz": "Bu haftada 0 dan 100 gacha sonlar, yosh va telefon raqamini aytish, ismni harflab aytish, oila a'zolari, egalik so'zlari (my, his, her, our, their) va kasblarni o'rganasiz. His - erkak uchun, her - ayol uchun.",
+      "lessons": [
+        {
+          "id": "g1-a1-1-1",
+          "title": "0-20: sonlar va yosh",
+          "minutes": 7,
+          "newItems": [
+            "w-zero",
+            "w-eleven",
+            "w-twelve",
+            "w-thirteen",
+            "w-fourteen",
+            "w-fifteen",
+            "w-twenty",
+            "w-age"
+          ],
+          "formula": {
+            "title": "How old are you? - I am ... years old",
+            "parts": "I:s am:v twelve_years_old:o",
+            "examples": [
+              "I am twelve years old.",
+              "She is fifteen years old.",
+              "How old are you?"
+            ]
+          },
+          "exercises": [
+            [
+              "card",
+              "w-zero"
+            ],
+            [
+              "card",
+              "w-eleven"
+            ],
+            [
+              "listen",
+              "w-twelve"
+            ],
+            [
+              "card",
+              "w-thirteen"
+            ],
+            [
+              "pick",
+              "w-fourteen"
+            ],
+            [
+              "listen",
+              "w-fifteen"
+            ],
+            [
+              "card",
+              "w-twenty"
+            ],
+            [
+              "card",
+              "w-age"
+            ],
+            [
+              "gap",
+              "I am twelve years ___.",
+              "old",
+              [
+                "old",
+                "age",
+                "big"
+              ]
+            ],
+            [
+              "hear",
+              "My brother is thirteen years old.",
+              "Necha yoshda?",
+              "o'n uch",
+              [
+                "o'n uch",
+                "o'n to'rt",
+                "uch"
+              ]
+            ]
+          ]
+        },
+        {
+          "id": "g1-a1-1-2",
+          "title": "20-100: o'nliklar va telefon raqami",
+          "minutes": 7,
+          "newItems": [
+            "w-thirty",
+            "w-forty",
+            "w-fifty",
+            "w-sixty",
+            "w-seventy",
+            "w-eighty",
+            "w-ninety",
+            "w-hundred",
+            "w-number"
+          ],
+          "formula": {
+            "title": "Tens: 20, 30 ... 100",
+            "parts": "My_father:s is:v forty_years_old:o",
+            "examples": [
+              "thirty, forty, fifty",
+              "My father is forty years old.",
+              "What is your phone number?"
+            ]
+          },
+          "exercises": [
+            [
+              "card",
+              "w-thirty"
+            ],
+            [
+              "card",
+              "w-forty"
+            ],
+            [
+              "listen",
+              "w-fifty"
+            ],
+            [
+              "pick",
+              "w-sixty"
+            ],
+            [
+              "card",
+              "w-seventy"
+            ],
+            [
+              "listen",
+              "w-eighty"
+            ],
+            [
+              "pick",
+              "w-ninety"
+            ],
+            [
+              "card",
+              "w-hundred"
+            ],
+            [
+              "card",
+              "w-number"
+            ],
+            [
+              "hear",
+              "My phone number is nine nine, one two three, four five.",
+              "Raqam qaysi?",
+              "99 123 45",
+              [
+                "99 123 45",
+                "99 132 45",
+                "98 123 45"
+              ]
+            ],
+            [
+              "gap",
+              "My father is forty ___ old.",
+              "years",
+              [
+                "years",
+                "year",
+                "age"
+              ]
+            ]
+          ]
+        },
+        {
+          "id": "g1-a1-1-3",
+          "title": "Alifbo: ismni harflab aytish",
+          "minutes": 7,
+          "newItems": [
+            "w-alphabet",
+            "w-spell",
+            "w-surname"
+          ],
+          "formula": {
+            "title": "How do you spell it?",
+            "parts": "How:o do:v you:s spell_it:o",
+            "examples": [
+              "How do you spell your name?",
+              "A, L, I. Ali.",
+              "My surname is Karimov."
+            ]
+          },
+          "exercises": [
+            [
+              "card",
+              "w-alphabet"
+            ],
+            [
+              "card",
+              "w-spell"
+            ],
+            [
+              "listen",
+              "w-spell"
+            ],
+            [
+              "card",
+              "w-surname"
+            ],
+            [
+              "pick",
+              "w-surname"
+            ],
+            [
+              "hear",
+              "My name is Ben. B, E, N.",
+              "Ismi qanday yoziladi?",
+              "Ben",
+              [
+                "Ben",
+                "Ken",
+                "Den"
+              ]
+            ],
+            [
+              "hear",
+              "My surname is Karimov. K, A, R, I, M, O, V.",
+              "Familiyasi nima?",
+              "Karimov",
+              [
+                "Karimov",
+                "Kamilov",
+                "Rahimov"
+              ]
+            ],
+            [
+              "gap",
+              "How do you ___ your name?",
+              "spell",
+              [
+                "spell",
+                "open",
+                "eat"
+              ]
+            ],
+            [
+              "gap",
+              "My first name is Aziz and my ___ is Karimov.",
+              "surname",
+              [
+                "surname",
+                "teacher",
+                "number"
+              ]
+            ]
+          ]
+        },
+        {
+          "id": "g1-a1-1-4",
+          "title": "Oila: This is my ...",
+          "minutes": 7,
+          "newItems": [
+            "w-son",
+            "w-daughter",
+            "w-grandmother",
+            "w-grandfather",
+            "w-husband",
+            "w-wife"
+          ],
+          "formula": {
+            "title": "This is my ...",
+            "parts": "This:s is:v my_grandmother:o",
+            "examples": [
+              "This is my grandmother.",
+              "This is my son.",
+              "These are my parents."
+            ]
+          },
+          "exercises": [
+            [
+              "card",
+              "w-son"
+            ],
+            [
+              "card",
+              "w-daughter"
+            ],
+            [
+              "pick",
+              "w-daughter"
+            ],
+            [
+              "card",
+              "w-grandmother"
+            ],
+            [
+              "listen",
+              "w-grandmother"
+            ],
+            [
+              "card",
+              "w-grandfather"
+            ],
+            [
+              "pick",
+              "w-grandfather"
+            ],
+            [
+              "card",
+              "w-husband"
+            ],
+            [
+              "card",
+              "w-wife"
+            ],
+            [
+              "build",
+              "This:s is:v my_son:o"
+            ],
+            [
+              "hear",
+              "This is my grandfather. He is sixty years old.",
+              "Bobosi necha yoshda?",
+              "oltmish",
+              [
+                "oltmish",
+                "o'n olti",
+                "yetmish"
+              ]
+            ]
+          ]
+        },
+        {
+          "id": "g1-a1-1-5",
+          "title": "Egalik: my, your, his, her, our, their",
+          "minutes": 7,
+          "newItems": [
+            "w-his",
+            "w-her",
+            "w-our",
+            "w-their"
+          ],
+          "formula": {
+            "title": "my - your - his - her - our - their",
+            "parts": "His_name:s is:v Ali:o",
+            "examples": [
+              "His name is Ali.",
+              "Her name is Madina.",
+              "Our school is big."
+            ]
+          },
+          "exercises": [
+            [
+              "card",
+              "w-his"
+            ],
+            [
+              "card",
+              "w-her"
+            ],
+            [
+              "gap",
+              "This is Ali. ___ bag is red.",
+              "His",
+              [
+                "His",
+                "Her",
+                "Their"
+              ]
+            ],
+            [
+              "gap",
+              "This is Madina. ___ bag is blue.",
+              "Her",
+              [
+                "His",
+                "Her",
+                "Our"
+              ]
+            ],
+            [
+              "card",
+              "w-our"
+            ],
+            [
+              "card",
+              "w-their"
+            ],
+            [
+              "gap",
+              "Sardor and Laylo are students. ___ teacher is Mr Karimov.",
+              "Their",
+              [
+                "Our",
+                "Their",
+                "His"
+              ]
+            ],
+            [
+              "gap",
+              "We are in class. ___ teacher is kind.",
+              "Our",
+              [
+                "Our",
+                "Their",
+                "Her"
+              ]
+            ],
+            [
+              "build",
+              "Her_name:s is:v Madina:o"
+            ],
+            [
+              "hear",
+              "This is my sister. Her name is Laylo.",
+              "Ismi nima?",
+              "Laylo",
+              [
+                "Laylo",
+                "Madina",
+                "Dilnoza"
+              ]
+            ]
+          ]
+        },
+        {
+          "id": "g1-a1-1-6",
+          "title": "Kasblar: She is a doctor",
+          "minutes": 7,
+          "newItems": [
+            "w-doctor",
+            "w-driver",
+            "w-nurse",
+            "w-engineer",
+            "w-farmer",
+            "w-job"
+          ],
+          "formula": {
+            "title": "She is a doctor - He is an engineer",
+            "parts": "She:s is:v a_doctor:o",
+            "examples": [
+              "She is a doctor.",
+              "He is an engineer.",
+              "What is your job?"
+            ]
+          },
+          "exercises": [
+            [
+              "card",
+              "w-doctor"
+            ],
+            [
+              "pick",
+              "w-doctor"
+            ],
+            [
+              "card",
+              "w-driver"
+            ],
+            [
+              "card",
+              "w-nurse"
+            ],
+            [
+              "listen",
+              "w-nurse"
+            ],
+            [
+              "card",
+              "w-engineer"
+            ],
+            [
+              "gap",
+              "My father is ___ engineer.",
+              "an",
+              [
+                "a",
+                "an"
+              ]
+            ],
+            [
+              "card",
+              "w-farmer"
+            ],
+            [
+              "card",
+              "w-job"
+            ],
+            [
+              "hear",
+              "My mother is a nurse. My father is a driver.",
+              "Otasi kim bo'lib ishlaydi?",
+              "haydovchi",
+              [
+                "haydovchi",
+                "hamshira",
+                "shifokor"
+              ]
+            ],
+            [
+              "build",
+              "She:s is:v a_doctor:o"
+            ]
+          ]
+        },
+        {
+          "id": "g1-a1-1-7",
+          "title": "2-hafta takrori",
+          "minutes": 8,
+          "newItems": [],
+          "formula": {
+            "title": "2-hafta takrori",
+            "parts": "Her_son:s is:v twelve_years_old:o",
+            "examples": [
+              "Her son is twelve years old.",
+              "His wife is a nurse.",
+              "How do you spell your surname?"
+            ]
+          },
+          "exercises": [
+            [
+              "listen",
+              "w-twenty"
+            ],
+            [
+              "pick",
+              "w-hundred"
+            ],
+            [
+              "pick",
+              "w-son"
+            ],
+            [
+              "listen",
+              "w-doctor"
+            ],
+            [
+              "gap",
+              "My grandmother is seventy ___ old.",
+              "years",
+              [
+                "years",
+                "year",
+                "age"
+              ]
+            ],
+            [
+              "gap",
+              "This is Jasur. ___ father is a farmer.",
+              "His",
+              [
+                "His",
+                "Her",
+                "Our"
+              ]
+            ],
+            [
+              "gap",
+              "She is ___ nurse.",
+              "a",
+              [
+                "a",
+                "an"
+              ]
+            ],
+            [
+              "hear",
+              "Hello, I am Madina. My surname is Alieva. A, L, I, E, V, A.",
+              "Familiyasi nima?",
+              "Alieva",
+              [
+                "Alieva",
+                "Karimova",
+                "Rahimova"
+              ]
+            ],
+            [
+              "hear",
+              "My brother is a driver. He is thirty years old.",
+              "Akasi necha yoshda?",
+              "o'ttiz",
+              [
+                "o'ttiz",
+                "o'n uch",
+                "qirq"
+              ]
+            ]
+          ]
+        }
+      ]
     },
     {
       "id": "g1-u1",
@@ -2416,6 +3256,130 @@
           "explanationUz": "'apple' so'zi unli tovush bilan boshlangani uchun 'an apple' ishlatiladi."
         }
       ]
+    },
+    {
+      "id": "a1-r3",
+      "title": "My Family",
+      "paragraphs": [
+        {
+          "id": "p1",
+          "text": "Hello! My name is Laylo. My surname is Karimova. I am twelve years old."
+        },
+        {
+          "id": "p2",
+          "text": "My father is an engineer. He is forty years old. My mother is a nurse."
+        },
+        {
+          "id": "p3",
+          "text": "My grandfather is seventy years old. He is a farmer. Our house is big."
+        }
+      ],
+      "questions": [
+        {
+          "id": "a1-r3-q1",
+          "type": "tfng",
+          "prompt": "Laylo is fourteen years old.",
+          "options": [
+            "True",
+            "False",
+            "Not Given"
+          ],
+          "answer": "False",
+          "evidenceParagraphId": "p1",
+          "evidenceQuote": "I am twelve years old.",
+          "explanationUz": "Matnda 'I am twelve years old' deyilgan: Laylo o'n ikki yoshda, o'n to'rt emas. Shuning uchun False."
+        },
+        {
+          "id": "a1-r3-q2",
+          "type": "mcq",
+          "prompt": "What is Laylo's mother's job?",
+          "options": [
+            "a doctor",
+            "a nurse",
+            "a driver"
+          ],
+          "answer": "a nurse",
+          "evidenceParagraphId": "p2",
+          "evidenceQuote": "My mother is a nurse.",
+          "explanationUz": "Ikkinchi xatboshida 'My mother is a nurse' (Onam hamshira) deb yozilgan."
+        },
+        {
+          "id": "a1-r3-q3",
+          "type": "gap",
+          "prompt": "Her father is ___ engineer.",
+          "options": [
+            "a",
+            "an",
+            "the"
+          ],
+          "answer": "an",
+          "evidenceParagraphId": "p2",
+          "evidenceQuote": "My father is an engineer.",
+          "explanationUz": "'engineer' unli tovush bilan boshlanadi, shuning uchun 'an engineer' bo'ladi."
+        }
+      ]
+    },
+    {
+      "id": "a1-r4",
+      "title": "A New Student",
+      "paragraphs": [
+        {
+          "id": "p1",
+          "text": "This is Ben. He is a new student in our class. He is eleven years old."
+        },
+        {
+          "id": "p2",
+          "text": "His surname is Smith. He spells it: S, M, I, T, H."
+        },
+        {
+          "id": "p3",
+          "text": "Ben's phone number is nine nine, five five, one two. His mother is a doctor."
+        }
+      ],
+      "questions": [
+        {
+          "id": "a1-r4-q1",
+          "type": "mcq",
+          "prompt": "How old is Ben?",
+          "options": [
+            "ten",
+            "eleven",
+            "twelve"
+          ],
+          "answer": "eleven",
+          "evidenceParagraphId": "p1",
+          "evidenceQuote": "He is eleven years old.",
+          "explanationUz": "Birinchi xatboshida 'He is eleven years old' (U o'n bir yoshda) deyilgan."
+        },
+        {
+          "id": "a1-r4-q2",
+          "type": "tfng",
+          "prompt": "Ben's mother is a teacher.",
+          "options": [
+            "True",
+            "False",
+            "Not Given"
+          ],
+          "answer": "False",
+          "evidenceParagraphId": "p3",
+          "evidenceQuote": "His mother is a doctor.",
+          "explanationUz": "Matnda onasi o'qituvchi emas, shifokor ('a doctor') deyilgan. Shuning uchun False."
+        },
+        {
+          "id": "a1-r4-q3",
+          "type": "gap",
+          "prompt": "His surname is ___.",
+          "options": [
+            "Smith",
+            "Ben",
+            "Brown"
+          ],
+          "answer": "Smith",
+          "evidenceParagraphId": "p2",
+          "evidenceQuote": "His surname is Smith.",
+          "explanationUz": "'Ben' uning ismi, familiyasi esa 'Smith'."
+        }
+      ]
     }
   ],
   "listening": [
@@ -2556,6 +3520,144 @@
           "explanationUz": "Laylo sumkasida ikkita olma ('two apples') borligini aytadi."
         }
       ]
+    },
+    {
+      "id": "a1-l3",
+      "title": "What Is Your Phone Number?",
+      "transcript": [
+        {
+          "speaker": "Aziz",
+          "text": "Hi, Madina! What is your phone number?"
+        },
+        {
+          "speaker": "Madina",
+          "text": "It is nine nine, three four, five six."
+        },
+        {
+          "speaker": "Aziz",
+          "text": "Sorry, three four or four three?"
+        },
+        {
+          "speaker": "Madina",
+          "text": "Three four. And what is your number?"
+        },
+        {
+          "speaker": "Aziz",
+          "text": "Ninety-nine, twenty, eighteen."
+        }
+      ],
+      "questions": [
+        {
+          "id": "a1-l3-q1",
+          "type": "mcq",
+          "prompt": "What is Madina's number?",
+          "options": [
+            "99 34 56",
+            "99 43 56",
+            "99 34 65"
+          ],
+          "answer": "99 34 56",
+          "transcriptLineIndex": 1,
+          "explanationUz": "Madina 'nine nine, three four, five six' deydi: 99 34 56."
+        },
+        {
+          "id": "a1-l3-q2",
+          "type": "mcq",
+          "prompt": "What does Aziz check?",
+          "options": [
+            "three four or four three",
+            "her age",
+            "her surname"
+          ],
+          "answer": "three four or four three",
+          "transcriptLineIndex": 2,
+          "explanationUz": "Aziz raqamni aniqlashtiradi: 'three four or four three?' (34 mi yoki 43 mi?)."
+        },
+        {
+          "id": "a1-l3-q3",
+          "type": "gap",
+          "prompt": "Aziz's number is ninety-nine, twenty, ___.",
+          "options": [
+            "eighteen",
+            "eighty",
+            "eight"
+          ],
+          "answer": "eighteen",
+          "transcriptLineIndex": 4,
+          "explanationUz": "Aziz 'eighteen' (o'n sakkiz) deydi. 'eighty' (sakson) bilan adashtirmang: -teen urg'usi oxirida."
+        }
+      ]
+    },
+    {
+      "id": "a1-l4",
+      "title": "Spell Your Surname",
+      "transcript": [
+        {
+          "speaker": "Nurse",
+          "text": "Good morning. What is your name, please?"
+        },
+        {
+          "speaker": "Man",
+          "text": "My name is Jasur Rahimov."
+        },
+        {
+          "speaker": "Nurse",
+          "text": "How do you spell your surname?"
+        },
+        {
+          "speaker": "Man",
+          "text": "R, A, H, I, M, O, V."
+        },
+        {
+          "speaker": "Nurse",
+          "text": "Thank you. How old are you?"
+        },
+        {
+          "speaker": "Man",
+          "text": "I am thirty years old."
+        }
+      ],
+      "questions": [
+        {
+          "id": "a1-l4-q1",
+          "type": "mcq",
+          "prompt": "What is the man's surname?",
+          "options": [
+            "Rahimov",
+            "Karimov",
+            "Jasur"
+          ],
+          "answer": "Rahimov",
+          "transcriptLineIndex": 1,
+          "explanationUz": "'Jasur' ismi, 'Rahimov' familiyasi. U familiyasini harflab aytadi: R, A, H, I, M, O, V."
+        },
+        {
+          "id": "a1-l4-q2",
+          "type": "gap",
+          "prompt": "The man is ___ years old.",
+          "options": [
+            "thirteen",
+            "thirty",
+            "forty"
+          ],
+          "answer": "thirty",
+          "transcriptLineIndex": 5,
+          "explanationUz": "U 'I am thirty years old' (o'ttiz yoshdaman) deydi. 'thirteen' (o'n uch) emas."
+        },
+        {
+          "id": "a1-l4-q3",
+          "type": "mcq",
+          "prompt": "What does the nurse ask first?",
+          "options": [
+            "his name",
+            "his age",
+            "his job"
+          ],
+          "answer": "his name",
+          "transcriptLineIndex": 0,
+          "explanationUz": "Hamshira avval 'What is your name, please?' (Ismingiz nima?) deb so'raydi."
+        }
+      ]
     }
   ],
   "speaking": [
@@ -2594,6 +3696,30 @@
       ],
       "tipUz": "'I like...', 'I eat...', 'I play...' kabi S + V + O shaklidagi gaplardan foydalaning.",
       "sampleAnswer": "I like apples and bananas. I drink tea every day. After school, I play football with my friends."
+    },
+    {
+      "id": "a1-s4",
+      "part": 1,
+      "prompt": "Introduce one person in your family.",
+      "bullets": [
+        "Who is he or she?",
+        "How old is he or she?",
+        "What is his or her job?"
+      ],
+      "tipUz": "Avval bitta so'z bilan boshlang: 'My mother.' Keyin to'liq gap ayting: 'She is a nurse.' His - erkak uchun, her - ayol uchun.",
+      "sampleAnswer": "This is my mother. Her name is Nodira. She is forty years old. She is a doctor."
+    },
+    {
+      "id": "a1-s5",
+      "part": 1,
+      "prompt": "Say your name and spell your surname.",
+      "bullets": [
+        "What is your name?",
+        "How do you spell your surname?",
+        "How old are you?"
+      ],
+      "tipUz": "Harflarni sekin, bittadan ayting. Avval faqat ismingizni aytsangiz ham bo'ladi.",
+      "sampleAnswer": "My name is Aziz. My surname is Karimov: K, A, R, I, M, O, V. I am twenty years old."
     }
   ],
   "writing": [
@@ -2621,6 +3747,31 @@
         "2-gap: Sumkangiz ichidagi narsalarni sanang (I have two books and a pen.).",
         "3-gap: Yoqtirgan mevangiz yoki ichimligingizni yozing (I like... / I eat an...).",
         "4-gap: Bo'sh vaqtingizda nima qilishingizni yozing (I play...)."
+      ]
+    },
+    {
+      "id": "a1-w3",
+      "title": "People in My Family",
+      "prompt": "Write 3 short sentences about people in your family. Use his or her and a job.",
+      "minWords": 12,
+      "tipUz": "Erkak haqida 'his', ayol haqida 'her' ishlating. Kasbdan oldin 'a' yoki 'an' qo'ying: 'a doctor', 'an engineer'.",
+      "sampleOutlineUz": [
+        "1-gap: Kim ekanini yozing (This is my father.).",
+        "2-gap: Ismini yozing (His name is Karim.).",
+        "3-gap: Kasbini yozing (He is an engineer.)."
+      ]
+    },
+    {
+      "id": "a1-w4",
+      "title": "A Short Form About Me",
+      "prompt": "Write your name, surname, age and phone number in short sentences.",
+      "minWords": 12,
+      "tipUz": "Har bir gap bosh harf bilan boshlanadi va nuqta bilan tugaydi. Yoshni 'I am ... years old' bilan yozing.",
+      "sampleOutlineUz": [
+        "1-gap: My name is ...",
+        "2-gap: My surname is ...",
+        "3-gap: I am ... years old.",
+        "4-gap: My phone number is ..."
       ]
     }
   ],
