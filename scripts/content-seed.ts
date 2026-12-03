@@ -4,6 +4,7 @@
  * Idempotent: re-running a release replaces its rows.
  */
 import {readFileSync} from 'node:fs';
+import {CONSTANTS, ID_BANKS} from './content-banks';
 
 type Json = Record<string, unknown>;
 
@@ -58,6 +59,12 @@ LEVELS.forEach((id, levelOrd) => {
   }
   insert('le_checkpoints', 'level_id, id, ord, body', list(level, 'checkpoints').map((c, ord) => [text(id), text(String(c.id)), String(ord), jsonb(c)]));
 });
+
+const bankRows = Object.entries(ID_BANKS).flatMap(([bank, items]) =>
+  items.map((item, ord) => [text(bank), text(String((item as Json).id)), String(ord), jsonb(item)]));
+const constantRows = Object.entries(CONSTANTS).map(([id, value], ord) => [text('constants'), text(id), String(ord), jsonb({id, value})]);
+sql.push(`delete from public.le_bank_items where release = ${release};`);
+insert('le_bank_items', 'bank, id, ord, body', [...bankRows, ...constantRows]);
 
 sql.push(
   `update public.le_content_release set is_current = false where is_current and version <> ${release};`,

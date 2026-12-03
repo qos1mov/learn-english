@@ -4,6 +4,7 @@
  */
 import {execFileSync} from 'node:child_process';
 import {readFileSync} from 'node:fs';
+import {CONSTANTS, ID_BANKS} from './content-banks';
 
 type Json = Record<string, unknown>;
 
@@ -43,6 +44,11 @@ const checks: [string, unknown, unknown][] = [
   ['track', query("select le_content_manifest() -> 'track'"), source('track')],
   ...LEVELS.map((id): [string, unknown, unknown] => [id, query(`select le_level_content('${id}')`), source(id)]),
 ];
+
+const banks = (query("select le_content_manifest() -> 'banks'") ?? {}) as Record<string, Json[]>;
+const plain = (v: unknown): unknown => JSON.parse(JSON.stringify(v));
+for (const [bank, items] of Object.entries(ID_BANKS)) checks.push([`bank ${bank}`, banks[bank], plain(items)]);
+checks.push(['bank constants', Object.fromEntries((banks.constants ?? []).map(c => [c.id, c.value])), plain(CONSTANTS)]);
 
 let failed = 0;
 for (const [name, fromDb, fromFile] of checks) {
