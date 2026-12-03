@@ -1,29 +1,53 @@
 import {StrictMode} from 'react';
 import {createRoot} from 'react-dom/client';
-import {RouterProvider} from 'react-router';
-import {Theme} from '@curialy/ui/theme';
-import {LinkProvider} from '@curialy/ui/Link';
 import './index.css';
-import {learnTheme} from './theme/themes';
-import {RouterLink} from './components/RouterLink';
-import {router} from './routes';
-import {ProgressProvider} from './state/ProgressContext';
+import {loadRelease} from './content/repo';
 import {loadManifest} from './lib/speech';
 
 // The list of natural voice clips: small, fetched once at start.
 void loadManifest();
 
+const root = createRoot(document.getElementById('root')!);
+
+/** Shown when content cannot load: plain markup, because the app modules are not imported yet. */
+function LoadError({message}: {message: string}) {
+  return (
+    <main role="alert" style={{maxWidth: '36rem', margin: '20vh auto', padding: '0 1rem', font: '16px/1.5 system-ui, sans-serif'}}>
+      <p>{message}</p>
+      <button type="button" onClick={() => location.reload()} style={{minHeight: 44, padding: '0 1rem', font: 'inherit'}}>
+        Qayta urinish
+      </button>
+    </main>
+  );
+}
+
+/** Content first, then the screens: no module reads content before the release is in memory. */
 async function start() {
-  createRoot(document.getElementById('root')!).render(
-  <StrictMode>
-    <Theme theme={learnTheme} mode="light">
-      <LinkProvider component={RouterLink}>
-        <ProgressProvider>
-          <RouterProvider router={router} />
-        </ProgressProvider>
-      </LinkProvider>
-    </Theme>
-  </StrictMode>,
+  try {
+    await loadRelease();
+  } catch (e) {
+    root.render(<LoadError message={(e as Error).message} />);
+    return;
+  }
+  const [{RouterProvider}, {Theme}, {LinkProvider}, {learnTheme}, {RouterLink}, {router}, {ProgressProvider}] = await Promise.all([
+    import('react-router'),
+    import('@curialy/ui/theme'),
+    import('@curialy/ui/Link'),
+    import('./theme/themes'),
+    import('./components/RouterLink'),
+    import('./routes'),
+    import('./state/ProgressContext'),
+  ]);
+  root.render(
+    <StrictMode>
+      <Theme theme={learnTheme} mode="light">
+        <LinkProvider component={RouterLink}>
+          <ProgressProvider>
+            <RouterProvider router={router} />
+          </ProgressProvider>
+        </LinkProvider>
+      </Theme>
+    </StrictMode>,
   );
 }
 
