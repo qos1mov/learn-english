@@ -12,6 +12,8 @@ import {
 } from '../content/levelSchema';
 import {gradeLevelExam, type LevelExamResult} from '../lib/mastery';
 import {useLearner} from './learnerContext';
+import {PlayButton} from '../components/PlayButton';
+import {isAudioAvailable} from '../lib/speech';
 import '../theme/ielts.css';
 
 type SectionTab = 'syllabus' | 'reading' | 'listening' | 'speaking' | 'writing' | 'exam';
@@ -123,7 +125,9 @@ function ReadingPracticeCard({task}: {task: LevelReadingTask}) {
 }
 
 function ListeningPracticeCard({task}: {task: LevelListeningTask}) {
-  const [showTranscript, setShowTranscript] = useState(true);
+  const [showTranscript, setShowTranscript] = useState(false);
+  // Listen first; the transcript opens after checking (or at once when the device has no audio).
+  const audioOk = isAudioAvailable();
   const [answers, setAnswers] = useState<Record<string, string>>({});
   const [checked, setChecked] = useState(false);
 
@@ -131,18 +135,28 @@ function ListeningPracticeCard({task}: {task: LevelListeningTask}) {
     <article style={cardStyle}>
       <div style={{display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: 8}}>
         <h3 style={{margin: 0, fontSize: '1.05rem'}}>{task.title}</h3>
-        <Button
-          label={showTranscript ? 'Matnni yashirish' : "Matnni ko'rsatish"}
-          variant="ghost"
-          size="sm"
-          onClick={() => setShowTranscript(s => !s)}
-        />
+        {checked || !audioOk ? (
+          <Button
+            label={showTranscript ? 'Matnni yashirish' : "Matnni ko'rsatish"}
+            variant="ghost"
+            size="sm"
+            onClick={() => setShowTranscript(s => !s)}
+          />
+        ) : null}
       </div>
+      <div style={{display: 'flex', flexWrap: 'wrap', gap: 8}} role="group" aria-label="Dialogni tinglash">
+        {task.transcript.map((line, i) => (
+          <PlayButton key={i} text={line.text} rate={1} label={`${i + 1}-qator tinglash (${line.speaker})`} size="sm" />
+        ))}
+      </div>
+      {!checked && audioOk ? (
+        <p style={{margin: 0, fontSize: '0.9rem'}}>Avval tinglang va javob bering. Matn javoblarni tekshirgandan keyin ochiladi.</p>
+      ) : null}
       {showTranscript ? (
         <div style={subCardStyle}>
           {task.transcript.map((line, i) => (
             <p key={i} style={{margin: 0, fontSize: '0.92rem', lineHeight: 1.5}}>
-              <strong>{line.speaker}:</strong> {line.text}
+              <strong>{line.speaker}:</strong> <span lang="en">{line.text}</span>
             </p>
           ))}
         </div>
