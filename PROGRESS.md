@@ -336,3 +336,43 @@ Commits: 575b373, f0a9c93, 87fcf08, d47400d, e74cabd.
 - Gates at e74cabd: tsc 0; npm test  Tests 855 passed (855); STRICT_CLIPS  Tests 855 passed (855); validate:content 0 errors and 0 warnings; build 0; DB tests 0.
 - Still open in Phase 5: versioned guided-day state with migration, cross-tab sync, the formative versus unit mastery split, SRS mode rotation and a bilmayman flag, the missed-day diagnostic, and a daily report built from learned items.
 - ROADMAP.md has an uncommitted owner edit (section 22, Speaking Studio, 122 lines, 07:33). It is not staged by the agent; its rows will be added to the matrix once the owner commits or confirms it.
+
+## Sections 22-24 gap matrix (baseline 8d4d627)
+
+Gates at 8d4d627: tsc 0; npm test 865/865 (48 files); STRICT_CLIPS=1 865/865; validate:content 0 errors 0 warnings; build 0; supabase/tests/run-local.sh 0 (rls.sql, ai_tickets.sql).
+
+Marks: EXISTS / PARTIAL / MISSING / N/A, from code read at 8d4d627. One row per subsection; checkbox count in brackets. Per-checkbox rows are added as each slice lands.
+
+| Section [boxes] | Mark | Evidence in code | Remaining work | Verification |
+|---|---|---|---|---|
+| 22.1 STT architecture [9] | MISSING | SpeakingScreen.tsx uses browser SpeechRecognition only; api/_lib has no stt/ module | SpeechToText interface, Whisper adapter, server limits, typed result, text-only fallback | unit tests with provider mocked |
+| 22.2 Learner UX [10] | PARTIAL | transcript box and feedback card exist; no consent, no MediaRecorder record/stop/playback | consent screen, mic error states, record bar, correction provenance, 4-part feedback | component tests with fake MediaStream |
+| 22.3 Speaking curriculum A1-C2 [11] | PARTIAL | speakingPrompts.ts covers IELTS Parts 1-3; level json speaking items A1 12, A2-C2 3 each | task schema and bank per level and task type | validate:content task checks |
+| 22.4 Feedback and scoring [10] | PARTIAL | criteria fluency/lexical/grammar/pronunciation scored from transcript; Band 9.0 labels | not-assessed for pronunciation/fluency, low-confidence no-number path, versioned rubric | rubric stability test, no-band grep |
+| 22.5 Pronunciation link [5] | MISSING | no minimal pairs or stress drills | pronunciation drills, reference vs own playback | tests |
+| 22.6 Progress and review [6] | MISSING | no persisted speaking attempts | attempt schema, progress summary, SRS link | unit tests |
+| 22.7 Privacy and data lifecycle [6] | MISSING | no consent or retention code | consent, no audio storage by default, history delete | security tests |
+| 22.8 Quality and observability [7] | MISSING | none | limits, idempotency, aggregate metrics | tests; device matrix BLOCKED (human) |
+| 22.9 Test matrix [10] | MISSING | api/__tests__/speaking-feedback.test.ts covers text feedback only | full matrix; WER corpus and human review BLOCKED | |
+| 22.10 Order [8] | MISSING | | steps 1-3 next; usability test, expert review, pronunciation validation BLOCKED | |
+| 23.1 Unified curriculum [6] | PARTIAL | lessons per unit with formula cards; no skill map or spiral links | curriculum map | test |
+| 23.2 Grammar Studio [7] | PARTIAL | Tenses lab (grammar.ts), inflect.ts | reference V1/V2/V3, distractor reasons | tests |
+| 23.3 Vocabulary Studio [8] | PARTIAL | Words screen, SRS ladder | metadata, personal notebook, search | tests |
+| 23.4 Reading Lab [7] | PARTIAL | ReadingScreen IELTS passages; level reading in exam route | evidence marking, lookup, A1-B1 texts | tests |
+| 23.5 Listening Lab [7] | PARTIAL | ListeningScreen, transcript toggle | hidden-first transcript, segment replay, licence field | tests |
+| 23.6 Writing Studio [7] | PARTIAL | writing.ts versions, writingCheck.ts OFFLINE_CANNOT_CHECK_UZ, stage gating | process steps, 6-way feedback, IELTS exam-mode lock below B2, remove Band 9.0 rewrite label | tests |
+| 23.7 Pronunciation [5] | MISSING | no drills | A1 drills (also Phase 4) | tests; human audio QA BLOCKED |
+| 23.8 Practical English [5] | MISSING | | dialogues with choice fallback | tests |
+| 23.9 Toolkit [6] | MISSING | no search, bookmarks or notes | toolkit search, bookmarks | tests |
+| 23.10 Adaptive plan [7] | PARTIAL | guidedDay plan, placement recommendation | per-skill profile, editable plan with reasons | tests |
+| 23.11 Assessment [7] | PARTIAL | placement, level exam (gradeLevelExam 80%) | versioned bank, assessment types, dashboard | tests |
+| 23.12 Content ops [8] | PARTIAL | validate:content, qa.ts agreement/answer-key/reuse checks | pipeline status fields; C1/C2 human review BLOCKED | |
+| 23.13 Accessibility [6] | PARTIAL | 28-row viewport sweep, lang uz, focus rings | remaining screens | Playwright sweep |
+| 23.14 Reliability and account data [6] | PARTIAL | versioned outbox sync, guided state v2 | export/delete, empty/error/offline states | tests |
+| 23.15 Analytics [5] | MISSING | no analytics events | privacy-safe event schema, no-raw-data test | tests |
+| 23.16 Release gate [8] | PARTIAL | this matrix | keep per-slice evidence | |
+| 24.1-24.10 IELTS/C2 track [~70] | PARTIAL | IELTS screens gated at B2 (575b373); content carries 'Band x-y' range labels; no exam simulator, readiness report or calibration | track, exam mode, honest results; examiner calibration and pilot BLOCKED | banned-claims grep, exam-mode tests |
+
+Level counts (validate:content at 8d4d627), lessons against section 6 targets: A1 50 (45-60), A2 13 (55-70), B1 6 (65-85), B2 5 (75-95), C1 5 (80-110), C2 3 (80-110).
+
+CI (ci.yml) runs tsc, npm test, build, bundle secret grep and DB tests; it does not run STRICT_CLIPS or validate:content. vercel.json already sets a CSP with connect-src limited to self and *.supabase.co.
