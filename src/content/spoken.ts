@@ -43,6 +43,8 @@ export function spokenTexts(): string[] {
   out.push(...labChunks());
   for (const q of [...STAGE_A, ...STAGE_B]) if (q.audioText) out.push(q.audioText);
   for (const lv of LEVEL_LISTENING) for (const t of lv.listening ?? []) for (const line of t.transcript) out.push(line.text);
+  for (const lv of LEVEL_LISTENING as unknown as {pronunciation?: {items: string[]; check: {audioText: string}}[]}[])
+    for (const dr of lv.pronunciation ?? []) out.push(...dr.items, dr.check.audioText);
   // One clip per distinct normalised text.
   const seen = new Map<string, string>();
   for (const t of out) {

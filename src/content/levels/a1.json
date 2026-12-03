@@ -11287,6 +11287,266 @@
       ]
     }
   ],
+  "pronunciation": [
+    {
+      "id": "a1-p1",
+      "kind": "minimal-pair",
+      "title": "ship / sheep",
+      "explanationUz": "'ship' qisqa [ɪ], 'sheep' cho'ziq [iː]. Cho'ziq tovushni og'izni kengroq tortib, uzoqroq ayting.",
+      "items": [
+        "ship",
+        "sheep",
+        "sit",
+        "seat"
+      ],
+      "check": {
+        "prompt": "Qaysi so'zni eshitdingiz?",
+        "audioText": "sheep",
+        "options": [
+          "ship",
+          "sheep"
+        ],
+        "answer": "sheep",
+        "explanationUz": "Cho'ziq [iː] tovushi: 'sheep' (qo'y)."
+      }
+    },
+    {
+      "id": "a1-p2",
+      "kind": "minimal-pair",
+      "title": "bad / bed",
+      "explanationUz": "'bad' da og'iz kengroq ochiladi [æ], 'bed' da kamroq [e]. O'zbek tilida [æ] yo'q, shuning uchun farqiga e'tibor bering.",
+      "items": [
+        "bad",
+        "bed",
+        "man",
+        "men"
+      ],
+      "check": {
+        "prompt": "Qaysi so'zni eshitdingiz?",
+        "audioText": "bed",
+        "options": [
+          "bad",
+          "bed"
+        ],
+        "answer": "bed",
+        "explanationUz": "[e] tovushi: 'bed' (karavot)."
+      }
+    },
+    {
+      "id": "a1-p3",
+      "kind": "minimal-pair",
+      "title": "wet / vet",
+      "explanationUz": "[w] lablarni dumaloq qilib aytiladi, tishlar labga tegmaydi. [v] da yuqori tishlar pastki labga tegadi.",
+      "items": [
+        "wet",
+        "vet",
+        "west",
+        "very"
+      ],
+      "check": {
+        "prompt": "Qaysi so'zni eshitdingiz?",
+        "audioText": "wet",
+        "options": [
+          "wet",
+          "vet"
+        ],
+        "answer": "wet",
+        "explanationUz": "Dumaloq lab bilan [w]: 'wet' (ho'l)."
+      }
+    },
+    {
+      "id": "a1-p4",
+      "kind": "minimal-pair",
+      "title": "three / tree",
+      "explanationUz": "[θ] tovushida til uchi tishlar orasiga chiqadi. 'three' ni 'tree' deb aytmang.",
+      "items": [
+        "three",
+        "tree",
+        "think",
+        "thank"
+      ],
+      "check": {
+        "prompt": "Qaysi so'zni eshitdingiz?",
+        "audioText": "three",
+        "options": [
+          "three",
+          "tree"
+        ],
+        "answer": "three",
+        "explanationUz": "Til tishlar orasida [θ]: 'three' (uch)."
+      }
+    },
+    {
+      "id": "a1-p5",
+      "kind": "minimal-pair",
+      "title": "big / pig",
+      "explanationUz": "[b] jarangli, [p] jarangsiz va havo bilan aytiladi. So'z boshida farqi aniq eshitilsin.",
+      "items": [
+        "big",
+        "pig",
+        "bag",
+        "pen"
+      ],
+      "check": {
+        "prompt": "Qaysi so'zni eshitdingiz?",
+        "audioText": "pig",
+        "options": [
+          "big",
+          "pig"
+        ],
+        "answer": "pig",
+        "explanationUz": "Jarangsiz [p]: 'pig' (cho'chqa)."
+      }
+    },
+    {
+      "id": "a1-p6",
+      "kind": "minimal-pair",
+      "title": "cat / cats",
+      "explanationUz": "Ko'plikdagi -s oxirida aniq eshitilishi kerak: 'cat' bitta, 'cats' ko'p.",
+      "items": [
+        "cat",
+        "cats",
+        "book",
+        "books"
+      ],
+      "check": {
+        "prompt": "Qaysi so'zni eshitdingiz?",
+        "audioText": "books",
+        "options": [
+          "book",
+          "books"
+        ],
+        "answer": "books",
+        "explanationUz": "Oxirida [s] bor: 'books' (kitoblar)."
+      }
+    },
+    {
+      "id": "a1-p7",
+      "kind": "minimal-pair",
+      "title": "walked / wanted",
+      "explanationUz": "-ed ko'pincha alohida bo'g'in emas: 'walked' [wɔːkt]. Faqat t yoki d dan keyin [ɪd] bo'ladi: 'wanted'.",
+      "items": [
+        "walked",
+        "wanted",
+        "played",
+        "started"
+      ],
+      "check": {
+        "prompt": "Qaysi so'zda -ed alohida bo'g'in bo'lib eshitildi?",
+        "audioText": "wanted",
+        "options": [
+          "walked",
+          "wanted"
+        ],
+        "answer": "wanted",
+        "explanationUz": "'wanted' da t dan keyin [ɪd] eshitiladi."
+      }
+    },
+    {
+      "id": "a1-p8",
+      "kind": "letter-names",
+      "title": "A, E, I, O, U",
+      "explanationUz": "Unli harflar nomlari o'zbekchadan farq qiladi: A [eɪ], E [iː], I [aɪ], O [əʊ], U [juː].",
+      "items": [
+        "A, E, I, O, U",
+        "E"
+      ],
+      "check": {
+        "prompt": "Qaysi harf nomini eshitdingiz?",
+        "audioText": "E",
+        "options": [
+          "A",
+          "E",
+          "I"
+        ],
+        "answer": "E",
+        "explanationUz": "'E' harfi [iː] deb aytiladi."
+      }
+    },
+    {
+      "id": "a1-p9",
+      "kind": "letter-names",
+      "title": "G, J, K, Q",
+      "explanationUz": "G [dʒiː] va J [dʒeɪ] ko'p adashtiriladi. Ismingizni harflaganda ehtiyot bo'ling.",
+      "items": [
+        "G, J, K, Q",
+        "J"
+      ],
+      "check": {
+        "prompt": "Qaysi harf nomini eshitdingiz?",
+        "audioText": "J",
+        "options": [
+          "G",
+          "J"
+        ],
+        "answer": "J",
+        "explanationUz": "'J' harfi [dʒeɪ] deb aytiladi."
+      }
+    },
+    {
+      "id": "a1-p10",
+      "kind": "word-stress",
+      "title": "teacher",
+      "explanationUz": "Ko'p ikki bo'g'inli otlarda urg'u birinchi bo'g'inda: TEA-cher, DOC-tor, SIS-ter.",
+      "items": [
+        "teacher",
+        "doctor",
+        "sister"
+      ],
+      "check": {
+        "prompt": "'teacher' so'zida urg'u qayerda?",
+        "audioText": "teacher",
+        "options": [
+          "TEA-cher",
+          "tea-CHER"
+        ],
+        "answer": "TEA-cher",
+        "explanationUz": "Urg'u birinchi bo'g'inda: TEA-cher."
+      }
+    },
+    {
+      "id": "a1-p11",
+      "kind": "word-stress",
+      "title": "hotel",
+      "explanationUz": "Ba'zi so'zlarda urg'u ikkinchi bo'g'inda: ho-TEL, ba-NA-na.",
+      "items": [
+        "hotel",
+        "banana"
+      ],
+      "check": {
+        "prompt": "'hotel' so'zida urg'u qayerda?",
+        "audioText": "hotel",
+        "options": [
+          "HO-tel",
+          "ho-TEL"
+        ],
+        "answer": "ho-TEL",
+        "explanationUz": "Urg'u ikkinchi bo'g'inda: ho-TEL."
+      }
+    },
+    {
+      "id": "a1-p12",
+      "kind": "silent-letter",
+      "title": "know, write, listen",
+      "explanationUz": "Ba'zi harflar aytilmaydi: 'know' da k, 'write' da w, 'listen' da t eshitilmaydi.",
+      "items": [
+        "know",
+        "write",
+        "listen"
+      ],
+      "check": {
+        "prompt": "'know' so'zida qaysi harf aytilmaydi?",
+        "audioText": "know",
+        "options": [
+          "k",
+          "n",
+          "w"
+        ],
+        "answer": "k",
+        "explanationUz": "'know' [nəʊ] deb aytiladi: k eshitilmaydi."
+      }
+    }
+  ],
   "exam": {
     "passMark": 80,
     "questions": [

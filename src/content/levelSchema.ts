@@ -95,6 +95,17 @@ export interface LevelWritingTask {
   sampleOutlineUz: string[];
 }
 
+/** A1+ pronunciation and alphabet drill (ROADMAP 5.2): listen, repeat, then one check question. */
+export interface LevelPronunciationDrill {
+  id: string;
+  kind: 'minimal-pair' | 'letter-names' | 'word-stress' | 'silent-letter';
+  title: string;
+  explanationUz: string;
+  /** English words or letters to hear and repeat; each gets a clip. */
+  items: string[];
+  check: {prompt: string; audioText: string; options: string[]; answer: string; explanationUz: string};
+}
+
 export interface LevelExamQuestion {
   id: string;
   skill: 'grammar' | 'vocab' | 'reading' | 'listening';
@@ -121,6 +132,7 @@ export interface LevelContent {
   listening: LevelListeningTask[];
   speaking: LevelSpeakingTask[];
   writing: LevelWritingTask[];
+  pronunciation?: LevelPronunciationDrill[];
   exam: LevelExam;
 }
 

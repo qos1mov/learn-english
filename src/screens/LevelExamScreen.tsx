@@ -11,18 +11,20 @@ import {
   type LevelReadingTask,
 } from '../content/levelSchema';
 import {gradeLevelExam, type LevelExamResult} from '../lib/mastery';
+import type {LevelPronunciationDrill} from '../content/levelSchema';
 import {useLearner} from './learnerContext';
 import {PlayButton} from '../components/PlayButton';
 import {isAudioAvailable} from '../lib/speech';
 import '../theme/ielts.css';
 
-type SectionTab = 'syllabus' | 'reading' | 'listening' | 'speaking' | 'writing' | 'exam';
+type SectionTab = 'syllabus' | 'reading' | 'listening' | 'speaking' | 'pronunciation' | 'writing' | 'exam';
 
 const TAB_LABELS: {id: SectionTab; label: string}[] = [
   {id: 'syllabus', label: 'Dastur'},
   {id: 'reading', label: 'Reading'},
   {id: 'listening', label: 'Listening'},
   {id: 'speaking', label: 'Speaking'},
+  {id: 'pronunciation', label: 'Talaffuz'},
   {id: 'writing', label: 'Writing'},
   {id: 'exam', label: '80% Imtihon'},
 ];
@@ -119,6 +121,42 @@ function ReadingPracticeCard({task}: {task: LevelReadingTask}) {
           size="md"
           onClick={() => setChecked(true)}
         />
+      </div>
+    </article>
+  );
+}
+
+function PronunciationDrillCard({drill}: {drill: LevelPronunciationDrill}) {
+  const [choice, setChoice] = useState<string | null>(null);
+  const correct = choice === drill.check.answer;
+  return (
+    <article style={cardStyle}>
+      <h3 style={{margin: 0, fontSize: '1.05rem'}} lang="en">{drill.title}</h3>
+      <p style={{margin: 0, lineHeight: 1.6}}>{drill.explanationUz}</p>
+      <div style={{display: 'flex', flexWrap: 'wrap', gap: 8}} role="group" aria-label="Tinglab takrorlang">
+        {drill.items.map(item => (
+          <span key={item} style={{display: 'inline-flex', alignItems: 'center', gap: 6}}>
+            <PlayButton text={item} rate={1} label={`${item} - eshitish`} size="sm" />
+            <span lang="en">{item}</span>
+          </span>
+        ))}
+      </div>
+      <div style={subCardStyle}>
+        <p style={{margin: 0, fontWeight: 600}}>{drill.check.prompt}</p>
+        <PlayButton text={drill.check.audioText} rate={1} label="Savolni eshitish" size="sm" />
+        <div style={{display: 'flex', flexWrap: 'wrap', gap: 8}} role="group" aria-label="Javob variantlari">
+          {drill.check.options.map(opt => (
+            <button key={opt} type="button" className="ielts-pill" aria-pressed={choice === opt} onClick={() => setChoice(opt)} lang="en">
+              {opt}
+            </button>
+          ))}
+        </div>
+        {choice !== null ? (
+          <p style={{margin: 0}} aria-live="polite">
+            <strong>{correct ? 'To‘g‘ri' : 'Qayta urinib ko‘ring'}</strong>
+            {correct ? <> &mdash; {drill.check.explanationUz}</> : null}
+          </p>
+        ) : null}
       </div>
     </article>
   );
@@ -420,6 +458,16 @@ export function LevelExamScreen() {
                   </article>
                 );
               })}
+            </section>
+          ) : null}
+
+          {tab === 'pronunciation' ? (
+            <section style={{display: 'grid', gap: 16}} aria-label="Talaffuz mashqlari">
+              {(content.pronunciation ?? []).length === 0 ? (
+                <p className="muted">Bu darajada talaffuz mashqlari hali yo‘q.</p>
+              ) : (
+                (content.pronunciation ?? []).map(d => <PronunciationDrillCard key={d.id} drill={d} />)
+              )}
             </section>
           ) : null}
 
