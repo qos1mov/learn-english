@@ -11,6 +11,7 @@
  * duplicate headwords inside one level, manifest entries pointing at missing or
  * empty files, two texts sharing one clip file, and (strict) missing clips.
  */
+import './with-snapshot';
 import fs from 'node:fs';
 import path from 'node:path';
 import {spokenTexts} from '../src/content/spoken';

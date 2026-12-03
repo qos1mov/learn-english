@@ -10,6 +10,7 @@
  *
  * The model (~90 MB, q8) downloads on the first run.
  */
+import '../../scripts/with-snapshot';
 import {existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync} from 'node:fs';
 import {execFileSync} from 'node:child_process';
 import {tmpdir} from 'node:os';

@@ -1,3 +1,4 @@
+import './with-snapshot';
 // Course-wide content banks that are not tied to one level. Seed and parity both read this list.
 import {ADAPTIVE_BANDS, PLACEMENT_VERSION, STAGE_A, STAGE_B, STAGE_C} from '../src/content/placementTest';
 import {READING_PASSAGES} from '../src/content/readingPassages';
