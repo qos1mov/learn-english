@@ -110,14 +110,15 @@ Notes:
 - Gates at 341f8d9: tsc 0; npm test 572/572 (41 files); STRICT_CLIPS=1 572/572; validate:content 0 errors, 0 warnings.
 - Phase 2 status: PASS. Pending (needs a human): Uzbek copy review.
 
-### Phase 2 closure (commits 94d4047, 88edf25, 341f8d9)
+### Phase 3 batch 1 (A1 days 1-7; commits 087883c, 9107bca)
 
-- Audio anchor: stage A item `pa-listen-morning` (replaces `pa-yes`, stage A stays at 5). Text is collected by spokenTexts(); clip f17ab010.mp3, 0.67 s, ffprobe decodes, 941 clips total. Generated with `FFMPEG_BIN=/usr/bin/ffmpeg npm run audio` (ffmpeg-static binary absent).
-- Fallback: with no clip and no voice the English text is shown (lang="en"); with a clip the prompt is "Nimani eshitdingiz?". Tests: src/screens/onboarding.test.tsx (2 new). Options carry lang="uz".
-- Uzbek labels: PlayButton (So‘zni eshitish, Sekin eshitish, So‘zni ko‘rsatish), SentenceTasks (Gapni eshitish), Home link Darajamni aniqlash.
-- Viewport check (playwright-core 1.65.2 in /tmp/le-pw, demo build, cached chromium headless shell): 360x800, 390x844, 768x1024, 1280x800 x {login, welcome, placement intro, question, result, home, lesson} = 28 rows. Overflow 0, controls under 44 px 0 (after fixing the 22 px Home link), html lang uz, 3 px focus outline on every screen, 0 console errors.
-- Gates at 341f8d9: tsc 0; npm test 572/572 (41 files); STRICT_CLIPS=1 572/572; validate:content 0 errors, 0 warnings.
-- Phase 2 status: PASS. Pending (needs a human): Uzbek copy review.
+- New first unit g1-a1-u0 "Hello! Birinchi hafta": 7 lessons (greetings; thank you/please/sorry, yes/no; My name is; I am / you are; he/she is; numbers 1-5; this/that with a/an). Each lesson has a formula card and 8-11 exercises.
+- Trap-bank review by the agent (be-verb, a/an, agreement, answer keys among options): 2 defects fixed in g1-a1-0-4 (question "U qanday?" asked about a first-person answer, now "Ahvoli qanday?"; card for "fine" added before its listening item). Human Uzbek and English review: PENDING.
+- Mastery fix: 1e-9 tolerance on the 80% unit threshold (exactly 80% averaged to 0.7999); first unit always open and units with a finished lesson stay open after the reorder. Tests read the first unit and lesson from content; the existing exact-80% test guards the rounding bug.
+- Count change (validate:content): A1 units 4 -> 5, lessons 9 -> 16, unique headwords 109 -> 125, retrieval items 110 -> 176; reading 2, listening 2, speaking 3, writing 2 unchanged. Course totals: 48 lessons, 369 headwords, 589 retrieval items.
+- Audio: 49 new Kokoro clips (FFMPEG_BIN=/usr/bin/ffmpeg npm run audio), all 49 decoded by ffprobe with duration above 0.1 s. 990 spoken texts / 990 manifest entries / 990 mp3 files, 0 missing, 0 orphan, 0 unreferenced, 0 zero-byte.
+- Gates at 9107bca: tsc 0; npm test 614/614 (41 files); STRICT_CLIPS=1 614/614; validate:content 0 errors, 0 warnings.
+- Phase 3 status: PARTIAL. Days 1-7 exist; A1 reading/listening/speaking/writing and vocabulary remain far below the section 5.2 ranges.
 
 ## Traceability matrix
 
@@ -235,7 +236,7 @@ Status per ROADMAP section 20: PASS (exit gate proven with evidence), PARTIAL (s
 
 - Levels, coach Phase 1 activity tracking, Writing Path merged into this branch before d5b5066.
 
-## Phase 2 - zero-level onboarding and A1-first placement: PARTIAL
+## Phase 2 - earlier PARTIAL record (superseded: Phase 2 PASS, see Phase 2 closure above)
 
 Commits: ddca9c0 (staged placement), add8624 (Uzbek first-run choice), 88ce589 (Uzbek login, html lang uz), 7c382ff (Uzbek navigation and lesson chrome, English-label regression test, explicit B1 re-entry for "do").
 

@@ -862,6 +862,8 @@ Har doim eng oldingi tugallanmagan bosqichdan yur. Oldingi bosqichda critical se
 - [ ] Har misol va audio text QA.
 **Exit:** 0 daraja odam tashqi lug‘atsiz va English-only instructionlarsiz 7 kunlik yo‘lni bajara oladi.
 
+**Status: PARTIAL** (2026-12-03, `feat/complete`). Dalil: PROGRESS.md › Phase 3 batch 1 — 7 kunlik birinchi unit (16 dars, 125 so‘z), tsc 0, test 614/614, strict 614/614, validate:content 0 xato; skill hajmi hali 5.2 maqsadidan past.
+
 ## PHASE 4 — A1 DAYS 8–30 & FULL FOUNDATION
 **Maqsad:** birinchi haftani 30 kunlik balansli kursga aylantirish.
 - [ ] 8–14 kun.
