@@ -430,3 +430,10 @@ CI (ci.yml) runs tsc, npm test, build, bundle secret grep and DB tests; it does 
 - reviewExercisesFor now orders reviews with prioritizedReviews.
 - Gates: Tests 935 passed (935); STRICT_CLIPS Tests 935 passed (935); validate:content 0 errors; build 0; dist secret hits 0.
 - Still open in Phase 5: Bilmayman button in ReviewSession, return plan on Home, report-from-records test. Phases 6-11 and sections 22-24 not started.
+
+## Phase 5 - review planning (2026-12-03)
+
+- f3bf2c3: src/lib/reviewPlan.ts (Bilmayman without penalty, overdue and error-weighted cap of 15, return plan with top-up, 7+ day diagnostic, two-day 80% mastery, local time-zone day key), 8 tests.
+- reviewExercisesFor now orders reviews with prioritizedReviews.
+- Gates: Tests 935 passed (935); STRICT_CLIPS Tests 935 passed (935); validate:content 0 errors; build 0; dist secret hits 0.
+- Still open in Phase 5: Bilmayman button in ReviewSession, return plan on Home, report-from-records test. Phases 6-11 and sections 22-24 not started.
