@@ -2746,7 +2746,8 @@
           "minutes": 8,
           "newItems": [
             "w-name",
-            "w-what"
+            "w-what",
+            "w-boy"
           ],
           "formula": {
             "title": "My name is ...",
@@ -2806,6 +2807,10 @@
               {
                 "prompt": "Ismingiz nima?"
               }
+            ],
+            [
+              "pick",
+              "w-boy"
             ]
           ]
         },
@@ -2816,7 +2821,8 @@
           "newItems": [
             "w-student",
             "w-fine",
-            "w-how"
+            "w-how",
+            "w-eight"
           ],
           "formula": {
             "title": "I am · You are",
@@ -2894,6 +2900,10 @@
                 "xafa",
                 "charchagan"
               ]
+            ],
+            [
+              "pick",
+              "w-eight"
             ]
           ]
         },
@@ -2903,7 +2913,9 @@
           "minutes": 8,
           "newItems": [
             "w-man",
-            "w-woman"
+            "w-woman",
+            "w-mum",
+            "w-dad"
           ],
           "formula": {
             "title": "He is · She is",
@@ -2977,6 +2989,14 @@
                 "o'quvchi",
                 "shifokor"
               ]
+            ],
+            [
+              "pick",
+              "w-mum"
+            ],
+            [
+              "pick",
+              "w-dad"
             ]
           ]
         },
@@ -3054,7 +3074,10 @@
           "id": "g1-a1-0-7",
           "title": "This is a book, that is an apple",
           "minutes": 8,
-          "newItems": [],
+          "newItems": [
+            "w-phone",
+            "w-bike"
+          ],
           "formula": {
             "title": "This is a ... · That is an ...",
             "parts": "This:s is:v a_book:o",
@@ -3121,6 +3144,14 @@
                 "aka",
                 "o'qituvchi"
               ]
+            ],
+            [
+              "pick",
+              "w-phone"
+            ],
+            [
+              "pick",
+              "w-bike"
             ]
           ]
         }
@@ -3147,7 +3178,9 @@
             "w-fourteen",
             "w-fifteen",
             "w-twenty",
-            "w-age"
+            "w-age",
+            "w-six",
+            "w-seven"
           ],
           "formula": {
             "title": "How old are you? - I am ... years old",
@@ -3211,6 +3244,14 @@
                 "o'n to'rt",
                 "uch"
               ]
+            ],
+            [
+              "pick",
+              "w-six"
+            ],
+            [
+              "pick",
+              "w-seven"
             ]
           ]
         },
@@ -3227,7 +3268,8 @@
             "w-eighty",
             "w-ninety",
             "w-hundred",
-            "w-number"
+            "w-number",
+            "w-nine"
           ],
           "formula": {
             "title": "Tens: 20, 30 ... 100",
@@ -3295,6 +3337,10 @@
                 "year",
                 "age"
               ]
+            ],
+            [
+              "pick",
+              "w-nine"
             ]
           ]
         },
@@ -3391,7 +3437,8 @@
             "w-grandmother",
             "w-grandfather",
             "w-husband",
-            "w-wife"
+            "w-wife",
+            "w-grandma"
           ],
           "formula": {
             "title": "This is my ...",
@@ -3453,6 +3500,10 @@
                 "o'n olti",
                 "yetmish"
               ]
+            ],
+            [
+              "pick",
+              "w-grandma"
             ]
           ]
         },
@@ -3464,7 +3515,8 @@
             "w-his",
             "w-her",
             "w-our",
-            "w-their"
+            "w-their",
+            "w-grandpa"
           ],
           "formula": {
             "title": "my - your - his - her - our - their",
@@ -3546,6 +3598,10 @@
                 "Madina",
                 "Dilnoza"
               ]
+            ],
+            [
+              "pick",
+              "w-grandpa"
             ]
           ]
         },
@@ -4185,7 +4241,8 @@
             "w-sofa",
             "w-lamp",
             "w-floor",
-            "w-wall"
+            "w-wall",
+            "w-bed"
           ],
           "formula": {
             "title": "There is (bitta) / There are (ko'p)",
@@ -4263,6 +4320,10 @@
                 "polda",
                 "bog'da"
               ]
+            ],
+            [
+              "pick",
+              "w-bed"
             ]
           ]
         },
@@ -4726,7 +4787,8 @@
             "v-live",
             "v-read",
             "v-write",
-            "w-hospital"
+            "w-hospital",
+            "w-exercises"
           ],
           "formula": {
             "title": "he / she / it + fe'l + -s",
@@ -4813,6 +4875,10 @@
                 "maktabda",
                 "do'konda"
               ]
+            ],
+            [
+              "pick",
+              "w-exercises"
             ]
           ]
         },
@@ -4925,7 +4991,8 @@
             "w-street",
             "w-near",
             "w-left",
-            "w-right"
+            "w-right",
+            "w-park"
           ],
           "formula": {
             "title": "Where is the ...? - It is on the left.",
@@ -5006,6 +5073,10 @@
             [
               "build",
               "I:s live:v on_Navoi_Street:o"
+            ],
+            [
+              "pick",
+              "w-park"
             ]
           ]
         },
@@ -6041,7 +6112,8 @@
             "w-bank",
             "w-cafe",
             "w-mosque",
-            "w-library"
+            "w-library",
+            "w-shop"
           ],
           "formula": {
             "title": "am / is / are + -ing (hozir)",
@@ -6128,6 +6200,10 @@
                 "kafeda",
                 "masjidda"
               ]
+            ],
+            [
+              "pick",
+              "w-shop"
             ]
           ]
         },
@@ -6247,7 +6323,9 @@
             "w-fork",
             "w-knife",
             "w-cheese",
-            "w-butter"
+            "w-butter",
+            "w-dishes",
+            "w-juice"
           ],
           "formula": {
             "title": "Can I have ..., please?",
@@ -6311,6 +6389,14 @@
                 "qoshiq",
                 "pichoq"
               ]
+            ],
+            [
+              "pick",
+              "w-dishes"
+            ],
+            [
+              "pick",
+              "w-juice"
             ]
           ]
         },
@@ -6325,7 +6411,9 @@
             "w-tomato",
             "w-onion",
             "w-cucumber",
-            "w-salad"
+            "w-salad",
+            "w-banana",
+            "w-lunch"
           ],
           "formula": {
             "title": "I like ... / I don't like ...",
@@ -6389,6 +6477,14 @@
                 "kartoshka va piyoz",
                 "sabzi va non"
               ]
+            ],
+            [
+              "pick",
+              "w-banana"
+            ],
+            [
+              "pick",
+              "w-lunch"
             ]
           ]
         },
@@ -6405,7 +6501,8 @@
             "w-piano",
             "w-cinema",
             "v-draw",
-            "v-paint"
+            "v-paint",
+            "w-basketball"
           ],
           "formula": {
             "title": "My hobby is ...",
@@ -6473,6 +6570,10 @@
                 "musiqa",
                 "futbol"
               ]
+            ],
+            [
+              "pick",
+              "w-basketball"
             ]
           ]
         },
@@ -6567,7 +6668,8 @@
             "w-fever",
             "w-rest",
             "w-well",
-            "w-better"
+            "w-better",
+            "w-hair"
           ],
           "formula": {
             "title": "I have a ... / I feel ...",
@@ -6631,6 +6733,10 @@
                 "oyog'i og'riyapti",
                 "qorni och"
               ]
+            ],
+            [
+              "pick",
+              "w-hair"
             ]
           ]
         }
@@ -6657,7 +6763,8 @@
             "w-rabbit",
             "w-farm",
             "w-village",
-            "w-field"
+            "w-field",
+            "w-horse"
           ],
           "formula": {
             "title": "There is / There are ...",
@@ -6725,6 +6832,10 @@
                 "tovuq va o'rdak",
                 "quyon va ot"
               ]
+            ],
+            [
+              "pick",
+              "w-horse"
             ]
           ]
         },
@@ -7019,7 +7130,8 @@
             "w-school",
             "w-yesterday",
             "w-every-day",
-            "w-two-hours-ago"
+            "w-two-hours-ago",
+            "w-ten"
           ],
           "formula": {
             "title": "Subject + verb + object",
@@ -7094,6 +7206,10 @@
             [
               "listen",
               "w-yesterday"
+            ],
+            [
+              "pick",
+              "w-ten"
             ]
           ]
         }
@@ -7210,7 +7326,8 @@
             "w-hungry",
             "w-teacher",
             "w-friend",
-            "w-now"
+            "w-now",
+            "w-home"
           ],
           "formula": {
             "title": "am · is · are",
@@ -7296,6 +7413,10 @@
             [
               "pick",
               "w-friend"
+            ],
+            [
+              "pick",
+              "w-home"
             ]
           ]
         },
@@ -7312,7 +7433,9 @@
             "w-book",
             "w-bread",
             "w-tea",
-            "w-apple"
+            "w-apple",
+            "w-cartoons",
+            "w-story"
           ],
           "formula": {
             "title": "S + V + O",
@@ -7380,6 +7503,14 @@
             [
               "listen",
               "w-bread"
+            ],
+            [
+              "pick",
+              "w-cartoons"
+            ],
+            [
+              "pick",
+              "w-story"
             ]
           ]
         }
@@ -7503,7 +7634,8 @@
             "w-cup",
             "w-hat",
             "v-open",
-            "v-close"
+            "v-close",
+            "w-letter"
           ],
           "formula": {
             "title": "This / That + is + my / your + noun",
@@ -7580,6 +7712,10 @@
             [
               "type",
               "v-close"
+            ],
+            [
+              "pick",
+              "w-letter"
             ]
           ]
         },
@@ -7703,7 +7839,9 @@
             "w-big",
             "w-small",
             "w-new",
-            "w-old"
+            "w-old",
+            "w-black",
+            "w-white"
           ],
           "formula": {
             "title": "Describing things",
@@ -7780,6 +7918,14 @@
             [
               "type",
               "w-new"
+            ],
+            [
+              "pick",
+              "w-black"
+            ],
+            [
+              "pick",
+              "w-white"
             ]
           ]
         },
@@ -7795,7 +7941,9 @@
             "w-good",
             "v-love",
             "v-look",
-            "v-smile"
+            "v-smile",
+            "w-teeth",
+            "w-face"
           ],
           "formula": {
             "title": "Family + S + V + O",
@@ -7866,6 +8014,14 @@
             [
               "type",
               "v-love"
+            ],
+            [
+              "pick",
+              "w-teeth"
+            ],
+            [
+              "pick",
+              "w-face"
             ]
           ]
         }

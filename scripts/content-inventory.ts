@@ -52,6 +52,7 @@ interface LevelRow {
   wordEntries: number;
   verbEntries: number;
   uniqueHeadwords: number;
+  taughtHeadwords: number;
   newHeadwords: number;
   cumulativeHeadwords: number;
   reading: number;
@@ -67,6 +68,9 @@ const rows: LevelRow[] = [];
 const cumulative = new Set<string>();
 const headwordLevel = new Map<string, string>();
 const unitLevel = new Map<string, string>();
+const untaughtByLevel = new Map<string, string[]>();
+const cumulativeTaught = new Set<string>();
+const cumulativeTaughtByLevel = new Map<string, number>();
 const lessonTokens: {id: string; level: string; signature: string; tokens: Set<string>}[] = [];
 
 function tokens(text: string): Set<string> {
@@ -93,6 +97,32 @@ for (const {id, data} of levels) {
     levelHeadwords.add(hw);
   }
   for (const [hw, n] of seenInLevel) if (n > 1) errors.push(`${L}: headword "${hw}" listed ${n} times in words[]`);
+
+  // Taught = listed in some lesson's newItems AND referenced by at least one exercise of this level.
+  // Glossary-only words do not count towards the vocabulary target (ROADMAP 5.2, 6.3).
+  const introduced = new Set<string>(lessons.flatMap((l: Json) => (l.newItems ?? []) as string[]));
+  const practised = new Set<string>(lessons.flatMap((l: Json) => ((l.exercises ?? []) as Json[]).map((e: Json) => String(e[1]))));
+  // Sentence exercises (build, gap, hear, ...) and formulas practise words in context, not by id.
+  const sentenceCorpus = lessons
+    .flatMap((l: Json) => [l.formula ? JSON.stringify(l.formula) : '', ...((l.exercises ?? []) as Json[]).filter((e: Json) => !(typeof e[1] === 'string' && /^[wv]-/.test(e[1]))).map((e: Json) => JSON.stringify(e))])
+    .join(' ');
+  const inSentence = (en: string) => new RegExp('(^|[^A-Za-z])' + en.trim().replace(/[.*+?^$(){}|[\]\\]/g, '\\$&') + '([^A-Za-z]|$)', 'i').test(sentenceCorpus);
+  const taughtEntry = (id: string, en: string) => introduced.has(id) && (practised.has(id) || inSentence(en));
+  const taught = new Set<string>();
+  const untaught: string[] = [];
+  for (const w of words) {
+    const en = String(w[0]);
+    const id = 'w-' + en.toLowerCase().replace(/['\u2019]/g, '').replace(/\s+/g, '-');
+    if (taughtEntry(id, en)) taught.add(en.trim().toLowerCase()); else untaught.push(en);
+  }
+  for (const v of verbs) {
+    const en = String(v[0]);
+    const id = 'v-' + en.replace(/\s+/g, '-');
+    if (taughtEntry(id, en)) taught.add(en.trim().toLowerCase()); else untaught.push(en);
+  }
+  untaughtByLevel.set(L, untaught);
+  for (const t of taught) cumulativeTaught.add(t);
+  cumulativeTaughtByLevel.set(L, cumulativeTaught.size);
 
   let added = 0;
   for (const hw of levelHeadwords) {
@@ -137,6 +167,7 @@ for (const {id, data} of levels) {
     wordEntries: words.length,
     verbEntries: verbs.length,
     uniqueHeadwords: levelHeadwords.size,
+    taughtHeadwords: taught.size,
     newHeadwords: added,
     cumulativeHeadwords: cumulative.size,
     reading: (data.reading ?? []).length,
@@ -270,6 +301,59 @@ const totals = rows.reduce(
   {units: 0, lessons: 0, reading: 0, listening: 0, speaking: 0, writing: 0, retrievalItems: 0},
 );
 
+
+// ROADMAP section 6 targets, parsed from the roadmap table itself (single source of truth).
+// Vocabulary is CUMULATIVE TAUGHT headwords (introduced in a lesson and practised); glossary-only
+// entries never count (ROADMAP 5.2, 6.3). A level below range is an error once it is enforced:
+// listed in ENFORCED_LEVELS (levels whose batch is complete) or with ENFORCE_TARGETS=1.
+type Range = {min: number; max: number};
+const TARGET_KEYS = ['lessons', 'vocab', 'reading', 'listening', 'speaking', 'writing'] as const;
+type TargetKey = (typeof TARGET_KEYS)[number];
+function parseRange(cell: string): Range | null {
+  const c = cell.replace(/[,\s]/g, '');
+  const m = c.match(/^(\d+)[\u2013-](\d+)$/);
+  if (m) return {min: Number(m[1]), max: Number(m[2])};
+  const openEnded = c.match(/^(\d+)\+$/);
+  return openEnded ? {min: Number(openEnded[1]), max: Number.POSITIVE_INFINITY} : null;
+}
+function roadmapTargets(): Map<string, Record<TargetKey, Range>> {
+  const out = new Map<string, Record<TargetKey, Range>>();
+  const text = fs.readFileSync(path.resolve(process.cwd(), 'ROADMAP.md'), 'utf8');
+  for (const line of text.split('\n')) {
+    const cells = line.split('|').map(c => c.trim());
+    if (!/^(A1|A2|B1|B2|C1|C2)$/.test(cells[1] ?? '')) continue;
+    const ranges = cells.slice(2, 8).map(parseRange);
+    if (ranges.length !== 6 || ranges.some(r => r === null) || out.has(cells[1])) continue;
+    out.set(cells[1], Object.fromEntries(TARGET_KEYS.map((k, n) => [k, ranges[n] as Range])) as Record<TargetKey, Range>);
+  }
+  return out;
+}
+const ENFORCED_LEVELS = new Set<string>([]);
+const enforceAll = process.env.ENFORCE_TARGETS === '1';
+const targets = roadmapTargets();
+if (targets.size !== 6) errors.push('ROADMAP section 6 target table: expected 6 level rows, parsed ' + targets.size);
+const targetReport: {level: string; key: TargetKey; actual: number; min: number; max: number; status: 'below' | 'in range' | 'above'}[] = [];
+rows.forEach((row, n) => {
+  const L = String(levels[n]?.id ?? '').toUpperCase();
+  const t = targets.get(L);
+  if (!t) return;
+  const r = row as unknown as Record<string, number>;
+  const actual: Record<TargetKey, number> = {
+    lessons: Number(r.lessons ?? 0),
+    vocab: cumulativeTaughtByLevel.get(L) ?? 0,
+    reading: Number(r.reading ?? 0),
+    listening: Number(r.listening ?? 0),
+    speaking: Number(r.speaking ?? 0),
+    writing: Number(r.writing ?? 0),
+  };
+  for (const key of TARGET_KEYS) {
+    const {min, max} = t[key];
+    const status = actual[key] < min ? 'below' : actual[key] > max ? 'above' : 'in range';
+    targetReport.push({level: L, key, actual: actual[key], min, max, status});
+    if (status === 'below' && (enforceAll || ENFORCED_LEVELS.has(L))) errors.push(L + ': ' + key + ' ' + actual[key] + ' is below the ROADMAP target ' + min + '-' + max);
+  }
+});
+
 const report = {
   strict,
   levels: rows,
@@ -290,6 +374,9 @@ if (asJson) {
 } else {
   console.log('Content inventory (measured from src/content/levels/*.json)\n');
   console.table(rows);
+  for (const [lv, list] of untaughtByLevel) if (list.length) console.log(`${lv}: ${list.length} headword(s) listed but not taught in any lesson: ${list.slice(0, 40).join(', ')}${list.length > 40 ? ' ...' : ''}`);
+  console.log('ROADMAP section 6 targets (vocab = cumulative taught headwords):');
+  for (const lv of [...new Set(targetReport.map(t => t.level))]) console.log('  ' + lv + ': ' + targetReport.filter(t => t.level === lv).map(t => t.key + ' ' + t.actual + '/' + t.min + '-' + t.max + (t.status === 'in range' ? ' ok' : ' ' + t.status)).join(', '));
   console.log('Totals:', JSON.stringify(report.totals));
   console.log(`Reference checks: ${referenceChecks}, near-duplicate lesson pairs: ${nearDuplicates}`);
   console.log(`Language QA: ${agreementChecks} texts, ${agreementErrors} agreement errors, ${answerKeyErrors} answer-key errors, ${dupExamples.length} reused examples`);
