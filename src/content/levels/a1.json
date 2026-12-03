@@ -1062,6 +1062,300 @@
       null,
       "object",
       "What is your job?"
+    ],
+    [
+      "chair",
+      "stul",
+      null,
+      "object",
+      "This is a chair."
+    ],
+    [
+      "table",
+      "stol",
+      null,
+      "object",
+      "The book is on the table."
+    ],
+    [
+      "window",
+      "deraza",
+      null,
+      "object",
+      "Please open the window."
+    ],
+    [
+      "door",
+      "eshik",
+      null,
+      "object",
+      "Please close the door."
+    ],
+    [
+      "pencil",
+      "qalam",
+      null,
+      "object",
+      "I have a red pencil."
+    ],
+    [
+      "notebook",
+      "daftar",
+      null,
+      "object",
+      "This is my notebook."
+    ],
+    [
+      "computer",
+      "kompyuter",
+      null,
+      "object",
+      "This is an old computer."
+    ],
+    [
+      "key",
+      "kalit",
+      null,
+      "object",
+      "Where is my key?"
+    ],
+    [
+      "these",
+      "bular (yaqindagi, ko'plik)",
+      null,
+      "subject",
+      "These are my pencils."
+    ],
+    [
+      "those",
+      "anavilar (uzoqdagi, ko'plik)",
+      null,
+      "subject",
+      "Those are red chairs."
+    ],
+    [
+      "bottle",
+      "shisha, butilka",
+      null,
+      "object",
+      "This bottle is green."
+    ],
+    [
+      "clock",
+      "soat (devor soati)",
+      null,
+      "object",
+      "There is a clock on the wall."
+    ],
+    [
+      "purple",
+      "binafsha rang",
+      null,
+      null,
+      "My bag is purple."
+    ],
+    [
+      "grey",
+      "kulrang",
+      null,
+      null,
+      "The sofa is grey."
+    ],
+    [
+      "Monday",
+      "dushanba",
+      null,
+      "time",
+      "I go to school on Monday."
+    ],
+    [
+      "Tuesday",
+      "seshanba",
+      null,
+      "time",
+      "We have English on Tuesday."
+    ],
+    [
+      "Wednesday",
+      "chorshanba",
+      null,
+      "time",
+      "I play football on Wednesday."
+    ],
+    [
+      "Thursday",
+      "payshanba",
+      null,
+      "time",
+      "My grandmother comes on Thursday."
+    ],
+    [
+      "Friday",
+      "juma",
+      null,
+      "time",
+      "On Friday, we go to the park."
+    ],
+    [
+      "Saturday",
+      "shanba",
+      null,
+      "time",
+      "I watch cartoons on Saturday."
+    ],
+    [
+      "Sunday",
+      "yakshanba",
+      null,
+      "time",
+      "On Sunday, we eat lunch together."
+    ],
+    [
+      "week",
+      "hafta",
+      null,
+      "time",
+      "There are seven days in a week."
+    ],
+    [
+      "weekend",
+      "dam olish kunlari (shanba-yakshanba)",
+      null,
+      "time",
+      "I play football at the weekend."
+    ],
+    [
+      "time",
+      "vaqt",
+      null,
+      null,
+      "What time is it?"
+    ],
+    [
+      "half",
+      "yarim",
+      null,
+      null,
+      "It is half past six."
+    ],
+    [
+      "past",
+      "o'tdi (soatda: ... dan ... o'tdi)",
+      null,
+      null,
+      "It is ten past nine."
+    ],
+    [
+      "quarter",
+      "chorak (15 daqiqa)",
+      null,
+      null,
+      "It is quarter to five."
+    ],
+    [
+      "day",
+      "kun",
+      null,
+      "time",
+      "Saturday is my favourite day."
+    ],
+    [
+      "morning",
+      "ertalab",
+      null,
+      "time",
+      "I drink tea in the morning."
+    ],
+    [
+      "afternoon",
+      "tushdan keyin",
+      null,
+      "time",
+      "We play football in the afternoon."
+    ],
+    [
+      "evening",
+      "kechqurun",
+      null,
+      "time",
+      "In the evening, I read a book."
+    ],
+    [
+      "night",
+      "tun, kecha",
+      null,
+      "time",
+      "Good night, Mum!"
+    ],
+    [
+      "flat",
+      "kvartira",
+      null,
+      "object",
+      "We live in a small flat."
+    ],
+    [
+      "kitchen",
+      "oshxona",
+      null,
+      "object",
+      "Dad is in the kitchen."
+    ],
+    [
+      "bedroom",
+      "yotoqxona",
+      null,
+      "object",
+      "My bedroom is small."
+    ],
+    [
+      "bathroom",
+      "hammom, yuvinish xonasi",
+      null,
+      "object",
+      "The bathroom is next to my bedroom."
+    ],
+    [
+      "living room",
+      "mehmonxona (umumiy xona)",
+      null,
+      "object",
+      "We watch TV in the living room."
+    ],
+    [
+      "garden",
+      "bog' (uy oldidagi)",
+      null,
+      "object",
+      "My cat is in the garden."
+    ],
+    [
+      "sofa",
+      "divan",
+      null,
+      "object",
+      "There is a big sofa in the living room."
+    ],
+    [
+      "lamp",
+      "chiroq",
+      null,
+      "object",
+      "The lamp is on the desk."
+    ],
+    [
+      "floor",
+      "pol",
+      null,
+      "object",
+      "The ball is on the floor."
+    ],
+    [
+      "wall",
+      "devor",
+      null,
+      "object",
+      "There is a clock on the wall."
     ]
   ],
   "verbs": [
@@ -2258,6 +2552,643 @@
       ]
     },
     {
+      "id": "g1-a1-u2",
+      "title": "Narsalar, kunlar va vaqt (3-hafta)",
+      "description": "Classroom objects, this/that/these/those, days of the week, telling the time, rooms and there is / there are.",
+      "explanationUz": "Bu haftada sinf narsalari, this/that va these/those (yaqin-uzoq, birlik-ko'plik), hafta kunlari, soatni aytish, uy xonalari va There is / There are ni o'rganasiz. Bitta narsa uchun 'There is', ko'p narsa uchun 'There are'.",
+      "level": "A1 · IELTS 3.5",
+      "role": "subject",
+      "lessons": [
+        {
+          "id": "g1-a1-2-1",
+          "title": "Sinfdagi narsalar: This is a chair",
+          "minutes": 7,
+          "newItems": [
+            "w-chair",
+            "w-table",
+            "w-window",
+            "w-door",
+            "w-pencil",
+            "w-notebook",
+            "w-computer",
+            "w-key"
+          ],
+          "formula": {
+            "title": "This is a ... / That is an ...",
+            "parts": "This:s is:v a_chair:o",
+            "examples": [
+              "This is a chair.",
+              "That is a window.",
+              "This is an old computer."
+            ]
+          },
+          "exercises": [
+            [
+              "card",
+              "w-chair"
+            ],
+            [
+              "card",
+              "w-table"
+            ],
+            [
+              "card",
+              "w-window"
+            ],
+            [
+              "listen",
+              "w-window"
+            ],
+            [
+              "card",
+              "w-door"
+            ],
+            [
+              "card",
+              "w-pencil"
+            ],
+            [
+              "pick",
+              "w-pencil"
+            ],
+            [
+              "card",
+              "w-notebook"
+            ],
+            [
+              "card",
+              "w-computer"
+            ],
+            [
+              "card",
+              "w-key"
+            ],
+            [
+              "gap",
+              "This is ___ old computer.",
+              "an",
+              [
+                "a",
+                "an"
+              ]
+            ],
+            [
+              "hear",
+              "Please close the door.",
+              "Nimani yopish kerak?",
+              "eshikni",
+              [
+                "eshikni",
+                "derazani",
+                "kitobni"
+              ]
+            ]
+          ]
+        },
+        {
+          "id": "g1-a1-2-2",
+          "title": "These va those: ko'plikda ko'rsatish",
+          "minutes": 7,
+          "newItems": [
+            "w-these",
+            "w-those",
+            "w-bottle",
+            "w-clock",
+            "w-purple",
+            "w-grey"
+          ],
+          "formula": {
+            "title": "this/that -> these/those",
+            "parts": "These:s are:v my_pencils:o",
+            "examples": [
+              "This is a pen. These are pens.",
+              "That is a clock. Those are clocks.",
+              "These bottles are grey."
+            ]
+          },
+          "exercises": [
+            [
+              "card",
+              "w-these"
+            ],
+            [
+              "card",
+              "w-those"
+            ],
+            [
+              "gap",
+              "___ are my pencils.",
+              "These",
+              [
+                "These",
+                "This"
+              ]
+            ],
+            [
+              "gap",
+              "___ is my bottle.",
+              "This",
+              [
+                "This",
+                "These"
+              ]
+            ],
+            [
+              "card",
+              "w-bottle"
+            ],
+            [
+              "card",
+              "w-clock"
+            ],
+            [
+              "pick",
+              "w-clock"
+            ],
+            [
+              "card",
+              "w-purple"
+            ],
+            [
+              "card",
+              "w-grey"
+            ],
+            [
+              "gap",
+              "Those ___ grey chairs.",
+              "are",
+              [
+                "is",
+                "are"
+              ]
+            ],
+            [
+              "build",
+              "These:s are:v my_books:o"
+            ],
+            [
+              "hear",
+              "These bottles are purple.",
+              "Shishalar qanday rangda?",
+              "binafsha",
+              [
+                "binafsha",
+                "kulrang",
+                "qizil"
+              ]
+            ]
+          ]
+        },
+        {
+          "id": "g1-a1-2-3",
+          "title": "Hafta kunlari: on Monday",
+          "minutes": 7,
+          "newItems": [
+            "w-monday",
+            "w-tuesday",
+            "w-wednesday",
+            "w-thursday",
+            "w-friday",
+            "w-saturday",
+            "w-sunday",
+            "w-week",
+            "w-weekend"
+          ],
+          "formula": {
+            "title": "on + kun: on Monday",
+            "parts": "I:s play:v football:o on_Saturday:t",
+            "examples": [
+              "I play football on Saturday.",
+              "We go to the park on Sunday.",
+              "There are seven days in a week."
+            ]
+          },
+          "exercises": [
+            [
+              "card",
+              "w-monday"
+            ],
+            [
+              "card",
+              "w-tuesday"
+            ],
+            [
+              "card",
+              "w-wednesday"
+            ],
+            [
+              "card",
+              "w-thursday"
+            ],
+            [
+              "card",
+              "w-friday"
+            ],
+            [
+              "pick",
+              "w-friday"
+            ],
+            [
+              "card",
+              "w-saturday"
+            ],
+            [
+              "card",
+              "w-sunday"
+            ],
+            [
+              "card",
+              "w-week"
+            ],
+            [
+              "card",
+              "w-weekend"
+            ],
+            [
+              "gap",
+              "Saturday and Sunday are the ___.",
+              "weekend",
+              [
+                "weekend",
+                "week",
+                "morning"
+              ]
+            ],
+            [
+              "hear",
+              "I go to school on Monday.",
+              "Qaysi kuni?",
+              "dushanba",
+              [
+                "dushanba",
+                "juma",
+                "yakshanba"
+              ]
+            ]
+          ]
+        },
+        {
+          "id": "g1-a1-2-4",
+          "title": "Soat necha? It is seven o'clock",
+          "minutes": 8,
+          "newItems": [
+            "w-time",
+            "w-half",
+            "w-past",
+            "w-quarter",
+            "w-day",
+            "w-morning",
+            "w-afternoon",
+            "w-evening",
+            "w-night"
+          ],
+          "formula": {
+            "title": "What time is it? - It is ...",
+            "parts": "It:s is:v seven_o'clock:t",
+            "examples": [
+              "It is seven o'clock.",
+              "It is half past eight.",
+              "It is quarter past ten."
+            ]
+          },
+          "exercises": [
+            [
+              "card",
+              "w-time"
+            ],
+            [
+              "card",
+              "w-half"
+            ],
+            [
+              "card",
+              "w-past"
+            ],
+            [
+              "card",
+              "w-quarter"
+            ],
+            [
+              "card",
+              "w-day"
+            ],
+            [
+              "card",
+              "w-morning"
+            ],
+            [
+              "card",
+              "w-afternoon"
+            ],
+            [
+              "card",
+              "w-evening"
+            ],
+            [
+              "card",
+              "w-night"
+            ],
+            [
+              "gap",
+              "It is seven ___.",
+              "o'clock",
+              [
+                "o'clock",
+                "half",
+                "day"
+              ]
+            ],
+            [
+              "hear",
+              "It is half past eight.",
+              "Soat necha?",
+              "8:30",
+              [
+                "8:30",
+                "7:30",
+                "8:15"
+              ]
+            ],
+            [
+              "hear",
+              "Good evening! It is nine o'clock.",
+              "Soat necha?",
+              "9:00",
+              [
+                "9:00",
+                "5:00",
+                "9:30"
+              ]
+            ]
+          ]
+        },
+        {
+          "id": "g1-a1-2-5",
+          "title": "Uy xonalari: in the kitchen",
+          "minutes": 7,
+          "newItems": [
+            "w-flat",
+            "w-kitchen",
+            "w-bedroom",
+            "w-bathroom",
+            "w-living-room",
+            "w-garden"
+          ],
+          "formula": {
+            "title": "... is in the ...",
+            "parts": "My_cat:s is:v in_the_garden:o",
+            "examples": [
+              "My cat is in the garden.",
+              "Dad is in the kitchen.",
+              "We live in a small flat."
+            ]
+          },
+          "exercises": [
+            [
+              "card",
+              "w-flat"
+            ],
+            [
+              "card",
+              "w-kitchen"
+            ],
+            [
+              "pick",
+              "w-kitchen"
+            ],
+            [
+              "card",
+              "w-bedroom"
+            ],
+            [
+              "card",
+              "w-bathroom"
+            ],
+            [
+              "listen",
+              "w-bathroom"
+            ],
+            [
+              "card",
+              "w-living-room"
+            ],
+            [
+              "card",
+              "w-garden"
+            ],
+            [
+              "gap",
+              "We eat lunch in the ___.",
+              "kitchen",
+              [
+                "kitchen",
+                "bathroom",
+                "garden"
+              ]
+            ],
+            [
+              "gap",
+              "My bed is in my ___.",
+              "bedroom",
+              [
+                "bedroom",
+                "kitchen",
+                "garden"
+              ]
+            ],
+            [
+              "build",
+              "My_bag:s is:v in_the_bedroom:o"
+            ],
+            [
+              "hear",
+              "My flat has a big kitchen and two bedrooms.",
+              "Nechta yotoqxona bor?",
+              "ikkita",
+              [
+                "ikkita",
+                "bitta",
+                "uchta"
+              ]
+            ]
+          ]
+        },
+        {
+          "id": "g1-a1-2-6",
+          "title": "There is / There are",
+          "minutes": 8,
+          "newItems": [
+            "w-sofa",
+            "w-lamp",
+            "w-floor",
+            "w-wall"
+          ],
+          "formula": {
+            "title": "There is (bitta) / There are (ko'p)",
+            "parts": "There:s are:v two_chairs:o",
+            "examples": [
+              "There is a sofa in the living room.",
+              "There are two lamps.",
+              "There is a clock on the wall."
+            ]
+          },
+          "exercises": [
+            [
+              "card",
+              "w-sofa"
+            ],
+            [
+              "card",
+              "w-lamp"
+            ],
+            [
+              "listen",
+              "w-lamp"
+            ],
+            [
+              "card",
+              "w-floor"
+            ],
+            [
+              "card",
+              "w-wall"
+            ],
+            [
+              "pick",
+              "w-wall"
+            ],
+            [
+              "gap",
+              "There ___ a sofa in the living room.",
+              "is",
+              [
+                "is",
+                "are"
+              ]
+            ],
+            [
+              "gap",
+              "There ___ two lamps in my bedroom.",
+              "are",
+              [
+                "is",
+                "are"
+              ]
+            ],
+            [
+              "gap",
+              "There ___ a clock on the wall.",
+              "is",
+              [
+                "is",
+                "are",
+                "am"
+              ]
+            ],
+            [
+              "build",
+              "There:s is:v a_lamp:o"
+            ],
+            [
+              "hear",
+              "There is a cat on the sofa.",
+              "Mushuk qayerda?",
+              "divanda",
+              [
+                "divanda",
+                "polda",
+                "bog'da"
+              ]
+            ]
+          ]
+        },
+        {
+          "id": "g1-a1-2-7",
+          "title": "3-hafta takrori",
+          "minutes": 8,
+          "newItems": [],
+          "formula": {
+            "title": "3-hafta takrori",
+            "parts": "There:s are:v three_chairs:o in_the_kitchen:t",
+            "examples": [
+              "These are my keys.",
+              "It is half past seven.",
+              "On Friday evening, we eat in the garden."
+            ]
+          },
+          "exercises": [
+            [
+              "listen",
+              "w-tuesday"
+            ],
+            [
+              "pick",
+              "w-bedroom"
+            ],
+            [
+              "pick",
+              "w-quarter"
+            ],
+            [
+              "listen",
+              "w-notebook"
+            ],
+            [
+              "gap",
+              "___ are my keys.",
+              "These",
+              [
+                "These",
+                "This"
+              ]
+            ],
+            [
+              "gap",
+              "We go to the park on ___.",
+              "Sunday",
+              [
+                "Sunday",
+                "morning",
+                "kitchen"
+              ]
+            ],
+            [
+              "gap",
+              "It is half ___ seven.",
+              "past",
+              [
+                "past",
+                "half",
+                "quarter"
+              ]
+            ],
+            [
+              "hear",
+              "On Friday evening, we eat in the garden.",
+              "Qachon?",
+              "juma kuni kechqurun",
+              [
+                "juma kuni kechqurun",
+                "shanba kuni ertalab",
+                "juma kuni ertalab"
+              ]
+            ],
+            [
+              "hear",
+              "There are three chairs in the kitchen.",
+              "Oshxonada nechta stul bor?",
+              "uchta",
+              [
+                "uchta",
+                "ikkita",
+                "beshta"
+              ]
+            ]
+          ]
+        }
+      ]
+    },
+    {
       "id": "g1-u1",
       "title": "Quick check",
       "role": "subject",
@@ -3380,6 +4311,130 @@
           "explanationUz": "'Ben' uning ismi, familiyasi esa 'Smith'."
         }
       ]
+    },
+    {
+      "id": "a1-r5",
+      "title": "My Flat",
+      "paragraphs": [
+        {
+          "id": "p1",
+          "text": "My name is Dilnoza. I live in a small flat with my parents."
+        },
+        {
+          "id": "p2",
+          "text": "There are two bedrooms, a kitchen and a bathroom. The living room has a big grey sofa."
+        },
+        {
+          "id": "p3",
+          "text": "There is a clock on the wall. In the evening, we sit on the sofa and watch TV."
+        }
+      ],
+      "questions": [
+        {
+          "id": "a1-r5-q1",
+          "type": "tfng",
+          "prompt": "There are three bedrooms in the flat.",
+          "options": [
+            "True",
+            "False",
+            "Not Given"
+          ],
+          "answer": "False",
+          "evidenceParagraphId": "p2",
+          "evidenceQuote": "There are two bedrooms, a kitchen and a bathroom.",
+          "explanationUz": "Matnda uchta emas, ikkita yotoqxona ('two bedrooms') deyilgan. Shuning uchun False."
+        },
+        {
+          "id": "a1-r5-q2",
+          "type": "mcq",
+          "prompt": "What colour is the sofa?",
+          "options": [
+            "grey",
+            "purple",
+            "brown"
+          ],
+          "answer": "grey",
+          "evidenceParagraphId": "p2",
+          "evidenceQuote": "The living room has a big grey sofa.",
+          "explanationUz": "Ikkinchi xatboshida 'a big grey sofa' (katta kulrang divan) deb yozilgan."
+        },
+        {
+          "id": "a1-r5-q3",
+          "type": "gap",
+          "prompt": "There is a clock on the ___.",
+          "options": [
+            "wall",
+            "floor",
+            "door"
+          ],
+          "answer": "wall",
+          "evidenceParagraphId": "p3",
+          "evidenceQuote": "There is a clock on the wall.",
+          "explanationUz": "Uchinchi xatboshida soat devorda ('on the wall') ekanligi aytilgan."
+        }
+      ]
+    },
+    {
+      "id": "a1-r6",
+      "title": "My Week",
+      "paragraphs": [
+        {
+          "id": "p1",
+          "text": "On Monday and Wednesday, I play football after school."
+        },
+        {
+          "id": "p2",
+          "text": "On Friday afternoon, I go to the park with my friend Ali."
+        },
+        {
+          "id": "p3",
+          "text": "Saturday and Sunday are the weekend. On Sunday morning, I eat bread and drink tea with my grandmother."
+        }
+      ],
+      "questions": [
+        {
+          "id": "a1-r6-q1",
+          "type": "mcq",
+          "prompt": "When does the writer play football?",
+          "options": [
+            "on Monday and Wednesday",
+            "on Tuesday and Thursday",
+            "on Saturday"
+          ],
+          "answer": "on Monday and Wednesday",
+          "evidenceParagraphId": "p1",
+          "evidenceQuote": "On Monday and Wednesday, I play football after school.",
+          "explanationUz": "Birinchi xatboshida dushanba va chorshanba ('On Monday and Wednesday') deyilgan."
+        },
+        {
+          "id": "a1-r6-q2",
+          "type": "tfng",
+          "prompt": "The writer goes to the park on Friday.",
+          "options": [
+            "True",
+            "False",
+            "Not Given"
+          ],
+          "answer": "True",
+          "evidenceParagraphId": "p2",
+          "evidenceQuote": "On Friday afternoon, I go to the park with my friend Ali.",
+          "explanationUz": "Matnda 'On Friday afternoon, I go to the park' (Juma kuni tushdan keyin parkka boraman) deyilgan. Shuning uchun True."
+        },
+        {
+          "id": "a1-r6-q3",
+          "type": "tfng",
+          "prompt": "The writer drinks juice on Sunday morning.",
+          "options": [
+            "True",
+            "False",
+            "Not Given"
+          ],
+          "answer": "False",
+          "evidenceParagraphId": "p3",
+          "evidenceQuote": "On Sunday morning, I eat bread and drink tea with my grandmother.",
+          "explanationUz": "Yakshanba ertalab sharbat emas, choy ('drink tea') ichiladi. Shuning uchun False."
+        }
+      ]
     }
   ],
   "listening": [
@@ -3658,6 +4713,140 @@
           "explanationUz": "Hamshira avval 'What is your name, please?' (Ismingiz nima?) deb so'raydi."
         }
       ]
+    },
+    {
+      "id": "a1-l5",
+      "title": "What Time Is It?",
+      "transcript": [
+        {
+          "speaker": "Sardor",
+          "text": "Excuse me, what time is it?"
+        },
+        {
+          "speaker": "Woman",
+          "text": "It is half past three."
+        },
+        {
+          "speaker": "Sardor",
+          "text": "Thank you. Is the shop open now?"
+        },
+        {
+          "speaker": "Woman",
+          "text": "Yes. It closes at six o'clock."
+        },
+        {
+          "speaker": "Sardor",
+          "text": "Great, thank you!"
+        }
+      ],
+      "questions": [
+        {
+          "id": "a1-l5-q1",
+          "type": "mcq",
+          "prompt": "What time is it?",
+          "options": [
+            "3:30",
+            "3:00",
+            "2:30"
+          ],
+          "answer": "3:30",
+          "transcriptLineIndex": 1,
+          "explanationUz": "Ayol 'half past three' deydi: uchdan yarim soat o'tdi, ya'ni 3:30."
+        },
+        {
+          "id": "a1-l5-q2",
+          "type": "mcq",
+          "prompt": "When does the shop close?",
+          "options": [
+            "at six o'clock",
+            "at half past six",
+            "at seven o'clock"
+          ],
+          "answer": "at six o'clock",
+          "transcriptLineIndex": 3,
+          "explanationUz": "Ayol 'It closes at six o'clock' (soat oltida yopiladi) deydi."
+        },
+        {
+          "id": "a1-l5-q3",
+          "type": "gap",
+          "prompt": "Sardor asks the ___.",
+          "options": [
+            "time",
+            "day",
+            "number"
+          ],
+          "answer": "time",
+          "transcriptLineIndex": 0,
+          "explanationUz": "Sardor 'what time is it?' (soat necha?) deb vaqtni so'raydi."
+        }
+      ]
+    },
+    {
+      "id": "a1-l6",
+      "title": "Where Is My Key?",
+      "transcript": [
+        {
+          "speaker": "Ali",
+          "text": "Mum, where is my key?"
+        },
+        {
+          "speaker": "Mum",
+          "text": "Is it in your bag?"
+        },
+        {
+          "speaker": "Ali",
+          "text": "No, it is not in my bag."
+        },
+        {
+          "speaker": "Mum",
+          "text": "Look in the kitchen. There is a key on the table."
+        },
+        {
+          "speaker": "Ali",
+          "text": "Yes! Thank you, Mum."
+        }
+      ],
+      "questions": [
+        {
+          "id": "a1-l6-q1",
+          "type": "mcq",
+          "prompt": "What does Ali want?",
+          "options": [
+            "his key",
+            "his bag",
+            "his phone"
+          ],
+          "answer": "his key",
+          "transcriptLineIndex": 0,
+          "explanationUz": "Ali 'where is my key?' (kalitim qayerda?) deb so'raydi."
+        },
+        {
+          "id": "a1-l6-q2",
+          "type": "mcq",
+          "prompt": "Where is the key?",
+          "options": [
+            "on the kitchen table",
+            "in his bag",
+            "on the sofa"
+          ],
+          "answer": "on the kitchen table",
+          "transcriptLineIndex": 3,
+          "explanationUz": "Onasi 'Look in the kitchen. There is a key on the table' deydi: kalit oshxonadagi stol ustida."
+        },
+        {
+          "id": "a1-l6-q3",
+          "type": "gap",
+          "prompt": "The key is not in Ali's ___.",
+          "options": [
+            "bag",
+            "kitchen",
+            "flat"
+          ],
+          "answer": "bag",
+          "transcriptLineIndex": 2,
+          "explanationUz": "Ali 'it is not in my bag' (sumkamda emas) deydi."
+        }
+      ]
     }
   ],
   "speaking": [
@@ -3720,6 +4909,30 @@
       ],
       "tipUz": "Harflarni sekin, bittadan ayting. Avval faqat ismingizni aytsangiz ham bo'ladi.",
       "sampleAnswer": "My name is Aziz. My surname is Karimov: K, A, R, I, M, O, V. I am twenty years old."
+    },
+    {
+      "id": "a1-s6",
+      "part": 1,
+      "prompt": "Describe your home.",
+      "bullets": [
+        "Do you live in a flat?",
+        "How many bedrooms are there?",
+        "What is in your living room?"
+      ],
+      "tipUz": "Bitta narsa uchun 'There is', ko'p narsa uchun 'There are' deng. Avval bitta gap bilan boshlasangiz ham bo'ladi: 'I live in a flat.'",
+      "sampleAnswer": "I live in a flat. There are three bedrooms. There is a big sofa in the living room."
+    },
+    {
+      "id": "a1-s7",
+      "part": 1,
+      "prompt": "Talk about your week.",
+      "bullets": [
+        "What do you do on Monday?",
+        "What do you do at the weekend?",
+        "What is your favourite day?"
+      ],
+      "tipUz": "Kundan oldin 'on' qo'ying: 'on Monday', 'on Sunday'. Dam olish kunlari uchun 'at the weekend' deng.",
+      "sampleAnswer": "On Monday, I go to school. At the weekend, I play football. My favourite day is Saturday."
     }
   ],
   "writing": [
@@ -3772,6 +4985,30 @@
         "2-gap: My surname is ...",
         "3-gap: I am ... years old.",
         "4-gap: My phone number is ..."
+      ]
+    },
+    {
+      "id": "a1-w5",
+      "title": "My Room",
+      "prompt": "Write 3 short sentences about your bedroom. Use There is and There are.",
+      "minWords": 12,
+      "tipUz": "Bitta narsa: 'There is a bed.' Ko'p narsa: 'There are two chairs.' Har bir gap bosh harf bilan boshlanib, nuqta bilan tugaydi.",
+      "sampleOutlineUz": [
+        "1-gap: Xonangiz haqida yozing (My bedroom is small.).",
+        "2-gap: Bitta narsa (There is a lamp on the desk.).",
+        "3-gap: Ko'p narsa (There are two chairs.)."
+      ]
+    },
+    {
+      "id": "a1-w6",
+      "title": "My Day",
+      "prompt": "Write 3 short sentences about your day. Use a time, in the morning or in the evening.",
+      "minWords": 12,
+      "tipUz": "Vaqtni 'It is seven o'clock' yoki 'at seven o'clock' deb yozing. 'in the morning', 'in the evening' iboralarini ishlating.",
+      "sampleOutlineUz": [
+        "1-gap: Ertalab nima qilasiz (In the morning, I drink tea.).",
+        "2-gap: Qachon maktabga borasiz (I go to school at eight o'clock.).",
+        "3-gap: Kechqurun nima qilasiz (In the evening, I watch TV.)."
       ]
     }
   ],
