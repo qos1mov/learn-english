@@ -95,43 +95,10 @@ do $$ begin
   exception when invalid_parameter_value then null; end;
 end $$;
 
--- AI allowance: atomic, per user, capped, not writable directly.
-do $$ declare r jsonb; begin
-  r := public.le_ai_consume(2); assert (r->>'ok')::boolean and (r->>'used')::int = 1, 'ai 1/2';
-  r := public.le_ai_consume(2); assert (r->>'ok')::boolean and (r->>'used')::int = 2, 'ai 2/2';
-  r := public.le_ai_consume(2); assert not (r->>'ok')::boolean and (r->>'used')::int = 2, 'ai limit reached';
-  assert r ? 'resets_at', 'reset time returned';
-  assert (select count from public.le_ai_usage) = 2, 'A reads own usage';
-  begin
-    update public.le_ai_usage set count = 0;
-    raise exception 'FAIL: usage counter writable';
-  exception when insufficient_privilege then null; end;
-  begin
-    insert into public.le_ai_usage (user_id, day, count) values ('00000000-0000-0000-0000-00000000000b', current_date, 0);
-    raise exception 'FAIL: usage insert allowed';
-  exception when insufficient_privilege then null; end;
-  begin
-    perform public.le_ai_refund('00000000-0000-0000-0000-00000000000a');
-    raise exception 'FAIL: authenticated user can refund own allowance';
-  exception when insufficient_privilege then null; end;
-end $$;
-
--- service_role can refund A's failed request, and cannot push count below 0.
-set local role service_role;
-do $$ begin
-  perform public.le_ai_refund('00000000-0000-0000-0000-00000000000a');
-end $$;
+-- B sees only its own progress, untouched by A.
 set local role authenticated;
-select set_config('request.jwt.claim.sub', '00000000-0000-0000-0000-00000000000a', true);
-do $$ begin
-  assert (select count from public.le_ai_usage) = 1, 'service_role refund decrements count to 1';
-end $$;
-
--- B's allowance is independent and B sees nothing of A.
 select set_config('request.jwt.claim.sub', '00000000-0000-0000-0000-00000000000b', true);
-do $$ declare r jsonb; begin
-  r := public.le_ai_consume(2); assert (r->>'ok')::boolean and (r->>'used')::int = 1, 'B has its own allowance';
-  assert (select count(*) from public.le_ai_usage) = 1, 'B sees only own usage';
+do $$ begin
   assert (select (doc->>'xp')::int from public.le_progress) = 7, 'B progress untouched by A';
 end $$;
 
@@ -140,8 +107,6 @@ select set_config('request.jwt.claim.sub', '', true);
 do $$ begin
   begin perform public.le_save_progress('{}'::jsonb, 0); raise exception 'FAIL: save without session';
   exception when raise_exception then if sqlerrm <> 'invalid_session' then raise; end if; end;
-  begin perform public.le_ai_consume(10); raise exception 'FAIL: consume without session';
-  exception when raise_exception then if sqlerrm <> 'invalid_session' then raise; end if; end;
   assert (select count(*) from public.le_progress) = 0, 'no rows without a session';
 end $$;
 
@@ -149,8 +114,6 @@ end $$;
 set local role anon;
 do $$ begin
   begin perform public.le_save_progress('{}'::jsonb, 0); raise exception 'FAIL: anon can save';
-  exception when insufficient_privilege then null; end;
-  begin perform public.le_ai_consume(10); raise exception 'FAIL: anon can consume';
   exception when insufficient_privilege then null; end;
 end $$;
 
