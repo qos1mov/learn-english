@@ -19,6 +19,9 @@ import {useLearner} from './learnerContext';
 import {SPEAKING_MIN_WORDS} from '../lib/speaking';
 import {checkWriting, type CheckResult} from '../lib/writingEngine';
 import {WritingCheckPanel} from '../components/WritingCheckPanel';
+import {CheckIcon, QuestionMarkCircleIcon, XMarkIcon} from '@heroicons/react/24/outline';
+import {summarize, type PronunciationSummary, type WordStatus} from '../lib/pronunciation';
+import {ASR_DAILY_LIMIT, ASR_MESSAGES, transcribeSpeech} from '../lib/speechClient';
 import '../theme/writing.css';
 
 type Part2Phase = 'idle' | 'prep' | 'speaking' | 'done';
@@ -37,7 +40,10 @@ const recorderSupported = () =>
 function useLocalRecorder() {
   const [state, setState] = useState<RecState>(() => (recorderSupported() ? 'idle' : 'unsupported'));
   const [url, setUrl] = useState<string | null>(null);
+  const [blob, setBlob] = useState<Blob | null>(null);
+  const [seconds, setSeconds] = useState(0);
   const recRef = useRef<MediaRecorder | null>(null);
+  const startedAt = useRef(0);
 
   useEffect(() => () => recRef.current?.stream.getTracks().forEach(t => t.stop()), []);
   useEffect(() => () => {
@@ -54,10 +60,14 @@ function useLocalRecorder() {
       };
       rec.onstop = () => {
         stream.getTracks().forEach(t => t.stop());
-        setUrl(URL.createObjectURL(new Blob(chunks, {type: rec.mimeType || 'audio/webm'})));
+        const audio = new Blob(chunks, {type: rec.mimeType || 'audio/webm'});
+        setBlob(audio);
+        setSeconds((Date.now() - startedAt.current) / 1000);
+        setUrl(URL.createObjectURL(audio));
         setState('recorded');
       };
       recRef.current = rec;
+      startedAt.current = Date.now();
       rec.start();
       setState('recording');
     } catch {
@@ -67,9 +77,55 @@ function useLocalRecorder() {
   const stop = () => recRef.current?.stop();
   const discard = () => {
     setUrl(null);
+    setBlob(null);
     setState('idle');
   };
-  return {state, url, start, stop, discard};
+  return {state, url, blob, seconds, start, stop, discard};
+}
+
+export const ASR_CONSENT_KEY = 'le.asr.consent.v1';
+type Consent = 'yes' | 'no' | null;
+function readConsent(): Consent {
+  try {
+    const v = localStorage.getItem(ASR_CONSENT_KEY);
+    return v === 'yes' || v === 'no' ? v : null;
+  } catch {
+    return null;
+  }
+}
+
+const WORD_LABEL: Record<WordStatus, string> = {heard: 'eshitildi', unclear: 'noaniq', missed: 'eshitilmadi', substituted: 'eshitilmadi'};
+function WordIcon({status}: {status: WordStatus}) {
+  const props = {width: 16, height: 16, 'aria-hidden': true} as const;
+  if (status === 'heard') return <CheckIcon {...props} />;
+  if (status === 'unclear') return <QuestionMarkCircleIcon {...props} />;
+  return <XMarkIcon {...props} />;
+}
+
+function WordChips({summary}: {summary: PronunciationSummary}) {
+  return (
+    <div aria-label="Talaffuz natijasi">
+      <ul style={{display: 'flex', flexWrap: 'wrap', gap: 8, listStyle: 'none', padding: 0}}>
+        {summary.words.map((w, i) => (
+          <li key={i} style={{display: 'grid', justifyItems: 'center'}}>
+            <span lang="en" style={{fontSize: 16}}>{w.word}</span>
+            <span className="muted" style={{fontSize: 14, display: 'inline-flex', gap: 4, alignItems: 'center'}}>
+              <WordIcon status={w.status} />
+              {WORD_LABEL[w.status]}
+            </span>
+          </li>
+        ))}
+      </ul>
+      {summary.tips.length ? (
+        <ul className="next-steps">
+          {summary.tips.map(t => (
+            <li key={t}>{t}</li>
+          ))}
+        </ul>
+      ) : null}
+      <p className="muted">{summary.note}</p>
+    </div>
+  );
 }
 
 function PromptCard({prompt}: {prompt: SpeakingPrompt}) {
@@ -113,13 +169,59 @@ function PromptCard({prompt}: {prompt: SpeakingPrompt}) {
   );
 }
 
-function Recorder() {
+function Recorder({onHeard}: {onHeard: (text: string) => void}) {
   const rec = useLocalRecorder();
+  const [consent, setConsent] = useState<Consent>(readConsent);
+  const [pending, setPending] = useState(false);
+  const [message, setMessage] = useState<string | null>(null);
+  const [summary, setSummary] = useState<PronunciationSummary | null>(null);
+  const [remaining, setRemaining] = useState<number | null>(null);
+
+  const choose = (v: 'yes' | 'no') => {
+    try {
+      localStorage.setItem(ASR_CONSENT_KEY, v);
+    } catch {
+      // private mode: the choice lasts for this screen only
+    }
+    setConsent(v);
+  };
+  const send = async () => {
+    if (!rec.blob || consent !== 'yes') return;
+    setPending(true);
+    setMessage(null);
+    setSummary(null);
+    const r = await transcribeSpeech(rec.blob, rec.seconds);
+    setPending(false);
+    if (!r.ok) {
+      setMessage(ASR_MESSAGES[r.error]);
+      return;
+    }
+    setRemaining(r.remainingToday);
+    setSummary(summarize(r.asr.text, r.asr));
+    onHeard(r.asr.text);
+  };
+  const discard = () => {
+    setSummary(null);
+    setMessage(null);
+    rec.discard();
+  };
+
   return (
     <div className="writing-note" aria-label="Ovoz yozish">
       <p className="muted" lang="uz">
-        Ovozingiz faqat shu qurilmada qoladi; avtomatik baholanmaydi.
+        {consent === 'yes'
+          ? 'Yozuv faqat siz bosganingizda matnga aylantirish uchun yuboriladi va saqlanmaydi.'
+          : 'Ovozingiz faqat shu qurilmada qoladi; avtomatik baholanmaydi.'}
       </p>
+      {consent === null && rec.state === 'recorded' ? (
+        <div role="group" aria-label="Rozilik">
+          <p lang="uz">Ovozingiz matnga aylantirish uchun Groq serveriga yuboriladi va saqlanmaydi.</p>
+          <div className="writing-controls">
+            <Button label="Roziman" variant="primary" size="lg" onClick={() => choose('yes')} />
+            <Button label="Faqat qurilmada qolsin" variant="ghost" size="lg" onClick={() => choose('no')} />
+          </div>
+        </div>
+      ) : null}
       {rec.state === 'unsupported' ? (
         <p role="status">Bu brauzer ovoz yozishni qo‘llamaydi. Javobingizni pastga yozing.</p>
       ) : null}
@@ -139,10 +241,21 @@ function Recorder() {
         {rec.state === 'recorded' && rec.url ? (
           <>
             <audio controls src={rec.url} aria-label="Yozilgan javobingiz" />
-            <Button label="O‘chirish va qayta yozish" variant="ghost" size="lg" onClick={rec.discard} />
+            {consent === 'yes' ? (
+              <Button label={summary ? 'Qayta tekshirish' : 'Talaffuzni tekshirish'} variant="primary" size="lg" isDisabled={pending} onClick={() => void send()} />
+            ) : null}
+            <Button label="O‘chirish va qayta yozish" variant="ghost" size="lg" onClick={discard} />
           </>
         ) : null}
       </div>
+      {pending ? <p role="status">Tekshirilmoqda</p> : null}
+      {message ? <p role="alert">{message}</p> : null}
+      {summary ? <WordChips summary={summary} /> : null}
+      {remaining !== null ? (
+        <p className="muted">
+          Bugun: {ASR_DAILY_LIMIT - remaining}/{ASR_DAILY_LIMIT}
+        </p>
+      ) : null}
     </div>
   );
 }
@@ -264,7 +377,7 @@ function SpeakingWorkspace({prompt}: {prompt: SpeakingPrompt}) {
           </div>
         ) : null}
 
-        <Recorder />
+        <Recorder onHeard={text => setTranscript(t => (t.trim() ? t : text.slice(0, SPEAKING_MAX_CHARS)))} />
 
         <fieldset className="writing-note">
           <legend className="writing-note-title">O‘zingizni tekshiring</legend>
