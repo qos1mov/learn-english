@@ -1,37 +1,5 @@
 
 export type SpeakingPart = 'part1' | 'part2' | 'part3';
-export type SpeakingCriterionKey = 'fluency' | 'lexical' | 'grammar' | 'pronunciation';
-
-export const SPEAKING_CRITERIA: readonly SpeakingCriterionKey[] = ['fluency', 'lexical', 'grammar', 'pronunciation'];
-
-export interface SpeakingCriterionFeedback {
-  band: number;
-  summary: string;
-  summaryUz?: string;
-  tip: string;
-}
-
-export interface SpeakingFeedback {
-  criteria: Record<SpeakingCriterionKey, SpeakingCriterionFeedback>;
-  overall: number;
-  band9SampleAnswer: string;
-  nextSteps: string[];
-  model: string;
-  estimate: true;
-}
-
-export interface SpeakingAttempt {
-  id: string;
-  promptId: string;
-  part: SpeakingPart;
-  transcript: string;
-  words: number;
-  durationSec: number;
-  wpm: number;
-  submittedAt: string;
-  feedback: SpeakingFeedback;
-}
-
 export const SPEAKING_MIN_WORDS = 15;
 export const SPEAKING_MAX_WORDS = 800;
 export const SPEAKING_MAX_CHARS = 8000;
@@ -66,37 +34,4 @@ export function canSubmitSpeaking(text: string): boolean {
 export function formatClock(sec: number): string {
   const s = Math.max(0, Math.floor(sec));
   return `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
-}
-
-const isObj = (v: unknown): v is Record<string, unknown> => typeof v === 'object' && v !== null && !Array.isArray(v);
-
-function isSpeakingCriterion(v: unknown): v is SpeakingCriterionFeedback {
-  return (
-    isObj(v) &&
-    typeof v.band === 'number' &&
-    v.band >= 0 &&
-    v.band <= 9 &&
-    Number.isInteger(v.band * 2) &&
-    typeof v.summary === 'string' &&
-    (v.summaryUz === undefined || typeof v.summaryUz === 'string') &&
-    typeof v.tip === 'string'
-  );
-}
-
-export function isSpeakingFeedback(v: unknown): v is SpeakingFeedback {
-  if (!isObj(v) || !isObj(v.criteria) || v.estimate !== true || typeof v.model !== 'string') return false;
-  const c = v.criteria;
-  return (
-    isSpeakingCriterion(c.fluency) &&
-    isSpeakingCriterion(c.lexical) &&
-    isSpeakingCriterion(c.grammar) &&
-    isSpeakingCriterion(c.pronunciation) &&
-    typeof v.overall === 'number' &&
-    v.overall >= 0 &&
-    v.overall <= 9 &&
-    typeof v.band9SampleAnswer === 'string' &&
-    v.band9SampleAnswer.trim().length > 0 &&
-    Array.isArray(v.nextSteps) &&
-    v.nextSteps.every(s => typeof s === 'string')
-  );
 }

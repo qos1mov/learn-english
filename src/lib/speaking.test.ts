@@ -2,21 +2,9 @@ import {
   canSubmitSpeaking,
   countWords,
   formatClock,
-  isSpeakingFeedback,
   paceLabel,
   wordsPerMinute,
-  type SpeakingFeedback,
 } from './speaking';
-
-const crit = {band: 7, summary: 'Natural flow with minor hesitation.', summaryUz: 'Nutq ravon, kichik pauzalar bor.', tip: 'Use fewer fillers.'};
-const validFeedback: SpeakingFeedback = {
-  criteria: {fluency: crit, lexical: crit, grammar: crit, pronunciation: crit},
-  overall: 7,
-  band9SampleAnswer: 'What really stands out to me about my hometown is how green and walkable the centre has become.',
-  nextSteps: ['Extend answers with one concrete example.', 'Use more varied discourse markers.'],
-  model: 'gpt-oss:120b',
-  estimate: true,
-};
 
 const words = (n: number) => Array.from({length: n}, () => 'word').join(' ');
 
@@ -39,12 +27,5 @@ describe('speaking helpers', () => {
     expect(canSubmitSpeaking(words(14))).toBe(false);
     expect(canSubmitSpeaking(words(15))).toBe(true);
     expect(canSubmitSpeaking(words(801))).toBe(false);
-  });
-
-  it('validates SpeakingFeedback strictly', () => {
-    expect(isSpeakingFeedback(validFeedback)).toBe(true);
-    expect(isSpeakingFeedback({...validFeedback, band9SampleAnswer: '   '})).toBe(false);
-    expect(isSpeakingFeedback({...validFeedback, criteria: {...validFeedback.criteria, fluency: {...crit, band: 7.3}}})).toBe(false);
-    expect(isSpeakingFeedback(null)).toBe(false);
   });
 });

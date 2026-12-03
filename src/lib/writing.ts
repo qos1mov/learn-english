@@ -93,7 +93,7 @@ export interface WritingState {
 }
 
 /** Kept small so the progress doc stays well under the server's size cap. */
-export const SUBMISSION_LIMIT = 5;
+const SUBMISSION_LIMIT = 5;
 export const VERSION_LIMIT = 12;
 export const MISTAKE_LIMIT = 12;
 export const DRAFT_MAX_CHARS = 12_000;
@@ -336,7 +336,7 @@ function isCriterion(v: unknown): v is CriterionFeedback {
   );
 }
 
-export function isWritingFeedback(v: unknown): v is WritingFeedback {
+function isWritingFeedback(v: unknown): v is WritingFeedback {
   if (!isObj(v) || !isObj(v.criteria) || v.estimate !== true || typeof v.model !== 'string') return false;
   const c = v.criteria;
   return (
