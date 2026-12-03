@@ -69,48 +69,6 @@
       "He doesn't drink milk."
     ],
     [
-      "breakfast",
-      "nonushta",
-      "🍳",
-      "object",
-      "I eat breakfast every day."
-    ],
-    [
-      "dinner",
-      "kechki ovqat",
-      "🍲",
-      "object",
-      "My mother cooks dinner."
-    ],
-    [
-      "egg",
-      "tuxum",
-      "🥚",
-      "object",
-      "He eats an egg."
-    ],
-    [
-      "milk",
-      "sut",
-      "🥛",
-      "object",
-      "I drink milk."
-    ],
-    [
-      "water",
-      "suv",
-      "💧",
-      "object",
-      "She drinks water."
-    ],
-    [
-      "rice",
-      "guruch / palov",
-      "🍚",
-      "object",
-      "Do you like rice?"
-    ],
-    [
       "homework",
       "uy vazifasi",
       "📝",
@@ -442,13 +400,6 @@
       "🫶"
     ],
     [
-      "live",
-      "yashamoq",
-      "r",
-      "lived",
-      "🏘️"
-    ],
-    [
       "study",
       "o'qimoq, o'rganmoq",
       "r",
@@ -461,13 +412,6 @@
       "r",
       "stopped",
       "🛑"
-    ],
-    [
-      "wash",
-      "yuvmoq",
-      "r",
-      null,
-      "🧼"
     ],
     [
       "brush",
@@ -512,14 +456,6 @@
       "👂"
     ],
     [
-      "drink",
-      "ichmoq",
-      "i",
-      "drank",
-      "drunk",
-      "🥤"
-    ],
-    [
       "see",
       "ko'rmoq",
       "i",
@@ -534,14 +470,6 @@
       "came",
       "come",
       "🏃‍♂️"
-    ],
-    [
-      "have",
-      "ega bo'lmoq, bor",
-      "i",
-      "had",
-      "had",
-      "🤲"
     ],
     [
       "get",
@@ -576,22 +504,6 @@
       "🎁"
     ],
     [
-      "write",
-      "yozmoq",
-      "i",
-      "wrote",
-      "written",
-      "✍️"
-    ],
-    [
-      "read",
-      "o'qimoq (kitob)",
-      "i",
-      "read",
-      "read",
-      "📕"
-    ],
-    [
       "say",
       "aytmoq",
       "i",
@@ -606,14 +518,6 @@
       "bought",
       "bought",
       "🛒"
-    ],
-    [
-      "sleep",
-      "uxlamoq",
-      "i",
-      "slept",
-      "slept",
-      "😴"
     ],
     [
       "run",
@@ -678,14 +582,6 @@
       "rode",
       "ridden",
       "🚴"
-    ],
-    [
-      "get up",
-      "o'rnidan turmoq",
-      "i",
-      "got up",
-      "got up",
-      "⏰"
     ],
     [
       "arrive",

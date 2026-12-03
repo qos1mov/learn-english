@@ -1356,6 +1356,118 @@
       null,
       "object",
       "There is a clock on the wall."
+    ],
+    [
+      "food",
+      "ovqat",
+      null,
+      "object",
+      "This food is good."
+    ],
+    [
+      "rice",
+      "guruch, palov",
+      null,
+      "object",
+      "I eat rice for lunch."
+    ],
+    [
+      "egg",
+      "tuxum",
+      null,
+      "object",
+      "I eat an egg for breakfast."
+    ],
+    [
+      "water",
+      "suv",
+      null,
+      "object",
+      "I drink water every day."
+    ],
+    [
+      "milk",
+      "sut",
+      null,
+      "object",
+      "The baby drinks milk."
+    ],
+    [
+      "coffee",
+      "qahva",
+      null,
+      "object",
+      "My father drinks coffee."
+    ],
+    [
+      "meat",
+      "go'sht",
+      null,
+      "object",
+      "I don't like meat."
+    ],
+    [
+      "soup",
+      "sho'rva",
+      null,
+      "object",
+      "My grandmother makes good soup."
+    ],
+    [
+      "fruit",
+      "meva",
+      null,
+      "object",
+      "I like fruit."
+    ],
+    [
+      "breakfast",
+      "nonushta",
+      null,
+      "object",
+      "I eat breakfast at seven o'clock."
+    ],
+    [
+      "dinner",
+      "kechki ovqat",
+      null,
+      "object",
+      "We eat dinner in the evening."
+    ],
+    [
+      "hospital",
+      "kasalxona",
+      null,
+      "object",
+      "My mother works at the hospital."
+    ],
+    [
+      "street",
+      "ko'cha",
+      null,
+      "object",
+      "I live on Navoi Street."
+    ],
+    [
+      "near",
+      "yaqinida",
+      null,
+      null,
+      "The shop is near my home."
+    ],
+    [
+      "left",
+      "chap",
+      null,
+      null,
+      "The shop is on the left."
+    ],
+    [
+      "right",
+      "o'ng",
+      null,
+      null,
+      "The park is on the right."
     ]
   ],
   "verbs": [
@@ -1444,6 +1556,66 @@
       "r",
       null,
       "🔢"
+    ],
+    [
+      "have",
+      "ega bo'lmoq, bor (have / has)",
+      "i",
+      "had",
+      "had"
+    ],
+    [
+      "drink",
+      "ichmoq",
+      "i",
+      "drank",
+      "drunk"
+    ],
+    [
+      "live",
+      "yashamoq",
+      "r",
+      "lived"
+    ],
+    [
+      "read",
+      "o'qimoq (kitob)",
+      "i",
+      "read",
+      "read"
+    ],
+    [
+      "write",
+      "yozmoq",
+      "i",
+      "wrote",
+      "written"
+    ],
+    [
+      "sleep",
+      "uxlamoq",
+      "i",
+      "slept",
+      "slept"
+    ],
+    [
+      "wash",
+      "yuvmoq",
+      "r",
+      null
+    ],
+    [
+      "work",
+      "ishlamoq",
+      "r",
+      null
+    ],
+    [
+      "get up",
+      "o'rnidan turmoq",
+      "i",
+      "got up",
+      "got up"
     ]
   ],
   "units": [
@@ -3189,6 +3361,859 @@
       ]
     },
     {
+      "id": "g1-a1-u5",
+      "title": "Ovqat, kun tartibi va savollar (4-hafta)",
+      "description": "Food and drink, I like / I don't like, have/has, daily routine, present simple with he/she -s, do/does questions, places and directions, and the day-30 A1 checkpoint.",
+      "explanationUz": "Bu haftada ovqat va ichimliklar, yoqtirish (I like / I don't like), have/has, kun tartibi, present simple (he works, she reads), Do/Does savollari va yo'nalishlarni o'rganasiz. He, she, it bilan fe'lga -s qo'shiladi: I work, he works.",
+      "level": "A1 · IELTS 3.5",
+      "role": "subject",
+      "lessons": [
+        {
+          "id": "g1-a1-5-1",
+          "title": "Ovqat va ichimlik: Water, please",
+          "minutes": 7,
+          "newItems": [
+            "w-food",
+            "w-rice",
+            "w-egg",
+            "w-water",
+            "w-milk",
+            "w-coffee",
+            "w-meat",
+            "w-soup",
+            "w-fruit"
+          ],
+          "formula": {
+            "title": "..., please - iltimos qilish",
+            "parts": "I:s drink:v water:o",
+            "examples": [
+              "Water, please.",
+              "I drink milk.",
+              "Tea, please. Thank you!"
+            ]
+          },
+          "exercises": [
+            [
+              "card",
+              "w-food"
+            ],
+            [
+              "card",
+              "w-rice"
+            ],
+            [
+              "card",
+              "w-egg"
+            ],
+            [
+              "listen",
+              "w-egg"
+            ],
+            [
+              "card",
+              "w-water"
+            ],
+            [
+              "card",
+              "w-milk"
+            ],
+            [
+              "card",
+              "w-coffee"
+            ],
+            [
+              "card",
+              "w-meat"
+            ],
+            [
+              "card",
+              "w-soup"
+            ],
+            [
+              "card",
+              "w-fruit"
+            ],
+            [
+              "gap",
+              "I eat ___ egg for breakfast.",
+              "an",
+              [
+                "a",
+                "an"
+              ]
+            ],
+            [
+              "hear",
+              "Water, please.",
+              "Nima so'radi?",
+              "suv",
+              [
+                "suv",
+                "sut",
+                "choy"
+              ]
+            ]
+          ]
+        },
+        {
+          "id": "g1-a1-5-2",
+          "title": "Yoqtirish: I like / I don't like",
+          "minutes": 7,
+          "newItems": [],
+          "formula": {
+            "title": "I like ... / I don't like ...",
+            "parts": "I:s don't_like:v meat:o",
+            "examples": [
+              "I like rice.",
+              "I don't like coffee.",
+              "We don't like soup."
+            ]
+          },
+          "exercises": [
+            [
+              "listen",
+              "v-like"
+            ],
+            [
+              "pick",
+              "w-fruit"
+            ],
+            [
+              "gap",
+              "I like tea, but I ___ like coffee.",
+              "don't",
+              [
+                "don't",
+                "not",
+                "am"
+              ]
+            ],
+            [
+              "gap",
+              "___ like apples.",
+              "I",
+              [
+                "I",
+                "My"
+              ]
+            ],
+            [
+              "gap",
+              "We ___ like meat.",
+              "don't",
+              [
+                "don't",
+                "not",
+                "are"
+              ]
+            ],
+            [
+              "build",
+              "I:s don't_like:v soup:o"
+            ],
+            [
+              "build",
+              "I:s like:v fruit:o"
+            ],
+            [
+              "hear",
+              "I like soup, but I don't like meat.",
+              "Nimani yoqtirmaydi?",
+              "go'shtni",
+              [
+                "go'shtni",
+                "sho'rvani",
+                "mevani"
+              ]
+            ],
+            [
+              "hear",
+              "We like rice and fruit.",
+              "Nimani yoqtirishadi?",
+              "guruch va mevani",
+              [
+                "guruch va mevani",
+                "go'sht va sho'rvani",
+                "choy va qahvani"
+              ]
+            ],
+            [
+              "pick",
+              "w-coffee"
+            ]
+          ]
+        },
+        {
+          "id": "g1-a1-5-3",
+          "title": "have / has: I have, she has",
+          "minutes": 7,
+          "newItems": [
+            "v-have"
+          ],
+          "formula": {
+            "title": "I / you / we / they have - he / she / it has",
+            "parts": "She:s has:v a_cat:o",
+            "examples": [
+              "I have a sister.",
+              "She has a red bag.",
+              "We have a small flat."
+            ]
+          },
+          "exercises": [
+            [
+              "card",
+              "v-have"
+            ],
+            [
+              "listen",
+              "v-have"
+            ],
+            [
+              "gap",
+              "I ___ two brothers.",
+              "have",
+              [
+                "have",
+                "has"
+              ]
+            ],
+            [
+              "gap",
+              "She ___ a cat.",
+              "has",
+              [
+                "have",
+                "has"
+              ]
+            ],
+            [
+              "gap",
+              "My father ___ a new phone.",
+              "has",
+              [
+                "have",
+                "has"
+              ]
+            ],
+            [
+              "gap",
+              "They ___ a big garden.",
+              "have",
+              [
+                "have",
+                "has"
+              ]
+            ],
+            [
+              "gap",
+              "We ___ a small flat.",
+              "have",
+              [
+                "have",
+                "has"
+              ]
+            ],
+            [
+              "build",
+              "She:s has:v a_red_bag:o"
+            ],
+            [
+              "build",
+              "We:s have:v a_small_flat:o"
+            ],
+            [
+              "hear",
+              "My sister has a brown dog.",
+              "Qanday it?",
+              "jigarrang it",
+              [
+                "jigarrang it",
+                "qora it",
+                "kichik mushuk"
+              ]
+            ]
+          ]
+        },
+        {
+          "id": "g1-a1-5-4",
+          "title": "Kun tartibi: I get up at seven",
+          "minutes": 8,
+          "newItems": [
+            "v-get-up",
+            "v-wash",
+            "v-drink",
+            "w-breakfast",
+            "w-dinner",
+            "v-sleep"
+          ],
+          "formula": {
+            "title": "I + fe'l + at + vaqt",
+            "parts": "I:s get_up:v at_seven_o'clock:t",
+            "examples": [
+              "I get up at seven o'clock.",
+              "I eat breakfast at half past seven.",
+              "I sleep at ten o'clock."
+            ]
+          },
+          "exercises": [
+            [
+              "card",
+              "v-get-up"
+            ],
+            [
+              "listen",
+              "v-get-up"
+            ],
+            [
+              "card",
+              "v-wash"
+            ],
+            [
+              "card",
+              "w-breakfast"
+            ],
+            [
+              "pick",
+              "w-breakfast"
+            ],
+            [
+              "card",
+              "v-drink"
+            ],
+            [
+              "card",
+              "w-dinner"
+            ],
+            [
+              "card",
+              "v-sleep"
+            ],
+            [
+              "gap",
+              "I get up ___ seven o'clock.",
+              "at",
+              [
+                "at",
+                "on",
+                "in"
+              ]
+            ],
+            [
+              "gap",
+              "We eat dinner in the ___.",
+              "evening",
+              [
+                "evening",
+                "Monday",
+                "week"
+              ]
+            ],
+            [
+              "hear",
+              "I get up at six o'clock and I wash my face.",
+              "Soat nechada turadi?",
+              "6:00",
+              [
+                "6:00",
+                "7:00",
+                "6:30"
+              ]
+            ],
+            [
+              "build",
+              "I:s sleep:v at_ten_o'clock:t"
+            ]
+          ]
+        },
+        {
+          "id": "g1-a1-5-5",
+          "title": "Present simple: he works, she reads",
+          "minutes": 8,
+          "newItems": [
+            "v-work",
+            "v-live",
+            "v-read",
+            "v-write",
+            "w-hospital"
+          ],
+          "formula": {
+            "title": "he / she / it + fe'l + -s",
+            "parts": "He:s works:v at_the_hospital:o",
+            "examples": [
+              "I work. He works.",
+              "I read. She reads.",
+              "We live in Tashkent. He lives in Samarkand."
+            ]
+          },
+          "exercises": [
+            [
+              "card",
+              "v-work"
+            ],
+            [
+              "card",
+              "v-live"
+            ],
+            [
+              "card",
+              "v-read"
+            ],
+            [
+              "card",
+              "v-write"
+            ],
+            [
+              "card",
+              "w-hospital"
+            ],
+            [
+              "gap",
+              "He ___ at the hospital.",
+              "works",
+              [
+                "work",
+                "works"
+              ]
+            ],
+            [
+              "gap",
+              "I ___ in a flat.",
+              "live",
+              [
+                "live",
+                "lives"
+              ]
+            ],
+            [
+              "gap",
+              "My sister ___ books every day.",
+              "reads",
+              [
+                "read",
+                "reads"
+              ]
+            ],
+            [
+              "gap",
+              "They ___ in Bukhara.",
+              "live",
+              [
+                "live",
+                "lives"
+              ]
+            ],
+            [
+              "gap",
+              "She ___ a letter every week.",
+              "writes",
+              [
+                "write",
+                "writes"
+              ]
+            ],
+            [
+              "hear",
+              "My mother works at the hospital.",
+              "Onasi qayerda ishlaydi?",
+              "kasalxonada",
+              [
+                "kasalxonada",
+                "maktabda",
+                "do'konda"
+              ]
+            ]
+          ]
+        },
+        {
+          "id": "g1-a1-5-6",
+          "title": "Do / Does: savol berish",
+          "minutes": 8,
+          "newItems": [],
+          "formula": {
+            "title": "Do you ...? / Does he ...?",
+            "parts": "Do:v you:s like_tea:o",
+            "examples": [
+              "Do you like tea? - Yes, I do.",
+              "Does he work? - No, he doesn't.",
+              "Does she live in Tashkent?"
+            ]
+          },
+          "exercises": [
+            [
+              "gap",
+              "___ you like rice?",
+              "Do",
+              [
+                "Do",
+                "Does"
+              ]
+            ],
+            [
+              "gap",
+              "___ she drink coffee?",
+              "Does",
+              [
+                "Do",
+                "Does"
+              ]
+            ],
+            [
+              "gap",
+              "___ they live in a flat?",
+              "Do",
+              [
+                "Do",
+                "Does"
+              ]
+            ],
+            [
+              "gap",
+              "Does he ___ at the hospital?",
+              "work",
+              [
+                "work",
+                "works"
+              ]
+            ],
+            [
+              "gap",
+              "Do you like milk? - Yes, I ___.",
+              "do",
+              [
+                "do",
+                "does",
+                "am"
+              ]
+            ],
+            [
+              "gap",
+              "Does your father drink tea? - No, he ___.",
+              "doesn't",
+              [
+                "doesn't",
+                "don't",
+                "isn't"
+              ]
+            ],
+            [
+              "build",
+              "Do:v you:s like_fruit:o"
+            ],
+            [
+              "build",
+              "Does:v she:s read_books:o"
+            ],
+            [
+              "hear",
+              "Do you like soup? - Yes, I do.",
+              "Javob qanday?",
+              "Ha",
+              [
+                "Ha",
+                "Yo'q"
+              ]
+            ],
+            [
+              "hear",
+              "Does Ali live near the park? - No, he doesn't.",
+              "Ali park yaqinida yashaydimi?",
+              "Yo'q",
+              [
+                "Ha",
+                "Yo'q"
+              ]
+            ]
+          ]
+        },
+        {
+          "id": "g1-a1-5-7",
+          "title": "Joylar va yo'nalish: left, right",
+          "minutes": 7,
+          "newItems": [
+            "w-street",
+            "w-near",
+            "w-left",
+            "w-right"
+          ],
+          "formula": {
+            "title": "Where is the ...? - It is on the left.",
+            "parts": "The_shop:s is:v on_the_left:o",
+            "examples": [
+              "The shop is on the left.",
+              "The park is on the right.",
+              "The school is near my home."
+            ]
+          },
+          "exercises": [
+            [
+              "card",
+              "w-street"
+            ],
+            [
+              "card",
+              "w-near"
+            ],
+            [
+              "card",
+              "w-left"
+            ],
+            [
+              "listen",
+              "w-left"
+            ],
+            [
+              "card",
+              "w-right"
+            ],
+            [
+              "pick",
+              "w-right"
+            ],
+            [
+              "gap",
+              "The shop is on the ___.",
+              "left",
+              [
+                "left",
+                "near",
+                "under"
+              ]
+            ],
+            [
+              "gap",
+              "The park is ___ my home.",
+              "near",
+              [
+                "near",
+                "on",
+                "at"
+              ]
+            ],
+            [
+              "hear",
+              "Where is the school? - Turn right. It is near the park.",
+              "Qaysi tomonga burilish kerak?",
+              "o'ngga",
+              [
+                "o'ngga",
+                "chapga",
+                "to'g'riga"
+              ]
+            ],
+            [
+              "hear",
+              "The shop is on the left.",
+              "Do'kon qayerda?",
+              "chap tomonda",
+              [
+                "chap tomonda",
+                "o'ng tomonda",
+                "park yonida"
+              ]
+            ],
+            [
+              "build",
+              "I:s live:v on_Navoi_Street:o"
+            ]
+          ]
+        },
+        {
+          "id": "g1-a1-5-8",
+          "title": "Aralash A1: mening kunim",
+          "minutes": 8,
+          "newItems": [],
+          "formula": {
+            "title": "Mening kunim",
+            "parts": "She:s drinks:v tea:o every_day:t",
+            "examples": [
+              "I get up at seven. I eat breakfast.",
+              "My father works. He drinks coffee.",
+              "Do you like soup?"
+            ]
+          },
+          "exercises": [
+            [
+              "listen",
+              "v-drink"
+            ],
+            [
+              "pick",
+              "w-dinner"
+            ],
+            [
+              "listen",
+              "v-write"
+            ],
+            [
+              "gap",
+              "My brother ___ up at six o'clock.",
+              "gets",
+              [
+                "get",
+                "gets"
+              ]
+            ],
+            [
+              "gap",
+              "We ___ dinner at seven o'clock.",
+              "eat",
+              [
+                "eat",
+                "eats"
+              ]
+            ],
+            [
+              "gap",
+              "___ your sister read books?",
+              "Does",
+              [
+                "Do",
+                "Does"
+              ]
+            ],
+            [
+              "hear",
+              "In the morning, I drink milk and eat an egg.",
+              "Ertalab nima ichadi?",
+              "sut",
+              [
+                "sut",
+                "choy",
+                "qahva"
+              ]
+            ],
+            [
+              "hear",
+              "My mother gets up at six. She works at the hospital.",
+              "Onasi qayerda ishlaydi?",
+              "kasalxonada",
+              [
+                "kasalxonada",
+                "maktabda",
+                "uyda"
+              ]
+            ],
+            [
+              "build",
+              "She:s drinks:v tea:o every_day:t"
+            ]
+          ]
+        },
+        {
+          "id": "g1-a1-5-9",
+          "title": "30-kun: A1 checkpoint",
+          "minutes": 10,
+          "newItems": [],
+          "formula": {
+            "title": "A1 asosiy qoliplar",
+            "parts": "She:s is:v a_doctor:o",
+            "examples": [
+              "I am a student. She is a doctor.",
+              "There are two chairs in the kitchen.",
+              "Does he like rice? - Yes, he does."
+            ]
+          },
+          "exercises": [
+            [
+              "gap",
+              "My parents ___ at home.",
+              "are",
+              [
+                "am",
+                "is",
+                "are"
+              ]
+            ],
+            [
+              "gap",
+              "This is ___ apple.",
+              "an",
+              [
+                "a",
+                "an"
+              ]
+            ],
+            [
+              "gap",
+              "___ are my books.",
+              "These",
+              [
+                "These",
+                "This"
+              ]
+            ],
+            [
+              "gap",
+              "This is Ali. ___ bag is red.",
+              "His",
+              [
+                "His",
+                "Her"
+              ]
+            ],
+            [
+              "gap",
+              "There ___ three chairs in the room.",
+              "are",
+              [
+                "is",
+                "are"
+              ]
+            ],
+            [
+              "gap",
+              "She ___ a cat.",
+              "has",
+              [
+                "have",
+                "has"
+              ]
+            ],
+            [
+              "gap",
+              "He ___ in Tashkent.",
+              "lives",
+              [
+                "live",
+                "lives"
+              ]
+            ],
+            [
+              "gap",
+              "___ you like tea?",
+              "Do",
+              [
+                "Do",
+                "Does"
+              ]
+            ],
+            [
+              "hear",
+              "It is quarter past eight.",
+              "Soat necha?",
+              "8:15",
+              [
+                "8:15",
+                "8:45",
+                "8:30"
+              ]
+            ],
+            [
+              "hear",
+              "My name is Laylo. I am twelve years old.",
+              "Necha yoshda?",
+              "o'n ikki",
+              [
+                "o'n ikki",
+                "yigirma",
+                "ikki"
+              ]
+            ]
+          ]
+        }
+      ]
+    },
+    {
       "id": "g1-u1",
       "title": "Quick check",
       "role": "subject",
@@ -4435,6 +5460,130 @@
           "explanationUz": "Yakshanba ertalab sharbat emas, choy ('drink tea') ichiladi. Shuning uchun False."
         }
       ]
+    },
+    {
+      "id": "a1-r7",
+      "title": "Laylo's Day",
+      "paragraphs": [
+        {
+          "id": "p1",
+          "text": "Laylo gets up at seven o'clock. She washes her face and eats breakfast."
+        },
+        {
+          "id": "p2",
+          "text": "For breakfast, she has bread, an egg and a cup of milk. She doesn't like coffee."
+        },
+        {
+          "id": "p3",
+          "text": "Laylo's mother works at the hospital. In the evening, they eat dinner together."
+        }
+      ],
+      "questions": [
+        {
+          "id": "a1-r7-q1",
+          "type": "tfng",
+          "prompt": "Laylo gets up at six o'clock.",
+          "options": [
+            "True",
+            "False",
+            "Not Given"
+          ],
+          "answer": "False",
+          "evidenceParagraphId": "p1",
+          "evidenceQuote": "Laylo gets up at seven o'clock.",
+          "explanationUz": "Matnda soat oltida emas, yettida ('at seven o'clock') turishi yozilgan. Shuning uchun False."
+        },
+        {
+          "id": "a1-r7-q2",
+          "type": "mcq",
+          "prompt": "What does Laylo drink for breakfast?",
+          "options": [
+            "milk",
+            "coffee",
+            "tea"
+          ],
+          "answer": "milk",
+          "evidenceParagraphId": "p2",
+          "evidenceQuote": "For breakfast, she has bread, an egg and a cup of milk.",
+          "explanationUz": "Ikkinchi xatboshida nonushtada bir piyola sut ('a cup of milk') ichishi aytilgan. Qahvani yoqtirmaydi."
+        },
+        {
+          "id": "a1-r7-q3",
+          "type": "gap",
+          "prompt": "Laylo's mother works at the ___.",
+          "options": [
+            "hospital",
+            "school",
+            "shop"
+          ],
+          "answer": "hospital",
+          "evidenceParagraphId": "p3",
+          "evidenceQuote": "Laylo's mother works at the hospital.",
+          "explanationUz": "Uchinchi xatboshida onasi kasalxonada ('at the hospital') ishlashi yozilgan."
+        }
+      ]
+    },
+    {
+      "id": "a1-r8",
+      "title": "Where Is the Shop?",
+      "paragraphs": [
+        {
+          "id": "p1",
+          "text": "I live on Navoi Street. My flat is near a big park."
+        },
+        {
+          "id": "p2",
+          "text": "There is a shop on the left. It is open every day."
+        },
+        {
+          "id": "p3",
+          "text": "The school is on the right. My brother and I go to school at eight o'clock."
+        }
+      ],
+      "questions": [
+        {
+          "id": "a1-r8-q1",
+          "type": "mcq",
+          "prompt": "Where does the writer live?",
+          "options": [
+            "on Navoi Street",
+            "near the school",
+            "in a house"
+          ],
+          "answer": "on Navoi Street",
+          "evidenceParagraphId": "p1",
+          "evidenceQuote": "I live on Navoi Street.",
+          "explanationUz": "Birinchi gapda 'I live on Navoi Street' (Navoiy ko'chasida yashayman) deyilgan."
+        },
+        {
+          "id": "a1-r8-q2",
+          "type": "tfng",
+          "prompt": "The shop is on the right.",
+          "options": [
+            "True",
+            "False",
+            "Not Given"
+          ],
+          "answer": "False",
+          "evidenceParagraphId": "p2",
+          "evidenceQuote": "There is a shop on the left.",
+          "explanationUz": "Do'kon o'ngda emas, chapda ('on the left'). O'ngda maktab bor. Shuning uchun False."
+        },
+        {
+          "id": "a1-r8-q3",
+          "type": "gap",
+          "prompt": "They go to school at ___ o'clock.",
+          "options": [
+            "eight",
+            "seven",
+            "nine"
+          ],
+          "answer": "eight",
+          "evidenceParagraphId": "p3",
+          "evidenceQuote": "My brother and I go to school at eight o'clock.",
+          "explanationUz": "Uchinchi xatboshida soat sakkizda ('at eight o'clock') maktabga borishlari yozilgan."
+        }
+      ]
     }
   ],
   "listening": [
@@ -4847,6 +5996,143 @@
           "explanationUz": "Ali 'it is not in my bag' (sumkamda emas) deydi."
         }
       ]
+    },
+    {
+      "id": "a1-l7",
+      "title": "At the Cafe",
+      "transcript": [
+        {
+          "speaker": "Waiter",
+          "text": "Good morning! Tea or coffee?"
+        },
+        {
+          "speaker": "Madina",
+          "text": "Tea, please. And I want an egg and some bread."
+        },
+        {
+          "speaker": "Waiter",
+          "text": "Do you want milk?"
+        },
+        {
+          "speaker": "Madina",
+          "text": "No, thank you. I don't like milk."
+        },
+        {
+          "speaker": "Waiter",
+          "text": "OK. Here you are."
+        }
+      ],
+      "questions": [
+        {
+          "id": "a1-l7-q1",
+          "type": "mcq",
+          "prompt": "What does Madina drink?",
+          "options": [
+            "tea",
+            "coffee",
+            "milk"
+          ],
+          "answer": "tea",
+          "transcriptLineIndex": 1,
+          "explanationUz": "Madina 'Tea, please' (Choy, iltimos) deydi."
+        },
+        {
+          "id": "a1-l7-q2",
+          "type": "gap",
+          "prompt": "Madina wants an egg and some ___.",
+          "options": [
+            "bread",
+            "rice",
+            "soup"
+          ],
+          "answer": "bread",
+          "transcriptLineIndex": 1,
+          "explanationUz": "Madina 'I want an egg and some bread' (tuxum va non xohlayman) deydi."
+        },
+        {
+          "id": "a1-l7-q3",
+          "type": "mcq",
+          "prompt": "Does Madina like milk?",
+          "options": [
+            "No, she doesn't.",
+            "Yes, she does."
+          ],
+          "answer": "No, she doesn't.",
+          "transcriptLineIndex": 3,
+          "explanationUz": "Madina 'I don't like milk' (sutni yoqtirmayman) deydi. She bilan javob: 'No, she doesn't.'"
+        }
+      ]
+    },
+    {
+      "id": "a1-l8",
+      "title": "Ali's Day",
+      "transcript": [
+        {
+          "speaker": "Teacher",
+          "text": "Ali, what time do you get up?"
+        },
+        {
+          "speaker": "Ali",
+          "text": "I get up at half past six."
+        },
+        {
+          "speaker": "Teacher",
+          "text": "Do you eat breakfast?"
+        },
+        {
+          "speaker": "Ali",
+          "text": "Yes, I do. I eat rice and drink tea."
+        },
+        {
+          "speaker": "Teacher",
+          "text": "And what time do you sleep?"
+        },
+        {
+          "speaker": "Ali",
+          "text": "I sleep at ten o'clock."
+        }
+      ],
+      "questions": [
+        {
+          "id": "a1-l8-q1",
+          "type": "mcq",
+          "prompt": "When does Ali get up?",
+          "options": [
+            "6:30",
+            "7:30",
+            "6:00"
+          ],
+          "answer": "6:30",
+          "transcriptLineIndex": 1,
+          "explanationUz": "Ali 'half past six' deydi: oltidan yarim soat o'tdi, ya'ni 6:30."
+        },
+        {
+          "id": "a1-l8-q2",
+          "type": "mcq",
+          "prompt": "What does Ali eat for breakfast?",
+          "options": [
+            "rice",
+            "eggs",
+            "soup"
+          ],
+          "answer": "rice",
+          "transcriptLineIndex": 3,
+          "explanationUz": "Ali 'I eat rice and drink tea' (guruch yeyman va choy ichaman) deydi."
+        },
+        {
+          "id": "a1-l8-q3",
+          "type": "gap",
+          "prompt": "Ali sleeps at ___ o'clock.",
+          "options": [
+            "ten",
+            "two",
+            "nine"
+          ],
+          "answer": "ten",
+          "transcriptLineIndex": 5,
+          "explanationUz": "Ali 'I sleep at ten o'clock' (soat o'nda uxlayman) deydi."
+        }
+      ]
     }
   ],
   "speaking": [
@@ -4933,6 +6219,30 @@
       ],
       "tipUz": "Kundan oldin 'on' qo'ying: 'on Monday', 'on Sunday'. Dam olish kunlari uchun 'at the weekend' deng.",
       "sampleAnswer": "On Monday, I go to school. At the weekend, I play football. My favourite day is Saturday."
+    },
+    {
+      "id": "a1-s8",
+      "part": 1,
+      "prompt": "Talk about food you like.",
+      "bullets": [
+        "What food do you like?",
+        "What food don't you like?",
+        "What do you drink in the morning?"
+      ],
+      "tipUz": "'I like ...' va 'I don't like ...' bilan boshlang. Bitta gap aytsangiz ham bo'ladi: 'I like rice.'",
+      "sampleAnswer": "I like rice and fruit. I don't like meat. In the morning, I drink tea."
+    },
+    {
+      "id": "a1-s9",
+      "part": 1,
+      "prompt": "Describe your morning.",
+      "bullets": [
+        "What time do you get up?",
+        "What do you eat for breakfast?",
+        "What time do you go to school or work?"
+      ],
+      "tipUz": "Vaqtdan oldin 'at' qo'ying: 'at seven o'clock'. Fe'llarni tartib bilan ayting: get up, eat, go.",
+      "sampleAnswer": "I get up at seven o'clock. I eat bread and an egg. I go to school at eight o'clock."
     }
   ],
   "writing": [
@@ -5009,6 +6319,30 @@
         "1-gap: Ertalab nima qilasiz (In the morning, I drink tea.).",
         "2-gap: Qachon maktabga borasiz (I go to school at eight o'clock.).",
         "3-gap: Kechqurun nima qilasiz (In the evening, I watch TV.)."
+      ]
+    },
+    {
+      "id": "a1-w7",
+      "title": "My Morning",
+      "prompt": "Write 3 short sentences about your morning. Use get up, eat and drink.",
+      "minWords": 12,
+      "tipUz": "Har bir gapda bitta ish yozing va vaqtni 'at' bilan qo'shing: 'I get up at seven o'clock.'",
+      "sampleOutlineUz": [
+        "1-gap: Qachon turasiz (I get up at ...).",
+        "2-gap: Nonushtada nima yeysiz (I eat ... for breakfast.).",
+        "3-gap: Nima ichasiz (I drink ...)."
+      ]
+    },
+    {
+      "id": "a1-w8",
+      "title": "My Friend's Day",
+      "prompt": "Write 3 short sentences about a friend. Use he or she with -s: he lives, she works.",
+      "minWords": 12,
+      "tipUz": "He yoki she bilan fe'lga -s qo'shing: 'He lives', 'She reads'. Inkorda 'doesn't' + oddiy fe'l: 'He doesn't like coffee.'",
+      "sampleOutlineUz": [
+        "1-gap: Do'stingiz qayerda yashaydi (He lives in ...).",
+        "2-gap: U nima qiladi (She reads books.).",
+        "3-gap: U nimani yoqtirmaydi (He doesn't like ...)."
       ]
     }
   ],
