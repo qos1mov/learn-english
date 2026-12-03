@@ -1468,6 +1468,412 @@
       null,
       null,
       "The park is on the right."
+    ],
+    [
+      "month",
+      "oy (yil oyi)",
+      null,
+      "time",
+      "A year has twelve months."
+    ],
+    [
+      "January",
+      "yanvar",
+      null,
+      "time",
+      "My birthday is in January."
+    ],
+    [
+      "February",
+      "fevral",
+      null,
+      "time",
+      "February is a short month."
+    ],
+    [
+      "March",
+      "mart",
+      null,
+      "time",
+      "Navruz is in March."
+    ],
+    [
+      "April",
+      "aprel",
+      null,
+      "time",
+      "We have exams in April."
+    ],
+    [
+      "May",
+      "may",
+      null,
+      "time",
+      "The school year ends in May."
+    ],
+    [
+      "June",
+      "iyun",
+      null,
+      "time",
+      "Summer starts in June."
+    ],
+    [
+      "July",
+      "iyul",
+      null,
+      "time",
+      "July is very hot in Tashkent."
+    ],
+    [
+      "August",
+      "avgust",
+      null,
+      "time",
+      "We go to the village in August."
+    ],
+    [
+      "September",
+      "sentyabr",
+      null,
+      "time",
+      "School starts in September."
+    ],
+    [
+      "October",
+      "oktyabr",
+      null,
+      "time",
+      "My sister's birthday is in October."
+    ],
+    [
+      "November",
+      "noyabr",
+      null,
+      "time",
+      "November is a rainy month."
+    ],
+    [
+      "December",
+      "dekabr",
+      null,
+      "time",
+      "December is the last month."
+    ],
+    [
+      "birthday",
+      "tug'ilgan kun",
+      null,
+      "object",
+      "When is your birthday?"
+    ],
+    [
+      "date",
+      "sana",
+      null,
+      "object",
+      "What is the date today?"
+    ],
+    [
+      "season",
+      "fasl",
+      null,
+      "object",
+      "There are four seasons."
+    ],
+    [
+      "spring",
+      "bahor",
+      null,
+      "time",
+      "Spring is my favourite season."
+    ],
+    [
+      "summer",
+      "yoz",
+      null,
+      "time",
+      "It is hot in summer."
+    ],
+    [
+      "autumn",
+      "kuz",
+      null,
+      "time",
+      "Autumn starts in September."
+    ],
+    [
+      "winter",
+      "qish",
+      null,
+      "time",
+      "There is snow in winter."
+    ],
+    [
+      "hot",
+      "issiq",
+      null,
+      null,
+      "The tea is hot."
+    ],
+    [
+      "cloudy",
+      "bulutli",
+      null,
+      null,
+      "It is cloudy today."
+    ],
+    [
+      "snow",
+      "qor",
+      null,
+      "object",
+      "Children play in the snow."
+    ],
+    [
+      "head",
+      "bosh",
+      null,
+      "object",
+      "Touch your head."
+    ],
+    [
+      "hand",
+      "qo'l (kaft)",
+      null,
+      "object",
+      "Wash your hands."
+    ],
+    [
+      "arm",
+      "qo'l (yelkadan kaftgacha)",
+      null,
+      "object",
+      "My arm is long."
+    ],
+    [
+      "leg",
+      "oyoq (son va boldir)",
+      null,
+      "object",
+      "A dog has four legs."
+    ],
+    [
+      "foot",
+      "oyoq panjasi (ko'pligi: feet)",
+      null,
+      "object",
+      "My foot is cold."
+    ],
+    [
+      "eye",
+      "ko'z",
+      null,
+      "object",
+      "She has brown eyes."
+    ],
+    [
+      "ear",
+      "quloq",
+      null,
+      "object",
+      "We hear with our ears."
+    ],
+    [
+      "nose",
+      "burun",
+      null,
+      "object",
+      "My nose is red."
+    ],
+    [
+      "mouth",
+      "og'iz",
+      null,
+      "object",
+      "Open your mouth, please."
+    ],
+    [
+      "tooth",
+      "tish (ko'pligi: teeth)",
+      null,
+      "object",
+      "My tooth hurts."
+    ],
+    [
+      "sick",
+      "kasal, betob",
+      null,
+      null,
+      "I am sick today."
+    ],
+    [
+      "country",
+      "mamlakat",
+      null,
+      "object",
+      "What country are you from?"
+    ],
+    [
+      "city",
+      "shahar",
+      null,
+      "object",
+      "Tashkent is a big city."
+    ],
+    [
+      "language",
+      "til",
+      null,
+      "object",
+      "I speak two languages."
+    ],
+    [
+      "English",
+      "ingliz tili; inglizcha",
+      null,
+      "object",
+      "We study English at school."
+    ],
+    [
+      "Uzbek",
+      "o'zbek tili; o'zbek",
+      null,
+      "object",
+      "My first language is Uzbek."
+    ],
+    [
+      "Russian",
+      "rus tili; rus",
+      null,
+      "object",
+      "My grandma speaks Russian."
+    ],
+    [
+      "Uzbekistan",
+      "O'zbekiston",
+      null,
+      "object",
+      "I am from Uzbekistan."
+    ],
+    [
+      "taxi",
+      "taksi",
+      null,
+      "object",
+      "We go home by taxi."
+    ],
+    [
+      "plane",
+      "samolyot",
+      null,
+      "object",
+      "The plane is in the sky."
+    ],
+    [
+      "airport",
+      "aeroport",
+      null,
+      "object",
+      "My uncle works at the airport."
+    ],
+    [
+      "dress",
+      "ko'ylak (ayollar)",
+      null,
+      "object",
+      "Her dress is blue."
+    ],
+    [
+      "jacket",
+      "kurtka",
+      null,
+      "object",
+      "Put on your jacket."
+    ],
+    [
+      "trousers",
+      "shim",
+      null,
+      "object",
+      "These trousers are black."
+    ],
+    [
+      "skirt",
+      "yubka",
+      null,
+      "object",
+      "My sister has a red skirt."
+    ],
+    [
+      "size",
+      "o'lcham",
+      null,
+      "object",
+      "What size is this jacket?"
+    ],
+    [
+      "can",
+      "qila olmoq (can / can't)",
+      null,
+      "verb",
+      "I can swim."
+    ],
+    [
+      "bank",
+      "bank",
+      null,
+      "object",
+      "The bank is on Amir Temur Street."
+    ],
+    [
+      "cafe",
+      "kafe",
+      null,
+      "object",
+      "We are sitting in a cafe."
+    ],
+    [
+      "mosque",
+      "masjid",
+      null,
+      "object",
+      "The old mosque is very beautiful."
+    ],
+    [
+      "library",
+      "kutubxona",
+      null,
+      "object",
+      "I am reading in the library."
+    ],
+    [
+      "message",
+      "xabar",
+      null,
+      "object",
+      "I have a new message."
+    ],
+    [
+      "address",
+      "manzil",
+      null,
+      "object",
+      "What is your address?"
+    ],
+    [
+      "email",
+      "elektron pochta",
+      null,
+      "object",
+      "Write your email here."
+    ],
+    [
+      "form",
+      "anketa, shakl",
+      null,
+      "object",
+      "Please fill in this form."
     ]
   ],
   "verbs": [
@@ -1616,6 +2022,47 @@
       "i",
       "got up",
       "got up"
+    ],
+    [
+      "drive",
+      "haydamoq (mashina)",
+      "i",
+      "drove",
+      "driven"
+    ],
+    [
+      "sing",
+      "qo'shiq aytmoq",
+      "i",
+      "sang",
+      "sung"
+    ],
+    [
+      "dance",
+      "raqs tushmoq",
+      "r",
+      null
+    ],
+    [
+      "swim",
+      "suzmoq",
+      "i",
+      "swam",
+      "swum"
+    ],
+    [
+      "run",
+      "yugurmoq",
+      "i",
+      "ran",
+      "run"
+    ],
+    [
+      "ride",
+      "minmoq (velosiped, ot)",
+      "i",
+      "rode",
+      "ridden"
     ]
   ],
   "units": [
@@ -4214,6 +4661,1029 @@
       ]
     },
     {
+      "id": "g1-a1-u6",
+      "title": "Fasllar, tana, safar va qobiliyat (5-hafta)",
+      "description": "Months and dates, seasons and weather, the body and feeling sick, countries and languages, transport, clothes, can / can't, places in town with the present continuous, and short messages with the week-5 checkpoint.",
+      "explanationUz": "Bu haftada oylar va sanalar, fasllar va ob-havo, tana a'zolari, mamlakat va tillar, transport, kiyimlar, can / can't (qila olaman / qila olmayman), hozir bo'layotgan ish (I am reading) va qisqa xabar yozishni o'rganasiz.",
+      "level": "A1 · IELTS 3.5",
+      "role": "subject",
+      "lessons": [
+        {
+          "id": "g1-a1-6-1",
+          "title": "Oylar: January - June",
+          "minutes": 8,
+          "newItems": [
+            "w-month",
+            "w-january",
+            "w-february",
+            "w-march",
+            "w-april",
+            "w-may",
+            "w-june",
+            "w-birthday"
+          ],
+          "formula": {
+            "title": "My birthday is in ...",
+            "parts": "My_birthday:s is:v in_May:t",
+            "examples": [
+              "My birthday is in May.",
+              "Navruz is in March.",
+              "When is your birthday?"
+            ]
+          },
+          "exercises": [
+            [
+              "card",
+              "w-january"
+            ],
+            [
+              "card",
+              "w-february"
+            ],
+            [
+              "listen",
+              "w-march"
+            ],
+            [
+              "card",
+              "w-april"
+            ],
+            [
+              "pick",
+              "w-may"
+            ],
+            [
+              "listen",
+              "w-june"
+            ],
+            [
+              "card",
+              "w-birthday"
+            ],
+            [
+              "gap",
+              "My birthday is ___ March.",
+              "in",
+              [
+                "in",
+                "on",
+                "at"
+              ]
+            ],
+            [
+              "gap",
+              "January ___ a cold month.",
+              "is",
+              [
+                "is",
+                "are",
+                "am"
+              ]
+            ],
+            [
+              "build",
+              "My_birthday:s is:v in_April:t"
+            ],
+            [
+              "hear",
+              "My birthday is in May.",
+              "Tug'ilgan kuni qachon?",
+              "mayda",
+              [
+                "mayda",
+                "martda",
+                "iyunda"
+              ]
+            ],
+            [
+              "pick",
+              "w-month"
+            ]
+          ]
+        },
+        {
+          "id": "g1-a1-6-2",
+          "title": "Oylar: July - December va sana",
+          "minutes": 8,
+          "newItems": [
+            "w-july",
+            "w-august",
+            "w-september",
+            "w-october",
+            "w-november",
+            "w-december",
+            "w-date"
+          ],
+          "formula": {
+            "title": "in + oy",
+            "parts": "School:s starts:v in_September:t",
+            "examples": [
+              "School starts in September.",
+              "Today is the fifth of October.",
+              "What is the date today?"
+            ]
+          },
+          "exercises": [
+            [
+              "card",
+              "w-july"
+            ],
+            [
+              "listen",
+              "w-august"
+            ],
+            [
+              "card",
+              "w-september"
+            ],
+            [
+              "pick",
+              "w-october"
+            ],
+            [
+              "listen",
+              "w-november"
+            ],
+            [
+              "card",
+              "w-december"
+            ],
+            [
+              "card",
+              "w-date"
+            ],
+            [
+              "gap",
+              "School starts ___ September.",
+              "in",
+              [
+                "in",
+                "on",
+                "at"
+              ]
+            ],
+            [
+              "gap",
+              "There ___ twelve months in a year.",
+              "are",
+              [
+                "are",
+                "is",
+                "am"
+              ]
+            ],
+            [
+              "build",
+              "School:s starts:v in_September:t"
+            ],
+            [
+              "hear",
+              "Today is the fifth of October.",
+              "Bugun qaysi oy?",
+              "oktyabr",
+              [
+                "oktyabr",
+                "noyabr",
+                "avgust"
+              ]
+            ],
+            [
+              "hear",
+              "My birthday is in December.",
+              "Tug'ilgan kuni qaysi oyda?",
+              "dekabrda",
+              [
+                "dekabrda",
+                "iyulda",
+                "sentyabrda"
+              ]
+            ]
+          ]
+        },
+        {
+          "id": "g1-a1-6-3",
+          "title": "Fasllar va ob-havo",
+          "minutes": 8,
+          "newItems": [
+            "w-season",
+            "w-spring",
+            "w-summer",
+            "w-autumn",
+            "w-winter",
+            "w-hot",
+            "w-cloudy",
+            "w-snow"
+          ],
+          "formula": {
+            "title": "It is ... in ...",
+            "parts": "It:s is:v cold:o in_winter:t",
+            "examples": [
+              "It is cold in winter.",
+              "It is hot in summer.",
+              "It is cloudy today."
+            ]
+          },
+          "exercises": [
+            [
+              "card",
+              "w-spring"
+            ],
+            [
+              "card",
+              "w-summer"
+            ],
+            [
+              "listen",
+              "w-autumn"
+            ],
+            [
+              "card",
+              "w-winter"
+            ],
+            [
+              "pick",
+              "w-season"
+            ],
+            [
+              "card",
+              "w-hot"
+            ],
+            [
+              "listen",
+              "w-cloudy"
+            ],
+            [
+              "pick",
+              "w-snow"
+            ],
+            [
+              "gap",
+              "It is hot ___ summer.",
+              "in",
+              [
+                "in",
+                "on",
+                "at"
+              ]
+            ],
+            [
+              "gap",
+              "It ___ cloudy today.",
+              "is",
+              [
+                "is",
+                "are",
+                "am"
+              ]
+            ],
+            [
+              "build",
+              "It:s is:v hot:o in_summer:t"
+            ],
+            [
+              "hear",
+              "It is cold and there is snow.",
+              "Qaysi fasl?",
+              "qish",
+              [
+                "qish",
+                "yoz",
+                "bahor"
+              ]
+            ]
+          ]
+        },
+        {
+          "id": "g1-a1-6-4",
+          "title": "Tana a'zolari",
+          "minutes": 8,
+          "newItems": [
+            "w-head",
+            "w-hand",
+            "w-arm",
+            "w-leg",
+            "w-foot",
+            "w-eye",
+            "w-ear",
+            "w-nose",
+            "w-mouth",
+            "w-tooth"
+          ],
+          "formula": {
+            "title": "I have two ...",
+            "parts": "I:s have:v two_hands:o",
+            "examples": [
+              "I have two eyes.",
+              "One foot, two feet.",
+              "One tooth, two teeth."
+            ]
+          },
+          "exercises": [
+            [
+              "card",
+              "w-head"
+            ],
+            [
+              "card",
+              "w-hand"
+            ],
+            [
+              "listen",
+              "w-arm"
+            ],
+            [
+              "card",
+              "w-leg"
+            ],
+            [
+              "card",
+              "w-foot"
+            ],
+            [
+              "listen",
+              "w-eye"
+            ],
+            [
+              "pick",
+              "w-ear"
+            ],
+            [
+              "card",
+              "w-nose"
+            ],
+            [
+              "pick",
+              "w-mouth"
+            ],
+            [
+              "card",
+              "w-tooth"
+            ],
+            [
+              "gap",
+              "I have two ___.",
+              "eyes",
+              [
+                "eyes",
+                "eye"
+              ]
+            ],
+            [
+              "gap",
+              "One foot, two ___.",
+              "feet",
+              [
+                "feet",
+                "foots"
+              ]
+            ]
+          ]
+        },
+        {
+          "id": "g1-a1-6-5",
+          "title": "Men betobman: My head hurts",
+          "minutes": 7,
+          "newItems": [
+            "w-sick"
+          ],
+          "formula": {
+            "title": "My ... hurts.",
+            "parts": "My_head:s hurts:v",
+            "examples": [
+              "My head hurts.",
+              "I am sick today.",
+              "My tooth hurts."
+            ]
+          },
+          "exercises": [
+            [
+              "card",
+              "w-sick"
+            ],
+            [
+              "gap",
+              "My head ___.",
+              "hurts",
+              [
+                "hurts",
+                "hurt"
+              ]
+            ],
+            [
+              "gap",
+              "I ___ sick today.",
+              "am",
+              [
+                "am",
+                "is",
+                "are"
+              ]
+            ],
+            [
+              "hear",
+              "My tooth hurts. I want to see a doctor.",
+              "Nimasi og'riyapti?",
+              "tishi",
+              [
+                "tishi",
+                "boshi",
+                "oyog'i"
+              ]
+            ],
+            [
+              "hear",
+              "I am sick. I am at home today.",
+              "U bugun qayerda?",
+              "uyda",
+              [
+                "uyda",
+                "maktabda",
+                "kasalxonada"
+              ]
+            ],
+            [
+              "build",
+              "My_head:s hurts:v"
+            ],
+            [
+              "build",
+              "I:s am:v sick:o today:t"
+            ],
+            [
+              "pick",
+              "w-head"
+            ],
+            [
+              "listen",
+              "w-hand"
+            ],
+            [
+              "gap",
+              "My ear hurts. I am ___.",
+              "sick",
+              [
+                "sick",
+                "happy"
+              ]
+            ]
+          ]
+        },
+        {
+          "id": "g1-a1-6-6",
+          "title": "Mamlakat, shahar va tillar",
+          "minutes": 8,
+          "newItems": [
+            "w-country",
+            "w-city",
+            "w-language",
+            "w-english",
+            "w-uzbek",
+            "w-russian",
+            "w-uzbekistan"
+          ],
+          "formula": {
+            "title": "I am from ... I speak ...",
+            "parts": "I:s am:v from_Uzbekistan:o",
+            "examples": [
+              "I am from Uzbekistan.",
+              "I speak Uzbek and English.",
+              "Where are you from?"
+            ]
+          },
+          "exercises": [
+            [
+              "card",
+              "w-country"
+            ],
+            [
+              "card",
+              "w-city"
+            ],
+            [
+              "listen",
+              "w-language"
+            ],
+            [
+              "card",
+              "w-english"
+            ],
+            [
+              "card",
+              "w-uzbek"
+            ],
+            [
+              "pick",
+              "w-russian"
+            ],
+            [
+              "card",
+              "w-uzbekistan"
+            ],
+            [
+              "gap",
+              "I am ___ Uzbekistan.",
+              "from",
+              [
+                "from",
+                "in",
+                "at"
+              ]
+            ],
+            [
+              "gap",
+              "Where ___ you from?",
+              "are",
+              [
+                "are",
+                "is",
+                "am"
+              ]
+            ],
+            [
+              "build",
+              "I:s am:v from_Uzbekistan:o"
+            ],
+            [
+              "hear",
+              "I am from Samarkand. I speak Uzbek and Russian.",
+              "Qaysi tillarda gapiradi?",
+              "o'zbek va rus tillarida",
+              [
+                "o'zbek va rus tillarida",
+                "ingliz va rus tillarida",
+                "faqat o'zbek tilida"
+              ]
+            ]
+          ]
+        },
+        {
+          "id": "g1-a1-6-7",
+          "title": "Transport: by taxi, by plane",
+          "minutes": 7,
+          "newItems": [
+            "w-taxi",
+            "w-plane",
+            "w-airport",
+            "v-drive"
+          ],
+          "formula": {
+            "title": "by + transport",
+            "parts": "We:s go:v to_the_airport:o by_taxi:t",
+            "examples": [
+              "We go home by taxi.",
+              "I go to Moscow by plane.",
+              "My father drives a car."
+            ]
+          },
+          "exercises": [
+            [
+              "card",
+              "w-taxi"
+            ],
+            [
+              "card",
+              "w-plane"
+            ],
+            [
+              "card",
+              "w-airport"
+            ],
+            [
+              "listen",
+              "v-drive"
+            ],
+            [
+              "pick",
+              "w-plane"
+            ],
+            [
+              "gap",
+              "I go to school ___ taxi.",
+              "by",
+              [
+                "by",
+                "on",
+                "with"
+              ]
+            ],
+            [
+              "gap",
+              "The plane is at the ___.",
+              "airport",
+              [
+                "airport",
+                "school",
+                "library"
+              ]
+            ],
+            [
+              "build",
+              "We:s go:v to_the_airport:o by_taxi:t"
+            ],
+            [
+              "hear",
+              "We go to the airport by taxi.",
+              "Aeroportga nima bilan borishadi?",
+              "taksida",
+              [
+                "taksida",
+                "avtobusda",
+                "piyoda"
+              ]
+            ],
+            [
+              "hear",
+              "My mother drives to work.",
+              "Onasi ishga qanday boradi?",
+              "mashina haydab",
+              [
+                "mashina haydab",
+                "piyoda",
+                "taksida"
+              ]
+            ]
+          ]
+        },
+        {
+          "id": "g1-a1-6-8",
+          "title": "Kiyimlar",
+          "minutes": 8,
+          "newItems": [
+            "w-dress",
+            "w-jacket",
+            "w-trousers",
+            "w-skirt",
+            "w-size"
+          ],
+          "formula": {
+            "title": "This ... is / These ... are",
+            "parts": "These_trousers:s are:v black:o",
+            "examples": [
+              "This jacket is warm.",
+              "These trousers are black.",
+              "What size is this dress?"
+            ]
+          },
+          "exercises": [
+            [
+              "card",
+              "w-dress"
+            ],
+            [
+              "card",
+              "w-jacket"
+            ],
+            [
+              "listen",
+              "w-trousers"
+            ],
+            [
+              "card",
+              "w-skirt"
+            ],
+            [
+              "pick",
+              "w-size"
+            ],
+            [
+              "gap",
+              "These trousers ___ too big.",
+              "are",
+              [
+                "are",
+                "is"
+              ]
+            ],
+            [
+              "gap",
+              "This skirt ___ very nice.",
+              "is",
+              [
+                "is",
+                "are"
+              ]
+            ],
+            [
+              "build",
+              "I:s like:v this_jacket:o"
+            ],
+            [
+              "hear",
+              "I want this jacket. What size is it?",
+              "Nimani xohlaydi?",
+              "kurtkani",
+              [
+                "kurtkani",
+                "shimni",
+                "yubkani"
+              ]
+            ],
+            [
+              "hear",
+              "Her dress is red and her shoes are white.",
+              "Ko'ylagi qanday rangda?",
+              "qizil",
+              [
+                "qizil",
+                "oq",
+                "ko'k"
+              ]
+            ],
+            [
+              "pick",
+              "w-dress"
+            ]
+          ]
+        },
+        {
+          "id": "g1-a1-6-9",
+          "title": "can / can't: nima qila olasiz?",
+          "minutes": 8,
+          "newItems": [
+            "w-can",
+            "v-sing",
+            "v-dance",
+            "v-swim",
+            "v-run",
+            "v-ride"
+          ],
+          "formula": {
+            "title": "I can ... / I can't ...",
+            "parts": "She:s can:v dance:o",
+            "examples": [
+              "I can swim.",
+              "He can't sing.",
+              "Can you ride a bike? - Yes, I can."
+            ]
+          },
+          "exercises": [
+            [
+              "card",
+              "w-can"
+            ],
+            [
+              "listen",
+              "v-sing"
+            ],
+            [
+              "listen",
+              "v-dance"
+            ],
+            [
+              "listen",
+              "v-swim"
+            ],
+            [
+              "listen",
+              "v-run"
+            ],
+            [
+              "listen",
+              "v-ride"
+            ],
+            [
+              "gap",
+              "I can swim, but I ___ sing.",
+              "can't",
+              [
+                "can't",
+                "don't",
+                "not"
+              ]
+            ],
+            [
+              "gap",
+              "___ you ride a bike?",
+              "Can",
+              [
+                "Can",
+                "Are",
+                "Is"
+              ]
+            ],
+            [
+              "build",
+              "She:s can:v dance:o"
+            ],
+            [
+              "hear",
+              "I can run fast, but I can't swim.",
+              "Nimani qila olmaydi?",
+              "suza olmaydi",
+              [
+                "suza olmaydi",
+                "yugura olmaydi",
+                "raqs tusha olmaydi"
+              ]
+            ],
+            [
+              "hear",
+              "Can you sing? - Yes, I can.",
+              "Qo'shiq ayta oladimi?",
+              "ha",
+              [
+                "ha",
+                "yo'q"
+              ]
+            ]
+          ]
+        },
+        {
+          "id": "g1-a1-6-10",
+          "title": "Shaharda: hozir nima qilyapsiz?",
+          "minutes": 8,
+          "newItems": [
+            "w-bank",
+            "w-cafe",
+            "w-mosque",
+            "w-library"
+          ],
+          "formula": {
+            "title": "am / is / are + -ing (hozir)",
+            "parts": "We:s are_sitting:v in_the_cafe:o now:t",
+            "examples": [
+              "I am reading in the library.",
+              "She is working at the bank now.",
+              "They are drinking tea in the cafe."
+            ]
+          },
+          "exercises": [
+            [
+              "card",
+              "w-bank"
+            ],
+            [
+              "card",
+              "w-cafe"
+            ],
+            [
+              "listen",
+              "w-mosque"
+            ],
+            [
+              "card",
+              "w-library"
+            ],
+            [
+              "pick",
+              "w-bank"
+            ],
+            [
+              "gap",
+              "I am ___ a book now.",
+              "reading",
+              [
+                "reading",
+                "read",
+                "reads"
+              ]
+            ],
+            [
+              "gap",
+              "She ___ working at the bank now.",
+              "is",
+              [
+                "is",
+                "are",
+                "am"
+              ]
+            ],
+            [
+              "gap",
+              "They ___ drinking tea in the cafe.",
+              "are",
+              [
+                "are",
+                "is",
+                "am"
+              ]
+            ],
+            [
+              "build",
+              "We:s are_sitting:v in_the_cafe:o now:t"
+            ],
+            [
+              "hear",
+              "Where are you? - I am in the library. I am reading.",
+              "U hozir nima qilyapti?",
+              "kitob o'qiyapti",
+              [
+                "kitob o'qiyapti",
+                "choy ichyapti",
+                "ishlayapti"
+              ]
+            ],
+            [
+              "hear",
+              "My father is at the bank now.",
+              "Otasi hozir qayerda?",
+              "bankda",
+              [
+                "bankda",
+                "kafeda",
+                "masjidda"
+              ]
+            ]
+          ]
+        },
+        {
+          "id": "g1-a1-6-11",
+          "title": "Qisqa xabar, anketa va 5-hafta takrori",
+          "minutes": 9,
+          "newItems": [
+            "w-message",
+            "w-address",
+            "w-email",
+            "w-form"
+          ],
+          "formula": {
+            "title": "Qisqa xabar: Hi ...! I am at ...",
+            "parts": "Write:v your_name:o here:t",
+            "examples": [
+              "Hi Ali! I am at the library.",
+              "What is your address?",
+              "Please write your email here."
+            ]
+          },
+          "exercises": [
+            [
+              "card",
+              "w-message"
+            ],
+            [
+              "card",
+              "w-address"
+            ],
+            [
+              "listen",
+              "w-email"
+            ],
+            [
+              "card",
+              "w-form"
+            ],
+            [
+              "gap",
+              "My ___ is 12 Navoi Street.",
+              "address",
+              [
+                "address",
+                "email",
+                "name"
+              ]
+            ],
+            [
+              "gap",
+              "Hi Madina! I ___ at the cafe. Come here!",
+              "am",
+              [
+                "am",
+                "is",
+                "are"
+              ]
+            ],
+            [
+              "build",
+              "Write:v your_name:o here:t"
+            ],
+            [
+              "hear",
+              "Hi Ali, I am at the library. See you at five.",
+              "Xabar yozgan odam qayerda?",
+              "kutubxonada",
+              [
+                "kutubxonada",
+                "bankda",
+                "uyda"
+              ]
+            ],
+            [
+              "pick",
+              "w-january"
+            ],
+            [
+              "pick",
+              "w-winter"
+            ],
+            [
+              "listen",
+              "v-swim"
+            ],
+            [
+              "gap",
+              "It ___ hot in July.",
+              "is",
+              [
+                "is",
+                "are",
+                "am"
+              ]
+            ]
+          ]
+        }
+      ]
+    },
+    {
       "id": "g1-u1",
       "title": "Quick check",
       "role": "subject",
@@ -5584,6 +7054,130 @@
           "explanationUz": "Uchinchi xatboshida soat sakkizda ('at eight o'clock') maktabga borishlari yozilgan."
         }
       ]
+    },
+    {
+      "id": "a1-r9",
+      "title": "My Year",
+      "paragraphs": [
+        {
+          "id": "p1",
+          "text": "My name is Nodira. I am from Fergana, a city in Uzbekistan. My birthday is in April."
+        },
+        {
+          "id": "p2",
+          "text": "I like spring. It is warm and green. In summer it is very hot, so we go to the mountains in July."
+        },
+        {
+          "id": "p3",
+          "text": "Winter is cold. In January there is snow, and my brother and I play outside."
+        }
+      ],
+      "questions": [
+        {
+          "id": "a1-r9-q1",
+          "type": "mcq",
+          "prompt": "When is Nodira's birthday?",
+          "options": [
+            "in April",
+            "in July",
+            "in January"
+          ],
+          "answer": "in April",
+          "evidenceParagraphId": "p1",
+          "evidenceQuote": "My birthday is in April.",
+          "explanationUz": "Birinchi xatboshida tug'ilgan kuni aprelda ('in April') ekani yozilgan."
+        },
+        {
+          "id": "a1-r9-q2",
+          "type": "gap",
+          "prompt": "In July, Nodira's family goes to the ___.",
+          "options": [
+            "mountains",
+            "airport",
+            "library"
+          ],
+          "answer": "mountains",
+          "evidenceParagraphId": "p2",
+          "evidenceQuote": "we go to the mountains in July.",
+          "explanationUz": "Ikkinchi xatboshida iyulda tog'larga ('to the mountains') borishlari aytilgan."
+        },
+        {
+          "id": "a1-r9-q3",
+          "type": "mcq",
+          "prompt": "What is there in January?",
+          "options": [
+            "snow",
+            "rain",
+            "sun"
+          ],
+          "answer": "snow",
+          "evidenceParagraphId": "p3",
+          "evidenceQuote": "In January there is snow",
+          "explanationUz": "Uchinchi xatboshida yanvarda qor ('snow') bo'lishi yozilgan."
+        }
+      ]
+    },
+    {
+      "id": "a1-r10",
+      "title": "A Message from Jasur",
+      "paragraphs": [
+        {
+          "id": "p1",
+          "text": "Hi Sardor! I am at the airport now. My plane is at three o'clock."
+        },
+        {
+          "id": "p2",
+          "text": "I am going to Samarkand. My grandma lives there. It is her birthday on Sunday."
+        },
+        {
+          "id": "p3",
+          "text": "Can you call my mother? Her phone number is 90 123 45 67. Thank you!"
+        }
+      ],
+      "questions": [
+        {
+          "id": "a1-r10-q1",
+          "type": "mcq",
+          "prompt": "Where is Jasur now?",
+          "options": [
+            "at the airport",
+            "at the bank",
+            "at school"
+          ],
+          "answer": "at the airport",
+          "evidenceParagraphId": "p1",
+          "evidenceQuote": "I am at the airport now.",
+          "explanationUz": "Jasur hozir aeroportda ekanini yozadi: 'I am at the airport now.'"
+        },
+        {
+          "id": "a1-r10-q2",
+          "type": "gap",
+          "prompt": "Jasur's grandma lives in ___.",
+          "options": [
+            "Samarkand",
+            "Tashkent",
+            "Fergana"
+          ],
+          "answer": "Samarkand",
+          "evidenceParagraphId": "p2",
+          "evidenceQuote": "I am going to Samarkand. My grandma lives there.",
+          "explanationUz": "U Samarqandga ketyapti va buvisi o'sha yerda ('there') yashaydi."
+        },
+        {
+          "id": "a1-r10-q3",
+          "type": "mcq",
+          "prompt": "When is the plane?",
+          "options": [
+            "at three o'clock",
+            "at five o'clock",
+            "on Sunday"
+          ],
+          "answer": "at three o'clock",
+          "evidenceParagraphId": "p1",
+          "evidenceQuote": "My plane is at three o'clock.",
+          "explanationUz": "Samolyot soat uchda ('at three o'clock'). Yakshanba buvisining tug'ilgan kuni."
+        }
+      ]
     }
   ],
   "listening": [
@@ -6133,6 +7727,197 @@
           "explanationUz": "Ali 'I sleep at ten o'clock' (soat o'nda uxlayman) deydi."
         }
       ]
+    },
+    {
+      "id": "a1-l9",
+      "title": "The Weather Today",
+      "transcript": [
+        {
+          "speaker": "Radio",
+          "text": "Good morning! Here is the weather."
+        },
+        {
+          "speaker": "Radio",
+          "text": "Today in Tashkent it is sunny and hot."
+        },
+        {
+          "speaker": "Radio",
+          "text": "In Samarkand it is cloudy."
+        },
+        {
+          "speaker": "Radio",
+          "text": "In the mountains there is snow."
+        }
+      ],
+      "questions": [
+        {
+          "id": "a1-l9-q1",
+          "type": "mcq",
+          "prompt": "What is the weather in Tashkent?",
+          "options": [
+            "sunny and hot",
+            "cloudy",
+            "snowy"
+          ],
+          "answer": "sunny and hot",
+          "transcriptLineIndex": 1,
+          "explanationUz": "Toshkentda quyoshli va issiq ('sunny and hot') deyiladi."
+        },
+        {
+          "id": "a1-l9-q2",
+          "type": "gap",
+          "prompt": "In Samarkand it is ___.",
+          "options": [
+            "cloudy",
+            "hot",
+            "windy"
+          ],
+          "answer": "cloudy",
+          "transcriptLineIndex": 2,
+          "explanationUz": "Samarqandda bulutli ('cloudy')."
+        },
+        {
+          "id": "a1-l9-q3",
+          "type": "mcq",
+          "prompt": "Where is there snow?",
+          "options": [
+            "in the mountains",
+            "in Tashkent",
+            "in Samarkand"
+          ],
+          "answer": "in the mountains",
+          "transcriptLineIndex": 3,
+          "explanationUz": "Qor tog'larda ('in the mountains') bor."
+        }
+      ]
+    },
+    {
+      "id": "a1-l10",
+      "title": "At the Clothes Shop",
+      "transcript": [
+        {
+          "speaker": "Seller",
+          "text": "Hello! Can I help you?"
+        },
+        {
+          "speaker": "Dilnoza",
+          "text": "Yes, please. I want a jacket."
+        },
+        {
+          "speaker": "Seller",
+          "text": "What size are you?"
+        },
+        {
+          "speaker": "Dilnoza",
+          "text": "Medium, please. Do you have a blue jacket?"
+        },
+        {
+          "speaker": "Seller",
+          "text": "Yes, here it is."
+        }
+      ],
+      "questions": [
+        {
+          "id": "a1-l10-q1",
+          "type": "mcq",
+          "prompt": "What does Dilnoza want?",
+          "options": [
+            "a jacket",
+            "a dress",
+            "a skirt"
+          ],
+          "answer": "a jacket",
+          "transcriptLineIndex": 1,
+          "explanationUz": "Dilnoza 'I want a jacket' (kurtka xohlayman) deydi."
+        },
+        {
+          "id": "a1-l10-q2",
+          "type": "gap",
+          "prompt": "She wants a ___ jacket.",
+          "options": [
+            "blue",
+            "red",
+            "black"
+          ],
+          "answer": "blue",
+          "transcriptLineIndex": 3,
+          "explanationUz": "U ko'k ('blue') kurtka so'raydi."
+        },
+        {
+          "id": "a1-l10-q3",
+          "type": "mcq",
+          "prompt": "What size is she?",
+          "options": [
+            "medium",
+            "small",
+            "big"
+          ],
+          "answer": "medium",
+          "transcriptLineIndex": 3,
+          "explanationUz": "U 'Medium, please' (o'rtacha o'lcham) deydi."
+        }
+      ]
+    },
+    {
+      "id": "a1-l11",
+      "title": "What Can You Do?",
+      "transcript": [
+        {
+          "speaker": "Teacher",
+          "text": "Aziz, can you swim?"
+        },
+        {
+          "speaker": "Aziz",
+          "text": "Yes, I can. I can swim very well."
+        },
+        {
+          "speaker": "Teacher",
+          "text": "Can you sing?"
+        },
+        {
+          "speaker": "Aziz",
+          "text": "No, I can't sing, but I can dance."
+        }
+      ],
+      "questions": [
+        {
+          "id": "a1-l11-q1",
+          "type": "mcq",
+          "prompt": "Can Aziz swim?",
+          "options": [
+            "Yes, he can.",
+            "No, he can't."
+          ],
+          "answer": "Yes, he can.",
+          "transcriptLineIndex": 1,
+          "explanationUz": "Aziz 'Yes, I can' deydi. He bilan javob: 'Yes, he can.'"
+        },
+        {
+          "id": "a1-l11-q2",
+          "type": "mcq",
+          "prompt": "What can't Aziz do?",
+          "options": [
+            "sing",
+            "dance",
+            "swim"
+          ],
+          "answer": "sing",
+          "transcriptLineIndex": 3,
+          "explanationUz": "Aziz 'I can't sing' (qo'shiq ayta olmayman) deydi."
+        },
+        {
+          "id": "a1-l11-q3",
+          "type": "gap",
+          "prompt": "Aziz can ___ but he can't sing.",
+          "options": [
+            "dance",
+            "sing"
+          ],
+          "answer": "dance",
+          "transcriptLineIndex": 3,
+          "explanationUz": "Oxirgi gapda 'but I can dance' (lekin raqs tusha olaman) deyiladi."
+        }
+      ]
     }
   ],
   "speaking": [
@@ -6243,6 +8028,42 @@
       ],
       "tipUz": "Vaqtdan oldin 'at' qo'ying: 'at seven o'clock'. Fe'llarni tartib bilan ayting: get up, eat, go.",
       "sampleAnswer": "I get up at seven o'clock. I eat bread and an egg. I go to school at eight o'clock."
+    },
+    {
+      "id": "a1-s11",
+      "part": 1,
+      "prompt": "Talk about your favourite season.",
+      "bullets": [
+        "What is your favourite season?",
+        "What is the weather like?",
+        "What do you do in this season?"
+      ],
+      "tipUz": "'My favourite season is ...' bilan boshlang. Bitta qisqa gap ham yetarli: 'I like spring.'",
+      "sampleAnswer": "My favourite season is spring. It is warm and sunny. I play football in the park."
+    },
+    {
+      "id": "a1-s12",
+      "part": 1,
+      "prompt": "Say what you can and can't do.",
+      "bullets": [
+        "Can you swim?",
+        "Can you ride a bike?",
+        "What can't you do?"
+      ],
+      "tipUz": "'I can ...' va 'I can't ...' ishlating. Can dan keyin fe'l o'zgarmaydi: 'He can swim' (swims emas).",
+      "sampleAnswer": "I can swim and I can ride a bike. I can't sing."
+    },
+    {
+      "id": "a1-s13",
+      "part": 1,
+      "prompt": "Introduce yourself: your country, city and languages.",
+      "bullets": [
+        "Where are you from?",
+        "What city do you live in?",
+        "What languages do you speak?"
+      ],
+      "tipUz": "'I am from ...', 'I live in ...', 'I speak ...' bilan uchta qisqa gap ayting.",
+      "sampleAnswer": "I am from Uzbekistan. I live in Bukhara. I speak Uzbek and a little English."
     }
   ],
   "writing": [
@@ -6343,6 +8164,30 @@
         "1-gap: Do'stingiz qayerda yashaydi (He lives in ...).",
         "2-gap: U nima qiladi (She reads books.).",
         "3-gap: U nimani yoqtirmaydi (He doesn't like ...)."
+      ]
+    },
+    {
+      "id": "a1-w9",
+      "title": "A Short Message",
+      "prompt": "Write a short message to a friend. Say where you are and what you are doing.",
+      "minWords": 12,
+      "tipUz": "Salom bilan boshlang (Hi ...!), keyin qayerdaligingizni (I am at ...) va hozir nima qilayotganingizni (I am reading ...) yozing.",
+      "sampleOutlineUz": [
+        "1-gap: Salomlashing (Hi Aziza!).",
+        "2-gap: Qayerdasiz (I am at the cafe.).",
+        "3-gap: Hozir nima qilyapsiz (I am drinking tea.)."
+      ]
+    },
+    {
+      "id": "a1-w10",
+      "title": "My Birthday",
+      "prompt": "Write 3 sentences about your birthday: the month, the season and the weather.",
+      "minWords": 12,
+      "tipUz": "Oy bilan 'in' ishlating: 'My birthday is in May.' Ob-havo uchun 'It is ...' deng.",
+      "sampleOutlineUz": [
+        "1-gap: Tug'ilgan kuningiz qaysi oyda (My birthday is in ...).",
+        "2-gap: Bu qaysi fasl (It is in spring.).",
+        "3-gap: Ob-havo qanday (It is warm and sunny.)."
       ]
     }
   ],
