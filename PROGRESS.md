@@ -376,3 +376,24 @@ Marks: EXISTS / PARTIAL / MISSING / N/A, from code read at 8d4d627. One row per 
 Level counts (validate:content at 8d4d627), lessons against section 6 targets: A1 50 (45-60), A2 13 (55-70), B1 6 (65-85), B2 5 (75-95), C1 5 (80-110), C2 3 (80-110).
 
 CI (ci.yml) runs tsc, npm test, build, bundle secret grep and DB tests; it does not run STRICT_CLIPS or validate:content. vercel.json already sets a CSP with connect-src limited to self and *.supabase.co.
+
+### Phase 4 - A1 batches 6-7 and skill items (commits 86c878c, 7de2930, 9c00dee, 410a500, 8f5428d)
+
+| Measure | Before (f73c9b6) | Now (8f5428d) | Target | Met |
+|---|---:|---:|---|---|
+| Units | 9 | 11 | 10-14 | yes |
+| Lessons | 50 | 59 | 45-60 | yes |
+| Unique headwords | 292 | 370 | 450-600 | no |
+| Reading | 10 | 20 | 20-25 | yes |
+| Listening | 11 | 25 | 25-35 | yes |
+| Speaking | 12 | 25 | 25-35 | yes |
+| Writing | 10 | 20 | 20-25 | yes |
+| Retrieval items | 597 | 767 | 500+ | yes |
+| Pronunciation/alphabet drills | 0 | 0 | 10-15 | no |
+
+- Defects caught and fixed, not loosened: a 2-step writing outline (a1-w11), four reused titles (My Week, My Hobby, At the Doctor, a can/can't prompt), one agreement false positive reworded (a1-s25).
+- Listening gap found and fixed in 8f5428d: level dialogue lines had no audio (2 of 169 lines). Now every line at every level has a clip, with per-line play buttons; the transcript is hidden until answers are checked.
+- Gates at 8f5428d: tsc 0; npm test 919/919; STRICT_CLIPS=1 919/919; validate:content 0 errors, 0 warnings, Language QA 1827 texts with 0 agreement, 0 answer-key and 0 reused-example errors; 1772 clips, 0 missing, 0 unlisted; 165 new clips decoded by ffprobe.
+- Headwords: one lesson fits under the 60-lesson cap, so 450 cannot be reached by lessons without words no lesson practises. Left honestly short.
+- Human linguistic review of A1: PENDING.
+- Phase 4: PARTIAL (headwords and drills open).
