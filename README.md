@@ -34,18 +34,13 @@ npm run preview        # preview the production build locally
 bash supabase/tests/run-local.sh
 ```
 
-## AI Writing feedback (Vercel)
+## Writing and speaking checks
 
-`POST /api/ai/writing-feedback` (`api/ai/writing-feedback.ts`) is a Vercel Node.js function that verifies the learner's Supabase JWT, enforces a per-user daily allowance via `le_ai_consume`, and requests structured IELTS feedback from Ollama Cloud (`OLLAMA_API_KEY`).
-
-- Required server env vars on Vercel: `SUPABASE_URL` (or `VITE_SUPABASE_URL`), `SUPABASE_PUBLISHABLE_KEY` (or `VITE_SUPABASE_PUBLISHABLE_KEY`), `OLLAMA_API_KEY`.
-- Optional server env vars: `OLLAMA_MODEL` (defaults to `gpt-oss:120b`), `AI_DAILY_LIMIT` (defaults to `10`), `SUPABASE_SERVICE_ROLE_KEY` (refunds a learner's allowance if the upstream model fails).
-
-If `OLLAMA_API_KEY` is not set, the endpoint returns `503 ai_not_configured` and the Writing screen preserves the learner's draft locally.
+Writing and speaking answers are checked in the browser by `src/lib/writingEngine.ts`: fixed rules (capital letters, end punctuation, word count, am/is/are, third-person -s, do/does, a/an, repeated words) with Uzbek explanations, a corrected version that applies only certain fixes, and level criteria. There is no score, no server call and no AI service. Speaking audio is recorded with MediaRecorder and stays on the device.
 
 ## Curriculum & voice clips
 
-- Curriculum data lives in `src/content/curriculum.json` and is compiled by `src/content/compile.ts`.
+- Course content lives in Supabase (content release tables, read through `le_level_content` and `le_content_manifest`); `npm run content:pull` saves a snapshot for tests and tools.
 - After adding or changing English words/sentences, regenerate missing Kokoro voice clips in `public/audio/tts/`:
 
 ```bash

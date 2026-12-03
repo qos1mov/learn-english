@@ -476,3 +476,12 @@ Open items (not done, not claimed):
 - src/test/noEmoji.test.ts guard does not exist yet.
 - AI removal is not finished: api/ai endpoints and AI clients are still present and consistent; le_ai_* drop migration, OLLAMA_API_KEY removal, speaking without ASR and the Yordam screen are still to do. Writing engine exists (9e7e1d3) but is not wired into WritingScreen.
 - Human linguistic review, audio listening QA and expert calibration remain PENDING.
+
+## Writing feedback fix and AI removal (2026-12-03)
+
+- Cause: the writing 'Get feedback' button still posted to /api/ai/writing-feedback, which answered 401; the rule engine from 9e7e1d3 was not wired to the screen.
+- 9ba3902: the writing check (Tekshirish) runs checkWriting locally: strengths, 1-3 fixes with Uzbek reasons, level criteria, corrected version, no score, no network.
+- 702d5a1: speaking records on the device only (MediaRecorder), no speech recognition, typed answer checked by the same engine.
+- e6be242: removed api/, aiClient, tutorClient, TutorScreen (no route), the speaking network client, tsconfig.api.json, the vercel functions block and OLLAMA env names. Old saved writing state still loads.
+- Gates at e6be242: tsc 0; tests 956/956 (72 tests left with the deleted AI code); STRICT_CLIPS 956/956; validate:content 0 errors; build 0; dist secrets 0; dist /api/ai 0; run-local.sh RLS passed, parity 20/20.
+- Still open: le_ai_* tables (separate backed-up migration), OLLAMA_API_KEY in Vercel env, content release 2 without emoji, noEmoji guard, Yordam screen.
