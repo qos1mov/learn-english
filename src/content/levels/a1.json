@@ -278,7 +278,7 @@
       "oyi, ona",
       "👩",
       "object",
-      "This is my mum."
+      "Mum is at home."
     ],
     [
       "dad",
@@ -362,7 +362,7 @@
       "xursand",
       "😀",
       "object",
-      "I am happy."
+      "We are happy today."
     ],
     [
       "tired",
@@ -543,7 +543,7 @@
       "sumka",
       "🎒",
       "object",
-      "My bag is red."
+      "Where is your bag?"
     ],
     [
       "pen",
@@ -634,7 +634,7 @@
       "mushuk",
       "🐱",
       "object",
-      "She likes cats."
+      "I have a small cat."
     ],
     [
       "dog",
@@ -683,7 +683,7 @@
       "bir (unli tovush oldidan)",
       null,
       "object",
-      "She eats an apple."
+      "This is an orange."
     ],
     [
       "your",
@@ -1355,7 +1355,7 @@
       "devor",
       null,
       "object",
-      "There is a clock on the wall."
+      "The wall is white."
     ],
     [
       "food",

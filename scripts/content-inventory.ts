@@ -15,7 +15,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import {spokenTexts} from '../src/content/spoken';
 import {normalize} from '../src/lib/clipKey';
-import {tracks, hasItem} from '../src/content/index';
+import {tracks, hasItem, verbs} from '../src/content/index';
+import {agreementIssues, answerKeyIssues, baseVerbSet, duplicateExamples, englishTexts} from '../src/content/qa';
 
 const LEVELS = ['a1', 'a2', 'b1', 'b2', 'c1', 'c2'] as const;
 const root = process.cwd();
@@ -192,6 +193,28 @@ for (let i = 0; i < lessonTokens.length; i++) {
   }
 }
 
+// ---------- language QA: agreement, answer keys, duplicate examples ----------
+const baseVerbs = baseVerbSet(verbs);
+let agreementChecks = 0;
+let agreementErrors = 0;
+let answerKeyErrors = 0;
+for (const {id, data} of levels) {
+  const L = id.toUpperCase();
+  for (const {where, text} of englishTexts(data)) {
+    agreementChecks++;
+    for (const issue of agreementIssues(text, baseVerbs)) {
+      agreementErrors++;
+      errors.push(`${L} ${where}: agreement ${issue} in "${text}"`);
+    }
+  }
+  for (const issue of answerKeyIssues(data)) {
+    answerKeyErrors++;
+    errors.push(`${L} ${issue}`);
+  }
+}
+const dupExamples = duplicateExamples(levels.map(l => l.data));
+for (const d of dupExamples) warnings.push(`example "${d.text}" is used for ${d.headwords.join(', ')}`);
+
 // ---------- audio: spoken texts vs manifest vs files ----------
 const audioDir = path.join(root, 'public/audio/tts');
 const manifest = JSON.parse(fs.readFileSync(path.join(audioDir, 'manifest.json'), 'utf8')) as {voice?: string; model?: string; clips: Record<string, string>};
@@ -253,6 +276,10 @@ const report = {
   totals: {...totals, uniqueHeadwords: cumulative.size},
   referenceChecks,
   nearDuplicateLessons: nearDuplicates,
+  agreementChecks,
+  agreementErrors,
+  answerKeyErrors,
+  duplicateExamples: dupExamples.length,
   audio,
   errors,
   warnings,
@@ -265,6 +292,7 @@ if (asJson) {
   console.table(rows);
   console.log('Totals:', JSON.stringify(report.totals));
   console.log(`Reference checks: ${referenceChecks}, near-duplicate lesson pairs: ${nearDuplicates}`);
+  console.log(`Language QA: ${agreementChecks} texts, ${agreementErrors} agreement errors, ${answerKeyErrors} answer-key errors, ${dupExamples.length} reused examples`);
   console.log('Audio:', JSON.stringify(audio));
   console.log(`\nWarnings (${warnings.length}):`);
   for (const w of warnings.slice(0, 60)) console.log('  - ' + w);
