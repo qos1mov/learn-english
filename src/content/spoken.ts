@@ -10,16 +10,12 @@ import {TENSES} from './tenses';
 import {labChunks} from './labData';
 import {normalize} from '../lib/clipKey';
 import {STAGE_A, STAGE_B} from './placementTest';
-import a1 from './levels/a1.json';
-import a2 from './levels/a2.json';
-import b1 from './levels/b1.json';
-import b2 from './levels/b2.json';
-import c1 from './levels/c1.json';
-import c2 from './levels/c2.json';
+import {content} from './store';
+import {LEVEL_IDS} from './levelSchema';
 
 type LevelListening = {listening?: {transcript: {text: string}[]}[]};
 /** Level listening dialogues (exam screen): every line gets its own clip. */
-const LEVEL_LISTENING = [a1, a2, b1, b2, c1, c2] as unknown as LevelListening[];
+const LEVEL_LISTENING = LEVEL_IDS.map(id => content().levels[id]) as unknown as LevelListening[];
 
 export function spokenTexts(): string[] {
   const out: string[] = [];

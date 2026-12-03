@@ -1,3 +1,4 @@
+import {level as storedLevel} from './store';
 import type {GrammarRole, Track} from './types';
 
 export type LevelId = 'a1' | 'a2' | 'b1' | 'b2' | 'c1' | 'c2';
@@ -157,20 +158,7 @@ export interface RawCurriculum {
   units: RawUnit[];
 }
 
-/** Lazily loads a single CEFR level's full content (skills + exam) so initial page load stays fast. */
+/** One CEFR level's full content (skills + exam), from the content release loaded at start. */
 export async function loadLevelContent(level: LevelId): Promise<LevelContent> {
-  switch (level) {
-    case 'a1':
-      return (await import('./levels/a1.json')).default as unknown as LevelContent;
-    case 'a2':
-      return (await import('./levels/a2.json')).default as unknown as LevelContent;
-    case 'b1':
-      return (await import('./levels/b1.json')).default as unknown as LevelContent;
-    case 'b2':
-      return (await import('./levels/b2.json')).default as unknown as LevelContent;
-    case 'c1':
-      return (await import('./levels/c1.json')).default as unknown as LevelContent;
-    case 'c2':
-      return (await import('./levels/c2.json')).default as unknown as LevelContent;
-  }
+  return storedLevel(level);
 }

@@ -1,21 +1,16 @@
-import rawTrack from './levels/track.json';
-import a1 from './levels/a1.json';
-import a2 from './levels/a2.json';
-import b1 from './levels/b1.json';
-import b2 from './levels/b2.json';
-import c1 from './levels/c1.json';
-import c2 from './levels/c2.json';
+import {content} from './store';
+import {LEVEL_IDS} from './levelSchema';
 import {regularPast} from './inflect';
 import {build, card, form, formula, gap, hear, listen, pick, typeIt} from './helpers';
-import type {LevelContent, RawCurriculum, RawEx, RawWord, RawVerb} from './levelSchema';
+import type {RawCurriculum, RawEx, RawWord, RawVerb} from './levelSchema';
 import type {Exercise, Track, Unit, Verb, Word} from './types';
 
 export type {RawCurriculum};
 
-const LEVEL_FILES = [a1, a2, b1, b2, c1, c2] as unknown as LevelContent[];
+const LEVEL_FILES = LEVEL_IDS.map(id => content().levels[id]);
 
 const rawCurriculum: RawCurriculum = {
-  track: rawTrack as RawCurriculum['track'],
+  track: content().track as RawCurriculum['track'],
   words: LEVEL_FILES.flatMap(l => l.words) as RawWord[],
   verbs: LEVEL_FILES.flatMap(l => l.verbs) as RawVerb[],
   units: LEVEL_FILES.flatMap(l => l.units),
