@@ -18,6 +18,9 @@ function Probe({id}: {id: string}) {
   );
 }
 
+/** The first lesson of the course, read from content so a reorder cannot desync it. */
+const FIRST_LESSON = getTrack('g1').units[0].lessons[0].id;
+
 const mount = (id = 'abdulloh') =>
   render(
     <ProgressProvider>
@@ -57,7 +60,7 @@ describe('progress store', () => {
     const saved = stored('abdulloh');
     expect(saved.streak.current).toBe(1);
     expect(saved.xp).toBeGreaterThan(0);
-    expect(saved.completed['g1-qc-1']).toBeTruthy();
+    expect(saved.completed[FIRST_LESSON]).toBeTruthy();
     expect(Object.keys(saved.items).length).toBeGreaterThan(0);
     expect(screen.getByTestId('probe').textContent).toBe(`abdulloh: streak 1, xp ${saved.xp}, done 1`);
 
@@ -92,7 +95,7 @@ describe('progress store', () => {
       api!.completeSession('abdulloh', perfectFirstLesson(), '2026-05-02');
     });
     expect(stored('abdulloh').streak.current).toBe(2);
-    expect(stored('abdulloh').completed['g1-qc-1'].times).toBe(3);
+    expect(stored('abdulloh').completed[FIRST_LESSON].times).toBe(3);
   });
 
   it('does not crash on broken saved data, and starts fresh', () => {

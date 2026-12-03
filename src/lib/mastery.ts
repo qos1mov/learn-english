@@ -34,30 +34,30 @@ export function isUnitMastered(unit: Unit, progress: LearnerProgress): boolean {
   if (unit.lessons.length === 0) return false;
   const allCompleted = unit.lessons.every(l => Boolean(progress.completed[l.id]));
   if (!allCompleted) return false;
-  return unitAverageAccuracy(unit, progress) >= MASTERY_THRESHOLD;
+  return unitAverageAccuracy(unit, progress) >= MASTERY_THRESHOLD - 1e-9;
 }
 
 /**
  * Returns the ordered list of unlocked units in `track`.
- * `g1-u1` (and the first ready unit) is always open; each subsequent unit
+ * The first ready unit is always open; each subsequent unit
  * unlocks ONLY when the previous unit is mastered (>= 80% average accuracy).
  */
 export function unlockedUnits(track: Track, progress: LearnerProgress): Unit[] {
   const units = readyUnits(track);
   const unlocked: Unit[] = [];
 
+  let chain = true;
   for (let i = 0; i < units.length; i++) {
     const unit = units[i];
-    if (i === 0 || unit.id === 'g1-u1') {
+    if (i === 0) {
       unlocked.push(unit);
       continue;
     }
-    const prev = units[i - 1];
-    if (isUnitMastered(prev, progress)) {
-      unlocked.push(unit);
-    } else {
-      break;
-    }
+    // A unit opens when every earlier unit is mastered, or when the learner already
+    // finished one of its lessons (saved progress never loses access after a reorder).
+    chain = chain && isUnitMastered(units[i - 1], progress);
+    const started = unit.lessons.some(l => Boolean(progress.completed[l.id]));
+    if (chain || started) unlocked.push(unit);
   }
 
   return unlocked;

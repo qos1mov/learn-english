@@ -50,14 +50,14 @@ describe('mastery', () => {
     expect(isUnitMastered(u1, p)).toBe(true);
   });
 
-  it('keeps g1-u1 always unlocked and unlocks next units only after >= 80% mastery', () => {
+  it('keeps the first unit always unlocked and unlocks next units only after >= 80% mastery', () => {
     const units = readyUnits(g1);
     expect(units.length).toBeGreaterThanOrEqual(2);
 
     const p = emptyProgress('u1', 'g1');
     const initial = unlockedUnits(g1, p);
     expect(initial.map(u => u.id)).toEqual([units[0].id]);
-    expect(initial[0].id).toBe('g1-u1');
+    expect(initial[0].id).toBe('g1-a1-u0');
 
     // Complete u1 at 70% -> u2 still locked
     for (const l of units[0].lessons) {
