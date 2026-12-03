@@ -72,7 +72,7 @@ async function rpc(deps: Required<Omit<RepoDeps, 'cache'>>, fn: string, args: ob
 }
 
 /** Fetches the manifest and all six levels in parallel and checks the shape before it is used. */
-async function fetchRelease(deps: Required<Omit<RepoDeps, 'cache'>>): Promise<ContentRelease> {
+export async function fetchRelease(deps: Required<Omit<RepoDeps, 'cache'>>): Promise<ContentRelease> {
   const [manifest, ...levels] = await Promise.all([
     rpc(deps, 'le_content_manifest') as Promise<{version: number; track: unknown; banks: Record<string, unknown[]>}>,
     ...LEVEL_IDS.map(id => rpc(deps, 'le_level_content', {p_level: id}) as Promise<LevelContent>),

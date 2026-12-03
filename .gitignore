@@ -10,3 +10,4 @@ dist-demo
 supabase/.temp
 .vercel
 .env*
+.cache/

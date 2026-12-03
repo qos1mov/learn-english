@@ -27,3 +27,8 @@ if (typeof HTMLDialogElement !== 'undefined' && !HTMLDialogElement.prototype.sho
     this.dispatchEvent(new Event('close'));
   };
 }
+
+import {loadSnapshot} from './content';
+
+// Tests read the same content release learners get (npm run content:pull).
+loadSnapshot();
