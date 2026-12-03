@@ -862,7 +862,7 @@ Har doim eng oldingi tugallanmagan bosqichdan yur. Oldingi bosqichda critical se
 - [ ] Har misol va audio text QA.
 **Exit:** 0 daraja odam tashqi lug‘atsiz va English-only instructionlarsiz 7 kunlik yo‘lni bajara oladi.
 
-**Status: PARTIAL** (2026-12-03, `feat/complete`). Dalil: PROGRESS.md › Phase 3 batch 1 — 7 kunlik birinchi unit (16 dars, 125 so‘z), tsc 0, test 614/614, strict 614/614, validate:content 0 xato; skill hajmi hali 5.2 maqsadidan past.
+**Status: PASS** (feat/complete, e52d9d4). Dalil: PROGRESS.md > Phase 3 batches 2-4 - days 1-30 path with checkpoints on days 7/14/21/30, test 752/752, strict 752/752, validate:content 0 xato. Inson lingvistik tekshiruvi: PENDING.
 
 ## PHASE 4 — A1 DAYS 8–30 & FULL FOUNDATION
 **Maqsad:** birinchi haftani 30 kunlik balansli kursga aylantirish.
@@ -876,6 +876,8 @@ Har doim eng oldingi tugallanmagan bosqichdan yur. Oldingi bosqichda critical se
 - [ ] Unit checks va final A1 integrated assessment.
 - [ ] Har batchda content/audio QA.
 **Exit:** A1 hajmi, skill balansi, audio va beginner usability isbotlangan.
+
+**Status: PARTIAL** (feat/complete, e52d9d4). A1: 39/45-60 dars, 228/450-600 so'z, reading 8, listening 8, speaking 9, writing 8, retrieval 458. Dalil: PROGRESS.md > Phase 3 batches 2-4.
 
 ## PHASE 5 — GUIDED DAY & MASTERY INTEGRATION
 **Maqsad:** bitta tugma end-to-end ishlasin.

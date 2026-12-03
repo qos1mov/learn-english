@@ -120,6 +120,24 @@ Notes:
 - Gates at 9107bca: tsc 0; npm test 614/614 (41 files); STRICT_CLIPS=1 614/614; validate:content 0 errors, 0 warnings.
 - Phase 3 status: PARTIAL. Days 1-7 exist; A1 reading/listening/speaking/writing and vocabulary remain far below the section 5.2 ranges.
 
+
+### Phase 3 batches 2-4 (commits 342b057, 9588235, e52d9d4)
+
+Measured by `npm run validate:content` after each batch:
+
+| Batch | Commit | A1 units | A1 lessons | A1 headwords | Reading | Listening | Speaking | Writing | Retrieval | Clips |
+|---|---|---|---|---|---|---|---|---|---|---|
+| days 1-7 | 9107bca | 5 | 16 | 125 | 2 | 2 | 3 | 2 | 176 | 990 |
+| days 8-14 | 342b057 | 6 | 23 | 161 | 4 | 4 | 5 | 4 | 259 | 1084 |
+| days 15-21 | 9588235 | 7 | 30 | 203 | 6 | 6 | 7 | 6 | 351 | 1189 |
+| days 22-30 | e52d9d4 | 8 | 39 | 228 | 8 | 8 | 9 | 8 | 458 | 1254 |
+
+- Gates on e52d9d4: tsc 0; npm test 752/752; STRICT_CLIPS=1 752/752; validate:content 0 errors, 0 warnings; audio 1254 texts / 1254 manifest / 1254 files, 0 missing, orphan, zero-byte or shared; every new clip decodes with ffprobe (94 + 105 + 67, 0 bad).
+- e52d9d4 moves 14 everyday headwords from A2 to A1 (breakfast, dinner, drink, egg, get up, have, live, milk, read, rice, sleep, wash, water, write), each re-authored with an A1 example; 2 clips of the old A2 example texts were removed by the generator. A2 is now 13 lessons, 85 headwords.
+- Each batch was applied by a script that refuses higher-level headwords, lessons outside 8-12 exercises, answers not in options, unknown references, reading quotes not in their paragraph and bad listening line indexes.
+- Checkpoints: day 7 (g1-a1-0-7), day 14 (g1-a1-1-7), day 21 (g1-a1-2-7), day 30 (g1-a1-5-9).
+- Not done: section 5.2 ranges (lessons 39/45-60, headwords 228/450-600, reading 8/20-25, listening 8/25-35, speaking 9/25-35, writing 8/20-25, retrieval 458/500+); pronunciation and alphabet drills; agreement and near-duplicate checks in the validator. Human linguistic review of every new A1 item: PENDING (agent review only).
+
 ## Traceability matrix
 
 Status per ROADMAP section 20: PASS (exit gate proven with evidence), PARTIAL (some code exists or some items done, gate not proven), BLOCKED (external dependency), NOT STARTED. "Exists" means code was found but not yet verified against the requirement.
