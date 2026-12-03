@@ -4,7 +4,9 @@ import {AiError, type AiProvider, type SpeakingInput, type WritingInput} from '.
 export const OLLAMA_URL = 'https://ollama.com/api/chat';
 /** Verified against GET https://ollama.com/api/tags. Override with OLLAMA_MODEL. */
 export const DEFAULT_MODEL = 'gpt-oss:120b';
-export const TIMEOUT_MS = 30_000;
+export const TIMEOUT_MS = 20_000;
+/** Whole request budget incl. one retry; stays under the 45 s client timer and Vercel maxDuration 60. */
+export const TOTAL_BUDGET_MS = 42_000;
 
 export interface OllamaOptions {
   apiKey: string;
@@ -113,8 +115,9 @@ export function createOllamaProvider(opts: OllamaOptions): AiProvider {
     parse: (content: unknown, modelName: string) => T | null,
     signal?: AbortSignal,
   ): Promise<T> {
+    const started = Date.now();
     let r = await once(systemPrompt, userPrompt, parse, signal);
-    if (!r.feedback && r.retryable) {
+    if (!r.feedback && r.retryable && Date.now() - started + 400 + timeoutMs <= TOTAL_BUDGET_MS) {
       await sleep(400);
       r = await once(systemPrompt, userPrompt, parse, signal);
     }

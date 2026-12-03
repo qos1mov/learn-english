@@ -67,7 +67,7 @@ const band = (n: number) => n.toFixed(1);
 
 function resetTime(iso: string): string {
   const d = new Date(iso);
-  return Number.isNaN(d.getTime()) ? 'tomorrow' : new Intl.DateTimeFormat(undefined, {weekday: 'short', hour: '2-digit', minute: '2-digit'}).format(d);
+  return Number.isNaN(d.getTime()) ? 'ertaga' : new Intl.DateTimeFormat('uz-Latn-UZ', {weekday: 'short', hour: '2-digit', minute: '2-digit', hour12: false}).format(d);
 }
 
 function promptForServer(p: SpeakingPrompt): string {
@@ -81,40 +81,50 @@ function ErrorNote({error, onRetry}: {error: FeedbackError; onRetry: () => void}
   let retry = false;
   switch (error.error) {
     case 'demo':
-      title = 'AI feedback is not available in demo mode';
-      body = 'Demo rejimida AI baholash mavjud emas. Sign in on the live app to get IELTS Speaking feedback.';
+      title = 'Demo rejimida AI baholash mavjud emas';
+      body = 'Fikr-mulohaza olish uchun ilovaga kiring.';
       break;
     case 'unauthorized':
-      title = 'Please sign in again';
-      body = 'Your session has expired. Log out on the Me tab and sign in again.';
+      title = 'Qaytadan kirishingiz kerak';
+      body = 'Sessiya muddati tugagan. Qaytadan kiring.';
       break;
     case 'not_configured':
-      title = 'AI feedback is not set up yet';
-      body = 'The speaking feedback service is not configured on this server.';
+      title = 'AI baholash hali sozlanmagan';
+      body = 'Namuna javob bilan o‘zingizni tekshirib ko‘ring.';
       break;
     case 'rate_limited':
-      title = 'Daily feedback limit reached';
-      body = `You have used all ${error.limit || 'your'} feedback requests for today. You can ask again from ${resetTime(error.resetsAt)}.`;
+      title = 'Bugungi limit tugadi';
+      body = `${error.limit ? `Bugun ${error.limit} ta so‘rovdan foydalandingiz.` : 'Bugungi barcha so‘rovlardan foydalandingiz.'} ${resetTime(error.resetsAt)} dan keyin yana so‘rashingiz mumkin.`;
       break;
     case 'invalid_input':
-      title = 'This response cannot be checked';
-      body = `A speaking response needs ${SPEAKING_MIN_WORDS}–${SPEAKING_MAX_WORDS} words.`;
+      title = 'Bu javobni tekshirib bo‘lmaydi';
+      body = `Javob ${SPEAKING_MIN_WORDS}–${SPEAKING_MAX_WORDS} so‘zdan iborat bo‘lishi kerak.`;
       break;
     case 'invalid_response':
-      title = 'The feedback could not be checked';
-      body = 'The AI replied with something we could not verify, so nothing is shown. Try again.';
+      title = 'Fikr-mulohazani tekshirib bo‘lmadi';
+      body = 'AI javobini tasdiqlab bo‘lmadi, shuning uchun hech narsa ko‘rsatilmadi. Qayta urinib ko‘ring.';
+      retry = true;
+      break;
+    case 'unavailable':
+      title = 'AI xizmati hozir ishlamayapti';
+      body = 'Bir ozdan so‘ng qayta urinib ko‘ring yoki namuna javob bilan solishtiring.';
+      retry = true;
+      break;
+    case 'timeout':
+      title = 'Javob juda uzoq kutildi';
+      body = 'Qayta urinib ko‘ring.';
       retry = true;
       break;
     default:
-      title = 'Could not reach the feedback service';
-      body = 'Check your connection and try again.';
+      title = 'Fikr-mulohaza xizmatiga ulanib bo‘lmadi';
+      body = 'Internet aloqasini tekshirib, qayta urinib ko‘ring.';
       retry = true;
   }
   return (
     <div className="writing-note" role="alert">
       <p className="writing-note-title">{title}</p>
       <p>{body}</p>
-      {retry ? <Button label="Try again" variant="secondary" size="lg" onClick={onRetry} /> : null}
+      {retry ? <Button label="Qayta urinish" variant="secondary" size="lg" onClick={onRetry} /> : null}
     </div>
   );
 }

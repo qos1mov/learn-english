@@ -107,7 +107,7 @@ export function isSpeakingFeedback(v: unknown): v is SpeakingFeedback {
 
 export type SpeakingFeedbackResult =
   | {ok: true; feedback: SpeakingFeedback; usage?: {used: number; limit: number; resetsAt: string}}
-  | {ok: false; error: 'demo' | 'unauthorized' | 'not_configured' | 'invalid_input' | 'invalid_response' | 'unavailable' | 'network'}
+  | {ok: false; error: 'demo' | 'unauthorized' | 'not_configured' | 'invalid_input' | 'invalid_response' | 'unavailable' | 'timeout' | 'network'}
   | {ok: false; error: 'rate_limited'; limit: number; resetsAt: string};
 
 export interface SpeakingRequest {
@@ -139,7 +139,11 @@ export async function requestSpeakingFeedback(
   if (!token) return {ok: false, error: 'unauthorized'};
 
   const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), CLIENT_TIMEOUT_MS);
+  let timedOut = false;
+  const timer = setTimeout(() => {
+    timedOut = true;
+    controller.abort();
+  }, CLIENT_TIMEOUT_MS);
   const onAbort = () => controller.abort();
   signal?.addEventListener('abort', onAbort, {once: true});
   let res: Response;
@@ -151,7 +155,7 @@ export async function requestSpeakingFeedback(
       signal: controller.signal,
     });
   } catch {
-    return {ok: false, error: 'network'};
+    return {ok: false, error: timedOut ? 'timeout' : 'network'};
   } finally {
     clearTimeout(timer);
     signal?.removeEventListener('abort', onAbort);
@@ -179,6 +183,8 @@ export async function requestSpeakingFeedback(
       return {ok: false, error: 'invalid_input'};
     case 429:
       return {ok: false, error: 'rate_limited', limit: typeof b.limit === 'number' ? b.limit : 0, resetsAt: typeof b.resetsAt === 'string' ? b.resetsAt : ''};
+    case 504:
+      return {ok: false, error: 'timeout'};
     case 502:
       return {ok: false, error: b.error === 'ai_invalid_response' ? 'invalid_response' : 'unavailable'};
     case 503:

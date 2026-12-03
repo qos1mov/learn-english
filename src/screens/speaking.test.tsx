@@ -90,14 +90,14 @@ describe('IELTS Speaking screen', () => {
     await act(async () => {
       fireEvent.click(submitBtn());
     });
-    expect(await screen.findByRole('alert')).toHaveTextContent('AI feedback is not available in demo mode');
+    expect(await screen.findByRole('alert')).toHaveTextContent('Demo rejimida AI baholash mavjud emas');
     expect(screen.queryByText(/Taxminiy baho/)).not.toBeInTheDocument();
 
     mockRequest.mockResolvedValue({ok: false, error: 'rate_limited', limit: 10, resetsAt: '2026-12-04T00:00:00Z'});
     await act(async () => {
       fireEvent.click(submitBtn());
     });
-    expect(await screen.findByRole('alert')).toHaveTextContent('Daily feedback limit reached');
+    expect(await screen.findByRole('alert')).toHaveTextContent('Bugun 10 ta so‘rovdan foydalandingiz');
   });
 
   it('renders 4-criteria feedback and plays Band 9.0 sample answer via speech.ts', async () => {

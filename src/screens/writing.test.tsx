@@ -122,8 +122,8 @@ describe('IELTS Writing screen', () => {
       fireEvent.click(submitBtn());
     });
     const alert = await screen.findByRole('alert');
-    expect(alert).toHaveTextContent('Daily feedback limit reached');
-    expect(alert).toHaveTextContent('all 10 feedback requests');
+    expect(alert).toHaveTextContent('Bugungi limit tugadi');
+    expect(alert).toHaveTextContent('Bugun 10 ta so‘rovdan foydalandingiz');
     expect(screen.queryByText(/Taxminiy baho/)).not.toBeInTheDocument();
   });
 
@@ -135,7 +135,7 @@ describe('IELTS Writing screen', () => {
     await act(async () => {
       fireEvent.click(submitBtn());
     });
-    await waitFor(() => expect(screen.getByRole('alert')).toHaveTextContent('AI feedback is not set up yet'));
+    await waitFor(() => expect(screen.getByRole('alert')).toHaveTextContent('AI baholash hali sozlanmagan'));
     expect(screen.queryByText(/Taxminiy baho/)).not.toBeInTheDocument();
   });
 
