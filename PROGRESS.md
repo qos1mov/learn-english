@@ -430,3 +430,9 @@ CI (ci.yml) runs tsc, npm test, build, bundle secret grep and DB tests; it does 
 - reviewExercisesFor now orders reviews with prioritizedReviews.
 - Gates: Tests 935 passed (935); STRICT_CLIPS Tests 935 passed (935); validate:content 0 errors; build 0; dist secret hits 0.
 - Still open in Phase 5: Bilmayman button in ReviewSession, return plan on Home, report-from-records test. Phases 6-11 and sections 22-24 not started.
+
+## Content-to-DB migration - baseline (2026-12-03)
+
+- Rollback tag pre-content-db at 1c5f79f.
+- Baseline: tsc 0; npm test 943/943; STRICT_CLIPS 943/943; validate:content 0 errors 0 warnings; build 0, largest chunk 311.05 kB; 1947 clips; 16192 source lines.
+- Inventory: docs/content-db/INVENTORY.md.
