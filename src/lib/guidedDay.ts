@@ -3,6 +3,7 @@ import {LEVEL_IDS, type LevelId} from '../content/levelSchema';
 import type {Track} from '../content/types';
 import {diffDays, type DayKey} from './dates';
 import {dueItems} from './srs';
+import {ieltsUnlocked} from './ieltsGate';
 import type {LearnerProgress} from '../state/model';
 import {readJSON, writeJSON} from '../state/storage';
 
@@ -159,6 +160,8 @@ export function buildGuidedDayPlan(progress: LearnerProgress, track: Track, toda
 
   const level = inferLearnerLevel(progress, track);
   const levelLabel = level.toUpperCase();
+  // Below B2 the IELTS screens are locked: send skill steps to the level exercises instead.
+  const ielts = ieltsUnlocked(level);
 
   // Alternate production between writing and speaking by calendar day parity.
   const dayParity = Math.abs(diffDays('2026-01-01', today)) % 2;
@@ -205,7 +208,7 @@ export function buildGuidedDayPlan(progress: LearnerProgress, track: Track, toda
       titleUz: `Tinglab tushunish (${levelLabel})`,
       subtitleUz: `${levelLabel} darajasiga mos audio matn va savollar`,
       minutes: 6,
-      route: '/listening',
+      route: ielts ? '/listening' : '/exam',
       meta: {level},
     },
     {
@@ -214,7 +217,7 @@ export function buildGuidedDayPlan(progress: LearnerProgress, track: Track, toda
       titleUz: `O'qib tushunish (${levelLabel})`,
       subtitleUz: `${levelLabel} darajasiga mos matn va dalil topish mashqi`,
       minutes: 7,
-      route: '/reading',
+      route: ielts ? '/reading' : '/exam',
       meta: {level},
     },
     {
@@ -226,7 +229,7 @@ export function buildGuidedDayPlan(progress: LearnerProgress, track: Track, toda
           ? 'Bugungi faol ishlab chiqarish: qisqa insho yoki xat yozish'
           : 'Bugungi faol ishlab chiqarish: ovoz chiqarib javob berish',
       minutes: 8,
-      route: productionKind === 'writing' ? '/writing' : '/speaking',
+      route: productionKind === 'writing' ? '/writing' : ielts ? '/speaking' : '/exam',
       meta: {level, productionKind},
     },
   ];

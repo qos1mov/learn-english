@@ -190,7 +190,7 @@ export function GuidedDayScreen() {
                   href={`${base}${step.route}`}
                 />
                 <Button
-                  label={isDone ? 'Bajarildi ✓' : 'Tugatdim'}
+                  label={isDone ? 'Bajarildi' : 'Tugatdim'}
                   variant={isDone ? 'secondary' : 'ghost'}
                   size="md"
                   onClick={() => handleToggleDone(step)}

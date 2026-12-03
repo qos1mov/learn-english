@@ -1,6 +1,6 @@
 import {beforeEach, describe, expect, it} from 'vitest';
 import {g1} from '../content/tracks';
-import {allLessons} from '../content/index';
+import {allLessons, unitOfLesson} from '../content/index';
 import {emptyProgress} from '../state/model';
 import {newItem} from './srs';
 import {
@@ -26,6 +26,20 @@ describe('guidedDay', () => {
     expect(plan.steps.map(s => s.order)).toEqual([1, 2, 3, 4, 5]);
     expect(plan.steps[0].route).toBe('/review');
     expect(plan.steps[1].route).toMatch(/^\/lesson\//);
+    // A1 learner: IELTS screens are locked below B2, so skill steps go to the level exercises.
+    expect(plan.steps[2].route).toBe('/exam');
+    expect(plan.steps[3].route).toBe('/exam');
+    expect(['/writing', '/exam']).toContain(plan.steps[4].route);
+  });
+
+  it('opens the IELTS listening and reading screens once the next lesson is B2', () => {
+    const p = emptyProgress('u1', 'g1');
+    const lessons = allLessons(g1);
+    const firstB2 = lessons.findIndex(l => /^B2\b/i.test(unitOfLesson(g1, l.id)?.level ?? ''));
+    expect(firstB2).toBeGreaterThan(0);
+    for (const l of lessons.slice(0, firstB2)) p.completed[l.id] = {day: '2026-12-01'} as never;
+    const plan = buildGuidedDayPlan(p, g1, '2026-12-02');
+    expect(plan.level).toBe('b2');
     expect(plan.steps[2].route).toBe('/listening');
     expect(plan.steps[3].route).toBe('/reading');
     expect(['/writing', '/speaking']).toContain(plan.steps[4].route);
