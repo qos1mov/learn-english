@@ -14,7 +14,12 @@ for pass in 1 2; do
   for f in supabase/migrations/*.sql; do "${PSQL[@]}" -f "$f"; done
   echo "migrations applied (pass $pass)"
 done
+URL="postgresql://postgres@/postgres?host=$DIR&port=$PORT"
+npx --no-install vite-node scripts/content-seed.ts > "$DIR/seed.sql"
+for pass in 1 2; do "${PSQL[@]}" -f "$DIR/seed.sql" >/dev/null; done
+echo "content seeded (twice)"
 for t in supabase/tests/*.sql; do
   [ "$(basename "$t")" = 00_harness.sql ] && continue
   "${PSQL[@]}" -f "$t"
 done
+CONTENT_DB_URL="$URL" npx --no-install vite-node scripts/content-parity.ts
