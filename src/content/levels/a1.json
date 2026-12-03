@@ -29,6 +29,118 @@
   },
   "words": [
     [
+      "hello",
+      "salom",
+      null,
+      null,
+      "Hello! My name is Aziz."
+    ],
+    [
+      "hi",
+      "salom (do'stlarga)",
+      null,
+      null,
+      "Hi, Madina!"
+    ],
+    [
+      "goodbye",
+      "xayr",
+      null,
+      null,
+      "Goodbye, Ali!"
+    ],
+    [
+      "good morning",
+      "xayrli tong",
+      null,
+      null,
+      "Good morning, teacher!"
+    ],
+    [
+      "thank you",
+      "rahmat",
+      null,
+      null,
+      "Thank you, Madina."
+    ],
+    [
+      "please",
+      "iltimos",
+      null,
+      null,
+      "Please sit down."
+    ],
+    [
+      "sorry",
+      "kechirasiz, uzr",
+      null,
+      null,
+      "Sorry, I am late."
+    ],
+    [
+      "name",
+      "ism",
+      null,
+      "object",
+      "My name is Dilnoza."
+    ],
+    [
+      "what",
+      "nima",
+      null,
+      null,
+      "What is your name?"
+    ],
+    [
+      "how",
+      "qanday",
+      null,
+      null,
+      "How are you?"
+    ],
+    [
+      "yes",
+      "ha",
+      null,
+      null,
+      "Yes, I am a student."
+    ],
+    [
+      "no",
+      "yo'q",
+      null,
+      null,
+      "No, I am not a teacher."
+    ],
+    [
+      "fine",
+      "yaxshi (holat)",
+      null,
+      null,
+      "I am fine, thank you."
+    ],
+    [
+      "student",
+      "o'quvchi, talaba",
+      null,
+      "object",
+      "I am a student."
+    ],
+    [
+      "man",
+      "erkak",
+      null,
+      "subject",
+      "This man is my father."
+    ],
+    [
+      "woman",
+      "ayol",
+      null,
+      "subject",
+      "This woman is my mother."
+    ],
+    [
       "basketball",
       "basketbol",
       "🏀",
@@ -789,6 +901,522 @@
     ]
   ],
   "units": [
+    {
+      "id": "g1-a1-u0",
+      "title": "Hello! Birinchi hafta",
+      "role": "subject",
+      "description": "Greetings, your name, I am / you are / he is, numbers 1-5, this and that.",
+      "explanationUz": "Birinchi hafta: salomlashish, o'zingizni tanishtirish (My name is..., I am...), am / is / are, 1 dan 5 gacha sonlar, this / that va a / an.",
+      "lessons": [
+        {
+          "id": "g1-a1-0-1",
+          "title": "Hello! Salomlashish",
+          "minutes": 8,
+          "newItems": [
+            "w-hello",
+            "w-hi",
+            "w-goodbye",
+            "w-good-morning"
+          ],
+          "formula": {
+            "title": "Hello · Hi · Goodbye",
+            "parts": "Hello:s Aziz:o",
+            "examples": [
+              "Hello! / Hi!",
+              "Good morning, teacher!",
+              "Goodbye, Ali!"
+            ],
+            "note": "'Hi' — do'stlarga, 'Hello' — hammaga. 'Good morning' ertalab aytiladi."
+          },
+          "exercises": [
+            [
+              "card",
+              "w-hello"
+            ],
+            [
+              "listen",
+              "w-hello"
+            ],
+            [
+              "card",
+              "w-goodbye"
+            ],
+            [
+              "pick",
+              "w-goodbye"
+            ],
+            [
+              "card",
+              "w-good-morning"
+            ],
+            [
+              "listen",
+              "w-good-morning"
+            ],
+            [
+              "pick",
+              "w-hi"
+            ],
+            [
+              "hear",
+              "Good morning!",
+              "Qachon aytiladi?",
+              "ertalab",
+              [
+                "ertalab",
+                "kechqurun",
+                "tunda"
+              ]
+            ]
+          ]
+        },
+        {
+          "id": "g1-a1-0-2",
+          "title": "Rahmat, iltimos, kechirasiz",
+          "minutes": 8,
+          "newItems": [
+            "w-thank-you",
+            "w-please",
+            "w-sorry",
+            "w-yes",
+            "w-no"
+          ],
+          "formula": {
+            "title": "Thank you · Please · Sorry",
+            "parts": "Thank_you:s teacher:o",
+            "examples": [
+              "Thank you, Madina.",
+              "Please sit down.",
+              "Sorry, I am late."
+            ],
+            "note": "'Please' — iltimos, 'Sorry' — kechirasiz. Javob: 'Yes' (ha) yoki 'No' (yo'q)."
+          },
+          "exercises": [
+            [
+              "card",
+              "w-thank-you"
+            ],
+            [
+              "listen",
+              "w-thank-you"
+            ],
+            [
+              "card",
+              "w-please"
+            ],
+            [
+              "pick",
+              "w-please"
+            ],
+            [
+              "card",
+              "w-sorry"
+            ],
+            [
+              "pick",
+              "w-sorry"
+            ],
+            [
+              "card",
+              "w-yes"
+            ],
+            [
+              "card",
+              "w-no"
+            ],
+            [
+              "listen",
+              "w-no"
+            ]
+          ]
+        },
+        {
+          "id": "g1-a1-0-3",
+          "title": "My name is ...",
+          "minutes": 8,
+          "newItems": [
+            "w-name",
+            "w-what"
+          ],
+          "formula": {
+            "title": "My name is ...",
+            "parts": "My_name:s is:v Aziz:o",
+            "examples": [
+              "My name is Aziz.",
+              "What is your name?",
+              "My name is Madina."
+            ],
+            "note": "Ismni aytish: 'My name is ...'. So'rash: 'What is your name?'"
+          },
+          "exercises": [
+            [
+              "card",
+              "w-name"
+            ],
+            [
+              "listen",
+              "w-name"
+            ],
+            [
+              "card",
+              "w-what"
+            ],
+            [
+              "pick",
+              "w-what"
+            ],
+            [
+              "build",
+              "My_name:s is:v Aziz:o"
+            ],
+            [
+              "gap",
+              "My name ___ Madina.",
+              "is",
+              [
+                "is",
+                "am",
+                "are"
+              ]
+            ],
+            [
+              "hear",
+              "Hello! My name is Jasur.",
+              "Ismi nima?",
+              "Jasur",
+              [
+                "Aziz",
+                "Jasur",
+                "Ali"
+              ]
+            ],
+            [
+              "build",
+              "What:o is:v your_name:s",
+              {
+                "prompt": "Ismingiz nima?"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "g1-a1-0-4",
+          "title": "I am a student",
+          "minutes": 8,
+          "newItems": [
+            "w-student",
+            "w-fine",
+            "w-how"
+          ],
+          "formula": {
+            "title": "I am · You are",
+            "parts": "I:s am:v a_student:o",
+            "examples": [
+              "I am a student.",
+              "You are a teacher.",
+              "I am fine, thank you."
+            ],
+            "rows": [
+              "You:s are:v a_teacher:o"
+            ],
+            "note": "'I' bilan doim 'am', 'you' bilan doim 'are'. 'I is' deyilmaydi."
+          },
+          "exercises": [
+            [
+              "card",
+              "w-student"
+            ],
+            [
+              "pick",
+              "w-student"
+            ],
+            [
+              "card",
+              "w-teacher"
+            ],
+            [
+              "pick",
+              "w-teacher"
+            ],
+            [
+              "gap",
+              "I ___ a student.",
+              "am",
+              [
+                "am",
+                "is",
+                "are"
+              ]
+            ],
+            [
+              "gap",
+              "You ___ a teacher.",
+              "are",
+              [
+                "am",
+                "is",
+                "are"
+              ]
+            ],
+            [
+              "build",
+              "I:s am:v a_student:o"
+            ],
+            [
+              "card",
+              "w-fine"
+            ],
+            [
+              "listen",
+              "w-fine"
+            ],
+            [
+              "card",
+              "w-how"
+            ],
+            [
+              "hear",
+              "How are you? I am fine, thank you.",
+              "Ahvoli qanday?",
+              "yaxshi",
+              [
+                "yaxshi",
+                "xafa",
+                "charchagan"
+              ]
+            ]
+          ]
+        },
+        {
+          "id": "g1-a1-0-5",
+          "title": "He is my friend",
+          "minutes": 8,
+          "newItems": [
+            "w-man",
+            "w-woman"
+          ],
+          "formula": {
+            "title": "He is · She is",
+            "parts": "He:s is:v my_friend:o",
+            "examples": [
+              "He is my friend.",
+              "She is a teacher.",
+              "This woman is my mother."
+            ],
+            "rows": [
+              "She:s is:v a_teacher:o"
+            ],
+            "note": "'He' — u (erkak), 'she' — u (ayol). Ikkalasi bilan ham 'is' keladi."
+          },
+          "exercises": [
+            [
+              "card",
+              "w-friend"
+            ],
+            [
+              "pick",
+              "w-friend"
+            ],
+            [
+              "card",
+              "w-man"
+            ],
+            [
+              "pick",
+              "w-man"
+            ],
+            [
+              "card",
+              "w-woman"
+            ],
+            [
+              "pick",
+              "w-woman"
+            ],
+            [
+              "gap",
+              "He ___ my friend.",
+              "is",
+              [
+                "am",
+                "is",
+                "are"
+              ]
+            ],
+            [
+              "gap",
+              "She ___ a teacher.",
+              "is",
+              [
+                "am",
+                "is",
+                "are"
+              ]
+            ],
+            [
+              "build",
+              "She:s is:v my_friend:o"
+            ],
+            [
+              "hear",
+              "This man is a teacher.",
+              "Erkak kim?",
+              "o'qituvchi",
+              [
+                "o'qituvchi",
+                "o'quvchi",
+                "shifokor"
+              ]
+            ]
+          ]
+        },
+        {
+          "id": "g1-a1-0-6",
+          "title": "One, two, three, four, five",
+          "minutes": 8,
+          "newItems": [],
+          "formula": {
+            "title": "1 · 2 · 3 · 4 · 5",
+            "parts": "one:o two:o three:o four:o five:o",
+            "joiner": "·",
+            "examples": [
+              "I have one brother.",
+              "I have two sisters.",
+              "I am five years old."
+            ],
+            "note": "Yoshni aytish: 'I am five years old.'"
+          },
+          "exercises": [
+            [
+              "card",
+              "w-one"
+            ],
+            [
+              "listen",
+              "w-one"
+            ],
+            [
+              "card",
+              "w-two"
+            ],
+            [
+              "listen",
+              "w-two"
+            ],
+            [
+              "card",
+              "w-three"
+            ],
+            [
+              "pick",
+              "w-three"
+            ],
+            [
+              "card",
+              "w-four"
+            ],
+            [
+              "listen",
+              "w-four"
+            ],
+            [
+              "card",
+              "w-five"
+            ],
+            [
+              "pick",
+              "w-five"
+            ],
+            [
+              "hear",
+              "I am five years old.",
+              "Necha yoshda?",
+              "besh",
+              [
+                "uch",
+                "to'rt",
+                "besh"
+              ]
+            ]
+          ]
+        },
+        {
+          "id": "g1-a1-0-7",
+          "title": "This is a book, that is an apple",
+          "minutes": 8,
+          "newItems": [],
+          "formula": {
+            "title": "This is a ... · That is an ...",
+            "parts": "This:s is:v a_book:o",
+            "examples": [
+              "This is a book.",
+              "That is a pen.",
+              "This is an apple."
+            ],
+            "rows": [
+              "That:s is:v an_apple:o"
+            ],
+            "note": "Unli tovushdan oldin 'an' (an apple), undoshdan oldin 'a' (a book)."
+          },
+          "exercises": [
+            [
+              "card",
+              "w-this"
+            ],
+            [
+              "card",
+              "w-that"
+            ],
+            [
+              "pick",
+              "w-book"
+            ],
+            [
+              "pick",
+              "w-pen"
+            ],
+            [
+              "listen",
+              "w-apple"
+            ],
+            [
+              "gap",
+              "This is ___ apple.",
+              "an",
+              [
+                "a",
+                "an"
+              ]
+            ],
+            [
+              "gap",
+              "That is ___ pen.",
+              "a",
+              [
+                "a",
+                "an"
+              ]
+            ],
+            [
+              "build",
+              "This:s is:v a_book:o"
+            ],
+            [
+              "hear",
+              "Hello, Madina! This is my friend Ali.",
+              "Ali kim?",
+              "do'st",
+              [
+                "do'st",
+                "aka",
+                "o'qituvchi"
+              ]
+            ]
+          ]
+        }
+      ],
+      "level": "A1 · IELTS 3.5"
+    },
     {
       "id": "g1-u1",
       "title": "Quick check",
@@ -1687,7 +2315,11 @@
           "id": "a1-r1-q1",
           "type": "tfng",
           "prompt": "Jasur is ten years old.",
-          "options": ["True", "False", "Not Given"],
+          "options": [
+            "True",
+            "False",
+            "Not Given"
+          ],
           "answer": "True",
           "evidenceParagraphId": "p1",
           "evidenceQuote": "I am ten years old.",
@@ -1697,7 +2329,11 @@
           "id": "a1-r1-q2",
           "type": "mcq",
           "prompt": "What color is their dog?",
-          "options": ["black", "brown", "white"],
+          "options": [
+            "black",
+            "brown",
+            "white"
+          ],
           "answer": "brown",
           "evidenceParagraphId": "p2",
           "evidenceQuote": "We have a small brown dog.",
@@ -1707,7 +2343,11 @@
           "id": "a1-r1-q3",
           "type": "gap",
           "prompt": "In the evening, they eat bread and drink ___.",
-          "options": ["tea", "juice", "milk"],
+          "options": [
+            "tea",
+            "juice",
+            "milk"
+          ],
           "answer": "tea",
           "evidenceParagraphId": "p3",
           "evidenceQuote": "we eat bread and drink tea together.",
@@ -1737,7 +2377,11 @@
           "id": "a1-r2-q1",
           "type": "mcq",
           "prompt": "What color is Ali's bag?",
-          "options": ["blue", "red", "green"],
+          "options": [
+            "blue",
+            "red",
+            "green"
+          ],
           "answer": "red",
           "evidenceParagraphId": "p1",
           "evidenceQuote": "My friend Ali has a red bag.",
@@ -1747,7 +2391,11 @@
           "id": "a1-r2-q2",
           "type": "tfng",
           "prompt": "There are five books in the bag.",
-          "options": ["True", "False", "Not Given"],
+          "options": [
+            "True",
+            "False",
+            "Not Given"
+          ],
           "answer": "False",
           "evidenceParagraphId": "p2",
           "evidenceQuote": "I have three books, two pens, and one small box in my bag.",
@@ -1757,7 +2405,11 @@
           "id": "a1-r2-q3",
           "type": "gap",
           "prompt": "He has ___ apple for lunch.",
-          "options": ["a", "an", "two"],
+          "options": [
+            "a",
+            "an",
+            "two"
+          ],
           "answer": "an",
           "evidenceParagraphId": "p2",
           "evidenceQuote": "I also have an apple for lunch.",
@@ -1801,7 +2453,11 @@
           "id": "a1-l1-q1",
           "type": "mcq",
           "prompt": "What does the teacher ask the students to open?",
-          "options": ["their bags", "their books", "the boxes"],
+          "options": [
+            "their bags",
+            "their books",
+            "the boxes"
+          ],
           "answer": "their books",
           "transcriptLineIndex": 0,
           "explanationUz": "O'qituvchi birinchi gapda 'Please open your books' (Kitoblaringizni oching) deydi."
@@ -1810,7 +2466,11 @@
           "id": "a1-l1-q2",
           "type": "mcq",
           "prompt": "What color is Aziz's pen?",
-          "options": ["black", "red", "blue"],
+          "options": [
+            "black",
+            "red",
+            "blue"
+          ],
           "answer": "blue",
           "transcriptLineIndex": 2,
           "explanationUz": "Aziz 'my pen is blue' (mening ruchkam ko'k) deb javob beradi."
@@ -1819,7 +2479,11 @@
           "id": "a1-l1-q3",
           "type": "gap",
           "prompt": "There are ___ books on the desk.",
-          "options": ["three", "four", "five"],
+          "options": [
+            "three",
+            "four",
+            "five"
+          ],
           "answer": "four",
           "transcriptLineIndex": 4,
           "explanationUz": "Aziz kitoblarni sanab 'There are four books' (To'rtta kitob bor) deydi."
@@ -1856,7 +2520,11 @@
           "id": "a1-l2-q1",
           "type": "mcq",
           "prompt": "What animal does Sardor have?",
-          "options": ["a big dog", "a small cat", "a horse"],
+          "options": [
+            "a big dog",
+            "a small cat",
+            "a horse"
+          ],
           "answer": "a small cat",
           "transcriptLineIndex": 1,
           "explanationUz": "Sardor 'this is my small cat' (bu mening kichkina mushugim) deydi."
@@ -1865,7 +2533,11 @@
           "id": "a1-l2-q2",
           "type": "gap",
           "prompt": "Sardor wants an apple and some ___.",
-          "options": ["tea", "juice", "bread"],
+          "options": [
+            "tea",
+            "juice",
+            "bread"
+          ],
           "answer": "juice",
           "transcriptLineIndex": 3,
           "explanationUz": "Sardor 'I want an apple and some juice' (Men olma va sharbat xohlayman) deydi."
@@ -1874,7 +2546,11 @@
           "id": "a1-l2-q3",
           "type": "mcq",
           "prompt": "How many apples does Laylo have in her bag?",
-          "options": ["one", "two", "three"],
+          "options": [
+            "one",
+            "two",
+            "three"
+          ],
           "answer": "two",
           "transcriptLineIndex": 4,
           "explanationUz": "Laylo sumkasida ikkita olma ('two apples') borligini aytadi."
@@ -1955,7 +2631,11 @@
         "id": "a1-e1",
         "skill": "grammar",
         "prompt": "My parents ___ at home now.",
-        "options": ["am", "is", "are"],
+        "options": [
+          "am",
+          "is",
+          "are"
+        ],
         "correctIndex": 2,
         "explanationUz": "'My parents' ko'plikda (they) bo'lgani uchun 'are' ishlatiladi."
       },
@@ -1963,7 +2643,11 @@
         "id": "a1-e2",
         "skill": "grammar",
         "prompt": "She eats ___ orange every morning.",
-        "options": ["a", "an", "two"],
+        "options": [
+          "a",
+          "an",
+          "two"
+        ],
         "correctIndex": 1,
         "explanationUz": "'orange' so'zi unli tovush bilan boshlanadi, shuning uchun birlikda 'an orange' bo'ladi."
       },
@@ -1971,7 +2655,11 @@
         "id": "a1-e3",
         "skill": "grammar",
         "prompt": "There are three ___ on the desk.",
-        "options": ["box", "boxs", "boxes"],
+        "options": [
+          "box",
+          "boxs",
+          "boxes"
+        ],
         "correctIndex": 2,
         "explanationUz": "'-x' harfi bilan tugagan otlarga ko'plikda '-es' qo'shiladi: boxes."
       },
@@ -1979,7 +2667,11 @@
         "id": "a1-e4",
         "skill": "vocab",
         "prompt": "Which word is a color?",
-        "options": ["desk", "brown", "bread"],
+        "options": [
+          "desk",
+          "brown",
+          "bread"
+        ],
         "correctIndex": 1,
         "explanationUz": "'brown' — jigarrang degani (rang). 'desk' — parta, 'bread' — non."
       },
@@ -1987,7 +2679,11 @@
         "id": "a1-e5",
         "skill": "vocab",
         "prompt": "What is the opposite of 'big'?",
-        "options": ["small", "happy", "new"],
+        "options": [
+          "small",
+          "happy",
+          "new"
+        ],
         "correctIndex": 0,
         "explanationUz": "'big' (katta) so'zining ziddi 'small' (kichik)."
       },
@@ -1995,7 +2691,11 @@
         "id": "a1-e6",
         "skill": "reading",
         "prompt": "Read: 'This is my desk. I have two blue pens and one red book.' How many pens are there?",
-        "options": ["one", "two", "three"],
+        "options": [
+          "one",
+          "two",
+          "three"
+        ],
         "correctIndex": 1,
         "explanationUz": "Matnda 'two blue pens' (ikkita ko'k ruchka) deyilgan."
       },
@@ -2003,7 +2703,11 @@
         "id": "a1-e7",
         "skill": "reading",
         "prompt": "Read: 'Ali is my friend. He is tired now, so he goes to bed.' How does Ali feel?",
-        "options": ["hungry", "tired", "happy"],
+        "options": [
+          "hungry",
+          "tired",
+          "happy"
+        ],
         "correctIndex": 1,
         "explanationUz": "Matnda 'He is tired now' (U hozir charchagan) deb yozilgan."
       },
@@ -2011,7 +2715,11 @@
         "id": "a1-e8",
         "skill": "listening",
         "prompt": "Listen: 'Is that your hat?' — 'No, my hat is white. That hat is black.' What color is the speaker's hat?",
-        "options": ["black", "white", "blue"],
+        "options": [
+          "black",
+          "white",
+          "blue"
+        ],
         "correctIndex": 1,
         "explanationUz": "So'zlovchi 'my hat is white' (mening shlyapam oq) deb javob beradi."
       }
