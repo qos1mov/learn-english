@@ -415,3 +415,11 @@ CI (ci.yml) runs tsc, npm test, build, bundle secret grep and DB tests; it does 
 - Gates: tsc -b 0; npm test 920/920; STRICT_CLIPS=1 920/920; validate:content 0 errors 0 warnings; build 0; no secret patterns in dist.
 - Human linguistic review of the new words: PENDING.
 - Remaining Phase 4: 4-6 unit checks and the final integrated A1 assessment.
+
+## Batch 1b - A1 unit checks and final assessment; Phase 4 technical close (2026-12-03)
+
+- Commit 9d6aa1f: LevelCheckpoint schema (levelSchema.ts), Language QA coverage of checkpoint prompts and answer keys (qa.ts), 4 A1 unit checks (days 7/14/21/28) and a final integrated A1 assessment (day 30), 32 questions with Uzbek explanations, Tekshiruvlar tab in LevelExamScreen via src/components/CheckpointPanel.tsx.
+- Tests added: src/content/levels/a1Checkpoints.test.ts (3), src/components/CheckpointPanel.test.tsx (4).
+- Gates at 9d6aa1f: tsc -b 0; npm test 927/927 (51 files); STRICT_CLIPS=1 927/927; validate:content 0 errors 0 warnings; build 0; dist secret pattern hits 0.
+- A1 measured: 59 lessons, 450 taught headwords, reading 20, listening 25, speaking 25, writing 20, pronunciation drills 12, checkpoints 5. A1 section 6 targets enforced.
+- Phase 4 status: PASS (technical). Human linguistic review: PENDING.
