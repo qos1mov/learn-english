@@ -15,9 +15,10 @@ import type {LevelPronunciationDrill} from '../content/levelSchema';
 import {useLearner} from './learnerContext';
 import {PlayButton} from '../components/PlayButton';
 import {isAudioAvailable} from '../lib/speech';
+import {CheckpointPanel} from '../components/CheckpointPanel';
 import '../theme/ielts.css';
 
-type SectionTab = 'syllabus' | 'reading' | 'listening' | 'speaking' | 'pronunciation' | 'writing' | 'exam';
+type SectionTab = 'syllabus' | 'reading' | 'listening' | 'speaking' | 'pronunciation' | 'writing' | 'checks' | 'exam';
 
 const TAB_LABELS: {id: SectionTab; label: string}[] = [
   {id: 'syllabus', label: 'Dastur'},
@@ -26,6 +27,7 @@ const TAB_LABELS: {id: SectionTab; label: string}[] = [
   {id: 'speaking', label: 'Speaking'},
   {id: 'pronunciation', label: 'Talaffuz'},
   {id: 'writing', label: 'Writing'},
+  {id: 'checks', label: 'Tekshiruvlar'},
   {id: 'exam', label: '80% Imtihon'},
 ];
 
@@ -516,6 +518,8 @@ export function LevelExamScreen() {
               })}
             </section>
           ) : null}
+
+          {tab === 'checks' ? <CheckpointPanel checkpoints={content.checkpoints ?? []} /> : null}
 
           {tab === 'exam' ? (
             <section style={{display: 'grid', gap: 16}} aria-label="Daraja imtihoni">

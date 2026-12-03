@@ -115,6 +115,19 @@ export interface LevelExamQuestion {
   explanationUz: string;
 }
 
+/** Unit check or final integrated level assessment (ROADMAP 5.2). Reuses the exam question type. */
+export interface LevelCheckpoint {
+  id: string;
+  kind: 'unit' | 'final';
+  title: string;
+  /** Units this checkpoint covers (ids from units[]). */
+  unitIds: string[];
+  /** Guided day the checkpoint is offered on (7, 14, 21, 30). */
+  day: number;
+  passMark: 80;
+  questions: LevelExamQuestion[];
+}
+
 export interface LevelExam {
   passMark: 80;
   questions: LevelExamQuestion[];
@@ -133,6 +146,7 @@ export interface LevelContent {
   speaking: LevelSpeakingTask[];
   writing: LevelWritingTask[];
   pronunciation?: LevelPronunciationDrill[];
+  checkpoints?: LevelCheckpoint[];
   exam: LevelExam;
 }
 

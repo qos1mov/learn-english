@@ -98,6 +98,7 @@ export function englishTexts(level: Json): EnglishText[] {
     add(`speaking ${s.id} sample`, s.sampleAnswer);
   }
   for (const w of level.writing ?? []) add(`writing ${w.id} prompt`, w.prompt);
+  for (const c of level.checkpoints ?? []) for (const q of c.questions ?? []) prompt(`checkpoint ${c.id} ${q.id}`, q.prompt, Array.isArray(q.options) ? q.options[q.correctIndex] : undefined);
   for (const q of level.exam?.questions ?? []) prompt(`exam ${q.id}`, q.prompt, Array.isArray(q.options) ? q.options[q.correctIndex] : undefined);
   return out;
 }
@@ -121,6 +122,13 @@ export function answerKeyIssues(level: Json): string[] {
   }
   for (const kind of ['reading', 'listening'] as const) {
     for (const x of level[kind] ?? []) for (const q of x.questions ?? []) check(`${kind} ${q.id}`, q.answer, q.options);
+  }
+  for (const c of level.checkpoints ?? []) {
+    for (const q of c.questions ?? []) {
+      const n = Array.isArray(q.options) ? q.options.length : 0;
+      if (!Number.isInteger(q.correctIndex) || q.correctIndex < 0 || q.correctIndex >= n) out.push(`checkpoint ${c.id} ${q.id}: correctIndex ${String(q.correctIndex)} outside ${n} options`);
+      else if (new Set(q.options).size !== n) out.push(`checkpoint ${c.id} ${q.id}: repeated option`);
+    }
   }
   for (const q of level.exam?.questions ?? []) {
     const n = Array.isArray(q.options) ? q.options.length : 0;

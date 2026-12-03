@@ -12555,5 +12555,462 @@
         "explanationUz": "So'zlovchi 'my hat is white' (mening shlyapam oq) deb javob beradi."
       }
     ]
-  }
+  },
+  "checkpoints": [
+    {
+      "id": "a1-c1",
+      "kind": "unit",
+      "title": "1-hafta tekshiruvi: salomlashish va tanishuv",
+      "unitIds": [
+        "g1-a1-u0"
+      ],
+      "day": 7,
+      "passMark": 80,
+      "questions": [
+        {
+          "id": "a1-c1-1",
+          "skill": "grammar",
+          "prompt": "I ___ a student.",
+          "options": [
+            "am",
+            "is",
+            "are"
+          ],
+          "correctIndex": 0,
+          "explanationUz": "'I' bilan doim 'am' ishlatiladi: I am a student."
+        },
+        {
+          "id": "a1-c1-2",
+          "skill": "grammar",
+          "prompt": "This is ___ apple.",
+          "options": [
+            "a",
+            "an",
+            "two"
+          ],
+          "correctIndex": 1,
+          "explanationUz": "'apple' unli tovush bilan boshlanadi, shuning uchun 'an apple'."
+        },
+        {
+          "id": "a1-c1-3",
+          "skill": "vocab",
+          "prompt": "What do we say when we meet someone in the morning?",
+          "options": [
+            "Good morning",
+            "Goodbye",
+            "Good night"
+          ],
+          "correctIndex": 0,
+          "explanationUz": "Ertalab uchrashganda 'Good morning' deymiz. 'Goodbye' xayrlashish, 'Good night' tunda xayrlashish."
+        },
+        {
+          "id": "a1-c1-4",
+          "skill": "vocab",
+          "prompt": "What is two plus three?",
+          "options": [
+            "four",
+            "five",
+            "six"
+          ],
+          "correctIndex": 1,
+          "explanationUz": "Ikki qo'shuv uch besh bo'ladi: five."
+        },
+        {
+          "id": "a1-c1-5",
+          "skill": "reading",
+          "prompt": "Read: 'Hello! My name is Dilnoza. I am a teacher.' What is her job?",
+          "options": [
+            "student",
+            "teacher",
+            "doctor"
+          ],
+          "correctIndex": 1,
+          "explanationUz": "Matnda 'I am a teacher' (men o'qituvchiman) deyilgan."
+        },
+        {
+          "id": "a1-c1-6",
+          "skill": "listening",
+          "prompt": "Listen: 'Hi, Aziz! This is my friend Sardor. He is a student.' Who is Sardor?",
+          "options": [
+            "a teacher",
+            "a student",
+            "a brother"
+          ],
+          "correctIndex": 1,
+          "explanationUz": "So'zlovchi 'He is a student' (u talaba) deydi."
+        }
+      ]
+    },
+    {
+      "id": "a1-c2",
+      "kind": "unit",
+      "title": "2-hafta tekshiruvi: sonlar, oila va kasblar",
+      "unitIds": [
+        "g1-a1-u1"
+      ],
+      "day": 14,
+      "passMark": 80,
+      "questions": [
+        {
+          "id": "a1-c2-1",
+          "skill": "grammar",
+          "prompt": "My brother ___ a doctor.",
+          "options": [
+            "am",
+            "is",
+            "are"
+          ],
+          "correctIndex": 1,
+          "explanationUz": "'My brother' = he, shuning uchun 'is'."
+        },
+        {
+          "id": "a1-c2-2",
+          "skill": "grammar",
+          "prompt": "They ___ my parents.",
+          "options": [
+            "is",
+            "am",
+            "are"
+          ],
+          "correctIndex": 2,
+          "explanationUz": "'They' bilan 'are' ishlatiladi."
+        },
+        {
+          "id": "a1-c2-3",
+          "skill": "vocab",
+          "prompt": "What is the number after nineteen?",
+          "options": [
+            "twelve",
+            "twenty",
+            "ninety"
+          ],
+          "correctIndex": 1,
+          "explanationUz": "O'n to'qqizdan keyin yigirma keladi: twenty."
+        },
+        {
+          "id": "a1-c2-4",
+          "skill": "vocab",
+          "prompt": "My father's mother is my ___.",
+          "options": [
+            "sister",
+            "aunt",
+            "grandma"
+          ],
+          "correctIndex": 2,
+          "explanationUz": "Otamning onasi buvim bo'ladi: grandma."
+        },
+        {
+          "id": "a1-c2-5",
+          "skill": "reading",
+          "prompt": "Read: 'I have one sister and two brothers. My sister is ten.' How many brothers are there?",
+          "options": [
+            "one",
+            "two",
+            "ten"
+          ],
+          "correctIndex": 1,
+          "explanationUz": "Matnda 'two brothers' (ikki aka-uka) deyilgan. 'ten' singlisining yoshi."
+        },
+        {
+          "id": "a1-c2-6",
+          "skill": "listening",
+          "prompt": "Listen: 'What is your phone number?' — 'It is 90 345 21 08.' What does the speaker ask for?",
+          "options": [
+            "a name",
+            "a phone number",
+            "an age"
+          ],
+          "correctIndex": 1,
+          "explanationUz": "Savol 'What is your phone number?', ya'ni telefon raqami so'ralyapti."
+        }
+      ]
+    },
+    {
+      "id": "a1-c3",
+      "kind": "unit",
+      "title": "3-hafta tekshiruvi: narsalar, kunlar va vaqt",
+      "unitIds": [
+        "g1-a1-u2"
+      ],
+      "day": 21,
+      "passMark": 80,
+      "questions": [
+        {
+          "id": "a1-c3-1",
+          "skill": "grammar",
+          "prompt": "These ___ my keys.",
+          "options": [
+            "is",
+            "are",
+            "am"
+          ],
+          "correctIndex": 1,
+          "explanationUz": "'These' ko'plik, shuning uchun 'are'."
+        },
+        {
+          "id": "a1-c3-2",
+          "skill": "grammar",
+          "prompt": "There ___ two lamps in the bedroom.",
+          "options": [
+            "is",
+            "are",
+            "am"
+          ],
+          "correctIndex": 1,
+          "explanationUz": "Ikkita narsa uchun 'There are' ishlatiladi."
+        },
+        {
+          "id": "a1-c3-3",
+          "skill": "vocab",
+          "prompt": "Which day comes after Monday?",
+          "options": [
+            "Sunday",
+            "Tuesday",
+            "Friday"
+          ],
+          "correctIndex": 1,
+          "explanationUz": "Dushanbadan keyin seshanba keladi: Tuesday."
+        },
+        {
+          "id": "a1-c3-4",
+          "skill": "vocab",
+          "prompt": "Where do you usually cook food?",
+          "options": [
+            "in the bathroom",
+            "in the kitchen",
+            "in the garden"
+          ],
+          "correctIndex": 1,
+          "explanationUz": "Ovqat oshxonada pishiriladi: kitchen."
+        },
+        {
+          "id": "a1-c3-5",
+          "skill": "reading",
+          "prompt": "Read: 'It is half past seven. Lola is in the kitchen. She has an egg and some milk.' What time is it?",
+          "options": [
+            "7:00",
+            "7:30",
+            "7:15"
+          ],
+          "correctIndex": 1,
+          "explanationUz": "'half past seven' yettidan yarim soat o'tdi, ya'ni 7:30."
+        },
+        {
+          "id": "a1-c3-6",
+          "skill": "listening",
+          "prompt": "Listen: 'Where is my notebook?' — 'It is on the table, near the computer.' Where is the notebook?",
+          "options": [
+            "on the table",
+            "on the sofa",
+            "on the floor"
+          ],
+          "correctIndex": 0,
+          "explanationUz": "Javob 'on the table' (stol ustida)."
+        }
+      ]
+    },
+    {
+      "id": "a1-c4",
+      "kind": "unit",
+      "title": "4-5-hafta tekshiruvi: kun tartibi, safar va qobiliyat",
+      "unitIds": [
+        "g1-a1-u5",
+        "g1-a1-u6"
+      ],
+      "day": 28,
+      "passMark": 80,
+      "questions": [
+        {
+          "id": "a1-c4-1",
+          "skill": "grammar",
+          "prompt": "She ___ breakfast at eight.",
+          "options": [
+            "eat",
+            "eats",
+            "eating"
+          ],
+          "correctIndex": 1,
+          "explanationUz": "'She' bilan hozirgi oddiy zamonda fe'lga -s qo'shiladi: eats."
+        },
+        {
+          "id": "a1-c4-2",
+          "skill": "grammar",
+          "prompt": "___ you swim?",
+          "options": [
+            "Can",
+            "Is",
+            "Does"
+          ],
+          "correctIndex": 0,
+          "explanationUz": "Qobiliyat haqida so'raganda 'Can you ...?' ishlatiladi."
+        },
+        {
+          "id": "a1-c4-3",
+          "skill": "grammar",
+          "prompt": "'Do you like tea?' 'Yes, I ___.'",
+          "options": [
+            "do",
+            "am",
+            "does"
+          ],
+          "correctIndex": 0,
+          "explanationUz": "'Do you ...?' savoliga qisqa javob: Yes, I do."
+        },
+        {
+          "id": "a1-c4-4",
+          "skill": "vocab",
+          "prompt": "Which season is usually very hot?",
+          "options": [
+            "winter",
+            "summer",
+            "autumn"
+          ],
+          "correctIndex": 1,
+          "explanationUz": "Yozda havo issiq bo'ladi: summer."
+        },
+        {
+          "id": "a1-c4-5",
+          "skill": "reading",
+          "prompt": "Read: 'Bekzod gets up at six. He goes to work by bus. He does not drink coffee.' How does Bekzod go to work?",
+          "options": [
+            "by taxi",
+            "by bus",
+            "by train"
+          ],
+          "correctIndex": 1,
+          "explanationUz": "Matnda 'He goes to work by bus' deyilgan."
+        },
+        {
+          "id": "a1-c4-6",
+          "skill": "listening",
+          "prompt": "Listen: 'Excuse me, can I have a ticket to Samarkand, please?' — 'Yes, here you are.' What does the speaker want?",
+          "options": [
+            "a ticket",
+            "a map",
+            "a coffee"
+          ],
+          "correctIndex": 0,
+          "explanationUz": "So'zlovchi 'a ticket to Samarkand' (Samarqandga chipta) so'rayapti."
+        }
+      ]
+    },
+    {
+      "id": "a1-final",
+      "kind": "final",
+      "title": "Yakuniy A1 testi: barcha bo'limlar",
+      "unitIds": [
+        "g1-a1-u0",
+        "g1-a1-u1",
+        "g1-a1-u2",
+        "g1-a1-u5",
+        "g1-a1-u6",
+        "g1-a1-u7",
+        "g1-a1-u8",
+        "g1-u1",
+        "g1-u2",
+        "g1-a1-u3",
+        "g1-a1-u4"
+      ],
+      "day": 30,
+      "passMark": 80,
+      "questions": [
+        {
+          "id": "a1-f-1",
+          "skill": "grammar",
+          "prompt": "We ___ from Uzbekistan.",
+          "options": [
+            "am",
+            "is",
+            "are"
+          ],
+          "correctIndex": 2,
+          "explanationUz": "'We' bilan 'are' ishlatiladi."
+        },
+        {
+          "id": "a1-f-2",
+          "skill": "grammar",
+          "prompt": "He ___ not like fish.",
+          "options": [
+            "do",
+            "does",
+            "is"
+          ],
+          "correctIndex": 1,
+          "explanationUz": "'He' bilan inkor: does not."
+        },
+        {
+          "id": "a1-f-3",
+          "skill": "grammar",
+          "prompt": "Look! The children ___ in the garden now.",
+          "options": [
+            "play",
+            "are playing",
+            "plays"
+          ],
+          "correctIndex": 1,
+          "explanationUz": "'now' va 'Look!' hozir bo'layotgan ishni bildiradi: are playing."
+        },
+        {
+          "id": "a1-f-4",
+          "skill": "grammar",
+          "prompt": "I can see two ___ in the field.",
+          "options": [
+            "horse",
+            "horses",
+            "horsees"
+          ],
+          "correctIndex": 1,
+          "explanationUz": "Ko'plikda 'horse' ga faqat -s qo'shiladi: horses."
+        },
+        {
+          "id": "a1-f-5",
+          "skill": "vocab",
+          "prompt": "What is the opposite of 'cold'?",
+          "options": [
+            "hot",
+            "tall",
+            "new"
+          ],
+          "correctIndex": 0,
+          "explanationUz": "'cold' (sovuq) so'zining ziddi 'hot' (issiq)."
+        },
+        {
+          "id": "a1-f-6",
+          "skill": "vocab",
+          "prompt": "Which word is a fruit?",
+          "options": [
+            "apple",
+            "chair",
+            "bus"
+          ],
+          "correctIndex": 0,
+          "explanationUz": "'apple' olma, meva. 'chair' stul, 'bus' avtobus."
+        },
+        {
+          "id": "a1-f-7",
+          "skill": "reading",
+          "prompt": "Read: 'My name is Shahzoda. I live in a small flat with my mum and my cat. On Sunday we go to the park.' Where do they go on Sunday?",
+          "options": [
+            "to school",
+            "to the park",
+            "to the market"
+          ],
+          "correctIndex": 1,
+          "explanationUz": "Matnda 'On Sunday we go to the park' deyilgan."
+        },
+        {
+          "id": "a1-f-8",
+          "skill": "listening",
+          "prompt": "Listen: 'What time is it?' — 'It is a quarter past three.' What time is it?",
+          "options": [
+            "3:15",
+            "3:45",
+            "2:15"
+          ],
+          "correctIndex": 0,
+          "explanationUz": "'a quarter past three' uchdan chorak o'tdi, ya'ni 3:15."
+        }
+      ]
+    }
+  ]
 }
