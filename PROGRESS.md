@@ -397,3 +397,12 @@ CI (ci.yml) runs tsc, npm test, build, bundle secret grep and DB tests; it does 
 - Headwords: one lesson fits under the 60-lesson cap, so 450 cannot be reached by lessons without words no lesson practises. Left honestly short.
 - Human linguistic review of A1: PENDING.
 - Phase 4: PARTIAL (headwords and drills open).
+
+## Batch 0 - baseline and traceability (2026-12-02)
+
+- Committed the in-progress A1 pronunciation batch as 45d484c: 12 drills (minimal pairs, letter names, word stress, silent letters), Talaffuz tab, 15 Kokoro clips. All 15 new mp3 decode (ffprobe, 0.39-1.07 s) and are listed in manifest.json.
+- Gates at 45d484c: `npx tsc -b` 0; `npm test` 920/920 (49 files); `STRICT_CLIPS=1 npm test` 920/920; `npm run validate:content` 0 errors, 0 warnings; `npm run build` 0 (largest chunk 295.87 kB).
+- Audio: 1787 spoken texts, 1787 manifest entries, 1787 mp3; missing 0, orphan 0, zero-byte 0, shared 0.
+- A1 measured: 11 units, 59 lessons, 370 unique headwords, reading 20, listening 25, speaking 25, writing 20, retrieval 767, pronunciation drills 12.
+- Created docs/TRACEABILITY.md: one row per roadmap checklist item, seeded from the tree, reconciled with the gap matrix above.
+- main unchanged at d5b5066. Remaining Phase 4 gaps: headwords 370/450, unit checks and final integrated A1 assessment.
