@@ -1,0 +1,15 @@
+{
+  "$schema": "https://unpkg.com/knip@5/schema.json",
+  "entry": [
+    "scripts/content-seed.ts",
+    "scripts/content-parity.ts",
+    "scripts/content-banks.ts",
+    "tools/tts/make-audio.ts"
+  ],
+  "ignoreDependencies": [
+    "@tabler/icons",
+    "lucide-static",
+    "ffmpeg-static",
+    "kokoro-js"
+  ]
+}
