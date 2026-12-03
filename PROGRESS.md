@@ -324,3 +324,15 @@ main = d5b5066 (unchanged).
 - Phase 8: tutor and coach reliability.
 - Phases 9-10: A2-C2 and IELTS batches.
 - Phase 11: release hardening and FINAL_REPORT.md.
+
+## Phase 5 - Home one button and IELTS lock (partial, at e74cabd)
+
+Commits: 575b373, f0a9c93, 87fcf08, d47400d, e74cabd.
+
+- Home (src/screens/LearnerHome.tsx): the four IELTS cards are removed. One primary button bound to the guided-day plan has three states: Bugungi darsni boshlash, Davom ettirish, Bugungi dars bajarildi (links to the report). It shows one progress line, and the extras (placement, level exercises, review, writing) are collapsed in a details block. Test: src/screens/homeCta.test.tsx (3 states, exactly one primary button each).
+- IELTS lock (src/lib/ieltsGate.ts, src/components/IeltsGate.tsx, src/routes.tsx): Reading, Listening and Speaking IELTS screens show an Uzbek lock notice below B2, with no band figure. Tests: src/lib/ieltsGate.test.ts, src/screens/ieltsGate.test.tsx. The Writing screen is not gated yet; this is Phase 7.
+- Level bug fixed: unit levels such as 'A1 · IELTS 3.5' never parsed, so every learner was treated as A1.
+- Guided day: below B2, the listening, reading and speaking steps route to the level exercises (/exam). A today route was added. The emoji label was removed.
+- Gates at e74cabd: tsc 0; npm test  Tests 855 passed (855); STRICT_CLIPS  Tests 855 passed (855); validate:content 0 errors and 0 warnings; build 0; DB tests 0.
+- Still open in Phase 5: versioned guided-day state with migration, cross-tab sync, the formative versus unit mastery split, SRS mode rotation and a bilmayman flag, the missed-day diagnostic, and a daily report built from learned items.
+- ROADMAP.md has an uncommitted owner edit (section 22, Speaking Studio, 122 lines, 07:33). It is not staged by the agent; its rows will be added to the matrix once the owner commits or confirms it.
