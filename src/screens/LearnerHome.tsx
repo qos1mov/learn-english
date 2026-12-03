@@ -109,6 +109,9 @@ export function LearnerHome() {
           <Link className="ielts-hub-placement" to={`${base}/placement`} viewTransition>
             Darajamni aniqlash
           </Link>
+          <Link className="ielts-hub-placement" to={`${base}/exam`} viewTransition>
+            Daraja mashqlari
+          </Link>
         </div>
         <div className="ielts-hub-grid">
           <Link className="ielts-hub-card" to={`${base}/reading`} viewTransition>
