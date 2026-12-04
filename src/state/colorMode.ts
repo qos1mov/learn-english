@@ -1,5 +1,7 @@
 import {useSyncExternalStore} from 'react';
 import {KEYS, readRaw, writeRaw} from './storage';
+import {getLearnerSession} from './session';
+import {updateProgress} from './progressBridge';
 
 /** The learner's choice: follow the phone ('system'), or always light / dark. */
 export type ColorMode = 'system' | 'light' | 'dark';
@@ -39,11 +41,23 @@ function emit() {
   for (const l of listeners) l();
 }
 
-export function setColorMode(next: ColorMode): void {
+/** This device only (used when the synced choice from another phone arrives). */
+export function setColorModeLocal(next: ColorMode): void {
+  if (next === getColorMode() && readRaw(KEYS.colorMode) === next) return;
   current = next;
   writeRaw(KEYS.colorMode, next);
   emit();
 }
+
+/** The learner's choice: this device now, and the synced progress so their other phones follow. */
+export function setColorMode(next: ColorMode): void {
+  setColorModeLocal(next);
+  const s = getLearnerSession();
+  if (s) updateProgress(s.userId, p => (p.settings.colorMode === next ? p : {...p, settings: {...p.settings, colorMode: next}}));
+}
+
+/** True once a choice was saved on this device (not just the 'system' default). */
+export const hasLocalColorMode = () => isColorMode(readRaw(KEYS.colorMode));
 
 function subscribe(l: () => void) {
   listeners.add(l);

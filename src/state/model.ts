@@ -7,6 +7,9 @@ import {isValidDayKey, type DayKey} from '../lib/dates';
 import {emptyDailyActivity, isTooFastAnswer, normalizeActivity, type DailyActivity} from '../lib/activity';
 import {normalizeWriting, type WritingState} from '../lib/writing';
 import {addAttempt, normalizeAttempts, type TaskAttempt} from '../lib/attempts';
+import type {OnboardingRecord} from '../lib/onboarding';
+import type {PlacementRecord} from '../lib/placement';
+import type {GuidedDayStateV2} from '../lib/guidedState';
 
 /** Everything one learner's phone remembers. Stored under le:v1:learner:<id>. */
 export interface LearnerProgress {
@@ -22,13 +25,39 @@ export interface LearnerProgress {
   history: HistoryEntry[];
   /** Sentences made in the Tenses lab, oldest first. */
   sentences: LabSentence[];
-  settings: {hint: HintLang};
+  /**
+   * hint: help-word language. colorMode / navLayout: the look chosen on any device (absent until
+   * chosen once; the device's own copy is used until then).
+   */
+  settings: {hint: HintLang; colorMode?: 'system' | 'light' | 'dark'; navLayout?: 'auto' | 'left' | 'bottom'};
   /** IELTS Writing drafts and the last submissions with their feedback (absent in older saves). */
   writing?: WritingState;
   /** Per-day activity & accuracy tracking (absent in older saves). */
   activity?: Record<DayKey, DailyActivity>;
   /** Practice tasks finished before (IELTS sections, level exam cards), by `<kind>:<id>` (absent in older saves). */
   attempts?: Record<string, TaskAttempt>;
+  /** The first-run choice, start from zero or take the placement test (absent until made). */
+  onboarding?: OnboardingRecord;
+  /** The last placement test result (absent until taken). */
+  placement?: PlacementRecord;
+  /** Guided Day progress per day, the last GUIDED_DAYS_KEPT days. */
+  guided?: Record<DayKey, GuidedDayStateV2>;
+  /** Proof the day's listening / speaking was done, per day and task, the last EVIDENCE_DAYS_KEPT days. */
+  evidence?: Record<DayKey, DayEvidence>;
+}
+
+/** listening: task id -> 1; speaking: task id -> words said. */
+export type DayEvidence = Partial<Record<'listening' | 'speaking', Record<string, number>>>;
+
+export const GUIDED_DAYS_KEPT = 30;
+export const EVIDENCE_DAYS_KEPT = 14;
+
+/** Keeps the newest `n` day keys of a per-day map. */
+export function lastDays<T>(map: Record<DayKey, T>, n: number): Record<DayKey, T> {
+  const keys = Object.keys(map).filter(isValidDayKey).sort().slice(-n);
+  const out: Record<DayKey, T> = {};
+  for (const k of keys) out[k] = map[k];
+  return out;
 }
 
 /** One sentence a learner built and saved in the Tenses lab. */
@@ -125,6 +154,10 @@ export function isLearnerProgress(v: unknown): v is LearnerProgress {
     (v.writing === undefined || isObj(v.writing)) &&
     (v.activity === undefined || isObj(v.activity)) &&
     (v.attempts === undefined || isObj(v.attempts)) &&
+    (v.onboarding === undefined || isObj(v.onboarding)) &&
+    (v.placement === undefined || isObj(v.placement)) &&
+    (v.guided === undefined || isObj(v.guided)) &&
+    (v.evidence === undefined || isObj(v.evidence)) &&
     isObj(v.settings)
   );
 }
@@ -132,11 +165,23 @@ export function isLearnerProgress(v: unknown): v is LearnerProgress {
 /** Fills fields that older saves don't have. Doesn't invent history ids (merge keys those by content). */
 export function normalizeProgress(p: LearnerProgress): LearnerProgress {
   const hint = p.settings?.hint;
+  const {colorMode, navLayout} = p.settings ?? {};
+  // Shapes inside onboarding / placement / guided / evidence are checked where they are read.
+  const keepObj = <K extends 'onboarding' | 'placement'>(k: K) => (isObj(p[k]) ? {[k]: p[k]} : {});
+  const {onboarding: _o, placement: _p, guided: _g, evidence: _e, ...rest} = p;
   return {
-    ...p,
+    ...rest,
+    ...keepObj('onboarding'),
+    ...keepObj('placement'),
+    ...(isObj(p.guided) ? {guided: lastDays(p.guided, GUIDED_DAYS_KEPT)} : {}),
+    ...(isObj(p.evidence) ? {evidence: lastDays(p.evidence as Record<DayKey, DayEvidence>, EVIDENCE_DAYS_KEPT)} : {}),
     updatedAt: typeof p.updatedAt === 'string' ? p.updatedAt : new Date(0).toISOString(),
     sentences: Array.isArray(p.sentences) ? p.sentences : [],
-    settings: {...p.settings, hint: hint === 'uz' || hint === 'none' ? hint : 'uz'},
+    settings: {
+      hint: hint === 'uz' || hint === 'none' ? hint : 'uz',
+      ...(colorMode === 'system' || colorMode === 'light' || colorMode === 'dark' ? {colorMode} : {}),
+      ...(navLayout === 'auto' || navLayout === 'left' || navLayout === 'bottom' ? {navLayout} : {}),
+    },
     ...(p.writing !== undefined ? {writing: normalizeWriting(p.writing)} : {}),
     ...(p.activity !== undefined ? {activity: normalizeActivity(p.activity)} : {}),
     ...(p.attempts !== undefined ? {attempts: normalizeAttempts(p.attempts)} : {}),

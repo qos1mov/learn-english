@@ -4,7 +4,7 @@ import type {DayKey} from '../lib/dates';
 import {getBackend} from '../server/index';
 import type {Backend} from '../server/backend';
 import {getLearnerSession} from './session';
-import {KEYS, readJSON, storageOk, writeJSON} from './storage';
+import {KEYS, storageOk, writeJSON} from './storage';
 import {
   applyActivityTick,
   applyAttempt,
@@ -12,14 +12,12 @@ import {
   applyFlashcard,
   applySentence,
   applySession,
-  emptyProgress,
-  isLearnerProgress,
-  normalizeProgress,
   type LabSentence,
   type LearnerProgress,
   type SessionInput,
 } from './model';
 import {SyncEngine, type SyncStatus} from './sync';
+import {loadLearner, setProgressBridge} from './progressBridge';
 import {applyDraft, applySubmission, emptyWriting, type WritingDraft, type WritingState, type WritingSubmission} from '../lib/writing';
 
 export interface ProgressApi {
@@ -55,13 +53,7 @@ export interface ProgressApi {
 
 export const ProgressContext = createContext<ProgressApi | null>(null);
 
-export function loadLearner(learnerId: string, trackId: TrackId): LearnerProgress {
-  const fallback = emptyProgress(learnerId, trackId);
-  const p = readJSON(KEYS.learner(learnerId), fallback, isLearnerProgress);
-  if (p.learnerId !== learnerId) return fallback;
-  const normalized = normalizeProgress(p);
-  return normalized.trackId === trackId ? normalized : {...normalized, trackId};
-}
+export {loadLearner};
 
 function loadInitial(): Record<string, LearnerProgress> {
   const s = getLearnerSession();
@@ -131,6 +123,13 @@ export function ProgressProvider({children, backend}: {children: ReactNode; back
     [all],
   );
   const now = () => new Date().toISOString();
+
+  // Plain modules (onboarding, placement, Guided Day, evidence, settings) save into this progress
+  // through the bridge. Set during render, not in an effect: children's effects run before this
+  // component's, and a write that skipped the provider would be overwritten by its stale copy.
+  const bridgeGet = useCallback((id: string) => latest.current[id] ?? loadLearner(id, 'g1'), []);
+  setProgressBridge({get: bridgeGet, commit});
+  useEffect(() => setProgressBridge({get: bridgeGet, commit}), [bridgeGet, commit]);
 
   const completeSession = useCallback(
     (learnerId: string, input: SessionInput, today: DayKey) => {

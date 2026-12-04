@@ -6,6 +6,7 @@
 import {GUIDED_STEP_ORDER, guidedDayStorageKey, type GuidedDayState, type GuidedStepKind} from './guidedDay';
 import type {DayKey} from './dates';
 import {readJSON, writeJSON} from '../state/storage';
+import {readProgress, updateProgress} from '../state/progressBridge';
 
 export const GUIDED_PLAN_VERSION = 2;
 
@@ -108,9 +109,33 @@ export function migrateGuidedDay(raw: unknown, learnerId: string, day: DayKey, t
 
 const anyValue = (_v: unknown): _v is unknown => true;
 
+function localGuided(learnerId: string, day: DayKey): GuidedDayStateV2 | null {
+  return migrateGuidedDay(readJSON<unknown>(guidedDayStorageKey(learnerId, day), null, anyValue), learnerId, day);
+}
+
+/** This phone's copy and the synced one (steps done on another phone) together. */
 export function loadGuidedState(learnerId: string, day: DayKey): GuidedDayStateV2 {
-  const raw = readJSON<unknown>(guidedDayStorageKey(learnerId, day), null, anyValue);
-  return migrateGuidedDay(raw, learnerId, day) ?? emptyGuidedState(learnerId, day);
+  const local = localGuided(learnerId, day);
+  const synced = migrateGuidedDay(readProgress(learnerId).guided?.[day], learnerId, day);
+  if (local && synced) return mergeGuidedStates(local, synced);
+  return local ?? synced ?? emptyGuidedState(learnerId, day);
+}
+
+function saveSynced(learnerId: string, day: DayKey, s: GuidedDayStateV2): void {
+  updateProgress(learnerId, p => {
+    const prev = migrateGuidedDay(p.guided?.[day], learnerId, day);
+    return {...p, guided: {...(p.guided ?? {}), [day]: prev ? mergeGuidedStates(s, prev) : s}};
+  });
+}
+
+/** Copies Guided Days saved on this phone only into the synced progress (the recent ones, once). */
+export function migrateGuidedDays(learnerId: string, days: DayKey[]): void {
+  for (const day of days) {
+    const local = localGuided(learnerId, day);
+    if (!local || local.doneSteps.length === 0) continue;
+    const synced = migrateGuidedDay(readProgress(learnerId).guided?.[day], learnerId, day);
+    if (!synced || local.doneSteps.some(k => !synced.doneSteps.includes(k))) saveSynced(learnerId, day, local);
+  }
 }
 
 /** Marks a step done once. A repeated call (double tap, second tab) changes and writes nothing. */
@@ -125,16 +150,20 @@ export function completeGuidedStep(
   if (current.doneSteps.includes(key)) return {state: current, changed: false};
   const next = normalize({...current, doneSteps: [...current.doneSteps, key], updatedAt: now});
   writeJSON(guidedDayStorageKey(learnerId, day), next);
+  saveSynced(learnerId, day, next);
   return {state: next, changed: true};
 }
 
 /** Union of two copies for the same learner and day (another tab or the cloud); never loses a done step. */
 export function mergeGuidedStates(a: GuidedDayStateV2, b: GuidedDayStateV2): GuidedDayStateV2 {
   if (a.learnerId !== b.learnerId || a.day !== b.day) return a;
+  // Order-independent, so two phones merging each other's copy end up with the same record.
+  const base = a.updatedAt !== b.updatedAt ? (a.updatedAt > b.updatedAt ? a : b) : a.timezone <= b.timezone ? a : b;
+  const done = new Set([...a.doneSteps, ...b.doneSteps]);
   return normalize({
-    ...a,
-    doneSteps: [...a.doneSteps, ...b.doneSteps],
-    updatedAt: a.updatedAt > b.updatedAt ? a.updatedAt : b.updatedAt,
+    ...base,
+    doneSteps: GUIDED_STEP_ORDER.map(k => stepKey(a.day, k)).filter(k => done.has(k)),
+    updatedAt: base.updatedAt,
   });
 }
 

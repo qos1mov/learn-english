@@ -10,7 +10,7 @@ import {
   type GuidedStep,
   type GuidedStepKind,
 } from '../lib/guidedDay';
-import {completeGuidedStep, loadGuidedState, subscribeGuidedDay, toLegacyView, type GuidedDayStateV2} from '../lib/guidedState';
+import {completeGuidedStep, loadGuidedState, mergeGuidedStates, subscribeGuidedDay, toLegacyView, type GuidedDayStateV2} from '../lib/guidedState';
 import {useProgress} from '../state/ProgressContext';
 import {useLearner} from './learnerContext';
 import {isEvidenceMet} from '../lib/evidence';
@@ -89,6 +89,12 @@ export function GuidedDayScreen() {
     setDayState(loadGuidedState(learner.id, today));
     return subscribeGuidedDay(learner.id, today, setDayState);
   }, [learner.id, today]);
+
+  // Steps done on another phone arrive with the synced progress: merge them in.
+  const syncedDay = progress.guided?.[today];
+  useEffect(() => {
+    if (syncedDay) setDayState(s => mergeGuidedStates(s, loadGuidedState(learner.id, today)));
+  }, [syncedDay, learner.id, today]);
 
   const view = useMemo(() => toLegacyView(dayState), [dayState]);
   const summary = useMemo(() => guidedDayProgress(plan, view), [plan, view]);

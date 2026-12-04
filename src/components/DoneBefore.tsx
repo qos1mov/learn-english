@@ -66,7 +66,7 @@ export function lessonAttempt(c: CompletedLesson | undefined): TaskAttempt | und
   return {first: c.firstCompleted, last: c.lastCompleted, times: Math.max(1, c.times), best: Math.round(c.bestAccuracy * 100), total: 0};
 }
 
-/** A small check for picker buttons ("Passage 1 ✓"). */
+/** A small check for picker buttons (a check and "2×" next to "Passage 1"). */
 export function DoneMark({attempt, unit}: {attempt: TaskAttempt | undefined; unit?: string}) {
   if (!attempt) return null;
   const score = scoreText(attempt, unit);

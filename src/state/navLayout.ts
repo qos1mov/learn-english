@@ -1,5 +1,7 @@
 import {useSyncExternalStore} from 'react';
 import {KEYS, readRaw, writeRaw} from './storage';
+import {getLearnerSession} from './session';
+import {updateProgress} from './progressBridge';
 
 export type NavLayout = 'auto' | 'left' | 'bottom';
 
@@ -16,11 +18,23 @@ export function getNavLayout(): NavLayout {
   return current;
 }
 
-export function setNavLayout(next: NavLayout): void {
+/** This device only (used when the synced choice from another phone arrives). */
+export function setNavLayoutLocal(next: NavLayout): void {
+  if (next === getNavLayout() && readRaw(KEYS.navLayout) === next) return;
   current = next;
   writeRaw(KEYS.navLayout, next);
   for (const l of listeners) l();
 }
+
+/** The learner's choice: this device now, and the synced progress so their other phones follow. */
+export function setNavLayout(next: NavLayout): void {
+  setNavLayoutLocal(next);
+  const s = getLearnerSession();
+  if (s) updateProgress(s.userId, p => (p.settings.navLayout === next ? p : {...p, settings: {...p.settings, navLayout: next}}));
+}
+
+/** True once a choice was saved on this device (not just the 'auto' default). */
+export const hasLocalNavLayout = () => isNavLayout(readRaw(KEYS.navLayout));
 
 function subscribe(l: () => void) {
   listeners.add(l);
