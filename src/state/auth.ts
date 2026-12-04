@@ -1,7 +1,7 @@
 import type {TrackId} from '../content/types';
 import {getBackend} from '../server/index';
 import type {AuthResult} from '../server/backend';
-import {getLearnerSession, setLearnerSession} from './session';
+import {getLearnerSession, isSessionValid, setLearnerSession} from './session';
 
 function saveResultSession(r: AuthResult): AuthResult {
   if (!r.ok) return r;
@@ -39,4 +39,28 @@ export async function logout(): Promise<void> {
   } catch {
     /* offline: the token expires by itself */
   }
+}
+
+/**
+ * At start: renews the saved login from the server's copy, so an old saved expiry (sessions
+ * saved before logins outlived the 1-hour access token) doesn't log the learner out. Waits at
+ * most `timeoutMs`; offline keeps what is saved. Only touches a session that belongs to the
+ * same user, and never logs anybody in who wasn't.
+ */
+export async function restoreSession(timeoutMs = 4000): Promise<void> {
+  const saved = getLearnerSession();
+  if (!saved) return;
+  const work = (async () => {
+    const backend = await getBackend();
+    if (!backend.restore) return;
+    const r = await backend.restore();
+    if (r === null) {
+      // The server has no login any more: drop the saved one only if it has also run out.
+      if (!isSessionValid(getLearnerSession())) setLearnerSession(null);
+      return;
+    }
+    const now = getLearnerSession();
+    if (r.ok && now && now.userId === r.userId) saveResultSession(r);
+  })().catch(() => {});
+  await Promise.race([work, new Promise<void>(res => setTimeout(res, timeoutMs))]);
 }

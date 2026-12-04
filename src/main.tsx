@@ -23,6 +23,8 @@ function LoadError({message}: {message: string}) {
 
 /** Content first, then the screens: no module reads content before the release is in memory. */
 async function start() {
+  // Renew a saved login in parallel with the content (bounded wait; offline keeps what's saved).
+  const restoring = import('./state/auth').then(m => m.restoreSession()).catch(() => {});
   try {
     await loadRelease();
   } catch (e) {
@@ -37,6 +39,7 @@ async function start() {
     import('./components/RouterLink'),
     import('./routes'),
     import('./state/ProgressContext'),
+    restoring,
   ]);
   root.render(
     <StrictMode>

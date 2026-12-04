@@ -39,7 +39,10 @@ export function createSupabaseBackend(url: string, key: string): Backend {
   }
 
   function toAuthOk(session: Session, user: User, displayName: string, trackId: TrackId): AuthResult {
-    const expiresAt = session.expires_at ? new Date(session.expires_at * 1000).toISOString() : new Date(Date.now() + 3600_000).toISOString();
+    // Not the access token's expiry (1 hour): supabase-js renews that token by itself with the
+    // refresh token, so the login here lasts as long as the refresh token does. If the server
+    // revokes it, the next call fails with InvalidSession and the app logs out then.
+    const expiresAt = new Date(Date.now() + LOGIN_DAYS * 24 * 3600_000).toISOString();
     return {
       ok: true,
       token: session.access_token,
@@ -95,6 +98,17 @@ export function createSupabaseBackend(url: string, key: string): Backend {
       }
     },
 
+    async restore() {
+      const {data, error} = await client.auth.getSession();
+      if (error) {
+        if (isNetworkMsg(error.message)) throw new NetworkError(error.message);
+        return null;
+      }
+      if (!data.session) return null;
+      const profile = await readProfile(data.session.user);
+      return toAuthOk(data.session, data.session.user, profile.displayName, profile.trackId);
+    },
+
     async getProgress() {
       const s = await ensureAuth();
       let res;
@@ -130,6 +144,9 @@ export function createSupabaseBackend(url: string, key: string): Backend {
     },
   };
 }
+
+/** How long a login lasts on this device without use (Supabase refresh tokens don't expire by default). */
+const LOGIN_DAYS = 30;
 
 function isNetworkMsg(msg: string | undefined): boolean {
   return Boolean(msg && /fetch|network|timed? ?out|load failed/i.test(msg));

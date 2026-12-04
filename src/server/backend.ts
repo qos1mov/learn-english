@@ -21,6 +21,11 @@ export interface Backend {
   signUp(email: string, password: string, displayName: string, trackId: TrackId): Promise<AuthResult>;
   signIn(email: string, password: string): Promise<AuthResult>;
   logout(token: string): Promise<void>;
+  /**
+   * The server's own copy of the login, renewed if needed: null when there is none (logged out
+   * elsewhere, refresh token revoked). Throws NetworkError when offline. Optional: the fake has none.
+   */
+  restore?(): Promise<AuthResult | null>;
   /** null when this learner has never saved. */
   getProgress(token: string): Promise<VersionedDoc | null>;
   saveProgress(token: string, doc: unknown, expectedVersion: number): Promise<SaveResult>;

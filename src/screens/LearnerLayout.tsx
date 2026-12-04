@@ -29,13 +29,16 @@ export function LearnerLayout() {
     }
   }, [session, allowed, ensureLearner, pullFromServer]);
 
+  // Every hook runs before the early returns: on logout session turns null and
+  // returning before a hook would render fewer hooks (React error #300).
+  const today = currentDay();
+  useActivityTracker(session?.userId ?? '', today, allowed);
+
   if (!session) return <Navigate to="/" replace />;
   if (!allowed) return <Navigate to={`/learn/${session.userId}`} replace />;
 
   const track = getTrack(session.trackId);
   const learner = {id: session.userId, name: session.displayName};
-  const today = currentDay();
-  useActivityTracker(learner.id, today, Boolean(session && allowed));
   const ctx: LearnerCtx = {learner, track, today};
   const inPlayer = /\/lesson\//.test(pathname);
   return (
