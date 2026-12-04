@@ -1,4 +1,6 @@
-# Design direction: "Grammar in colour"
+# Design direction: "Grammar in colour", Duolingo-style skin
+
+**Skin (Dec 2026, by request).** The app wears a Duolingo-style skin on top of the grammar colours (src/theme/duo.css, button and progress-bar overrides in src/theme/themes.ts): Nunito 600–900 everywhere, white page (#131F24 in dark), 2 px #E5E5E5 borders, chunky buttons with a darker 4 px lip that the press sinks into (green #58CC02 primary, white secondary with blue text), uppercase button and nav labels, coloured nav icons, and a left sidebar with the app logo and name on top (logo only when the sidebar is narrow). Phones get an icon-only bottom bar; the tab names stay for screen readers. The grammar role colours below are unchanged. Still no owl, mascot or copied artwork. Where this skin conflicts with the older notes below (fonts, page colour, "avoid a Duolingo clone"), the skin wins.
 
 **Concept.** A bright classroom marker set where every colour has a grammar job. *I* (green) + *played* (red) + *football* (blue) + *yesterday* (yellow) looks the same on formula cards, word tiles and the lesson path, so S + V + O becomes visual memory.
 

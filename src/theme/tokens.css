@@ -16,31 +16,48 @@
     --g-time-border: light-dark(#c98f00, #e0b23a);
     --g-time-text: light-dark(#6b4a00, #ffd978);
 
-    --ink: light-dark(#172033, #e6ebf5);
-    --slate: light-dark(#475069, #a9b3c7);
-    --page: light-dark(#f3f7ff, #0e131d);
-    --paper: light-dark(#ffffff, #171f2e);
-    --line: light-dark(#c9d3e6, #2e3a52);
-    --line-strong: light-dark(#8792a8, #5f6b85);
-    --flame: light-dark(#e0620f, #ff8a3d);
-    --track-g1: light-dark(#1d5fd1, #7aa7ff);
-    --track-g1-tint: light-dark(#e3ecff, #1a2a4a);
-    --sun: light-dark(#ffc83d, #f5bd2e);
+    --ink: light-dark(#3c3c3c, #f1f7fb);
+    --slate: light-dark(#6f6f6f, #9fb0b8);
+    --page: light-dark(#ffffff, #131f24);
+    --paper: light-dark(#ffffff, #131f24);
+    --line: light-dark(#e5e5e5, #37464f);
+    --line-strong: light-dark(#afafaf, #52656d);
+    --flame: light-dark(#ff9600, #ff9600);
+    --track-g1: light-dark(#1484c2, #49c0f8);
+    --track-g1-tint: light-dark(#ddf4ff, #1a3a4a);
+    --sun: light-dark(#ffc800, #ffc800);
     --sun-tint: light-dark(#fff4d1, #3a3015);
     --coral: light-dark(#ff6f59, #ff8a78);
     --coral-tint: light-dark(#ffe2dc, #3d1f1a);
-    --locked: light-dark(#e6eaf2, #262f42);
+    --locked: light-dark(#f2f2f2, #202f36);
     /* Right / wrong answers, and text on the bright warm fills (sun, flame) in both modes. */
-    --ok: light-dark(#16a34a, #4ade80);
-    --ok-tint: light-dark(#dcfce7, #12301f);
+    --ok: light-dark(#58cc02, #79d634);
+    --ok-tint: light-dark(#d7ffb8, #1d3a12);
     --ok-border: light-dark(#86efac, #2f7a4a);
     --ok-text: light-dark(#15803d, #86efac);
-    --bad: light-dark(#dc2626, #f87171);
-    --bad-tint: light-dark(#fee2e2, #3b1717);
+    --bad: light-dark(#ff4b4b, #ff6b6b);
+    --bad-tint: light-dark(#ffdfe0, #3d1a1c);
     --bad-border: light-dark(#fca5a5, #8a3434);
     --bad-text: light-dark(#b91c1c, #fca5a5);
-    --on-warm: #172033;
-    --on-accent: light-dark(#ffffff, #0e131d);
+    --on-warm: #3c3c3c;
+    --on-accent: #ffffff;
+
+    /* Duolingo-style palette: chunky fills and the darker "lip" under each. */
+    --duo-green: #58cc02;
+    --duo-green-lip: #58a700;
+    --duo-green-hover: #61e002;
+    --duo-blue: #1cb0f6;
+    --duo-blue-lip: #1899d6;
+    --duo-blue-tint: light-dark(#ddf4ff, #1a3a4a);
+    --duo-blue-border: light-dark(#84d8ff, #3f8fb5);
+    --duo-red: #ff4b4b;
+    --duo-red-lip: #ea2b2b;
+    --duo-orange: #ff9600;
+    --duo-orange-lip: #e08600;
+    --duo-yellow: #ffc800;
+    --duo-purple: #ce82ff;
+    --duo-hover: light-dark(#f7f7f7, #202f36);
+    --duo-lip: light-dark(#e5e5e5, #37464f);
 
     --space-1: 4px;
     --space-2: 8px;
@@ -52,7 +69,7 @@
     --space-8: 64px;
 
     --radius-tile: 16px;
-    --radius-card: 24px;
+    --radius-card: 16px;
 
     --cx-ease: cubic-bezier(0.22, 1, 0.36, 1);
     --cx-duration-fast: 150ms;
@@ -64,8 +81,8 @@
     --prompt-size: 40px;
     --action-h: 52px;
     --tabbar-h: 64px;
-    --ring: 0 0 0 1px oklch(0 0 0 / 0.06), 0 1px 2px -1px oklch(0 0 0 / 0.06), 0 2px 4px oklch(0 0 0 / 0.04);
-    --ring-up: 0 0 0 1px oklch(0 0 0 / 0.06), 0 -2px 8px oklch(0 0 0 / 0.06);
+    --ring: 0 0 0 2px var(--line);
+    --ring-up: 0 -2px 0 var(--line);
   }
 
   [data-track='g2'] {

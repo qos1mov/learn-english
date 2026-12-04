@@ -1,0 +1,343 @@
+/* Duolingo-style skin: rounded heavy type, 2px borders, chunky "lipped" surfaces,
+   coloured nav icons, and a sidebar with the app's logo and name on top.
+   Loaded after app.css in the same layer, so it wins on equal specificity. */
+@layer app {
+  body,
+  .app-frame {
+    font-weight: 600;
+  }
+  .screen-title,
+  .section-title,
+  .task-title,
+  .sheet-title {
+    font-weight: 800;
+    letter-spacing: -0.01em;
+  }
+  .screen-title {
+    font-weight: 900;
+  }
+  .muted {
+    font-weight: 600;
+  }
+
+  /* ---------- Brand (logo + name), shown only when the nav is a sidebar ---------- */
+  .tabbar-brand {
+    display: none;
+    align-items: center;
+    gap: var(--space-3);
+    margin: 0 0 var(--space-5);
+    padding: var(--space-2) var(--space-3);
+    border-radius: 12px;
+    text-decoration: none;
+    color: var(--duo-green);
+  }
+  .tabbar-brand:focus-visible {
+    outline: 3px solid var(--duo-blue);
+    outline-offset: 2px;
+  }
+  .tabbar-brand-logo {
+    flex: none;
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+  }
+  .tabbar-brand-name {
+    font-family: var(--font-family-heading, 'Nunito', sans-serif);
+    font-size: 1.45rem;
+    font-weight: 900;
+    letter-spacing: -0.02em;
+    line-height: 1;
+    white-space: nowrap;
+  }
+
+  /* ---------- Bottom tab bar (phones) ---------- */
+  .tabbar {
+    box-shadow: none;
+    border-top: 2px solid var(--line);
+  }
+  .tab {
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    font-weight: 800;
+    font-size: 0.66rem;
+  }
+  [data-track='g2'] .tab {
+    font-size: 0.78rem;
+  }
+  /* Phone bar: icons only (as on Duolingo's phone app); the name stays for screen readers. */
+  .tab-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+  .tab svg {
+    width: 32px;
+    height: 32px;
+    color: var(--tab-color, currentColor);
+  }
+  .tab[aria-current='page'] {
+    color: var(--duo-blue);
+  }
+  .tab-indicator::before,
+  [data-track='g2'] .tab-indicator::before {
+    background: var(--duo-blue-tint);
+    border: 2px solid var(--duo-blue-border);
+    box-sizing: border-box;
+    border-radius: 12px;
+  }
+  .tab-badge {
+    background: var(--duo-red);
+    color: #fff;
+    font-weight: 800;
+  }
+
+  /* ---------- Sidebar: chosen explicitly, or by default on wide screens ---------- */
+  .app-frame[data-nav='left'] .tabbar {
+    border-top: 0;
+    border-right: 2px solid var(--line);
+    overflow-y: auto;
+  }
+  .app-frame[data-nav='left'] .tabbar-brand {
+    display: flex;
+    justify-content: center;
+    padding: var(--space-1);
+  }
+  .app-frame[data-nav='left'] .tabbar-brand-name {
+    display: none;
+  }
+  .app-frame[data-nav='left'] .tab {
+    border: 2px solid transparent;
+    border-radius: 12px;
+  }
+  .app-frame[data-nav='left'] .tab svg {
+    width: 28px;
+    height: 28px;
+  }
+  .app-frame[data-nav='left'] .tab[aria-current='page'] {
+    background: var(--duo-blue-tint);
+    border-color: var(--duo-blue-border);
+    color: var(--duo-blue);
+  }
+
+  @media (min-width: 768px) {
+    .app-frame[data-nav='left'] .tabbar {
+      padding: var(--space-5) var(--space-4);
+    }
+    .app-frame[data-nav='left'] .tabbar-brand {
+      justify-content: flex-start;
+      padding: var(--space-2) var(--space-3);
+    }
+    .app-frame[data-nav='left'] .tabbar-brand-name {
+      display: inline;
+    }
+    .app-frame[data-nav='left'] .tab-label {
+      position: static;
+      width: auto;
+      height: auto;
+      overflow: visible;
+      clip: auto;
+    }
+    .app-frame[data-nav='left'] .tab {
+      font-size: 0.95rem;
+      gap: var(--space-4);
+      padding: 10px 16px;
+      min-height: 52px;
+    }
+    .app-frame[data-nav='left'] .tab svg {
+      width: 30px;
+      height: 30px;
+    }
+    .app-frame[data-nav='left'] .tab:hover:not([aria-current='page']) {
+      background: var(--duo-hover);
+    }
+  }
+
+  @media (min-width: 1080px) {
+    .app-frame:not([data-nav='bottom']) .tabbar {
+      padding: var(--space-5) var(--space-4);
+      border-top: 0;
+      border-right: 2px solid var(--line);
+      overflow-y: auto;
+    }
+    .app-frame:not([data-nav='bottom']) .tabbar-brand {
+      display: flex;
+      justify-content: flex-start;
+      padding: var(--space-2) var(--space-3);
+    }
+    .app-frame:not([data-nav='bottom']) .tabbar-brand-name {
+      display: inline;
+    }
+    .app-frame:not([data-nav='bottom']) .tab-label {
+      position: static;
+      width: auto;
+      height: auto;
+      overflow: visible;
+      clip: auto;
+    }
+    .app-frame:not([data-nav='bottom']) .tab {
+      font-size: 0.95rem;
+      gap: var(--space-4);
+      padding: 10px 16px;
+      min-height: 52px;
+      border: 2px solid transparent;
+      border-radius: 12px;
+    }
+    .app-frame:not([data-nav='bottom']) .tab svg {
+      width: 30px;
+      height: 30px;
+    }
+    .app-frame:not([data-nav='bottom']) .tab:hover:not([aria-current='page']) {
+      background: var(--duo-hover);
+    }
+    .app-frame:not([data-nav='bottom']) .tab[aria-current='page'] {
+      background: var(--duo-blue-tint);
+      border-color: var(--duo-blue-border);
+      color: var(--duo-blue);
+    }
+  }
+
+  /* ---------- Cards: flat, 2px border, a darker lip underneath ---------- */
+  .today-goal,
+  .calendar,
+  .auth-form,
+  .placement-card,
+  .lesson-panel,
+  .version-card {
+    background: var(--paper);
+    border: 2px solid var(--line);
+    border-bottom-width: 4px;
+    border-radius: 16px;
+    box-shadow: none;
+  }
+  .stat {
+    border: 2px solid var(--line);
+    border-radius: 16px;
+  }
+  .stat dd {
+    font-weight: 900;
+  }
+
+  /* ---------- Streak chip ---------- */
+  .streak-chip {
+    box-shadow: none;
+    border: 2px solid var(--line);
+    font-weight: 800;
+  }
+  .streak-chip.is-on {
+    color: var(--duo-orange);
+    border-color: color-mix(in srgb, var(--duo-orange) 45%, var(--line));
+  }
+
+  /* ---------- Lesson path ---------- */
+  .path-node {
+    border-bottom-width: 4px;
+    font-weight: 700;
+  }
+  .path-title {
+    font-weight: 800;
+  }
+  .path-dot {
+    border-width: 0;
+    background: var(--locked);
+    box-shadow: inset 0 -4px 0 var(--duo-lip);
+  }
+  .path-node.is-done .path-dot {
+    background: var(--duo-yellow);
+    color: #fff;
+    box-shadow: inset 0 -4px 0 #e5a400;
+  }
+  .path-node.is-current,
+  .path-unit.role-subject .path-node.is-current {
+    border-color: var(--duo-green);
+    box-shadow: none;
+  }
+  .path-node.is-current .path-dot,
+  .path-unit.role-subject .path-node.is-current .path-dot {
+    background: var(--duo-green);
+    color: #fff;
+    box-shadow: inset 0 -4px 0 var(--duo-green-lip);
+  }
+  .path-node.is-current .path-state {
+    color: var(--duo-green-lip);
+    font-weight: 800;
+  }
+  .path-node.is-locked {
+    border-style: solid;
+  }
+
+  /* ---------- Answer tiles ---------- */
+  .choice,
+  .tile-word {
+    font-weight: 700;
+    transition:
+      transform 80ms ease,
+      border-bottom-width 80ms ease,
+      background-color var(--cx-duration-fast) var(--cx-ease),
+      border-color var(--cx-duration-fast) var(--cx-ease);
+  }
+  .choice:hover:not([aria-disabled='true']),
+  .tile-word:hover:not(:disabled):not(.is-used) {
+    background-color: var(--duo-hover);
+  }
+  .choice:active:not([aria-disabled='true']),
+  .tile-word:active:not(:disabled) {
+    transform: translateY(2px);
+    border-bottom-width: 2px;
+  }
+  .choice.is-selected,
+  .choice[aria-pressed='true'] {
+    border-color: var(--duo-blue-border);
+    background: var(--duo-blue-tint);
+    color: var(--duo-blue-lip);
+  }
+  .choice.is-right {
+    border-color: var(--duo-green);
+    background: var(--ok-tint);
+    color: var(--duo-green-lip);
+  }
+  .choice.is-wrong {
+    border-color: var(--duo-red);
+    background: var(--bad-tint);
+    color: var(--duo-red-lip);
+  }
+
+  /* ---------- Check / feedback footer ---------- */
+  .player-actions {
+    box-shadow: none;
+    border-top: 2px solid var(--line);
+  }
+  .player-actions.is-right {
+    background: var(--ok-tint);
+    border-top-color: transparent;
+  }
+  .player-actions.is-wrong {
+    background: var(--bad-tint);
+    border-top-color: transparent;
+  }
+  .is-right .feedback-panel {
+    color: light-dark(var(--duo-green-lip), #79d634);
+  }
+  .is-wrong .feedback-panel {
+    color: light-dark(var(--duo-red-lip), #ff8080);
+  }
+  .feedback-title {
+    font-weight: 900;
+  }
+
+  /* ---------- Login screen ---------- */
+  .home-header {
+    color: var(--duo-green);
+    font-weight: 900;
+    font-size: 1.5rem;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .choice:active:not([aria-disabled='true']),
+    .tile-word:active:not(:disabled) {
+      transform: none !important;
+    }
+  }
+}

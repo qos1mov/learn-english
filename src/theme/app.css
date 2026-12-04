@@ -5,7 +5,7 @@
   /* ---------- Base ---------- */
   body {
     margin: 0;
-    font-family: var(--font-family-body, 'Lexend', system-ui, sans-serif);
+    font-family: var(--font-family-body, 'Nunito', system-ui, sans-serif);
     overflow-x: clip;
   }
   #root {
@@ -58,7 +58,7 @@
   .section-title,
   .task-title,
   .sheet-title {
-    font-family: var(--font-family-heading, 'Baloo 2', system-ui, sans-serif);
+    font-family: var(--font-family-heading, 'Nunito', system-ui, sans-serif);
     color: var(--ink);
     line-height: 1.15;
     text-wrap: balance;
@@ -202,7 +202,7 @@
     color: var(--flame);
   }
   .streak-num {
-    font-family: var(--font-family-heading, 'Baloo 2', sans-serif);
+    font-family: var(--font-family-heading, 'Nunito', sans-serif);
     font-weight: 800;
     font-size: 1.2em;
     font-variant-numeric: tabular-nums;
@@ -228,7 +228,7 @@
     border-radius: 50%;
     background: var(--track-g1);
     color: var(--paper);
-    font-family: var(--font-family-heading, 'Baloo 2', sans-serif);
+    font-family: var(--font-family-heading, 'Nunito', sans-serif);
     font-weight: 800;
     font-size: 1.4rem;
   }
@@ -250,7 +250,7 @@
     align-items: center;
     gap: var(--space-2);
     padding-top: var(--space-2);
-    font-family: var(--font-family-heading, 'Baloo 2', sans-serif);
+    font-family: var(--font-family-heading, 'Nunito', sans-serif);
     font-weight: 800;
     font-size: 1.15rem;
     color: var(--track-g1);
@@ -799,7 +799,7 @@
     text-align: center;
   }
   .prompt-hint {
-    font-family: var(--font-family-heading, 'Baloo 2', sans-serif);
+    font-family: var(--font-family-heading, 'Nunito', sans-serif);
     font-size: calc(var(--prompt-size) * 0.7);
     font-weight: 700;
     line-height: 1.15;
@@ -811,7 +811,7 @@
     justify-content: center;
     flex-wrap: wrap;
     gap: var(--space-3);
-    font-family: var(--font-family-heading, 'Baloo 2', sans-serif);
+    font-family: var(--font-family-heading, 'Nunito', sans-serif);
   }
   .vform {
     display: inline-flex;
@@ -828,7 +828,7 @@
     background: var(--paper);
   }
   .vform-label {
-    font-family: var(--font-family-body, 'Lexend', sans-serif);
+    font-family: var(--font-family-body, 'Nunito', sans-serif);
     font-size: 0.8rem;
     font-weight: 600;
   }
@@ -1058,7 +1058,7 @@
 
   /* ---------- Fill the gap ---------- */
   .gap-sentence {
-    font-family: var(--font-family-heading, 'Baloo 2', sans-serif);
+    font-family: var(--font-family-heading, 'Nunito', sans-serif);
     font-size: 1.6rem;
     font-weight: 700;
     line-height: 1.5;
@@ -1193,7 +1193,7 @@
     color: var(--slate);
   }
   .sound-fallback-word {
-    font-family: var(--font-family-heading, 'Baloo 2', sans-serif);
+    font-family: var(--font-family-heading, 'Nunito', sans-serif);
     font-size: var(--prompt-size);
     font-weight: 800;
     color: var(--ink);
@@ -1251,7 +1251,7 @@
     height: 32px;
   }
   .feedback-title {
-    font-family: var(--font-family-heading, 'Baloo 2', sans-serif);
+    font-family: var(--font-family-heading, 'Nunito', sans-serif);
     font-size: 1.35rem;
     font-weight: 800;
     line-height: 1.2;
@@ -1334,7 +1334,7 @@
     transform: rotateY(0deg);
   }
   .flashcard-word {
-    font-family: var(--font-family-heading, 'Baloo 2', sans-serif);
+    font-family: var(--font-family-heading, 'Nunito', sans-serif);
     font-size: var(--prompt-size);
     font-weight: 800;
     line-height: 1.1;
@@ -1349,7 +1349,7 @@
     color: var(--slate);
   }
   .flashcard-hint {
-    font-family: var(--font-family-heading, 'Baloo 2', sans-serif);
+    font-family: var(--font-family-heading, 'Nunito', sans-serif);
     font-size: calc(var(--prompt-size) * 0.75);
     font-weight: 700;
     color: var(--g-time-text);
@@ -1397,7 +1397,7 @@
     color: var(--flame);
   }
   .finish-streak-num {
-    font-family: var(--font-family-heading, 'Baloo 2', sans-serif);
+    font-family: var(--font-family-heading, 'Nunito', sans-serif);
     font-size: 4.5rem;
     font-weight: 800;
     line-height: 1;
@@ -1427,7 +1427,7 @@
     color: var(--slate);
   }
   .finish-stats dd {
-    font-family: var(--font-family-heading, 'Baloo 2', sans-serif);
+    font-family: var(--font-family-heading, 'Nunito', sans-serif);
     font-size: 1.6rem;
     font-weight: 800;
     font-variant-numeric: tabular-nums;
@@ -1509,7 +1509,7 @@
     padding: var(--space-4);
   }
   .goal-title {
-    font-family: var(--font-family-heading, 'Baloo 2', sans-serif);
+    font-family: var(--font-family-heading, 'Nunito', sans-serif);
     font-size: 1.6rem;
     font-weight: 800;
     line-height: 1.15;
@@ -1545,7 +1545,7 @@
     font-size: 1.25em;
   }
   .review-count strong {
-    font-family: var(--font-family-heading, 'Baloo 2', sans-serif);
+    font-family: var(--font-family-heading, 'Nunito', sans-serif);
     font-size: 2em;
     font-variant-numeric: tabular-nums;
   }
@@ -1667,7 +1667,7 @@
     font-size: 0.85em;
   }
   .stat dd {
-    font-family: var(--font-family-heading, 'Baloo 2', sans-serif);
+    font-family: var(--font-family-heading, 'Nunito', sans-serif);
     font-size: 1.8rem;
     font-weight: 800;
     font-variant-numeric: tabular-nums;
