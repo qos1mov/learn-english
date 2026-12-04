@@ -369,7 +369,7 @@
   }
   .writing-bar {
     position: sticky;
-    bottom: calc(var(--tabbar-h) + env(safe-area-inset-bottom) + var(--space-2));
+    bottom: calc(var(--nav-clearance, calc(var(--tabbar-h) + env(safe-area-inset-bottom))) + var(--space-2));
     z-index: 2;
     display: flex;
     flex-wrap: wrap;
@@ -379,9 +379,6 @@
     border-radius: var(--radius-tile);
     background: var(--paper);
     box-shadow: var(--ring-up);
-  }
-  .app-frame[data-nav='left'] .writing-bar {
-    bottom: calc(env(safe-area-inset-bottom) + var(--space-2));
   }
   .writing-stat {
     font-variant-numeric: tabular-nums;

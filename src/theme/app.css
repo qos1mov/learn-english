@@ -138,8 +138,19 @@
   .screen > * {
     min-width: 0;
   }
-  .tab-screen {
-    padding-bottom: calc(var(--tabbar-h) + env(safe-area-inset-bottom) + var(--space-5));
+  /* Room the fixed bottom tab bar takes. Set on .app-frame; 0 (plus the safe area) when the
+     tabs sit in a sidebar or are hidden. Screens use .screen.tab-screen (two classes) so a
+     later `.screen { padding: ... }` in a media query can never cancel it. */
+  .app-frame {
+    --nav-clearance: calc(var(--tabbar-h) + env(safe-area-inset-bottom));
+  }
+  .app-frame[data-nav='left'],
+  .app-frame:has(.player, .finish),
+  .app-frame:not(:has(.tabbar)) {
+    --nav-clearance: env(safe-area-inset-bottom);
+  }
+  .screen.tab-screen {
+    padding-bottom: calc(var(--nav-clearance, calc(var(--tabbar-h) + env(safe-area-inset-bottom))) + var(--space-5));
   }
   .screen-head {
     display: flex;
@@ -2397,8 +2408,8 @@
       padding-bottom: calc(var(--space-6) + env(safe-area-inset-bottom));
       gap: var(--space-6);
     }
-    .tab-screen {
-      padding-bottom: calc(var(--tabbar-h) + env(safe-area-inset-bottom) + var(--space-6));
+    .screen.tab-screen {
+      padding-bottom: calc(var(--nav-clearance, calc(var(--tabbar-h) + env(safe-area-inset-bottom))) + var(--space-6));
     }
     .home {
       max-width: 540px;
@@ -2479,9 +2490,6 @@
     top: 4px;
     left: calc(50% + 6px);
   }
-  .app-frame[data-nav='left'] .tab-screen {
-    padding-bottom: var(--space-6);
-  }
 
   @media (min-width: 768px) {
     .app-frame[data-nav='left']:has(.tabbar):not(:has(.player, .finish)) {
@@ -2556,8 +2564,11 @@
       max-width: 960px;
       padding: var(--space-7, 32px) var(--space-6);
     }
-    .app-frame:not([data-nav='bottom']) .tab-screen {
-      padding-bottom: var(--space-7, 32px);
+    .app-frame:not([data-nav='bottom']) {
+      --nav-clearance: env(safe-area-inset-bottom);
+    }
+    .screen.tab-screen {
+      padding-bottom: calc(var(--nav-clearance, calc(var(--tabbar-h) + env(safe-area-inset-bottom))) + var(--space-7, 32px));
     }
     .home {
       max-width: 540px;
