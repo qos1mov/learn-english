@@ -14,8 +14,141 @@
     />
     <link rel="icon" type="image/svg+xml" href="./icon.svg" />
     <title>Learn English</title>
+    <script src="./boot.js"></script>
+    <style>
+      /* Splash: plain CSS so it paints before any JS or app CSS arrives. */
+      #splash {
+        --s-bg: #ffffff;
+        --s-ink: #3c3c3c;
+        --s-muted: #777777;
+        --s-track: #e5e5e5;
+        position: fixed;
+        inset: 0;
+        z-index: 1000;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 20px;
+        padding: 24px;
+        background: var(--s-bg);
+        color: var(--s-ink);
+        font-family: 'Nunito', 'Trebuchet MS', system-ui, sans-serif;
+        transition: opacity 350ms ease, visibility 350ms ease;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root:not([data-mode='light']) #splash {
+          --s-bg: #131f24;
+          --s-ink: #f1f7fb;
+          --s-muted: #9fb0b8;
+          --s-track: #37464f;
+        }
+      }
+      :root[data-mode='dark'] #splash {
+        --s-bg: #131f24;
+        --s-ink: #f1f7fb;
+        --s-muted: #9fb0b8;
+        --s-track: #37464f;
+      }
+      #splash.is-leaving {
+        opacity: 0;
+        visibility: hidden;
+      }
+      .splash-logo {
+        width: 112px;
+        height: 112px;
+        filter: drop-shadow(0 6px 0 #58a700);
+        animation: splash-pop 520ms cubic-bezier(0.22, 1, 0.36, 1) both;
+      }
+      .splash-tile {
+        transform-box: fill-box;
+        transform-origin: 50% 100%;
+        animation: splash-hop 1.4s cubic-bezier(0.22, 1, 0.36, 1) 600ms infinite;
+      }
+      .splash-tile:nth-of-type(2) {
+        animation-delay: 750ms;
+      }
+      .splash-tile:nth-of-type(3) {
+        animation-delay: 900ms;
+      }
+      .splash-name {
+        margin: 4px 0 0;
+        color: #58cc02;
+        font-size: 34px;
+        font-weight: 900;
+        letter-spacing: -0.02em;
+        line-height: 1;
+        animation: splash-rise 520ms cubic-bezier(0.22, 1, 0.36, 1) 120ms both;
+      }
+      .splash-tagline {
+        margin: 0;
+        color: var(--s-muted);
+        font-size: 16px;
+        font-weight: 700;
+        text-align: center;
+        animation: splash-rise 520ms cubic-bezier(0.22, 1, 0.36, 1) 220ms both;
+      }
+      .splash-bar {
+        position: relative;
+        width: min(220px, 60vw);
+        height: 16px;
+        margin-top: 12px;
+        overflow: hidden;
+        border-radius: 999px;
+        background: var(--s-track);
+        animation: splash-rise 520ms cubic-bezier(0.22, 1, 0.36, 1) 320ms both;
+      }
+      .splash-bar::before {
+        content: '';
+        position: absolute;
+        inset: 0 auto 0 0;
+        width: 45%;
+        border-radius: inherit;
+        background: #58cc02;
+        box-shadow: inset 0 -4px 0 rgb(255 255 255 / 0.28);
+        animation: splash-load 1.3s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+      }
+      @keyframes splash-pop {
+        from { opacity: 0; transform: scale(0.6); }
+        to { opacity: 1; transform: none; }
+      }
+      @keyframes splash-rise {
+        from { opacity: 0; transform: translateY(12px); }
+        to { opacity: 1; transform: none; }
+      }
+      @keyframes splash-hop {
+        0%, 40%, 100% { transform: none; }
+        15% { transform: translateY(-14%); }
+        28% { transform: translateY(2%); }
+      }
+      @keyframes splash-load {
+        from { transform: translateX(-110%); }
+        to { transform: translateX(240%); }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        #splash *, #splash *::before { animation: none !important; }
+        .splash-bar::before { width: 100%; opacity: 0.6; }
+      }
+    </style>
   </head>
   <body>
+    <div id="splash" role="status" aria-live="polite">
+      <svg class="splash-logo" viewBox="0 0 96 96" aria-hidden="true">
+        <rect width="96" height="96" rx="22" fill="#58CC02" />
+        <rect x="12" y="38" width="20" height="28" rx="6" fill="#58A700" />
+        <rect x="38" y="38" width="20" height="28" rx="6" fill="#58A700" />
+        <rect x="64" y="38" width="20" height="28" rx="6" fill="#58A700" />
+        <g>
+          <rect class="splash-tile" x="12" y="32" width="20" height="28" rx="6" fill="#FFFFFF" />
+          <rect class="splash-tile" x="38" y="32" width="20" height="28" rx="6" fill="#FFC800" />
+          <rect class="splash-tile" x="64" y="32" width="20" height="28" rx="6" fill="#1CB0F6" />
+        </g>
+      </svg>
+      <p class="splash-name">Learn English</p>
+      <p class="splash-tagline">Ingliz tili — har kuni, oz-ozdan</p>
+      <div class="splash-bar" aria-hidden="true"></div>
+      <span style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Yuklanmoqda…</span>
+    </div>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

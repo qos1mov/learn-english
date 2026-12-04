@@ -13,6 +13,21 @@ void loadManifest();
 
 const root = createRoot(document.getElementById('root')!);
 
+/** Long enough for the splash to read as intentional, short enough not to slow a warm start. */
+const SPLASH_MIN_MS = 900;
+
+/** Fades out the splash screen from index.html once the first real screen is on the page. */
+function hideSplash() {
+  const splash = document.getElementById('splash');
+  if (!splash) return;
+  const wait = Math.max(0, SPLASH_MIN_MS - performance.now());
+  setTimeout(() => {
+    splash.classList.add('is-leaving');
+    splash.setAttribute('aria-hidden', 'true');
+    setTimeout(() => splash.remove(), 400);
+  }, wait);
+}
+
 /** Shown when content cannot load: plain markup, because the app modules are not imported yet. */
 function LoadError({message}: {message: string}) {
   return (
@@ -33,6 +48,7 @@ async function start() {
     await loadRelease();
   } catch (e) {
     root.render(<LoadError message={(e as Error).message} />);
+    hideSplash();
     return;
   }
   const [{RouterProvider}, {AppTheme}, {LinkProvider}, {RouterLink}, {router}, {ProgressProvider}] = await Promise.all([
@@ -55,6 +71,8 @@ async function start() {
       </AppTheme>
     </StrictMode>,
   );
+  // After React commits the first screen, so the splash never uncovers an empty page.
+  requestAnimationFrame(() => requestAnimationFrame(hideSplash));
 }
 
 void start();
