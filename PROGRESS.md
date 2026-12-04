@@ -486,11 +486,22 @@ Open items (not done, not claimed):
 - Gates at e6be242: tsc 0; tests 955/955 on committed code (the working tree count of 956 included uncommitted files; tests left with the deleted AI code); STRICT_CLIPS 955/955; validate:content 0 errors; build 0; dist secrets 0; dist /api/ai 0; run-local.sh RLS passed, parity 20/20.
 - Still open: le_ai_* tables (separate backed-up migration), OLLAMA_API_KEY in Vercel env, content release 2 without emoji, noEmoji guard, Yordam screen.
 
-## Writing feedback fix and AI removal (2026-12-03)
+## Speech, ghosts and release 2 (2026-12-04)
 
-- Cause: the writing 'Get feedback' button still posted to /api/ai/writing-feedback, which answered 401; the rule engine from 9e7e1d3 was not wired to the screen.
-- 9ba3902: the writing check (Tekshirish) runs checkWriting locally: strengths, 1-3 fixes with Uzbek reasons, level criteria, corrected version, no score, no network.
-- 702d5a1: speaking records on the device only (MediaRecorder), no speech recognition, typed answer checked by the same engine.
-- e6be242: removed api/, aiClient, tutorClient, TutorScreen (no route), the speaking network client, tsconfig.api.json, the vercel functions block and OLLAMA env names. Old saved writing state still loads.
-- Gates at e6be242: tsc 0; tests 956/956 (72 tests left with the deleted AI code); STRICT_CLIPS 956/956; validate:content 0 errors; build 0; dist secrets 0; dist /api/ai 0; run-local.sh RLS passed, parity 20/20.
-- Still open: le_ai_* tables (separate backed-up migration), OLLAMA_API_KEY in Vercel env, content release 2 without emoji, noEmoji guard, Yordam screen.
+State measured before release:
+- main and origin/main at 4993f6d; feat/complete 17 commits ahead, 0 behind (fast-forward possible).
+- Migrations local and remote equal through 20261208000000 (asr_usage applied to production; progress rows unchanged at 2).
+- Vercel env names: SUPABASE_SERVICE_ROLE_KEY, VITE_SUPABASE_URL, VITE_SUPABASE_PUBLISHABLE_KEY. OLLAMA_API_KEY removed. GROQ_API_KEY absent.
+- Production content release 2: SVG icons only, 0 emoji, parity 20/20; release 1 kept for rollback.
+
+Commits: 7952c6c owner guided-day work; 19f9f66 and 6ecb05b ghosts; c6077fc drop le_ai_* (backup in LearnEnglish-backups, chmod 600); 0b0cadb release 2 and noEmoji guard; 5a1d3eb ASR quotas; 4123a97 /api/speech/transcribe (Groq whisper-large-v3-turbo, language en, temperature 0, no prompt); e362654 word alignment and Uzbek tips; 98e8f1e and 089d2a5 speaking upload after consent.
+
+Ghosts: knip reports 0 unused files and 0 unlisted dependencies. 37 unused exports and 18 unused types remain; they are constants and helpers kept for tests or readability, not broken code, and are left on purpose. isWritingFeedback stays private because normalizeWriting reads old saved history.
+
+Whisper limits: Groq free plan 2000 requests and 28800 audio seconds per day. App caps: 30 requests and 600 s per learner, 1000 requests and 25000 s per Tashkent day, 6000 s per hour. Provider errors refund the request.
+
+Status:
+- Whisper transcription: BLOCKED (GROQ_API_KEY missing; owner runs `vercel env add GROQ_API_KEY production` with a free key from console.groq.com). Without it the endpoint returns 503 not_configured and Speaking stays on-device.
+- Speaking screen visual check at 360/390/768/1280 px: NOT RUN (screen is behind the B2 gate; needs a B2 test learner).
+- Phase 4 minimal-pair drills not yet wired to Whisper: NOT STARTED.
+- Human linguistic, audio and expert reviews: PENDING.
