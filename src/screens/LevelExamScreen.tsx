@@ -21,6 +21,8 @@ import {countWords} from '../lib/speaking';
 import {useMic} from '../lib/useMic';
 import {SPEAKING_MIN_WORDS} from '../lib/speaking';
 import {CheckpointPanel} from '../components/CheckpointPanel';
+import {attemptKey} from '../lib/attempts';
+import {DoneBefore, DoneMark, useAttempt, useAttempts, useRecordAttempt} from '../components/DoneBefore';
 import '../theme/ielts.css';
 
 type SectionTab = 'syllabus' | 'reading' | 'listening' | 'speaking' | 'pronunciation' | 'writing' | 'checks' | 'exam';
@@ -37,8 +39,8 @@ const TAB_LABELS: {id: SectionTab; label: string}[] = [
 ];
 
 const cardStyle: CSSProperties = {
-  background: 'var(--paper, #ffffff)',
-  border: '1px solid var(--line, #c9d3e6)',
+  background: 'var(--paper)',
+  border: '1px solid var(--line)',
   borderRadius: 'var(--radius-card, 20px)',
   padding: 'var(--space-4, 16px)',
   boxShadow: 'var(--ring)',
@@ -47,8 +49,8 @@ const cardStyle: CSSProperties = {
 };
 
 const subCardStyle: CSSProperties = {
-  background: 'var(--page, #f3f7ff)',
-  border: '1px solid var(--line, #c9d3e6)',
+  background: 'var(--page)',
+  border: '1px solid var(--line)',
   borderRadius: 14,
   padding: '12px 14px',
   display: 'grid',
@@ -58,10 +60,21 @@ const subCardStyle: CSSProperties = {
 function ReadingPracticeCard({task}: {task: LevelReadingTask}) {
   const [answers, setAnswers] = useState<Record<string, string>>({});
   const [checked, setChecked] = useState(false);
+  const key = attemptKey('exam-reading', task.id);
+  const attempt = useAttempt(key);
+  const recordAttempt = useRecordAttempt();
+  const check = () => {
+    setChecked(true);
+    if (task.questions.some(q => (answers[q.id] ?? '').trim() !== '')) {
+      const score = task.questions.filter(q => (answers[q.id] ?? '').trim().toLowerCase() === q.answer.trim().toLowerCase()).length;
+      recordAttempt(key, {score, total: task.questions.length});
+    }
+  };
 
   return (
     <article style={cardStyle}>
       <h3 style={{margin: 0, fontSize: '1.05rem'}}>{task.title}</h3>
+      <DoneBefore attempt={attempt} />
       <div style={{display: 'grid', gap: 8}}>
         {task.paragraphs.map(p => (
           <p key={p.id} style={{margin: 0, lineHeight: 1.55}}>
@@ -101,14 +114,14 @@ function ReadingPracticeCard({task}: {task: LevelReadingTask}) {
                   style={{
                     padding: '8px 12px',
                     borderRadius: 10,
-                    border: '1px solid var(--line, #c9d3e6)',
+                    border: '1px solid var(--line)',
                     fontSize: '0.95rem',
                   }}
                 />
               )}
               {checked ? (
                 <div style={{fontSize: '0.88rem', display: 'grid', gap: 4}}>
-                  <strong style={{color: isCorrect ? '#16a34a' : '#dc2626'}}>
+                  <strong style={{color: isCorrect ? 'var(--ok)' : 'var(--bad)'}}>
                     {isCorrect ? "To'g'ri!" : `Noto'g'ri — To'g'ri javob: ${q.answer}`}
                   </strong>
                   <span className="muted">
@@ -126,7 +139,7 @@ function ReadingPracticeCard({task}: {task: LevelReadingTask}) {
           label={checked ? 'Qayta tekshirish' : 'Javoblarni tekshirish'}
           variant="secondary"
           size="md"
-          onClick={() => setChecked(true)}
+          onClick={check}
         />
       </div>
     </article>
@@ -136,9 +149,18 @@ function ReadingPracticeCard({task}: {task: LevelReadingTask}) {
 function PronunciationDrillCard({drill}: {drill: LevelPronunciationDrill}) {
   const [choice, setChoice] = useState<string | null>(null);
   const correct = choice === drill.check.answer;
+  const key = attemptKey('exam-pron', drill.id);
+  const attempt = useAttempt(key);
+  const recordAttempt = useRecordAttempt();
+  const choose = (opt: string) => {
+    // One record per try: the first pick counts, changing the answer afterwards doesn't add more.
+    if (choice === null) recordAttempt(key, {score: opt === drill.check.answer ? 1 : 0, total: 1});
+    setChoice(opt);
+  };
   return (
     <article style={cardStyle}>
       <h3 style={{margin: 0, fontSize: '1.05rem'}} lang="en">{drill.title}</h3>
+      <DoneBefore attempt={attempt} />
       <p style={{margin: 0, lineHeight: 1.6}}>{drill.explanationUz}</p>
       <div style={{display: 'flex', flexWrap: 'wrap', gap: 8}} role="group" aria-label="Tinglab takrorlang">
         {drill.items.map(item => (
@@ -153,7 +175,7 @@ function PronunciationDrillCard({drill}: {drill: LevelPronunciationDrill}) {
         <PlayButton text={drill.check.audioText} rate={1} label="Savolni eshitish" size="sm" />
         <div style={{display: 'flex', flexWrap: 'wrap', gap: 8}} role="group" aria-label="Javob variantlari">
           {drill.check.options.map(opt => (
-            <button key={opt} type="button" className="ielts-pill" aria-pressed={choice === opt} onClick={() => setChoice(opt)} lang="en">
+            <button key={opt} type="button" className="ielts-pill" aria-pressed={choice === opt} onClick={() => choose(opt)} lang="en">
               {opt}
             </button>
           ))}
@@ -176,8 +198,15 @@ function ListeningPracticeCard({task}: {task: LevelListeningTask}) {
   const [answers, setAnswers] = useState<Record<string, string>>({});
   const [checked, setChecked] = useState(false);
   const ctx = useLearner() as ReturnType<typeof useLearner> | undefined;
+  const key = attemptKey('exam-listening', task.id);
+  const attempt = useAttempt(key);
+  const recordAttempt = useRecordAttempt();
   const checkAnswers = () => {
     setChecked(true);
+    if (task.questions.some(q => (answers[q.id] ?? '').trim() !== '')) {
+      const score = task.questions.filter(q => (answers[q.id] ?? '').trim().toLowerCase() === q.answer.trim().toLowerCase()).length;
+      recordAttempt(key, {score, total: task.questions.length});
+    }
     // Guided Day proof: every question answered, then checked.
     if (ctx && task.questions.every(q => (answers[q.id] ?? '').trim() !== '')) {
       recordEvidence(ctx.learner.id, ctx.today, 'listening', task.id, 1);
@@ -197,6 +226,7 @@ function ListeningPracticeCard({task}: {task: LevelListeningTask}) {
           />
         ) : null}
       </div>
+      <DoneBefore attempt={attempt} />
       <div style={{display: 'flex', flexWrap: 'wrap', gap: 8}} role="group" aria-label="Dialogni tinglash">
         {task.transcript.map((line, i) => (
           <PlayButton key={i} text={line.text} rate={1} label={`${i + 1}-qator tinglash (${line.speaker})`} size="sm" />
@@ -246,14 +276,14 @@ function ListeningPracticeCard({task}: {task: LevelListeningTask}) {
                   style={{
                     padding: '8px 12px',
                     borderRadius: 10,
-                    border: '1px solid var(--line, #c9d3e6)',
+                    border: '1px solid var(--line)',
                     fontSize: '0.95rem',
                   }}
                 />
               )}
               {checked ? (
                 <div style={{fontSize: '0.88rem', display: 'grid', gap: 4}}>
-                  <strong style={{color: isCorrect ? '#16a34a' : '#dc2626'}}>
+                  <strong style={{color: isCorrect ? 'var(--ok)' : 'var(--bad)'}}>
                     {isCorrect ? "To'g'ri!" : `Noto'g'ri — To'g'ri javob: ${q.answer}`}
                   </strong>
                   <span>{q.explanationUz}</span>
@@ -284,9 +314,13 @@ function SpeakingPracticeCard({task}: {task: LevelSpeakingTask}) {
     setText(prev => (prev ? prev + ' ' + chunk : chunk).slice(0, 2000));
   });
 
+  const key = attemptKey('exam-speaking', task.id);
+  const attempt = useAttempt(key);
+  const recordAttempt = useRecordAttempt();
   const handleRecordEvidence = () => {
     if (ctx && words >= SPEAKING_MIN_WORDS) {
       recordEvidence(ctx.learner.id, ctx.today, 'speaking', task.id, words);
+      recordAttempt(key, {score: words, total: 0});
     }
   };
 
@@ -297,6 +331,7 @@ function SpeakingPracticeCard({task}: {task: LevelSpeakingTask}) {
         <span className="muted" style={{fontSize: '0.85rem'}}>{words} so'z</span>
       </div>
       <h3 style={{margin: 0, fontSize: '1.05rem'}}>{task.prompt}</h3>
+      <DoneBefore attempt={attempt} unit="so‘z" />
       {task.bullets && task.bullets.length > 0 ? (
         <ul style={{margin: 0, paddingLeft: 18}}>
           {task.bullets.map((b, i) => (
@@ -328,7 +363,7 @@ function SpeakingPracticeCard({task}: {task: LevelSpeakingTask}) {
           width: '100%',
           padding: 12,
           borderRadius: 12,
-          border: '1px solid var(--line, #c9d3e6)',
+          border: '1px solid var(--line)',
           fontSize: '0.95rem',
           fontFamily: 'inherit',
         }}
@@ -395,9 +430,14 @@ export function LevelExamScreen() {
     };
   }, [level]);
 
+  const examAttempt = useAttempt(attemptKey('exam', level));
+  const attempts = useAttempts();
+  const recordAttempt = useRecordAttempt();
   const handleSubmitExam = () => {
     if (!content) return;
-    setExamResult(gradeLevelExam(content.exam, examAnswers));
+    const r = gradeLevelExam(content.exam, examAnswers);
+    setExamResult(r);
+    if (Object.keys(examAnswers).length > 0) recordAttempt(attemptKey('exam', level), {score: r.correctCount, total: r.totalCount});
   };
 
   const handleResetExam = () => {
@@ -432,6 +472,7 @@ export function LevelExamScreen() {
               onClick={() => setLevel(id)}
             >
               {id.toUpperCase()}
+              <DoneMark attempt={attempts[attemptKey('exam', id)]} />
             </button>
           ))}
         </div>
@@ -460,7 +501,7 @@ export function LevelExamScreen() {
         </section>
       ) : error || !content ? (
         <section style={cardStyle}>
-          <p style={{margin: 0, color: '#dc2626'}}>{error ?? "Ma'lumot topilmadi."}</p>
+          <p style={{margin: 0, color: 'var(--bad)'}}>{error ?? "Ma'lumot topilmadi."}</p>
         </section>
       ) : (
         <>
@@ -563,7 +604,7 @@ export function LevelExamScreen() {
                         width: '100%',
                         padding: 12,
                         borderRadius: 12,
-                        border: '1px solid var(--line, #c9d3e6)',
+                        border: '1px solid var(--line)',
                         fontSize: '0.95rem',
                         fontFamily: 'inherit',
                       }}
@@ -581,6 +622,7 @@ export function LevelExamScreen() {
 
           {tab === 'exam' ? (
             <section style={{display: 'grid', gap: 16}} aria-label="Daraja imtihoni">
+              <DoneBefore attempt={examAttempt} />
               {examResult ? (
                 <div style={cardStyle} role="status">
                   <div style={{display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: 8}}>
@@ -590,9 +632,9 @@ export function LevelExamScreen() {
                     <span
                       className="ielts-badge"
                       style={{
-                        background: examResult.passed ? '#dcfce7' : '#fee2e2',
-                        color: examResult.passed ? '#15803d' : '#b91c1c',
-                        borderColor: examResult.passed ? '#86efac' : '#fca5a5',
+                        background: examResult.passed ? 'var(--ok-tint)' : 'var(--bad-tint)',
+                        color: examResult.passed ? 'var(--ok-text)' : 'var(--bad-text)',
+                        borderColor: examResult.passed ? 'var(--ok-border)' : 'var(--bad-border)',
                       }}
                     >
                       {examResult.passed ? `O'tdi (≥ ${content.exam.passMark}%)` : `O'tmadi (< ${content.exam.passMark}%)`}
@@ -634,19 +676,19 @@ export function LevelExamScreen() {
                     <div style={{display: 'grid', gap: 8}}>
                       {q.options.map((opt, optIdx) => {
                         const selected = chosen === optIdx;
-                        let borderColor = 'var(--line, #c9d3e6)';
-                        let bg = 'var(--paper, #ffffff)';
+                        let borderColor = 'var(--line)';
+                        let bg = 'var(--paper)';
                         if (examResult) {
                           if (optIdx === q.correctIndex) {
-                            borderColor = '#16a34a';
-                            bg = '#dcfce7';
+                            borderColor = 'var(--ok)';
+                            bg = 'var(--ok-tint)';
                           } else if (selected && optIdx !== q.correctIndex) {
-                            borderColor = '#dc2626';
-                            bg = '#fee2e2';
+                            borderColor = 'var(--bad)';
+                            bg = 'var(--bad-tint)';
                           }
                         } else if (selected) {
-                          borderColor = 'var(--track-g1, #1d5fd1)';
-                          bg = 'var(--track-g1-tint, #e3ecff)';
+                          borderColor = 'var(--track-g1)';
+                          bg = 'var(--track-g1-tint)';
                         }
 
                         return (
@@ -661,7 +703,7 @@ export function LevelExamScreen() {
                               borderRadius: 12,
                               border: `1.5px solid ${borderColor}`,
                               background: bg,
-                              color: 'var(--ink, #172033)',
+                              color: 'var(--ink)',
                               fontWeight: selected ? 700 : 500,
                               cursor: examResult ? 'default' : 'pointer',
                             }}
@@ -674,7 +716,7 @@ export function LevelExamScreen() {
 
                     {examResult ? (
                       <div style={subCardStyle}>
-                        <strong style={{color: isCorrect ? '#16a34a' : '#dc2626', fontSize: '0.92rem'}}>
+                        <strong style={{color: isCorrect ? 'var(--ok)' : 'var(--bad)', fontSize: '0.92rem'}}>
                           {isCorrect
                             ? "To'g'ri javob!"
                             : `Noto'g'ri — To'g'ri javob: "${q.options[q.correctIndex]}"`}

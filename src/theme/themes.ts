@@ -9,15 +9,16 @@ const heading = {family: 'Baloo 2', fallbacks: '"Trebuchet MS", system-ui, sans-
 const body = {family: 'Lexend', fallbacks: '"Segoe UI", system-ui, sans-serif'};
 
 const surfaces = {
-  '--color-background-body': '#F3F7FF',
-  '--color-background-surface': '#FFFFFF',
-  '--color-background-card': '#FFFFFF',
-  '--color-text-primary': '#172033',
-  '--color-text-secondary': '#475069',
+  // [light, dark]: the same pairs as src/theme/tokens.css (--page, --paper, --ink, --slate, --track-g1).
+  '--color-background-body': ['#F3F7FF', '#0E131D'],
+  '--color-background-surface': ['#FFFFFF', '#171F2E'],
+  '--color-background-card': ['#FFFFFF', '#171F2E'],
+  '--color-text-primary': ['#172033', '#E6EBF5'],
+  '--color-text-secondary': ['#475069', '#A9B3C7'],
   '--focus-outline-width': '3px',
   '--focus-outline-offset': '2px',
-  '--focus-outline-color': '#1D5FD1',
-} as const;
+  '--focus-outline-color': ['#1D5FD1', '#7AA7FF'],
+} satisfies Record<string, string | [string, string]>;
 
 export const learnTheme = defineTheme({
   name: 'learn',

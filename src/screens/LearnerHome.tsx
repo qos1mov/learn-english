@@ -6,6 +6,7 @@ import {CheckIcon, LockClosedIcon, PlayIcon} from '@heroicons/react/24/solid';
 import type {Lesson} from '../content/types';
 import {isAtRisk} from '../lib/streak';
 import {useProgress} from '../state/ProgressContext';
+import type {CompletedLesson} from '../state/model';
 import {lessonStatuses, lessonsToday, nextLesson, streakNow, todayGoalDone, type LessonStatus} from '../state/selectors';
 import {buildGuidedDayPlan, guidedDayProgress} from '../lib/guidedDay';
 import {loadGuidedState, toLegacyView} from '../lib/guidedState';
@@ -16,7 +17,8 @@ import {needsOnboarding} from '../lib/onboarding';
 
 const ROLE_NAME = {subject: 'Kim', verb: 'Harakat', object: 'Nima', time: 'Qachon'} as const;
 
-function PathNode({lesson, status, prev, href}: {lesson: Lesson; status: LessonStatus; prev?: Lesson; href: string}) {
+function PathNode({lesson, status, prev, href, done}: {lesson: Lesson; status: LessonStatus; prev?: Lesson; href: string; done?: CompletedLesson}) {
+  const doneText = done ? `Bajarildi · ${Math.max(1, done.times)} marta · eng yaxshi ${Math.round(done.bestAccuracy * 100)}% · qayta o‘ynash` : 'Bajarildi · qayta o‘ynash';
   const icon = status === 'done' ? <CheckIcon aria-hidden="true" /> : status === 'current' ? <PlayIcon aria-hidden="true" /> : <LockClosedIcon aria-hidden="true" />;
   const label = (
     <>
@@ -24,7 +26,7 @@ function PathNode({lesson, status, prev, href}: {lesson: Lesson; status: LessonS
       <span className="path-label">
         <span className="path-title">{lesson.title}</span>
         <span className="path-state">
-          {status === 'done' ? 'Bajarildi · qayta o‘ynash' : status === 'current' ? `Keyingi · taxminan ${lesson.minutes} daqiqa` : `Avval "${prev?.title ?? 'oldingi dars'}" darsini tugating`}
+          {status === 'done' ? doneText : status === 'current' ? `Keyingi · taxminan ${lesson.minutes} daqiqa` : `Avval "${prev?.title ?? 'oldingi dars'}" darsini tugating`}
         </span>
       </span>
     </>
@@ -162,7 +164,7 @@ export function LearnerHome() {
                   prev = lesson;
                   return (
                     <li key={lesson.id}>
-                      <PathNode lesson={lesson} status={statuses.get(lesson.id) ?? 'locked'} prev={before} href={`${base}/lesson/${lesson.id}`} />
+                      <PathNode lesson={lesson} status={statuses.get(lesson.id) ?? 'locked'} prev={before} href={`${base}/lesson/${lesson.id}`} done={p.completed[lesson.id]} />
                     </li>
                   );
                 })}

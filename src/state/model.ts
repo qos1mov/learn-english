@@ -6,6 +6,7 @@ import {xpFor} from '../lib/xp';
 import {isValidDayKey, type DayKey} from '../lib/dates';
 import {emptyDailyActivity, isTooFastAnswer, normalizeActivity, type DailyActivity} from '../lib/activity';
 import {normalizeWriting, type WritingState} from '../lib/writing';
+import {addAttempt, normalizeAttempts, type TaskAttempt} from '../lib/attempts';
 
 /** Everything one learner's phone remembers. Stored under le:v1:learner:<id>. */
 export interface LearnerProgress {
@@ -26,6 +27,8 @@ export interface LearnerProgress {
   writing?: WritingState;
   /** Per-day activity & accuracy tracking (absent in older saves). */
   activity?: Record<DayKey, DailyActivity>;
+  /** Practice tasks finished before (IELTS sections, level exam cards), by `<kind>:<id>` (absent in older saves). */
+  attempts?: Record<string, TaskAttempt>;
 }
 
 /** One sentence a learner built and saved in the Tenses lab. */
@@ -121,6 +124,7 @@ export function isLearnerProgress(v: unknown): v is LearnerProgress {
     (v.sentences === undefined || Array.isArray(v.sentences)) &&
     (v.writing === undefined || isObj(v.writing)) &&
     (v.activity === undefined || isObj(v.activity)) &&
+    (v.attempts === undefined || isObj(v.attempts)) &&
     isObj(v.settings)
   );
 }
@@ -135,7 +139,13 @@ export function normalizeProgress(p: LearnerProgress): LearnerProgress {
     settings: {...p.settings, hint: hint === 'uz' || hint === 'none' ? hint : 'uz'},
     ...(p.writing !== undefined ? {writing: normalizeWriting(p.writing)} : {}),
     ...(p.activity !== undefined ? {activity: normalizeActivity(p.activity)} : {}),
+    ...(p.attempts !== undefined ? {attempts: normalizeAttempts(p.attempts)} : {}),
   };
+}
+
+/** A practice task finished (checked) once more. Pure. */
+export function applyAttempt(p: LearnerProgress, key: string, result: {score: number; total: number}, today: DayKey, now: string): LearnerProgress {
+  return {...p, updatedAt: now, attempts: addAttempt(p.attempts, key, result, today)};
 }
 
 export interface SessionInput {

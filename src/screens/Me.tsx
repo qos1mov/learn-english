@@ -8,6 +8,7 @@ import {useProgress} from '../state/ProgressContext';
 import {logout} from '../state/auth';
 import {useLearnerSession} from '../state/session';
 import {useNavLayout, setNavLayout, type NavLayout} from '../state/navLayout';
+import {useColorMode, setColorMode, type ColorMode} from '../state/colorMode';
 import {SyncStatusLine} from '../components/SyncStatusLine';
 import {comfortableCount, lessonsDone, streakNow, weekCalendar} from '../state/selectors';
 import {useLearner} from './learnerContext';
@@ -20,6 +21,7 @@ export function Me() {
   const {get, setHint, flush} = useProgress();
   const session = useLearnerSession();
   const navLayout = useNavLayout();
+  const colorMode = useColorMode();
   const navigate = useNavigate();
   const p = get(learner.id, track.id);
   const [leaving, setLeaving] = useState(false);
@@ -122,6 +124,17 @@ export function Me() {
         <SegmentedControl label="Show help words in" value={p.settings.hint} onChange={v => setHint(learner.id, v as HintLang)} layout="fill" size="lg">
           <SegmentedControlItem value="uz" label="Uzbek" />
           <SegmentedControlItem value="none" label="English only" />
+        </SegmentedControl>
+      </section>
+
+      <section className="me-section" aria-labelledby="mode-title">
+        <h2 className="section-title" id="mode-title">
+          Ko‘rinish
+        </h2>
+        <SegmentedControl label="Yorug‘ yoki qorong‘i rejim" value={colorMode} onChange={v => setColorMode(v as ColorMode)} layout="fill" size="lg">
+          <SegmentedControlItem value="system" label="Avto" />
+          <SegmentedControlItem value="light" label="Yorug‘" />
+          <SegmentedControlItem value="dark" label="Qorong‘i" />
         </SegmentedControl>
       </section>
 

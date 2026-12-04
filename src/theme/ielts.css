@@ -147,7 +147,7 @@
 
   .ielts-vocab-chip.is-active {
     background: var(--track-g1);
-    color: #ffffff;
+    color: var(--on-accent);
     border-color: var(--track-g1);
   }
 
@@ -220,7 +220,7 @@
 
   .ielts-evidence-mark {
     background: var(--sun);
-    color: var(--ink);
+    color: var(--on-warm);
     padding: 2px 4px;
     border-radius: 4px;
     font-weight: 600;

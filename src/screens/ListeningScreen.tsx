@@ -9,6 +9,8 @@ import {gradeListeningAttempt, type ListeningGradeResult} from '../lib/listening
 import {isSpeechAvailable, primeAudio, speak, stopSpeaking} from '../lib/speech';
 import {recordEvidence} from '../lib/evidence';
 import {useLearner} from './learnerContext';
+import {attemptKey} from '../lib/attempts';
+import {DoneBefore, DoneMark, useAttempt, useAttempts, useRecordAttempt} from '../components/DoneBefore';
 import '../theme/ielts.css';
 
 type ListeningMode = 'exam' | 'practice';
@@ -29,6 +31,8 @@ function questionTypeLabel(type: ListeningQuestion['type']): string {
 
 function ListeningWorkspace({section}: {section: ListeningSection}) {
   const ctx = useLearner() as ReturnType<typeof useLearner> | undefined;
+  const attempt = useAttempt(attemptKey('listening', section.id));
+  const recordAttempt = useRecordAttempt();
   const [mode, setMode] = useState<ListeningMode>('exam');
   const [speed, setSpeed] = useState<PlaybackSpeed>(1.0);
   const [isPlaying, setIsPlaying] = useState(false);
@@ -120,6 +124,9 @@ function ListeningWorkspace({section}: {section: ListeningSection}) {
     if (ctx && section.questions.every(q => (answers[q.id] ?? '').trim() !== '')) {
       recordEvidence(ctx.learner.id, ctx.today, 'listening', section.id, 1);
     }
+    if (section.questions.some(q => (answers[q.id] ?? '').trim() !== '')) {
+      recordAttempt(attemptKey('listening', section.id), {score: result.correct, total: result.total});
+    }
     const firstWrong = section.questions.find(q => !result.byQuestion[q.id]?.isCorrect);
     const focusQ = firstWrong ?? section.questions[0];
     if (focusQ) setSelectedQuestionId(focusQ.id);
@@ -148,6 +155,7 @@ function ListeningWorkspace({section}: {section: ListeningSection}) {
 
   return (
     <>
+      <DoneBefore attempt={attempt} />
       <section className="ielts-player" aria-label="Audio player">
         <div className="ielts-player-row">
           <div>
@@ -368,6 +376,7 @@ function ListeningWorkspace({section}: {section: ListeningSection}) {
 export function ListeningScreen() {
   const [activeId, setActiveId] = useState(LISTENING_SECTIONS[0].id);
   const section = LISTENING_SECTIONS.find(s => s.id === activeId) ?? LISTENING_SECTIONS[0];
+  const attempts = useAttempts();
 
   return (
     <main className="screen tab-screen ielts-screen" id="main">
@@ -387,6 +396,7 @@ export function ListeningScreen() {
             onClick={() => setActiveId(s.id)}
           >
             Part {s.part} · {s.bandRange}
+            <DoneMark attempt={attempts[attemptKey('listening', s.id)]} />
           </button>
         ))}
       </div>

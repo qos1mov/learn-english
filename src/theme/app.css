@@ -1503,7 +1503,7 @@
     padding: var(--space-5);
     border-radius: var(--radius-card);
     background: var(--sun);
-    color: var(--ink);
+    color: var(--on-warm);
   }
   .goal-card.is-compact {
     padding: var(--space-4);
@@ -1700,7 +1700,7 @@
   }
   .cal-day.is-active {
     background: var(--flame);
-    color: var(--ink);
+    color: var(--on-warm);
     font-weight: 700;
   }
   .cal-day.is-active .cal-num {
@@ -1786,7 +1786,7 @@
     box-sizing: border-box;
     border-radius: 999px;
     background: var(--flame);
-    color: var(--ink);
+    color: var(--on-warm);
     font-size: 0.75rem;
     font-weight: 700;
     line-height: 20px;
@@ -2360,14 +2360,14 @@
     width: 100%;
     padding: 12px 14px;
     border-radius: 14px;
-    border: 2px solid rgba(23, 32, 51, 0.14);
-    background: var(--paper, #fff);
+    border: 2px solid color-mix(in srgb, var(--ink) 14%, transparent);
+    background: var(--paper);
     color: var(--ink);
     font: inherit;
     font-size: 1rem;
     box-sizing: border-box;
   }
-  .auth-input:focus { outline: none; border-color: var(--marker, #1d5fd1); }
+  .auth-input:focus { outline: none; border-color: var(--marker, var(--track-g1)); }
   .auth-tracks { border: 0; padding: 0; margin: 0; display: flex; flex-direction: column; gap: var(--space-2); }
   .track-picker { display: grid; gap: var(--space-2); }
   .track-choice {
@@ -2377,15 +2377,15 @@
     text-align: left;
     padding: 14px 16px;
     border-radius: 16px;
-    border: 2px solid rgba(23, 32, 51, 0.14);
-    background: var(--paper, #fff);
+    border: 2px solid color-mix(in srgb, var(--ink) 14%, transparent);
+    background: var(--paper);
     color: var(--ink);
     font: inherit;
     cursor: pointer;
   }
   .track-choice.is-selected {
-    border-color: var(--marker, #1d5fd1);
-    background: #eef4ff;
+    border-color: var(--marker, var(--track-g1));
+    background: var(--track-g1-tint);
   }
   .track-choice-title { font-weight: 700; font-size: 1.05rem; }
   .track-choice-desc { font-size: 0.9rem; color: var(--slate); }
@@ -2417,7 +2417,7 @@
       justify-content: center;
     }
     .auth-form {
-      background: var(--paper, #fff);
+      background: var(--paper);
       padding: var(--space-6);
       border-radius: var(--radius-card);
       box-shadow: var(--ring);
@@ -2772,5 +2772,30 @@
     padding: 0;
     display: grid;
     gap: var(--space-2);
+  }
+
+  /* "Oldin bajarilgan": a task finished before (src/components/DoneBefore.tsx). */
+  .done-before {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    margin: 0;
+    padding: var(--space-2) var(--space-3);
+    border-radius: 12px;
+    border: 1px solid var(--g-subject-border);
+    background: var(--g-subject-bg);
+    color: var(--g-subject-text);
+    font-size: 0.92rem;
+  }
+  .done-before svg {
+    flex: none;
+  }
+  .done-mark {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    color: var(--g-subject-border);
+    font-size: 0.8rem;
+    font-weight: 700;
   }
 }

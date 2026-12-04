@@ -3,33 +3,44 @@
 @layer app {
   :root {
     /* Grammar roles: tint / border / text (text ≥ 5.4:1 on its tint) */
-    --g-subject-bg: #ddf5e5;
-    --g-subject-border: #1e8c4e;
-    --g-subject-text: #1c6b3a;
-    --g-verb-bg: #ffe4df;
-    --g-verb-border: #d93a2b;
-    --g-verb-text: #b3261e;
-    --g-object-bg: #ddebff;
-    --g-object-border: #1a73c9;
-    --g-object-text: #0b4f94;
-    --g-time-bg: #fff0b8;
-    --g-time-border: #c98f00;
-    --g-time-text: #6b4a00;
+    --g-subject-bg: light-dark(#ddf5e5, #123222);
+    --g-subject-border: light-dark(#1e8c4e, #3fbf74);
+    --g-subject-text: light-dark(#1c6b3a, #8fe0ae);
+    --g-verb-bg: light-dark(#ffe4df, #3a1a16);
+    --g-verb-border: light-dark(#d93a2b, #ff7a6b);
+    --g-verb-text: light-dark(#b3261e, #ffb4a8);
+    --g-object-bg: light-dark(#ddebff, #132a47);
+    --g-object-border: light-dark(#1a73c9, #5aa6ff);
+    --g-object-text: light-dark(#0b4f94, #a8cdff);
+    --g-time-bg: light-dark(#fff0b8, #3a2f0a);
+    --g-time-border: light-dark(#c98f00, #e0b23a);
+    --g-time-text: light-dark(#6b4a00, #ffd978);
 
-    --ink: #172033;
-    --slate: #475069;
-    --page: #f3f7ff;
-    --paper: #ffffff;
-    --line: #c9d3e6;
-    --line-strong: #8792a8;
-    --flame: #e0620f;
-    --track-g1: #1d5fd1;
-    --track-g1-tint: #e3ecff;
-    --sun: #ffc83d;
-    --sun-tint: #fff4d1;
-    --coral: #ff6f59;
-    --coral-tint: #ffe2dc;
-    --locked: #e6eaf2;
+    --ink: light-dark(#172033, #e6ebf5);
+    --slate: light-dark(#475069, #a9b3c7);
+    --page: light-dark(#f3f7ff, #0e131d);
+    --paper: light-dark(#ffffff, #171f2e);
+    --line: light-dark(#c9d3e6, #2e3a52);
+    --line-strong: light-dark(#8792a8, #5f6b85);
+    --flame: light-dark(#e0620f, #ff8a3d);
+    --track-g1: light-dark(#1d5fd1, #7aa7ff);
+    --track-g1-tint: light-dark(#e3ecff, #1a2a4a);
+    --sun: light-dark(#ffc83d, #f5bd2e);
+    --sun-tint: light-dark(#fff4d1, #3a3015);
+    --coral: light-dark(#ff6f59, #ff8a78);
+    --coral-tint: light-dark(#ffe2dc, #3d1f1a);
+    --locked: light-dark(#e6eaf2, #262f42);
+    /* Right / wrong answers, and text on the bright warm fills (sun, flame) in both modes. */
+    --ok: light-dark(#16a34a, #4ade80);
+    --ok-tint: light-dark(#dcfce7, #12301f);
+    --ok-border: light-dark(#86efac, #2f7a4a);
+    --ok-text: light-dark(#15803d, #86efac);
+    --bad: light-dark(#dc2626, #f87171);
+    --bad-tint: light-dark(#fee2e2, #3b1717);
+    --bad-border: light-dark(#fca5a5, #8a3434);
+    --bad-text: light-dark(#b91c1c, #fca5a5);
+    --on-warm: #172033;
+    --on-accent: light-dark(#ffffff, #0e131d);
 
     --space-1: 4px;
     --space-2: 8px;
@@ -64,6 +75,14 @@
     --tabbar-h: 72px;
   }
 
+  /* Light / dark: src/state/colorMode.ts sets data-mode on <html>; light-dark() above follows it. */
+  :root {
+    color-scheme: light;
+  }
+  :root[data-mode='dark'] {
+    color-scheme: dark;
+  }
+
   html {
     -webkit-font-smoothing: antialiased;
     background: var(--page);
@@ -89,7 +108,7 @@
   .tile-btn:focus-visible,
   .plain-link:focus-visible,
   .flashcard-face:focus-visible {
-    outline: 3px solid #1d5fd1;
+    outline: 3px solid var(--track-g1);
     outline-offset: 2px;
   }
 }

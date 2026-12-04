@@ -12,6 +12,7 @@ import {distractorPool, lessonStatus, previousLesson, streakNow} from '../state/
 import type {LearnerProgress} from '../state/model';
 import {FormulaRows} from '../components/Formula';
 import {StreakChip} from '../components/StreakChip';
+import {DoneBefore, lessonAttempt} from '../components/DoneBefore';
 import {SessionPlayer} from './SessionPlayer';
 import {FinishScreen} from './FinishScreen';
 import {useLearner} from './learnerContext';
@@ -87,6 +88,7 @@ export function LessonPlayer() {
       <main className="intro-main" id="main">
         {unit ? <p className={`unit-tag role-tag-${unit.role}`}>{unit.title}</p> : null}
         <h1 className="screen-title">{lesson.title}</h1>
+        <DoneBefore attempt={lessonAttempt(progress.completed[lesson.id])} unit="%" />
         <p className="intro-meta">
           <ClockIcon aria-hidden="true" className="inline-icon" /> About {lesson.minutes} minutes · {taskCount} tasks
           {reviews.length > 0 ? ` · ${reviews.length} review` : ''}

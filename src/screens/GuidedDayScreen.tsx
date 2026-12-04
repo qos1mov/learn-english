@@ -16,8 +16,8 @@ import {useLearner} from './learnerContext';
 import {isEvidenceMet} from '../lib/evidence';
 
 const cardStyle: CSSProperties = {
-  background: 'var(--paper, #ffffff)',
-  border: '1px solid var(--line, #c9d3e6)',
+  background: 'var(--paper)',
+  border: '1px solid var(--line)',
   borderRadius: 'var(--radius-card, 24px)',
   padding: 'var(--space-4, 16px)',
   boxShadow: 'var(--ring)',
@@ -26,8 +26,8 @@ const cardStyle: CSSProperties = {
 };
 
 const stepCardStyle = (isCurrent: boolean, isDone: boolean): CSSProperties => ({
-  background: isDone ? 'var(--page, #f3f7ff)' : 'var(--paper, #ffffff)',
-  border: isCurrent ? '2px solid var(--track-g1, #1d5fd1)' : '1px solid var(--line, #c9d3e6)',
+  background: isDone ? 'var(--page)' : 'var(--paper)',
+  border: isCurrent ? '2px solid var(--track-g1)' : '1px solid var(--line)',
   borderRadius: 'var(--radius-card, 20px)',
   padding: 'var(--space-4, 16px)',
   boxShadow: isCurrent ? 'var(--ring)' : undefined,
@@ -52,8 +52,8 @@ const badgeNumStyle = (isDone: boolean, isCurrent: boolean): CSSProperties => ({
   fontWeight: 800,
   fontSize: '0.95rem',
   flexShrink: 0,
-  background: isDone ? '#16a34a' : isCurrent ? 'var(--track-g1, #1d5fd1)' : 'var(--track-g1-tint, #e3ecff)',
-  color: isDone || isCurrent ? '#ffffff' : 'var(--track-g1, #1d5fd1)',
+  background: isDone ? 'var(--ok)' : isCurrent ? 'var(--track-g1)' : 'var(--track-g1-tint)',
+  color: isDone || isCurrent ? 'var(--on-accent)' : 'var(--track-g1)',
 });
 
 const actionsRowStyle: CSSProperties = {
@@ -168,7 +168,7 @@ export function GuidedDayScreen() {
                           fontWeight: 700,
                           textTransform: 'uppercase',
                           letterSpacing: '0.04em',
-                          color: 'var(--track-g1, #1d5fd1)',
+                          color: 'var(--track-g1)',
                         }}
                       >
                         {step.order}-qadam · {STEP_LABELS[step.kind]}

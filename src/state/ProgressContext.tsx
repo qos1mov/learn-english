@@ -7,6 +7,7 @@ import {getLearnerSession} from './session';
 import {KEYS, readJSON, storageOk, writeJSON} from './storage';
 import {
   applyActivityTick,
+  applyAttempt,
   applyAnswerMetrics,
   applyFlashcard,
   applySentence,
@@ -39,6 +40,8 @@ export interface ProgressApi {
   recordActivityTick: (learnerId: string, day: DayKey, delta: {openDelta: number; activeDelta: number; leftDelta: number}) => void;
   /** Records answer count, correct count, and too-fast answers for the day. */
   recordAnswerMetrics: (learnerId: string, day: DayKey, metrics: {total: number; correct: number; tooFast?: number}) => void;
+  /** A practice task (IELTS section, level exam card) was finished: kept so it shows as done before. */
+  recordAttempt: (learnerId: string, key: string, result: {score: number; total: number}, today: DayKey) => void;
   /** Applies a pure transform to the learner's writing state (offline checks, mistakes, versions). */
   updateWriting: (learnerId: string, fn: (w: WritingState) => WritingState) => void;
   /** After login: fetch the server copy and merge it into this phone's. */
@@ -195,6 +198,14 @@ export function ProgressProvider({children, backend}: {children: ReactNode; back
     [commit],
   );
 
+  const recordAttempt = useCallback(
+    (learnerId: string, key: string, result: {score: number; total: number}, today: DayKey) => {
+      const base = latest.current[learnerId] ?? loadLearner(learnerId, 'g1');
+      commit(applyAttempt(base, key, result, today, now()));
+    },
+    [commit],
+  );
+
   const updateWriting = useCallback(
     (learnerId: string, fn: (w: WritingState) => WritingState) => {
       const base = latest.current[learnerId] ?? loadLearner(learnerId, 'g1');
@@ -207,8 +218,8 @@ export function ProgressProvider({children, backend}: {children: ReactNode; back
   const flush = useCallback(() => engine.flush(), [engine]);
 
   const api = useMemo<ProgressApi>(
-    () => ({all, get, ensureLearner, completeSession, gradeFlashcard, setHint, addSentence, saveWritingDraft, addWritingSubmission, recordActivityTick, recordAnswerMetrics, updateWriting, pullFromServer, flush, sync: engine, canSave}),
-    [all, get, ensureLearner, completeSession, gradeFlashcard, setHint, addSentence, saveWritingDraft, addWritingSubmission, recordActivityTick, recordAnswerMetrics, updateWriting, pullFromServer, flush, engine, canSave],
+    () => ({all, get, ensureLearner, completeSession, gradeFlashcard, setHint, addSentence, saveWritingDraft, addWritingSubmission, recordActivityTick, recordAnswerMetrics, recordAttempt, updateWriting, pullFromServer, flush, sync: engine, canSave}),
+    [all, get, ensureLearner, completeSession, gradeFlashcard, setHint, addSentence, saveWritingDraft, addWritingSubmission, recordActivityTick, recordAnswerMetrics, recordAttempt, updateWriting, pullFromServer, flush, engine, canSave],
   );
   return <ProgressContext value={api}>{children}</ProgressContext>;
 }

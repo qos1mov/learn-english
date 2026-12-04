@@ -12,6 +12,8 @@ import {
   gradeReadingAttempt,
   type ReadingGradeResult,
 } from '../lib/reading';
+import {attemptKey} from '../lib/attempts';
+import {DoneBefore, DoneMark, useAttempt, useAttempts, useRecordAttempt} from '../components/DoneBefore';
 import '../theme/ielts.css';
 
 type MobileTab = 'matn' | 'savollar';
@@ -103,6 +105,8 @@ function PassageWorkspace({passage}: {passage: ReadingPassage}) {
   const [selectedQuestionId, setSelectedQuestionId] = useState<string | null>(null);
 
   const paraRefs = useRef<Partial<Record<ReadingParagraphId, HTMLDivElement | null>>>({});
+  const attempt = useAttempt(attemptKey('reading', passage.id));
+  const recordAttempt = useRecordAttempt();
 
   useEffect(() => {
     if (!timerRunning || secondsLeft <= 0) return;
@@ -135,6 +139,10 @@ function PassageWorkspace({passage}: {passage: ReadingPassage}) {
     setTimerRunning(false);
     const result = gradeReadingAttempt(passage, answers);
     setGrade(result);
+    // Saved (and synced) so the passage shows as done before, with the best score.
+    if (passage.questions.some(q => (answers[q.id] ?? '').trim() !== '')) {
+      recordAttempt(attemptKey('reading', passage.id), {score: result.correct, total: result.total});
+    }
     const firstWrong = passage.questions.find(q => !result.byQuestion[q.id]?.isCorrect);
     const focusQ = firstWrong ?? passage.questions[0];
     if (focusQ) setSelectedQuestionId(focusQ.id);
@@ -162,6 +170,7 @@ function PassageWorkspace({passage}: {passage: ReadingPassage}) {
 
   return (
     <>
+      <DoneBefore attempt={attempt} />
       <div className="ielts-toolbar">
         <div className="ielts-timer-bar" role="timer" aria-label={`Qolgan vaqt ${formatReadingTimer(secondsLeft)}`}>
           <span className={`ielts-timer-clock ${secondsLeft <= 120 ? 'is-low' : ''}`}>
@@ -398,6 +407,7 @@ function PassageWorkspace({passage}: {passage: ReadingPassage}) {
 export function ReadingScreen() {
   const [activeId, setActiveId] = useState(READING_PASSAGES[0].id);
   const passage = READING_PASSAGES.find(p => p.id === activeId) ?? READING_PASSAGES[0];
+  const attempts = useAttempts();
 
   return (
     <main className="screen tab-screen ielts-screen" id="main">
@@ -417,6 +427,7 @@ export function ReadingScreen() {
             onClick={() => setActiveId(p.id)}
           >
             Passage {p.number} · {p.bandRange}
+            <DoneMark attempt={attempts[attemptKey('reading', p.id)]} />
           </button>
         ))}
       </div>

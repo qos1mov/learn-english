@@ -17,6 +17,8 @@ export const KEYS = {
   session: 'le:v1:session',
   /** Preferred navigation bar placement ('auto' | 'left' | 'bottom'). */
   navLayout: 'le:v1:nav-layout',
+  /** Light / dark / follow the phone ('system' | 'light' | 'dark'). */
+  colorMode: 'le:v1:color-mode',
 } as const;
 
 function store(): Storage | null {

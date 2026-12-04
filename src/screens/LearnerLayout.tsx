@@ -1,9 +1,8 @@
 import {useEffect} from 'react';
 import {Navigate, Outlet, useLocation, useParams} from 'react-router';
-import {Theme} from '@curialy/ui/theme';
 import {getTrack} from '../content/index';
 import {currentDay} from '../lib/clock';
-import {learnTheme} from '../theme/themes';
+import {AppTheme} from '../components/AppTheme';
 import {BottomTabs} from '../components/BottomTabs';
 import {useLearnerSession} from '../state/session';
 import {useNavLayout} from '../state/navLayout';
@@ -42,11 +41,11 @@ export function LearnerLayout() {
   const ctx: LearnerCtx = {learner, track, today};
   const inPlayer = /\/lesson\//.test(pathname);
   return (
-    <Theme theme={learnTheme} mode="light">
+    <AppTheme>
       <div className="app-frame" data-track={track.id} data-nav={navLayout}>
         <Outlet context={ctx} />
         {inPlayer ? null : <BottomTabs learnerId={learner.id} track={track} today={today} />}
       </div>
-    </Theme>
+    </AppTheme>
   );
 }

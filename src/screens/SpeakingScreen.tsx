@@ -22,6 +22,8 @@ import {WritingCheckPanel} from '../components/WritingCheckPanel';
 import {CheckIcon, QuestionMarkCircleIcon, XMarkIcon} from '@heroicons/react/24/outline';
 import {summarize, type PronunciationSummary, type WordStatus} from '../lib/pronunciation';
 import {ASR_DAILY_LIMIT, ASR_MESSAGES, transcribeSpeech} from '../lib/speechClient';
+import {attemptKey} from '../lib/attempts';
+import {DoneBefore, DoneMark, useAttempt, useAttempts, useRecordAttempt} from '../components/DoneBefore';
 import '../theme/writing.css';
 
 type Part2Phase = 'idle' | 'prep' | 'speaking' | 'done';
@@ -265,6 +267,8 @@ function Recorder({target, onHeard}: {target: string; onHeard: (text: string) =>
 
 function SpeakingWorkspace({prompt}: {prompt: SpeakingPrompt}) {
   const ctx = useLearner() as ReturnType<typeof useLearner> | undefined;
+  const attempt = useAttempt(attemptKey('speaking', prompt.id));
+  const recordAttempt = useRecordAttempt();
   const [transcript, setTranscript] = useState('');
   const [notes, setNotes] = useState('');
   const [elapsedSec, setElapsedSec] = useState(0);
@@ -323,12 +327,15 @@ function SpeakingWorkspace({prompt}: {prompt: SpeakingPrompt}) {
   const wordHint = wpm > 0 ? `${wpm} wpm · ${paceLabel(wpm)}` : 'aytganingizni yozing';
   const runCheck = () => {
     setSpeakingActive(false);
+    // Saved (and synced): the prompt shows as done before, with the longest answer in words.
+    if (words > 0) recordAttempt(attemptKey('speaking', prompt.id), {score: words, total: 0});
     setResult(checkWriting({text: transcript, stage: 'B2'}));
   };
 
   return (
     <div className="writing-grid">
       <div className="writing-side">
+        <DoneBefore attempt={attempt} unit="so‘z" />
         <PromptCard prompt={prompt} />
         {result ? <WritingCheckPanel result={result} text={transcript} /> : null}
       </div>
@@ -447,6 +454,8 @@ export function SpeakingScreen() {
   const prompts = SPEAKING_PROMPTS.filter(p => p.part === part);
   const prompt = prompts.find(p => p.id === promptIds[part]) ?? prompts[0];
   const position = prompts.indexOf(prompt);
+  const attempts = useAttempts();
+  const doneInPart = prompts.filter(p => attempts[attemptKey('speaking', p.id)]).length;
   const nextPrompt = () => setPromptIds(ids => ({...ids, [part]: prompts[(position + 1) % prompts.length].id}));
 
   return (
@@ -462,6 +471,9 @@ export function SpeakingScreen() {
           <SegmentedControlItem value="part3" label="Part 3" />
         </SegmentedControl>
         <Button label={`Next prompt (${position + 1} of ${prompts.length})`} variant="secondary" size="lg" onClick={nextPrompt} />
+        <span className="writing-stat" lang="uz">
+          {doneInPart}/{prompts.length} bajarilgan <DoneMark attempt={attempts[attemptKey('speaking', prompt.id)]} unit="so‘z" />
+        </span>
       </div>
       <SpeakingWorkspace key={prompt.id} prompt={prompt} />
     </main>

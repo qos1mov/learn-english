@@ -3,6 +3,10 @@ import {createRoot} from 'react-dom/client';
 import './index.css';
 import {loadRelease} from './content/repo';
 import {loadManifest} from './lib/speech';
+import {applyColorMode} from './state/colorMode';
+
+// Light / dark before the first paint, so a dark-mode learner doesn't see a white flash.
+applyColorMode();
 
 // The list of natural voice clips: small, fetched once at start.
 void loadManifest();
@@ -31,11 +35,10 @@ async function start() {
     root.render(<LoadError message={(e as Error).message} />);
     return;
   }
-  const [{RouterProvider}, {Theme}, {LinkProvider}, {learnTheme}, {RouterLink}, {router}, {ProgressProvider}] = await Promise.all([
+  const [{RouterProvider}, {AppTheme}, {LinkProvider}, {RouterLink}, {router}, {ProgressProvider}] = await Promise.all([
     import('react-router'),
-    import('@curialy/ui/theme'),
+    import('./components/AppTheme'),
     import('@curialy/ui/Link'),
-    import('./theme/themes'),
     import('./components/RouterLink'),
     import('./routes'),
     import('./state/ProgressContext'),
@@ -43,13 +46,13 @@ async function start() {
   ]);
   root.render(
     <StrictMode>
-      <Theme theme={learnTheme} mode="light">
+      <AppTheme>
         <LinkProvider component={RouterLink}>
           <ProgressProvider>
             <RouterProvider router={router} />
           </ProgressProvider>
         </LinkProvider>
-      </Theme>
+      </AppTheme>
     </StrictMode>,
   );
 }
