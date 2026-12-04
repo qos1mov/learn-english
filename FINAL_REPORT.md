@@ -138,3 +138,9 @@ f01bf69 fix(content): shared English inflection with CVC doubling, -s/-es, -ing 
 ## 10. Push va PR holati
 
 Reviewer tasdig'idan keyin to'ldiriladi.
+
+## Whisper speech-to-text (2026-12-04)
+
+- PASS (pipeline): live signed-in transcription on production returned 200 with 6/6 words and word timestamps; quota decreased per call; unauthenticated call 401.
+- Provider: Groq whisper-large-v3-turbo, language en, temperature 0, no prompt. Caps below the free plan: 1000 requests/day global, 30 requests and 600 s per learner.
+- Not yet evidenced: accuracy on real learner pronunciation; Speaking UI with a real microphone. Human reviews PENDING.

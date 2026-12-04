@@ -505,3 +505,11 @@ Status:
 - Speaking screen visual check at 360/390/768/1280 px: NOT RUN (screen is behind the B2 gate; needs a B2 test learner).
 - Phase 4 minimal-pair drills not yet wired to Whisper: NOT STARTED.
 - Human linguistic, audio and expert reviews: PENDING.
+
+## Live Whisper verification (2026-12-04)
+
+- GROQ_API_KEY was missing from the Vercel project learn-english (team mrdev1) in every environment; added to Production without printing it (Groq /models answered 200), then production redeployed: learn-english-dflsjm3bk-mrdev1.vercel.app, Ready, aliased to learn-english-uz.vercel.app.
+- Live probe with a throwaway signed-in user and a Kokoro clip ('he is a very reliable colleague', 16 kHz WAV, 1.85 s): two POSTs to /api/speech/transcribe returned 200 (2.5 s and 2.0 s), text 'He is a very reliable colleague.', 6 words with timestamps, 6/6 target words heard, remainingToday 29 then 28. Unauthenticated POST returns 401. Test user and its quota rows deleted.
+- A first probe attempt printed the throwaway user's refresh token in a log; the user was deleted at once, which invalidates it.
+- Whisper status: PASS (pipeline). Limits: Groq free 2000 requests/day, 28800 audio s/day; app caps 1000/day global, 30 requests and 600 s per learner.
+- Still open: clean TTS audio proves the pipeline, not scoring accuracy on real learner speech; headless fake-microphone UI check of Speaking not run; pronunciation drills not wired to Whisper; human linguistic and audio review PENDING.
